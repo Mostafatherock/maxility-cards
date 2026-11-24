@@ -1,0 +1,42 @@
+name: Screenshots
+
+# Renders the app's screens (with fictional sample cards) and saves them to docs/screenshots.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app/src/main/**"
+      - "app/src/test/java/com/maxility/cards/ui/ScreenshotTest.kt"
+      - ".github/workflows/screenshots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Render screens
+        run: ./gradlew :app:testDebugUnitTest -Pscreenshots --tests '*ScreenshotTest*'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            app/build/screenshots
+            app/build/reports/tests
+      - name: Save to repository
+        run: |
+          mkdir -p docs/screenshots
+          cp app/build/screenshots/*.png docs/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git diff --cached --quiet || git commit -m "Update app screenshots [skip ci]"
+          git push
