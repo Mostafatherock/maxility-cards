@@ -1,0 +1,34 @@
+package com.maxility.cards.data
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+/** A labelled phone number, e.g. ("Mobile", "+971 50 123 4567"). */
+data class Phone(val label: String, val number: String)
+
+@Entity(tableName = "cards")
+data class CardEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String = "",
+    val title: String = "",
+    val company: String = "",
+    /** Up to [MAX_PHONES] numbers. */
+    val phones: List<Phone> = emptyList(),
+    val emails: List<String> = emptyList(),
+    val websites: List<String> = emptyList(),
+    val address: String = "",
+    /** Raw contents of every QR code / barcode found on the card (usually a link). */
+    val qrCodes: List<String> = emptyList(),
+    /** Everything the OCR read, kept so nothing is lost if a field was missed. */
+    val rawText: String = "",
+    val imagePath: String = "",
+    /** Typed or dictated note. */
+    val memoText: String = "",
+    /** Path of the recorded voice memo (m4a), empty if none. */
+    val audioPath: String = "",
+    val createdAt: Long = System.currentTimeMillis(),
+) {
+    companion object {
+        const val MAX_PHONES = 5
+    }
+}

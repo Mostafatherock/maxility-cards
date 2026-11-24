@@ -1,0 +1,119 @@
+package com.maxility.cards.scan
+
+import android.graphics.Bitmap
+import android.graphics.Matrix
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.maxility.cards.data.CardEntity
+import com.maxility.cards.data.Phone
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+
+data class ScanResult(
+    val card: ParsedCard,
+    val qrCodes: List<String>,
+    val rawText: String,
+    val millis: Long,
+)
+
+/**
+ * On-device OCR + QR reading. The models ship inside the APK, so there is no network
+ * round-trip: a typical card is read in well under a second.
+ */
+class CardScanner {
+    private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    private val barcodeScanner = BarcodeScanning.getClient(
+        BarcodeScannerOptions.Builder()
+            .setBarcodeFormats(
+                Barcode.FORMAT_QR_CODE, Barcode.FORMAT_DATA_MATRIX, Barcode.FORMAT_AZTEC, Barcode.FORMAT_PDF417,
+            )
+            .build()
+    )
+
+    /** Runs both models once on a tiny image so the first real scan doesn't pay the start-up cost. */
+    suspend fun warmUp() {
+        runCatching {
+            val img = InputImage.fromBitmap(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888), 0)
+            textRecognizer.process(img).await()
+            barcodeScanner.process(img).await()
+        }
+    }
+
+    suspend fun scan(bitmap: Bitmap, rotationDegrees: Int): ScanResult = coroutineScope {
+        val start = System.currentTimeMillis()
+        val image = InputImage.fromBitmap(bitmap, rotationDegrees)
+        val textJob = async { textRecognizer.process(image).await() }
+        val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
+
+        val text = textJob.await()
+        val barcodes = barcodeJob.await()
+
+        val lines = text.textBlocks.flatMap { block ->
+            block.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) }
+        }
+        var parsed = CardParser.parse(lines)
+        val qr = mutableListOf<String>()
+        for (b in barcodes) {
+            when (b.valueType) {
+                Barcode.TYPE_URL -> b.url?.url?.let { qr += it } ?: b.rawValue?.let { qr += it }
+                Barcode.TYPE_CONTACT_INFO -> {
+                    b.rawValue?.let { qr += it }
+                    parsed = mergeContact(parsed, b.contactInfo)
+                }
+                else -> b.rawValue?.let { qr += it }
+            }
+        }
+        ScanResult(parsed, qr.distinct(), text.text, System.currentTimeMillis() - start)
+    }
+
+    /** A vCard/MeCard QR code is exact data, so use it to fill anything the OCR missed. */
+    private fun mergeContact(card: ParsedCard, info: Barcode.ContactInfo?): ParsedCard {
+        if (info == null) return card
+        val qrPhones = info.phones.mapNotNull { p ->
+            p.number?.let {
+                val label = when (p.type) {
+                    Barcode.Phone.TYPE_MOBILE -> "Mobile"
+                    Barcode.Phone.TYPE_WORK -> "Office"
+                    Barcode.Phone.TYPE_FAX -> "Fax"
+                    Barcode.Phone.TYPE_HOME -> "Home"
+                    else -> "Phone"
+                }
+                Phone(label, it)
+            }
+        }
+        val digits = { s: String -> s.filter(Char::isDigit).takeLast(9) }
+        val phones = (card.phones + qrPhones.filter { q -> card.phones.none { digits(it.number) == digits(q.number) } })
+            .take(CardEntity.MAX_PHONES)
+        return card.copy(
+            name = card.name.ifEmpty { info.name?.formattedName.orEmpty() },
+            title = card.title.ifEmpty { info.title.orEmpty() },
+            company = card.company.ifEmpty { info.organization.orEmpty() },
+            phones = phones,
+            emails = (card.emails + info.emails.mapNotNull { it.address?.lowercase() }).distinct(),
+            websites = (card.websites + info.urls.orEmpty()).distinct(),
+            address = card.address.ifEmpty { info.addresses.firstOrNull()?.addressLines?.joinToString(", ").orEmpty() },
+        )
+    }
+
+    companion object {
+        /** Rotates upright and writes a JPEG copy of the card; returns the file path. */
+        suspend fun saveImage(dir: File, bitmap: Bitmap, rotationDegrees: Int): String = withContext(Dispatchers.IO) {
+            dir.mkdirs()
+            val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
+                bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
+            )
+            val file = File(dir, "card_${System.currentTimeMillis()}.jpg")
+            FileOutputStream(file).use { upright.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+            file.absolutePath
+        }
+    }
+}
