@@ -172,38 +172,13 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
             }
         }
 
-        // Card-shaped guide (business cards are ~1.75:1).
-        Box(
-            Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f)
-                .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
+        ScanControls(
+            torch = torch,
+            onToggleTorch = { torch = !torch },
+            onOpenList = onOpenList,
+            onShutter = ::capture,
+            shutterEnabled = hasCamera && state is ScanState.Ready,
         )
-
-        Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            FilledIconButton(onClick = { torch = !torch }, colors = darkButton()) {
-                Icon(if (torch) Icons.Filled.FlashOn else Icons.Filled.FlashOff, contentDescription = "Flash")
-            }
-            Text("Fit the card in the frame", color = Color.White, style = MaterialTheme.typography.titleSmall)
-            FilledIconButton(onClick = onOpenList, colors = darkButton()) {
-                Icon(Icons.Filled.ViewList, contentDescription = "Saved cards")
-            }
-        }
-
-        // Shutter
-        Box(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp)
-                .size(82.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
-        ) {
-            Button(
-                onClick = ::capture,
-                modifier = Modifier.fillMaxSize(),
-                shape = CircleShape,
-                enabled = hasCamera && state is ScanState.Ready,
-            ) {}
-        }
 
         when (val s = state) {
             ScanState.Reading -> ReadingOverlay()
@@ -233,13 +208,58 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
     }
 }
 
+/** Everything drawn on top of the camera preview: card frame, flash, list button, shutter. */
+@Composable
+internal fun ScanControls(
+    torch: Boolean,
+    onToggleTorch: () -> Unit,
+    onOpenList: () -> Unit,
+    onShutter: () -> Unit,
+    shutterEnabled: Boolean,
+) {
+    Box(Modifier.fillMaxSize()) {
+        // Card-shaped guide (business cards are ~1.75:1).
+        Box(
+            Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f)
+                .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
+        )
+
+        Row(
+            Modifier.fillMaxWidth().statusBarsPadding().padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilledIconButton(onClick = onToggleTorch, colors = darkButton()) {
+                Icon(if (torch) Icons.Filled.FlashOn else Icons.Filled.FlashOff, contentDescription = "Flash")
+            }
+            Text("Fit the card in the frame", color = Color.White, style = MaterialTheme.typography.titleSmall)
+            FilledIconButton(onClick = onOpenList, colors = darkButton()) {
+                Icon(Icons.Filled.ViewList, contentDescription = "Saved cards")
+            }
+        }
+
+        // Shutter
+        Box(
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp)
+                .size(82.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
+        ) {
+            Button(
+                onClick = onShutter,
+                modifier = Modifier.fillMaxSize(),
+                shape = CircleShape,
+                enabled = shutterEnabled,
+            ) {}
+        }
+    }
+}
+
 @Composable
 private fun darkButton() = IconButtonDefaults.filledIconButtonColors(
     containerColor = Color.Black.copy(alpha = 0.45f), contentColor = Color.White,
 )
 
 @Composable
-private fun ReadingOverlay() {
+internal fun ReadingOverlay() {
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
         Column(
             Modifier.background(Color(0xE6000000), RoundedCornerShape(16.dp)).padding(24.dp),

@@ -72,12 +72,13 @@ fun MemoDialog(
     readMillis: Long,
     onSave: (memoText: String, audioPath: String?) -> Unit,
     onRetake: () -> Unit,
+    initialMemo: String = "",
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
 
     var mode by remember { mutableStateOf(MemoMode.valueOf(prefs.getString("memoMode", MemoMode.Text.name)!!)) }
-    var memo by remember { mutableStateOf("") }
+    var memo by remember { mutableStateOf(initialMemo) }
     var partial by remember { mutableStateOf("") }
     var listening by remember { mutableStateOf(false) }
     var recording by remember { mutableStateOf(false) }
