@@ -216,4 +216,11 @@
     <string name="settings_languages_title">Card languages</string>
     <string name="settings_languages_help">Cards in English, German, French, Spanish, Portuguese, Italian and other Latin-alphabet languages are always read. Also read:</string>
     <string name="language_ready">Language downloaded and ready</string>
+    <string name="duplicate_title">Already scanned</string>
+    <string name="duplicate_saved_on">Saved on %1$s</string>
+    <string name="duplicate_saved_in">Saved on %1$s in “%2$s”</string>
+    <string name="duplicate_merge">Merge into existing card</string>
+    <string name="duplicate_merge_help">Adds new phones, emails and photos; nothing already saved is changed.</string>
+    <string name="duplicate_keep_both">Keep both</string>
+    <string name="duplicate_open_existing">Open existing card (discard this scan)</string>
 </resources>

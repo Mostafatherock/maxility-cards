@@ -190,4 +190,11 @@
     <string name="settings_languages_title">Lingue dei biglietti</string>
     <string name="settings_languages_help">I biglietti in italiano, inglese, tedesco, francese, spagnolo, portoghese e altre lingue con alfabeto latino vengono sempre letti. Leggi anche:</string>
     <string name="language_ready">Lingua scaricata e pronta</string>
+    <string name="duplicate_title">Già scansionato</string>
+    <string name="duplicate_saved_on">Salvato il %1$s</string>
+    <string name="duplicate_saved_in">Salvato il %1$s in «%2$s»</string>
+    <string name="duplicate_merge">Unisci al biglietto esistente</string>
+    <string name="duplicate_merge_help">Aggiunge nuovi numeri, email e foto; nulla di già salvato viene modificato.</string>
+    <string name="duplicate_keep_both">Tienili entrambi</string>
+    <string name="duplicate_open_existing">Apri il biglietto esistente (scarta questa scansione)</string>
 </resources>

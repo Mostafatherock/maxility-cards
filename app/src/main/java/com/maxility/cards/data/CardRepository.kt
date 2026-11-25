@@ -16,9 +16,11 @@ class CardRepository(
     suspend fun insert(card: CardEntity) = dao.insert(card)
     suspend fun update(card: CardEntity) = dao.update(card)
 
-    suspend fun delete(card: CardEntity) {
+    /** Deletes a card and its files, except any file listed in [keepFiles] (e.g. reused by a merged card). */
+    suspend fun delete(card: CardEntity, keepFiles: Set<String> = emptySet()) {
         dao.delete(card)
-        listOf(card.imagePath, card.backImagePath, card.audioPath).filter { it.isNotEmpty() }.forEach { File(it).delete() }
+        listOf(card.imagePath, card.backImagePath, card.audioPath)
+            .filter { it.isNotEmpty() && it !in keepFiles }.forEach { File(it).delete() }
     }
 
     // --- Projects ----------------------------------------------------------------

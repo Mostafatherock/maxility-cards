@@ -190,4 +190,11 @@
     <string name="settings_languages_title">Kartensprachen</string>
     <string name="settings_languages_help">Karten auf Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Italienisch und in anderen Sprachen mit lateinischer Schrift werden immer gelesen. Zusätzlich lesen:</string>
     <string name="language_ready">Sprache heruntergeladen und bereit</string>
+    <string name="duplicate_title">Bereits gescannt</string>
+    <string name="duplicate_saved_on">Gespeichert am %1$s</string>
+    <string name="duplicate_saved_in">Gespeichert am %1$s in „%2$s“</string>
+    <string name="duplicate_merge">Mit vorhandener Karte zusammenführen</string>
+    <string name="duplicate_merge_help">Fügt neue Nummern, E-Mails und Fotos hinzu; Gespeichertes bleibt unverändert.</string>
+    <string name="duplicate_keep_both">Beide behalten</string>
+    <string name="duplicate_open_existing">Vorhandene Karte öffnen (Scan verwerfen)</string>
 </resources>

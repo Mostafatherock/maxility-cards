@@ -190,4 +190,11 @@
     <string name="settings_languages_title">Idiomas de las tarjetas</string>
     <string name="settings_languages_help">Las tarjetas en español, inglés, alemán, francés, portugués, italiano y otros idiomas con alfabeto latino se leen siempre. Leer también:</string>
     <string name="language_ready">Idioma descargado y listo</string>
+    <string name="duplicate_title">Ya escaneada</string>
+    <string name="duplicate_saved_on">Guardada el %1$s</string>
+    <string name="duplicate_saved_in">Guardada el %1$s en «%2$s»</string>
+    <string name="duplicate_merge">Combinar con la tarjeta existente</string>
+    <string name="duplicate_merge_help">Añade teléfonos, emails y fotos nuevos; no cambia nada de lo guardado.</string>
+    <string name="duplicate_keep_both">Conservar ambas</string>
+    <string name="duplicate_open_existing">Abrir la tarjeta existente (descartar este escaneo)</string>
 </resources>

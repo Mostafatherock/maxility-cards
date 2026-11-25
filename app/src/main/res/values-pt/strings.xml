@@ -190,4 +190,11 @@
     <string name="settings_languages_title">Idiomas dos cartões</string>
     <string name="settings_languages_help">Os cartões em português, inglês, alemão, francês, espanhol, italiano e outros idiomas com alfabeto latino são sempre lidos. Ler também:</string>
     <string name="language_ready">Idioma transferido e pronto</string>
+    <string name="duplicate_title">Já digitalizado</string>
+    <string name="duplicate_saved_on">Guardado em %1$s</string>
+    <string name="duplicate_saved_in">Guardado em %1$s em “%2$s”</string>
+    <string name="duplicate_merge">Juntar ao cartão existente</string>
+    <string name="duplicate_merge_help">Adiciona novos telefones, e-mails e fotos; nada do que está guardado é alterado.</string>
+    <string name="duplicate_keep_both">Manter ambos</string>
+    <string name="duplicate_open_existing">Abrir o cartão existente (descartar esta digitalização)</string>
 </resources>

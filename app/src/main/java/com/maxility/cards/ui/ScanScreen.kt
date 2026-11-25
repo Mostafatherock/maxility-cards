@@ -61,6 +61,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material3.Button
@@ -90,6 +91,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.maxility.cards.data.CardEntity
+import com.maxility.cards.data.Duplicates
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.scan.CardScanner
 import com.maxility.cards.scan.ScanResult
@@ -111,7 +113,17 @@ private sealed interface ScanState {
         val preview: ImageBitmap,
     ) : ScanState
     data object Reading : ScanState
-    data class Done(val cardId: Long, val card: CardEntity, val result: ScanResult) : ScanState
+    /**
+     * Card saved; memo pop-up next. [duplicate]: an existing card for the same person (asks first).
+     * [isNew] is false when the scan was merged into an existing card (doesn't use a free card).
+     */
+    data class Done(
+        val cardId: Long,
+        val card: CardEntity,
+        val result: ScanResult,
+        val duplicate: CardEntity? = null,
+        val isNew: Boolean = true,
+    ) : ScanState
     data class Failed(val message: String) : ScanState
 }
 
@@ -179,7 +191,9 @@ fun ScanScreen(
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
-        state = ScanState.Done(id, card.copy(id = id), result)
+        val saved = card.copy(id = id)
+        val duplicate = Duplicates.findMatch(saved, repo.getAll())
+        state = ScanState.Done(id, saved, result, duplicate)
     }
 
     fun capture() {
@@ -271,13 +285,36 @@ fun ScanScreen(
         when (val s = state) {
             is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
             ScanState.Reading -> ReadingOverlay()
-            is ScanState.Done -> MemoDialog(
+            is ScanState.Done -> if (s.duplicate != null) DuplicateDialog(
+                existing = s.duplicate,
+                projectName = projects.firstOrNull { it.project.id == s.duplicate.projectId }?.project?.name,
+                onMerge = {
+                    scope.launch {
+                        val merged = Duplicates.merge(s.duplicate, s.card)
+                        repo.update(merged)
+                        // Remove the new copy, but keep its photo if the merged card now uses it.
+                        repo.delete(s.card, keepFiles = setOf(merged.imagePath, merged.backImagePath))
+                        state = ScanState.Done(merged.id, merged, s.result, duplicate = null, isNew = false)
+                    }
+                },
+                onKeepBoth = { state = s.copy(duplicate = null) },
+                onOpenExisting = {
+                    scope.launch {
+                        repo.delete(s.card)
+                        state = ScanState.Ready
+                        onSaved(s.duplicate.id)
+                    }
+                },
+            ) else MemoDialog(
                 card = s.card,
                 readMillis = s.result.millis,
+                initialMemo = s.card.memoText,
                 onSave = { memo, audio ->
                     scope.launch {
-                        repo.update(s.card.copy(memoText = memo, audioPath = audio.orEmpty()))
-                        monetization.recordScan()
+                        // A new recording replaces the old one; otherwise keep what the card had.
+                        if (audio != null && s.card.audioPath.isNotEmpty() && s.card.audioPath != audio) File(s.card.audioPath).delete()
+                        repo.update(s.card.copy(memoText = memo, audioPath = audio ?: s.card.audioPath))
+                        if (s.isNew) monetization.recordScan()
                         state = ScanState.Ready
                         if (monetization.shouldOfferUpgrade()) {
                             // The card is saved; offer the upgrade, then open it.
@@ -287,7 +324,8 @@ fun ScanScreen(
                     }
                 },
                 onRetake = {
-                    scope.launch { repo.delete(s.card); state = ScanState.Ready }
+                    // Retake removes only a brand-new card; a merged card is kept as it was.
+                    scope.launch { if (s.isNew) repo.delete(s.card); state = ScanState.Ready }
                 },
             )
             is ScanState.Failed -> {
@@ -487,3 +525,47 @@ private suspend fun ImageCapture.takeInMemory(context: android.content.Context):
             }
         })
     }
+
+/** "This card has already been scanned" — merge, keep both, or open the existing card. */
+@Composable
+private fun DuplicateDialog(
+    existing: CardEntity,
+    projectName: String?,
+    onMerge: () -> Unit,
+    onKeepBoth: () -> Unit,
+    onOpenExisting: () -> Unit,
+) {
+    val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(existing.createdAt))
+    val who = listOf(existing.name, existing.company).filter { it.isNotBlank() }.joinToString(" · ")
+        .ifEmpty { stringResource(R.string.unnamed_card) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = {},
+        properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = false),
+        icon = { Icon(Icons.Filled.ContentCopy, null) },
+        title = { Text(stringResource(R.string.duplicate_title)) },
+        text = {
+            Column {
+                Text(who, fontWeight = FontWeight.Bold)
+                Text(
+                    if (projectName != null) stringResource(R.string.duplicate_saved_in, date, projectName)
+                    else stringResource(R.string.duplicate_saved_on, date),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = onMerge, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.duplicate_merge)) }
+                Text(
+                    stringResource(R.string.duplicate_merge_help),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+                )
+                androidx.compose.material3.OutlinedButton(onClick = onKeepBoth, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.duplicate_keep_both))
+                }
+                androidx.compose.material3.TextButton(onClick = onOpenExisting, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.duplicate_open_existing))
+                }
+            }
+        },
+        confirmButton = {},
+    )
+}

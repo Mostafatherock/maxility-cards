@@ -190,4 +190,11 @@
     <string name="settings_languages_title">Langues des cartes</string>
     <string name="settings_languages_help">Les cartes en français, anglais, allemand, espagnol, portugais, italien et autres langues à alphabet latin sont toujours lues. Lire aussi :</string>
     <string name="language_ready">Langue téléchargée et prête</string>
+    <string name="duplicate_title">Déjà scannée</string>
+    <string name="duplicate_saved_on">Enregistrée le %1$s</string>
+    <string name="duplicate_saved_in">Enregistrée le %1$s dans « %2$s »</string>
+    <string name="duplicate_merge">Fusionner avec la carte existante</string>
+    <string name="duplicate_merge_help">Ajoute les nouveaux numéros, e-mails et photos ; rien de ce qui est enregistré n’est modifié.</string>
+    <string name="duplicate_keep_both">Garder les deux</string>
+    <string name="duplicate_open_existing">Ouvrir la carte existante (ignorer ce scan)</string>
 </resources>
