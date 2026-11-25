@@ -32,7 +32,9 @@ Competitors are cloud-based and cost roughly $30–90/year.
   - **Pro Yearly:** **$9.99/year**, marked "Best value".
   - **Lifetime:** **$19.99–24.99** (final price to decide).
 - Google Play adjusts prices per country; prices can be changed later without an app update.
-- To decide: whether "Add to contacts" and sharing a single card count as export (free or paid).
+- **Free (not counted as export):** "Add to contacts" and sharing a single card (photo + details via WhatsApp,
+  email, etc.). Shared cards end with a small "Scanned with Maxility Cards" line, which advertises the app for free.
+  Sharing stays free pending final confirmation.
 
 ## Going global
 
