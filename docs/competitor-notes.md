@@ -1,0 +1,38 @@
+# Competitor screenshots: notes
+
+Store screenshots shared by the user (Play Store listings of CamCard and other card-scanner apps).
+Batch 1 of ~2 (16 images). Analysis and "can we build it" to follow once all images are in.
+
+| # | App / theme | Feature shown | Look & feel |
+|---|---|---|---|
+| 1 | CamCard AI – "Note and summarize each chat" | AI transcription: live recording or upload audio, transcription log, AI summary of meetings; modes: online meetings, in-person chat, record audio | Soft purple/blue gradients, big rounded tiles |
+| 2 | CamCard – "Make every email an opportunity" | Email signature with digital card (photo, title, phone, email, address, homepage, social icons, "Save contact" QR); works with Outlook/Gmail/Mail | Mint-green background, clean white card |
+| 3 | CamCard – "Instantly connect with your QR code" | "Share My Card": personal QR with photo, card preview, Edit card / Preview, big SHARE button | Warm peach gradient, bright blue CTA |
+| 4 | CamCard – "Make a great first impression" | Digital card designer: theme colours, photo, phone/mobile/email/Instagram/website, social links picker (X, Instagram, LinkedIn, Facebook, TikTok, YouTube, Twitch, Xing) | Bold purple card with waves, colour swatches |
+| 5 | BizConnect – "Export to Excel" | List: My card, Groups (5), Processing (5), Saved (25), Sort; bulk menu: Export to Excel, Add to group, Share cards, Delete, Invite | Navy background, plain Material list |
+| 6 | (Wallet app) – "Share flexibly" | Share own card via Wallet, QR code or web URL; My card: Edit, Preview, Share, Add to wallet; tabs Scans / My card | Sage green, minimal, hand-drawn arrow |
+| 7 | Card scanner – "Groups" | Groups & Tags screen: groups with card counts (My cards, Favourites, Business, Family, Personal, Office), tags (Clients, Favourites…), "+ Add new" | White, big black headline, blue icons |
+| 8 | Card scanner – "Connections" | Card page: card image carousel, Call / WhatsApp / SMS buttons, lead stage tabs (General, Prospect, Trial, Customer, Inactive), tags (+Add tag, Client, Prospect, Trial, Lead), Facebook/LinkedIn lookup next to name | White, WhatsApp/Facebook/LinkedIn badges |
+| 9 | Card scanner – "Add action" | Activity log per contact: Note / Call / Meeting / Deal, date, time, location, rich-text note | White, dark Save button |
+| 10 | Card scanner – "Digital card" | Create own digital card (name, title, company, phone, email, web, address, QR) with a template | White, purple wave template |
+| 11 | Card scanner – "Manage" | List with card thumbnails, name + (title – company), date, tag chips; filter by tags, sort by date/name/designation/company/tags, ascending/descending | White, blue filter/sort icons |
+| 12 | (Lime-green app) – "Custom fields & team" | Custom field types: dropdown, single-line, long text, toggle, multi-select; Manage team: members, admin role, leads per member | Black + lime green, high contrast |
+| 13 | Same – "Voice notes & note histories" | Card page with action icons (call, message, email, map, LinkedIn), "Research with AI", groups chips; dated note history, voice note with playback, recorder with timer (1:00 max) | Black + lime |
+| 14 | Same – "Qualify leads with AI" | AI research summary of the person, LinkedIn info, key achievements, "add to profile" | Black + lime |
+| 15 | Same – "Auto-sync to your CRM" | Salesforce, HubSpot, Zapier, Pipedrive, Zoho, Microsoft Dynamics 365, Gmail, Excel, Outlook ("8,000+ integrations") | Black + lime, logo wall |
+| 16 | Same – "Most accurate scanner" | "Trusted by 2 million professionals"; card page with green card image, action buttons row, "Research with AI", groups | Black + lime, card collage background |
+
+## Already in Maxility Cards
+- Call / WhatsApp / SMS / email / map / social buttons (8, 13, 16), custom fields (12, text only), projects ≈ groups (7),
+  voice memo + speech-to-text (13, partly 1), export to Excel/CSV (5), duplicate detection, multi-language.
+
+## Not yet (candidates)
+- Own digital card + share via QR / link / Wallet (2, 3, 4, 6, 10)
+- Tags + lead stages (Prospect / Customer…) (7, 8, 11)
+- Filter & sort panel (11)
+- Note history / activity log (Note, Call, Meeting, Deal) (9, 13)
+- Custom field types (dropdown, toggle, multi-select) (12)
+- Team management (12)
+- CRM sync / Zapier (15)
+- AI research & meeting summaries (1, 14), which need online AI, unlike our offline-first approach
+- Visual polish: colourful onboarding / store screenshots, card-image carousel on the card page
