@@ -73,6 +73,14 @@ class AppSettings(context: Context) {
         listFilter = f; prefs.edit().putString("sort", f.sort.name).apply()
     }
 
+    /** First-run guide already seen. */
+    var onboarded by mutableStateOf(prefs.getBoolean("onboarded", false))
+        private set
+
+    fun finishOnboarding() {
+        onboarded = true; prefs.edit().putBoolean("onboarded", true).apply()
+    }
+
     fun updateSkipSide(side: SkipSide) {
         skipSide = side; prefs.edit().putString("skipSide", side.name).apply()
     }

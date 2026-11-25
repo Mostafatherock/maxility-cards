@@ -17,6 +17,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        // Shown in the privacy policy / crash reports. Replace with your real support address.
+        buildConfigField("String", "SUPPORT_EMAIL", "\"support@maxility.com\"")
     }
 
     // Signing keys live in /signing (not in git). Without them, builds fall back to the debug key.

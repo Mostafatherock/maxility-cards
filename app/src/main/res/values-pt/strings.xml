@@ -235,4 +235,16 @@
     <string name="settings_start_title">Abrir a app em</string>
     <string name="start_camera">Câmara (mais rápido em eventos)</string>
     <string name="start_home">Ecrã inicial</string>
+    <string name="skip">Saltar</string>
+    <string name="next">Seguinte</string>
+    <string name="get_started">Começar</string>
+    <string name="onb1_title">Digitalize num segundo</string>
+    <string name="onb1_text">Fotografe o cartão e devolva-o logo. Nome, telefones, e-mails, sites e códigos QR são lidos no telemóvel, mesmo offline.</string>
+    <string name="onb2_title">Fale, não escreva</string>
+    <string name="onb2_text">Depois de cada digitalização, diga o que conversaram. Fica como nota ou como nota de voz.</string>
+    <string name="onb3_title">Organize cada evento</string>
+    <string name="onb3_text">Um projeto por feira, etiquete e marque os contactos e exporte-os para Excel no regresso.</string>
+    <string name="crash_title">A app fechou inesperadamente</string>
+    <string name="crash_text">Foi guardado um relatório técnico no telemóvel. Enviá-lo por e-mail para corrigirmos? Não contém cartões nem contactos.</string>
+    <string name="crash_send">Enviar relatório</string>
 </resources>

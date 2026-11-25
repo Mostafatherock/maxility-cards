@@ -235,4 +235,16 @@
     <string name="settings_start_title">App öffnen mit</string>
     <string name="start_camera">Kamera (am schnellsten auf Messen)</string>
     <string name="start_home">Startbildschirm</string>
+    <string name="skip">Überspringen</string>
+    <string name="next">Weiter</string>
+    <string name="get_started">Los geht’s</string>
+    <string name="onb1_title">In Sekunden gescannt</string>
+    <string name="onb1_text">Karte fotografieren und sofort zurückgeben. Name, Nummern, E-Mails, Websites und QR-Codes werden auf deinem Handy gelesen, auch offline.</string>
+    <string name="onb2_title">Sprechen statt tippen</string>
+    <string name="onb2_text">Sag nach jedem Scan, worüber ihr gesprochen habt. Daraus wird eine Notiz oder eine Sprachnachricht.</string>
+    <string name="onb3_title">Jede Messe im Griff</string>
+    <string name="onb3_text">Ein Projekt pro Messe, Kontakte taggen und markieren, danach nach Excel exportieren.</string>
+    <string name="crash_title">Die App wurde unerwartet beendet</string>
+    <string name="crash_text">Ein technischer Bericht wurde auf deinem Handy gespeichert. Per E-Mail senden, damit wir es beheben können? Er enthält keine Karten oder Kontakte.</string>
+    <string name="crash_send">Bericht senden</string>
 </resources>

@@ -235,4 +235,16 @@
     <string name="settings_start_title">Abrir la app en</string>
     <string name="start_camera">Cámara (lo más rápido en eventos)</string>
     <string name="start_home">Pantalla de inicio</string>
+    <string name="skip">Omitir</string>
+    <string name="next">Siguiente</string>
+    <string name="get_started">Empezar</string>
+    <string name="onb1_title">Escanea en un segundo</string>
+    <string name="onb1_text">Haz la foto y devuelve la tarjeta al instante. Nombre, teléfonos, emails, webs y códigos QR se leen en tu teléfono, incluso sin conexión.</string>
+    <string name="onb2_title">Habla, no escribas</string>
+    <string name="onb2_text">Tras cada escaneo, di de qué hablasteis. Se convierte en nota o se guarda como nota de voz.</string>
+    <string name="onb3_title">Organiza cada evento</string>
+    <string name="onb3_text">Un proyecto por feria, etiqueta y marca tus contactos, y expórtalos a Excel al volver.</string>
+    <string name="crash_title">La app se cerró de forma inesperada</string>
+    <string name="crash_text">Se guardó un informe técnico en tu teléfono. ¿Enviarlo por email para que podamos arreglarlo? No contiene tarjetas ni contactos.</string>
+    <string name="crash_send">Enviar informe</string>
 </resources>

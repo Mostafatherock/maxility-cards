@@ -261,4 +261,16 @@
     <string name="settings_start_title">Open the app on</string>
     <string name="start_camera">Camera (fastest at events)</string>
     <string name="start_home">Home screen</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+    <string name="onb1_title">Scan in a second</string>
+    <string name="onb1_text">Snap the card and hand it straight back. Name, phones, emails, websites and QR codes are read on your phone, even offline.</string>
+    <string name="onb2_title">Talk, don’t type</string>
+    <string name="onb2_text">After each scan, say what you discussed. It’s turned into a note, or kept as a voice memo.</string>
+    <string name="onb3_title">Organize every event</string>
+    <string name="onb3_text">Keep a project per exhibition, tag and star your leads, and export them to Excel when you’re back.</string>
+    <string name="crash_title">Sorry, the app closed unexpectedly</string>
+    <string name="crash_text">A technical report was saved on your phone. Send it by email so we can fix it? It contains no cards or contacts.</string>
+    <string name="crash_send">Send report</string>
 </resources>

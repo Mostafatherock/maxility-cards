@@ -235,4 +235,16 @@
     <string name="settings_start_title">Apri l’app su</string>
     <string name="start_camera">Fotocamera (la più rapida alle fiere)</string>
     <string name="start_home">Schermata Home</string>
+    <string name="skip">Salta</string>
+    <string name="next">Avanti</string>
+    <string name="get_started">Inizia</string>
+    <string name="onb1_title">Scansiona in un attimo</string>
+    <string name="onb1_text">Fotografa il biglietto e restituiscilo subito. Nome, numeri, email, siti e codici QR vengono letti sul telefono, anche offline.</string>
+    <string name="onb2_title">Parla, non scrivere</string>
+    <string name="onb2_text">Dopo ogni scansione, di’ di cosa avete parlato. Diventa una nota o resta come nota vocale.</string>
+    <string name="onb3_title">Organizza ogni fiera</string>
+    <string name="onb3_text">Un progetto per fiera, tagga e segna i contatti, poi esportali in Excel al rientro.</string>
+    <string name="crash_title">L’app si è chiusa inaspettatamente</string>
+    <string name="crash_text">Sul telefono è stato salvato un rapporto tecnico. Inviarlo via email per risolvere il problema? Non contiene biglietti né contatti.</string>
+    <string name="crash_send">Invia rapporto</string>
 </resources>

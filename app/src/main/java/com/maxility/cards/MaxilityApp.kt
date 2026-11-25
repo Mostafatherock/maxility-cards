@@ -2,12 +2,18 @@ package com.maxility.cards
 
 import android.app.Application
 import com.maxility.cards.billing.Monetization
+import com.maxility.cards.util.CrashReporter
 import com.maxility.cards.data.AppDatabase
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.ColumnPrefs
 
 class MaxilityApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        CrashReporter.install(this)
+    }
+
     val repository: CardRepository by lazy {
         AppDatabase.get(this).let { CardRepository(it.cardDao(), it.projectDao(), it.customFieldDao()) }
     }
