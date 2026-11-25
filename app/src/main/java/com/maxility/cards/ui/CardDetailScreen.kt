@@ -95,7 +95,7 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
     var address by remember(card.id) { mutableStateOf(card.address) }
     var memo by remember(card.id) { mutableStateOf(card.memoText) }
     var services by remember(card.id) { mutableStateOf(card.services) }
-    var showPhoto by remember { mutableStateOf(false) }
+    var showPhoto by remember { mutableStateOf<String?>(null) }
     var recordMemo by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
@@ -117,14 +117,17 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
                 },
                 actions = {
                     IconButton(onClick = {
-                        val send = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
+                        val photos = listOf(card.imagePath, card.backImagePath).filter { it.isNotEmpty() }
+                            .map { Exporters.fileUri(context, File(it)) }
+                        val send = Intent(if (photos.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {
+                            type = if (photos.isEmpty()) "text/plain" else "image/jpeg"
                             putExtra(Intent.EXTRA_TEXT, shareText(current()))
-                            if (card.imagePath.isNotEmpty()) {
-                                type = "image/jpeg"
-                                putExtra(Intent.EXTRA_STREAM, Exporters.fileUri(context, File(card.imagePath)))
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            when (photos.size) {
+                                0 -> {}
+                                1 -> putExtra(Intent.EXTRA_STREAM, photos[0])
+                                else -> putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(photos))
                             }
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
                         context.startActivity(Intent.createChooser(send, "Share card"))
                     }) { Icon(Icons.Filled.Share, "Share") }
@@ -137,11 +140,12 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (card.imagePath.isNotEmpty()) {
+            listOf("Front" to card.imagePath, "Back" to card.backImagePath).filter { it.second.isNotEmpty() }.forEach { (side, path) ->
+                if (card.backImagePath.isNotEmpty()) Text(side, style = MaterialTheme.typography.labelMedium)
                 AsyncImage(
-                    model = File(card.imagePath), contentDescription = "Card photo (tap to enlarge)",
+                    model = File(path), contentDescription = "$side of card (tap to enlarge)",
                     contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = true },
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = path },
                 )
             }
 
@@ -221,11 +225,11 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
         }
     }
 
-    if (showPhoto && card.imagePath.isNotEmpty()) {
-        Dialog(onDismissRequest = { showPhoto = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(Color.Black).clickable { showPhoto = false }, contentAlignment = Alignment.Center) {
+    showPhoto?.let { path ->
+        Dialog(onDismissRequest = { showPhoto = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Box(Modifier.fillMaxSize().background(Color.Black).clickable { showPhoto = null }, contentAlignment = Alignment.Center) {
                 AsyncImage(
-                    model = File(card.imagePath), contentDescription = "Card photo",
+                    model = File(path), contentDescription = "Card photo",
                     contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
                 )
             }

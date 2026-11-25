@@ -14,6 +14,6 @@ class CardRepository(private val dao: CardDao) {
 
     suspend fun delete(card: CardEntity) {
         dao.delete(card)
-        listOf(card.imagePath, card.audioPath).filter { it.isNotEmpty() }.forEach { File(it).delete() }
+        listOf(card.imagePath, card.backImagePath, card.audioPath).filter { it.isNotEmpty() }.forEach { File(it).delete() }
     }
 }

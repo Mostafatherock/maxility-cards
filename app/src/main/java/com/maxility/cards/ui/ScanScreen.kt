@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.ViewList
@@ -43,6 +44,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -68,6 +70,8 @@ import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.scan.CardScanner
 import com.maxility.cards.scan.ScanResult
+import com.maxility.cards.scan.SideScan
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -77,6 +81,8 @@ import kotlin.coroutines.resumeWithException
 
 private sealed interface ScanState {
     data object Ready : ScanState
+    /** Front photo taken (and already being read); waiting for the back, or a skip. */
+    data class AwaitingBack(val front: Deferred<Result<SideScan>>, val frontPath: Deferred<Result<String>>) : ScanState
     data object Reading : ScanState
     data class Done(val cardId: Long, val card: CardEntity, val result: ScanResult) : ScanState
     data class Failed(val message: String) : ScanState
@@ -113,27 +119,58 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
     var camera by remember { mutableStateOf<Camera?>(null) }
     LaunchedEffect(torch, camera) { camera?.cameraControl?.enableTorch(torch) }
 
+    val cardsDir = remember { File(context.filesDir, "cards") }
+
+    /** Reads front (+ back) together, saves the card, then shows the memo pop-up. */
+    suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
+        val front = s.front.await().getOrThrow()
+        val result = scanner.combine(listOfNotNull(front, back))
+        val p = result.card
+        val card = CardEntity(
+            name = p.name, title = p.title, company = p.company, phones = p.phones,
+            emails = p.emails, websites = p.websites, address = p.address, services = p.services,
+            qrCodes = result.qrCodes, rawText = result.rawText,
+            imagePath = s.frontPath.await().getOrThrow(), backImagePath = backPath,
+        )
+        // Saved right away, so nothing is lost even if the memo is skipped.
+        val id = repo.insert(card)
+        state = ScanState.Done(id, card.copy(id = id), result)
+    }
+
     fun capture() {
-        if (state !is ScanState.Ready) return
+        val current = state
+        if (current !is ScanState.Ready && current !is ScanState.AwaitingBack) return
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
                 val (bitmap, rotation) = imageCapture.takeInMemory(context)
-                state = ScanState.Reading
-                // OCR + QR run while the image is being written to disk.
-                val save = async { CardScanner.saveImage(File(context.filesDir, "cards"), bitmap, rotation) }
-                val result = scanner.scan(bitmap, rotation)
-                val p = result.card
-                val card = CardEntity(
-                    name = p.name, title = p.title, company = p.company, phones = p.phones,
-                    emails = p.emails, websites = p.websites, address = p.address, services = p.services,
-                    qrCodes = result.qrCodes, rawText = result.rawText, imagePath = save.await(),
-                )
-                // Saved right away, so nothing is lost even if the memo is skipped.
-                val id = repo.insert(card)
-                state = ScanState.Done(id, card.copy(id = id), result)
+                if (current is ScanState.AwaitingBack) {
+                    // Back side: read it, then combine with the (already read) front.
+                    state = ScanState.Reading
+                    val backPath = async { CardScanner.saveImage(cardsDir, bitmap, rotation, suffix = "_back") }
+                    val back = scanner.read(bitmap, rotation)
+                    finish(current, back, backPath.await())
+                } else {
+                    // Front side: start reading straight away while the card is flipped.
+                    state = ScanState.AwaitingBack(
+                        front = async { runCatching { scanner.read(bitmap, rotation) } },
+                        frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, rotation) } },
+                    )
+                }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: "Couldn't capture the card")
+            }
+        }
+    }
+
+    fun skipBack() {
+        val current = state as? ScanState.AwaitingBack ?: return
+        state = ScanState.Reading
+        scope.launch {
+            try {
+                finish(current, back = null, backPath = "")
+            } catch (e: Exception) {
+                state = ScanState.Failed(e.message ?: "Couldn't read the card")
             }
         }
     }
@@ -177,10 +214,11 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
             onToggleTorch = { torch = !torch },
             onOpenList = onOpenList,
             onShutter = ::capture,
-            shutterEnabled = hasCamera && state is ScanState.Ready,
+            shutterEnabled = hasCamera && (state is ScanState.Ready || state is ScanState.AwaitingBack),
         )
 
         when (val s = state) {
+            is ScanState.AwaitingBack -> BackSidePrompt(onSkip = ::skipBack)
             ScanState.Reading -> ReadingOverlay()
             is ScanState.Done -> MemoDialog(
                 card = s.card,
@@ -204,6 +242,32 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
                 )
             }
             ScanState.Ready -> {}
+        }
+    }
+}
+
+/** Shown after the front photo: take the back with the shutter, or ✕ to skip. */
+@Composable
+private fun BackSidePrompt(onSkip: () -> Unit) {
+    Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 72.dp, start = 16.dp, end = 16.dp)) {
+        Row(
+            Modifier.align(Alignment.TopCenter).fillMaxWidth()
+                .background(Color(0xE6000000), RoundedCornerShape(16.dp))
+                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964))
+            Spacer(Modifier.size(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text("Front captured", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "Has a back? Flip the card and take another photo. No back? Tap ✕.",
+                    color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            IconButton(onClick = onSkip) {
+                Icon(Icons.Filled.Close, contentDescription = "No back side, continue", tint = Color.White)
+            }
         }
     }
 }

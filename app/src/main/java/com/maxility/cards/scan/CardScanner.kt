@@ -18,6 +18,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
+/** What was read from one side of a card. */
+class SideScan(val lines: List<OcrLine>, val barcodes: List<Barcode>, val text: String, val millis: Long)
+
 data class ScanResult(
     val card: ParsedCard,
     val qrCodes: List<String>,
@@ -48,21 +51,26 @@ class CardScanner {
         }
     }
 
-    suspend fun scan(bitmap: Bitmap, rotationDegrees: Int): ScanResult = coroutineScope {
+    /** Reads one side of a card (text + QR codes in parallel). */
+    suspend fun read(bitmap: Bitmap, rotationDegrees: Int): SideScan = coroutineScope {
         val start = System.currentTimeMillis()
         val image = InputImage.fromBitmap(bitmap, rotationDegrees)
         val textJob = async { textRecognizer.process(image).await() }
         val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
-
         val text = textJob.await()
-        val barcodes = barcodeJob.await()
-
         val lines = text.textBlocks.flatMap { block ->
             block.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) }
         }
-        var parsed = CardParser.parse(lines)
+        SideScan(lines, barcodeJob.await(), text.text, System.currentTimeMillis() - start)
+    }
+
+    suspend fun scan(bitmap: Bitmap, rotationDegrees: Int): ScanResult = combine(listOf(read(bitmap, rotationDegrees)))
+
+    /** Treats the front and back as one card: all text is parsed together, QR codes from both sides kept. */
+    fun combine(sides: List<SideScan>): ScanResult {
+        var parsed = CardParser.parse(sides.flatMap { it.lines })
         val qr = mutableListOf<String>()
-        for (b in barcodes) {
+        for (b in sides.flatMap { it.barcodes }) {
             when (b.valueType) {
                 Barcode.TYPE_URL -> (b.url?.url ?: b.rawValue)?.let { qr += it }
                 Barcode.TYPE_CONTACT_INFO -> {
@@ -78,7 +86,8 @@ class CardScanner {
                 }
             }
         }
-        ScanResult(parsed, qr.distinct(), text.text, System.currentTimeMillis() - start)
+        val rawText = sides.map { it.text }.filter { it.isNotBlank() }.joinToString("\n\n--- Back ---\n\n")
+        return ScanResult(parsed, qr.distinct(), rawText, sides.sumOf { it.millis })
     }
 
     /** A vCard/MeCard QR code is exact data, so use it to fill anything the OCR missed. */
@@ -114,12 +123,12 @@ class CardScanner {
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
 
         /** Rotates upright and writes a JPEG copy of the card; returns the file path. */
-        suspend fun saveImage(dir: File, bitmap: Bitmap, rotationDegrees: Int): String = withContext(Dispatchers.IO) {
+        suspend fun saveImage(dir: File, bitmap: Bitmap, rotationDegrees: Int, suffix: String = ""): String = withContext(Dispatchers.IO) {
             dir.mkdirs()
             val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
                 bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
             )
-            val file = File(dir, "card_${System.currentTimeMillis()}.jpg")
+            val file = File(dir, "card_${System.currentTimeMillis()}$suffix.jpg")
             FileOutputStream(file).use { upright.compress(Bitmap.CompressFormat.JPEG, 88, it) }
             file.absolutePath
         }

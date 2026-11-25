@@ -2,7 +2,7 @@
 
 Take a photo of a business card and the app instantly:
 
-1. **Reads the card** on the device (Google ML Kit OCR, bundled in the app, so it works offline and needs no upload).
+1. **Reads the card** (front, then optionally the back: take a second photo or tap ✕ to skip) on the device (Google ML Kit OCR, bundled in the app, so it works offline and needs no upload).
    It usually takes a fraction of a second, so you can hand the card straight back.
 2. **Reads any QR code** on the card (links, vCards, etc.). A vCard QR is also used to fill in missing fields.
 3. **Saves everything to a local database:** name, title, company, services, up to 5 labelled phone numbers

@@ -25,6 +25,8 @@ data class CardEntity(
     /** Everything the OCR read, kept so nothing is lost if a field was missed. */
     val rawText: String = "",
     val imagePath: String = "",
+    /** Photo of the back of the card, empty if it has no back / it was skipped. */
+    @ColumnInfo(defaultValue = "") val backImagePath: String = "",
     /** Typed or dictated note. */
     val memoText: String = "",
     /** Path of the recorded voice memo (m4a), empty if none. */

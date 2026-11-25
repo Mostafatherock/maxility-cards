@@ -31,11 +31,12 @@ object Exporters {
 
         val csvText = buildString {
             append('\uFEFF') // BOM so Excel reads UTF-8 (incl. Arabic) correctly
-            val header = columns.map { it.label } + if (withFiles) listOf("Card photo", "Voice memo") else emptyList()
+            val header = columns.map { it.label } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
             append(header.joinToString(",") { csv(it) }).append("\r\n")
             for (c in cards) {
                 val files = if (!withFiles) emptyList() else listOf(
                     if (c.imagePath.isNotEmpty()) "photos/${fileNames[c.id]}.jpg" else "",
+                    if (c.backImagePath.isNotEmpty()) "photos/${fileNames[c.id]}_back.jpg" else "",
                     if (c.audioPath.isNotEmpty()) "voice/${fileNames[c.id]}.m4a" else "",
                 )
                 append((columns.map { it.get(c) } + files).joinToString(",") { csv(it) }).append("\r\n")
@@ -53,6 +54,7 @@ object Exporters {
                 zip.putNextEntry(ZipEntry("business_cards.csv")); zip.write(csvText.toByteArray()); zip.closeEntry()
                 for (c in cards) {
                     addFile(zip, c.imagePath, "photos/${fileNames[c.id]}.jpg")
+                    addFile(zip, c.backImagePath, "photos/${fileNames[c.id]}_back.jpg")
                     addFile(zip, c.audioPath, "voice/${fileNames[c.id]}.m4a")
                 }
             }
