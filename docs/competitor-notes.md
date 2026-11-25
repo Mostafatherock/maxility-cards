@@ -1,7 +1,7 @@
 # Competitor screenshots: notes
 
 Store screenshots shared by the user (Play Store listings of CamCard and other card-scanner apps).
-Batch 1 of ~2 (16 images). Analysis and "can we build it" to follow once all images are in.
+Batches 1–2 (22 images). Analysis and "can we build it" to follow once all images are in.
 
 | # | App / theme | Feature shown | Look & feel |
 |---|---|---|---|
@@ -21,6 +21,12 @@ Batch 1 of ~2 (16 images). Analysis and "can we build it" to follow once all ima
 | 14 | Same – "Qualify leads with AI" | AI research summary of the person, LinkedIn info, key achievements, "add to profile" | Black + lime |
 | 15 | Same – "Auto-sync to your CRM" | Salesforce, HubSpot, Zapier, Pipedrive, Zoho, Microsoft Dynamics 365, Gmail, Excel, Outlook ("8,000+ integrations") | Black + lime, logo wall |
 | 16 | Same – "Most accurate scanner" | "Trusted by 2 million professionals"; card page with green card image, action buttons row, "Research with AI", groups | Black + lime, card collage background |
+| 17 | CardScan (yellow/black) – "Filter by role, company" | Contacts list A–Z with letter avatars, name / company / title, favourite stars, alphabet side index, filter chips (favourites, tags, roles, companies), bottom nav Home / camera / Contacts | Bright yellow header + white list, big round yellow camera button |
+| 18 | CardScan – "Edit contacts & sync to address book" | Edit contact: profile picture, basic info, tags typed as yellow chips (Founder ×, CEO ×), contact info with icons | Yellow, rounded white fields with icons |
+| 19 | CardScan – "Automatically added to address book" | Card page: big letter avatar, name, title, company chip; Email / Call / WhatsApp / Website round buttons; business-card photo; edit, favourite, delete in header | Yellow, round icon buttons |
+| 20 | CardScan – "Review the contacts you want to save" | Batch review after scanning several cards: thumbnails, name, company, email, phone, Edit, tick to select, "2 of 3 selected", Save Selected | Yellow bordered cards |
+| 21 | CardScan – "Snap multiple photos super fast" | Multi-card mode: keep shooting, "2 photos captured · Continue", Multiple Cards toggle, retake, pick from gallery, flash | Camera with yellow corner frame |
+| 22 | CardScan – "Scan to contact list automatically" | Home: totals (10 cards, 5 favourites), big "Scan Business Cards" button, Recent Scans with stars | Yellow + white, stat tiles |
 
 ## Already in Maxility Cards
 - Call / WhatsApp / SMS / email / map / social buttons (8, 13, 16), custom fields (12, text only), projects ≈ groups (7),
@@ -29,7 +35,10 @@ Batch 1 of ~2 (16 images). Analysis and "can we build it" to follow once all ima
 ## Not yet (candidates)
 - Own digital card + share via QR / link / Wallet (2, 3, 4, 6, 10)
 - Tags + lead stages (Prospect / Customer…) (7, 8, 11)
-- Filter & sort panel (11)
+- Filter & sort panel (11, 17), A–Z index, favourites/stars (17, 19, 22)
+- Batch scanning: snap many cards in a row, then review & save selected (20, 21); import card photo from gallery (21)
+- Home dashboard with totals and recent scans (22); bottom navigation with central camera button (17, 22)
+- Profile picture / letter avatars (17–19)
 - Note history / activity log (Note, Call, Meeting, Deal) (9, 13)
 - Custom field types (dropdown, toggle, multi-select) (12)
 - Team management (12)
