@@ -14,7 +14,19 @@ Buttons next to each detail on the card page (and on long-press in the sheet):
   Telegram, Snapchat. Detected from links or "@handle"; opens the app if installed, otherwise the website.
 - **Default country code** in Settings, added to local numbers for WhatsApp.
 
-## Pricing (Google Play)
+## Future: three ways to capture a contact
+
+On the camera screen, two extra buttons on the side next to the shutter:
+
+- **Card photo** (current): photograph the card, read the text and any QR code.
+- **QR only:** scan a QR code directly, no card needed (e.g. a digital business card on someone's phone or badge).
+  vCard / MeCard QR codes fill name, title, company, phones, emails, website and address exactly;
+  link-only QR codes (e.g. a digital-card page) are saved in the QR link field.
+- **NFC:** tap an NFC business card, tag or phone. vCard records fill the contact fields; URL records are saved
+  as links. Shown only on phones that have NFC.
+- Whatever is scanned is saved as a normal card (same fields, project, memo pop-up, export).
+
+
 
 Positioning: the fastest, private (on-device) way to capture and follow up on leads at events.
 Competitors are cloud-based and cost roughly $30–90/year.
