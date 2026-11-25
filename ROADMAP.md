@@ -2,6 +2,67 @@
 
 Ideas agreed for later. Not built yet.
 
+## Next release: tap to contact
+
+Buttons next to each detail on the card page (and on long-press in the sheet):
+
+- **Phone:** Call, SMS, and **WhatsApp**. With several WhatsApps on the phone (WhatsApp, WhatsApp Business,
+  dual/cloned apps), Android asks which one to use.
+- **Email:** opens the email app with a new message (choice of app if there are several).
+- **Websites / QR links:** open in the browser. **Address:** opens in Maps.
+- **Social handles** (new "Social" field and column): Instagram, LinkedIn, Facebook, X, TikTok, YouTube,
+  Telegram, Snapchat. Detected from links or "@handle"; opens the app if installed, otherwise the website.
+- **Default country code** in Settings, added to local numbers for WhatsApp.
+
+## Pricing (Google Play)
+
+Positioning: the fastest, private (on-device) way to capture and follow up on leads at events.
+Competitors are cloud-based and cost roughly $30–90/year.
+
+- **Free plan**
+  - 25 new cards in the first month, then **20 new cards per month** (resets monthly).
+  - Everything else works, and all saved cards can always be **viewed**. **Export is a paid feature.**
+  - **Card counter** always visible. From about 15–16 cards used it turns **red** with a small "running low" icon
+    and a "Get Event Pass – $1.99" link.
+  - **Never block a scan mid-conversation:** the card being scanned is always saved; the upgrade offer appears
+    after the memo step.
+  - When the user creates a new project, gently offer the Event Pass so they're not interrupted at the event.
+- **Paid options** (all unlock unlimited cards + export):
+  - **Event Pass:** **$1.99**, 30 days, one-time, **does not auto-renew**.
+  - **Pro Yearly:** **$9.99/year**, marked "Best value".
+  - **Lifetime:** **$19.99–24.99** (final price to decide).
+- Google Play adjusts prices per country; prices can be changed later without an app update.
+- To decide: whether "Add to contacts" and sharing a single card count as export (free or paid).
+
+## Going global
+
+- **App interface in several languages:** move all on-screen text to translation files, then add
+  English, German, Spanish, French, Portuguese, Italian; later Japanese, Chinese, Korean.
+  Translate the Play Store listing too.
+- **Reading cards:** Latin-alphabet languages already work. Chinese/Japanese/Korean/Hindi via Google's
+  reader models, downloaded on demand. Multi-language keywords for titles, company types, addresses
+  (GmbH, SARL, S.L., Geschäftsführer, Directeur…). International phone formatting (libphonenumber).
+- **Voice memos:** language picker lists the user's own languages.
+- **Arabic (personal use first):** offline Arabic reading with Tesseract (about 5–10 MB, slower, less accurate
+  than English), separate "(Arabic)" columns for name, title, company, address.
+
+## Custom fields and "Other info"
+
+- User-created fields (e.g. "Sister company"), working like built-in columns: sheet, card page, export, reorder.
+- **Other info** field: any card text that doesn't fit a field goes there, so nothing is lost.
+- **Label matching** (no AI, no extra size): "Sister company: ABC Trading" fills the matching custom field;
+  unlabeled text goes to Other info.
+- Existing fields and data are not changed.
+- An offline AI model was considered and rejected: the smallest useful ones are hundreds of MB.
+
+## Product features (for selling)
+
+- **Must-haves:** iOS version, cloud backup, duplicate detection ("merge?"), CRM export (HubSpot, Salesforce, Zoho),
+  first-run guide, dark mode, backup/restore, crash reporting, privacy policy, Play data-safety form.
+- **Differentiators:** lead tags (Hot / Warm / Cold, interests), follow-up reminders, ready-made follow-up
+  email / WhatsApp messages, team mode (shared event project, leads per staff member), after-event report.
+- **Later:** own digital business card (QR), badge scanning, email-signature scanning.
+
 ## Cloud sync (Google Drive, then OneDrive)
 
 **Goal:** turn sync on in Settings, sign in once, and every new or edited card is backed up automatically.
