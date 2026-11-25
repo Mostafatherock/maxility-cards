@@ -1,3 +1,110 @@
 <resources>
     <string name="app_name">Maxility Cards</string>
+
+    <!-- Columns -->
+    <string name="col_name">Name</string>
+    <string name="col_title">Title</string>
+    <string name="col_company">Company</string>
+    <string name="col_phone1">Phone 1</string>
+    <string name="col_phone2">Phone 2</string>
+    <string name="col_phone3">Phone 3</string>
+    <string name="col_phone4">Phone 4</string>
+    <string name="col_phone5">Phone 5</string>
+    <string name="col_email1">Email</string>
+    <string name="col_email2">Email 2</string>
+    <string name="col_address">Address</string>
+    <string name="col_websites">Websites</string>
+    <string name="col_social">Social</string>
+    <string name="col_services">Services provided</string>
+    <string name="col_qr_link">QR link</string>
+    <string name="col_other_info">Other info</string>
+    <string name="col_memo">Memo</string>
+    <string name="col_scanned">Scanned</string>
+    <string name="col_project">Project</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="create">Create</string>
+    <string name="reset">Reset</string>
+    <string name="delete">Delete</string>
+
+    <!-- Columns screen -->
+    <string name="columns_title">Columns</string>
+    <string name="columns_help">Tick the columns to show. Use the arrows to change their order. The same order is used in the sheet and in exports. Add your own fields with the button below.</string>
+    <string name="add_field">Add field</string>
+    <string name="custom_field">Your field</string>
+    <string name="new_field">New field</string>
+    <string name="edit_field">Edit field</string>
+    <string name="delete_field">Delete this field</string>
+    <string name="field_name">Field name</string>
+    <string name="field_name_hint">e.g. Sister company</string>
+    <string name="field_name_help">When a card has a matching label (e.g. “Sister company: ABC”), it’s filled in automatically.</string>
+    <string name="delete_field_title">Delete “%1$s”?</string>
+    <string name="delete_field_question">What should happen to the values already saved in this field?</string>
+    <string name="delete_field_keep">Keep them (move to Other info)</string>
+    <string name="delete_field_drop">Delete them too</string>
+    <string name="move_up">Move %1$s up</string>
+    <string name="move_down">Move %1$s down</string>
+
+    <!-- Contact actions -->
+    <string name="action_call">Call</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_email">Email</string>
+    <string name="action_open">Open</string>
+    <string name="action_map">Map</string>
+    <string name="choose_whatsapp">Open with</string>
+    <string name="no_app_for_action">No app found for this</string>
+    <string name="actions_for">Actions</string>
+    <string name="platform_instagram">Instagram</string>
+    <string name="platform_linkedin">LinkedIn</string>
+    <string name="platform_facebook">Facebook</string>
+    <string name="platform_x">X (Twitter)</string>
+    <string name="platform_tiktok">TikTok</string>
+    <string name="platform_youtube">YouTube</string>
+    <string name="platform_telegram">Telegram</string>
+    <string name="platform_snapchat">Snapchat</string>
+    <string name="platform_profile">Profile</string>
+
+    <!-- Settings: country -->
+    <string name="settings_country_title">Default country code</string>
+    <string name="settings_country_help">Added to local numbers (without a + code) when opening WhatsApp.</string>
+    <string name="settings_country_search">Search country</string>
+
+    <!-- Card page -->
+    <string name="card">Card</string>
+    <string name="share">Share</string>
+    <string name="share_card">Share card</string>
+    <string name="share_footer">Scanned with Maxility Cards</string>
+    <string name="front">Front</string>
+    <string name="back_side">Back</string>
+    <string name="photo_tap_to_enlarge">Card photo (tap to enlarge)</string>
+    <string name="card_photo">Card photo</string>
+    <string name="project_label">Project: %1$s</string>
+    <string name="no_project">No project</string>
+    <string name="change">Change</string>
+    <string name="add_to_contacts">Add to contacts</string>
+    <string name="scan_next">Scan next</string>
+    <string name="record_memo">Record a memo</string>
+    <string name="add_to_memo">Add to memo / re-record</string>
+    <string name="phones_header">Phones (up to %1$d)</string>
+    <string name="phone_label">Label</string>
+    <string name="phone_label_default">Phone</string>
+    <string name="phone_number">Number</string>
+    <string name="emails_one_per_line">Emails (one per line)</string>
+    <string name="websites_one_per_line">Websites (one per line)</string>
+    <string name="social_one_per_line">Social profiles (one per line)</string>
+    <string name="open_in_maps">Open in Maps</string>
+    <string name="qr_codes">QR codes</string>
+    <string name="show_raw_text">Show all text read from card</string>
+    <string name="hide_raw_text">Hide text read from card</string>
+    <string name="save_changes">Save changes</string>
+    <string name="saved">Saved</string>
+    <string name="move_card_to">Move card to</string>
+    <string name="delete_card_title">Delete this card?</string>
+    <string name="delete_card_text">The photos, data and memo will be removed.</string>
+    <string name="play_voice_memo">Play voice memo (%1$s)</string>
+    <string name="pause_voice_memo">Pause voice memo (%1$s)</string>
 </resources>

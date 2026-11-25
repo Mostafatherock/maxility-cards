@@ -150,6 +150,7 @@ fun ScanScreen(
 
     val cardsDir = remember { File(context.filesDir, "cards") }
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
     var pickingProject by remember { mutableStateOf(false) }
     val configuration = LocalConfiguration.current
@@ -158,14 +159,16 @@ fun ScanScreen(
     /** Reads front (+ back) together, saves the card, then shows the memo pop-up. */
     suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
         val front = s.front.await().getOrThrow()
-        val result = scanner.combine(listOfNotNull(front, back))
+        val result = scanner.combine(listOfNotNull(front, back), customFields.map { it.name })
         val p = result.card
+        val customValues = customFields.mapNotNull { f -> p.custom[f.name]?.let { f.id to it } }.toMap()
         val card = CardEntity(
             name = p.name, title = p.title, company = p.company, phones = p.phones,
             emails = p.emails, websites = p.websites, address = p.address, services = p.services,
             qrCodes = result.qrCodes, rawText = result.rawText,
             imagePath = s.frontPath.await().getOrThrow(), backImagePath = backPath,
             projectId = activeProject?.id,
+            social = p.social, otherInfo = p.otherInfo, customValues = customValues,
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)

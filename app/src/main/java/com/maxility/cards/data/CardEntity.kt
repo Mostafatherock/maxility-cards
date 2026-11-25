@@ -34,6 +34,12 @@ data class CardEntity(
     val createdAt: Long = System.currentTimeMillis(),
     /** The project (event / exhibition folder) this card belongs to; null = no project. */
     val projectId: Long? = null,
+    /** Social profile links (Instagram, LinkedIn, …), stored as full URLs. */
+    @ColumnInfo(defaultValue = "") val social: List<String> = emptyList(),
+    /** Card text that didn't fit any field, so nothing is lost. */
+    @ColumnInfo(defaultValue = "") val otherInfo: String = "",
+    /** Values of the user's own custom fields, by [CustomField.id]. */
+    @ColumnInfo(defaultValue = "") val customValues: Map<Long, String> = emptyMap(),
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

@@ -42,7 +42,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.maxility.cards.data.CardEntity
-import com.maxility.cards.data.Column as SheetColumn
+import com.maxility.cards.data.Column as BuiltIn
+import com.maxility.cards.data.SheetField
+import com.maxility.cards.util.ContactAction
+import com.maxility.cards.util.ContactActions
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Icon
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.maxility.cards.R
 import java.io.File
 
 private val ROW_HEIGHT = 56.dp
@@ -52,19 +62,23 @@ private val FROZEN_WIDTH = 104.dp
  * Spreadsheet view: one row per card, one column per field (in the user's chosen order).
  * Tap any cell to edit it; tap the photo to open the full card.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SheetView(
     cards: List<CardEntity>,
-    columns: List<SheetColumn>,
+    columns: List<SheetField>,
+    phoneRegion: String,
     selected: Set<Long>,
     onToggle: (Long) -> Unit,
     onToggleAll: () -> Unit,
     onOpen: (Long) -> Unit,
-    onEdit: (CardEntity, SheetColumn, String) -> Unit,
+    onEdit: (CardEntity, SheetField, String) -> Unit,
 ) {
+    val context = LocalContext.current
     // One scroll state shared by the header and every row, so columns stay aligned.
     val hScroll = rememberScrollState()
-    var editing by remember { mutableStateOf<Pair<CardEntity, SheetColumn>?>(null) }
+    var editing by remember { mutableStateOf<Pair<CardEntity, SheetField>?>(null) }
+    var actions by remember { mutableStateOf<Pair<String, List<ContactAction>>?>(null) }
     val grid = MaterialTheme.colorScheme.outlineVariant
 
     Column(Modifier.fillMaxWidth()) {
@@ -87,7 +101,7 @@ fun SheetView(
                         Modifier.width(col.widthDp.dp).fillMaxHeight().border(0.5.dp, grid).padding(horizontal = 8.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
-                        Text(col.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1)
+                        Text(col.label(context), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
@@ -121,7 +135,15 @@ fun SheetView(
                         columns.forEach { col ->
                             Box(
                                 Modifier.width(col.widthDp.dp).fillMaxHeight().border(0.5.dp, grid)
-                                    .clickable(enabled = col.editable) { editing = card to col }
+                                    .combinedClickable(
+                                        enabled = col.editable,
+                                        onClick = { editing = card to col },
+                                        // Long-press a phone / email / link / address to call, WhatsApp, open…
+                                        onLongClick = {
+                                            val list = ContactActions.forField(col, col.get(card), phoneRegion)
+                                            if (list.isNotEmpty()) actions = col.get(card) to list
+                                        },
+                                    )
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                                 contentAlignment = Alignment.CenterStart,
                             ) {
@@ -140,15 +162,34 @@ fun SheetView(
         }
     }
 
+    actions?.let { (value, list) ->
+        AlertDialog(
+            onDismissRequest = { actions = null },
+            title = { Text(value, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            text = {
+                Column {
+                    list.forEach { a ->
+                        TextButton(onClick = { actions = null; a.run(context) }, modifier = Modifier.fillMaxWidth()) {
+                            Icon(a.icon, null); Spacer(Modifier.width(10.dp))
+                            Text(stringResource(a.label), modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { actions = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+
     editing?.let { (card, col) ->
         CellEditDialog(
-            title = col.label + (if (card.name.isNotEmpty()) " · ${card.name}" else ""),
+            title = col.label(context) + (if (card.name.isNotEmpty()) " · ${card.name}" else ""),
             initial = col.get(card),
             multiline = col.multiline,
             keyboard = when (col) {
-                SheetColumn.PHONE1, SheetColumn.PHONE2, SheetColumn.PHONE3, SheetColumn.PHONE4, SheetColumn.PHONE5 -> KeyboardType.Phone
-                SheetColumn.EMAIL1, SheetColumn.EMAIL2 -> KeyboardType.Email
-                SheetColumn.WEBSITES, SheetColumn.QR_LINK -> KeyboardType.Uri
+                BuiltIn.PHONE1, BuiltIn.PHONE2, BuiltIn.PHONE3, BuiltIn.PHONE4, BuiltIn.PHONE5 -> KeyboardType.Phone
+                BuiltIn.EMAIL1, BuiltIn.EMAIL2 -> KeyboardType.Email
+                BuiltIn.WEBSITES, BuiltIn.QR_LINK, BuiltIn.SOCIAL -> KeyboardType.Uri
                 else -> KeyboardType.Text
             },
             onDismiss = { editing = null },

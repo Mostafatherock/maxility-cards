@@ -100,4 +100,54 @@ class CardParserTest {
         assertEquals("Web design, SEO, Branding", card2.services)
         assertEquals("Director", card2.title)
     }
+
+    @Test
+    fun socialHandles() {
+        val card = CardParser.parse(
+            """
+            Maya Chen
+            Product Designer
+            maya@studio-demo.com
+            www.studio-demo.com
+            instagram.com/maya.designs
+            IG: @maya_ig
+            in/mayachen
+            Tel +1 555 0100 x 23
+            """.trimIndent()
+        )
+        assertEquals("Maya Chen", card.name)
+        assertEquals(listOf("www.studio-demo.com"), card.websites)
+        assertTrue(card.social.contains("https://instagram.com/maya.designs"))
+        assertTrue(card.social.contains("https://instagram.com/maya_ig"))
+        assertTrue(card.social.contains("https://linkedin.com/in/mayachen"))
+        assertEquals(3, card.social.size)
+        assertEquals(1, card.phones.size)
+    }
+
+    @Test
+    fun customFieldsAndOtherInfo() {
+        val card = CardParser.parse(
+            """
+            Omar Haddad
+            General Manager
+            Haddad Trading LLC
+            Sister Co.: Blue Palm Logistics
+            Proud sponsor of the Spring Expo
+            omar@haddadtrading.com
+            """.trimIndent(),
+            customFields = listOf("Sister company"),
+        )
+        assertEquals("Omar Haddad", card.name)
+        assertEquals("Blue Palm Logistics", card.custom["Sister company"])
+        assertEquals("Proud sponsor of the Spring Expo", card.otherInfo)
+        assertEquals("Haddad Trading LLC", card.company)
+    }
+
+    @Test
+    fun labelMatching() {
+        assertTrue(CardParser.labelMatches("Sister Co.", "Sister company"))
+        assertTrue(CardParser.labelMatches("sister companies", "Sister company"))
+        assertTrue(CardParser.labelMatches("Sistr company", "Sister company"))
+        assertTrue(!CardParser.labelMatches("Tel", "Sister company"))
+    }
 }

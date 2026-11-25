@@ -8,7 +8,7 @@ import com.maxility.cards.data.ColumnPrefs
 
 class MaxilityApp : Application() {
     val repository: CardRepository by lazy {
-        AppDatabase.get(this).let { CardRepository(it.cardDao(), it.projectDao()) }
+        AppDatabase.get(this).let { CardRepository(it.cardDao(), it.projectDao(), it.customFieldDao()) }
     }
     val columns: ColumnPrefs by lazy { ColumnPrefs(this) }
     val settings: AppSettings by lazy { AppSettings(this) }

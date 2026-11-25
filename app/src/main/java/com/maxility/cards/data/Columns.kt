@@ -1,38 +1,59 @@
 package com.maxility.cards.data
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.maxility.cards.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** A column in the spreadsheet view and in CSV exports. */
-enum class Column(
-    val label: String,
-    val widthDp: Int,
-    val multiline: Boolean = false,
-    val editable: Boolean = true,
-) {
-    NAME("Name", 150),
-    TITLE("Title", 160),
-    COMPANY("Company", 170),
-    PHONE1("Phone 1", 150),
-    PHONE2("Phone 2", 150),
-    PHONE3("Phone 3", 150),
-    PHONE4("Phone 4", 150),
-    PHONE5("Phone 5", 150),
-    EMAIL1("Email", 210),
-    EMAIL2("Email 2", 210),
-    ADDRESS("Address", 230, multiline = true),
-    WEBSITES("Websites", 190),
-    SERVICES("Services provided", 230, multiline = true),
-    QR_LINK("QR link", 220),
-    MEMO("Memo", 260, multiline = true),
-    SCANNED("Scanned", 140, editable = false);
+/** Anything that can be a column in the sheet and in exports: a built-in [Column] or a [CustomColumn]. */
+sealed interface SheetField {
+    /** Stable id used to remember order/visibility. */
+    val key: String
+    val widthDp: Int
+    val multiline: Boolean
+    val editable: Boolean
+    fun label(context: Context): String
+    fun get(c: CardEntity): String
+    fun set(c: CardEntity, raw: String): CardEntity
+}
 
-    fun get(c: CardEntity): String = when (this) {
+/** A built-in column. */
+enum class Column(
+    @StringRes val labelRes: Int,
+    override val widthDp: Int,
+    override val multiline: Boolean = false,
+    override val editable: Boolean = true,
+) : SheetField {
+    NAME(R.string.col_name, 150),
+    TITLE(R.string.col_title, 160),
+    COMPANY(R.string.col_company, 170),
+    PHONE1(R.string.col_phone1, 150),
+    PHONE2(R.string.col_phone2, 150),
+    PHONE3(R.string.col_phone3, 150),
+    PHONE4(R.string.col_phone4, 150),
+    PHONE5(R.string.col_phone5, 150),
+    EMAIL1(R.string.col_email1, 210),
+    EMAIL2(R.string.col_email2, 210),
+    ADDRESS(R.string.col_address, 230, multiline = true),
+    WEBSITES(R.string.col_websites, 190),
+    SOCIAL(R.string.col_social, 230),
+    SERVICES(R.string.col_services, 230, multiline = true),
+    QR_LINK(R.string.col_qr_link, 220),
+    OTHER_INFO(R.string.col_other_info, 260, multiline = true),
+    MEMO(R.string.col_memo, 260, multiline = true),
+    SCANNED(R.string.col_scanned, 140, editable = false);
+
+    override val key: String get() = name
+    override fun label(context: Context): String = context.getString(labelRes)
+
+    val isPhone get() = this in setOf(PHONE1, PHONE2, PHONE3, PHONE4, PHONE5)
+
+    override fun get(c: CardEntity): String = when (this) {
         NAME -> c.name
         TITLE -> c.title
         COMPANY -> c.company
@@ -42,13 +63,15 @@ enum class Column(
         EMAIL2 -> c.emails.drop(1).joinToString("; ")
         ADDRESS -> c.address
         WEBSITES -> c.websites.joinToString("; ")
+        SOCIAL -> c.social.joinToString("; ")
         SERVICES -> c.services
         QR_LINK -> c.qrLink
+        OTHER_INFO -> c.otherInfo
         MEMO -> c.memoText
         SCANNED -> DATE.format(Date(c.createdAt))
     }
 
-    fun set(c: CardEntity, raw: String): CardEntity {
+    override fun set(c: CardEntity, raw: String): CardEntity {
         val v = raw.trim()
         return when (this) {
             NAME -> c.copy(name = v)
@@ -64,12 +87,14 @@ enum class Column(
             EMAIL2 -> c.copy(emails = (c.emails.take(1) + split(v)).filter { it.isNotEmpty() })
             ADDRESS -> c.copy(address = v)
             WEBSITES -> c.copy(websites = split(v))
+            SOCIAL -> c.copy(social = split(v))
             SERVICES -> c.copy(services = v)
             QR_LINK -> {
                 val old = c.qrLink
                 val rest = c.qrCodes.filter { it != old }
                 c.copy(qrCodes = if (v.isEmpty()) rest else listOf(v) + rest)
             }
+            OTHER_INFO -> c.copy(otherInfo = v)
             MEMO -> c.copy(memoText = v)
             SCANNED -> c
         }
@@ -79,59 +104,101 @@ enum class Column(
 
     companion object {
         private val DATE = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
-        private fun split(s: String) = s.split(';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+        fun split(s: String) = s.split(';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
 
         val DEFAULT_ORDER = listOf(
-            NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, WEBSITES, SERVICES,
-            QR_LINK, MEMO, PHONE4, PHONE5, SCANNED,
+            NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, WEBSITES, SOCIAL, SERVICES,
+            QR_LINK, OTHER_INFO, MEMO, PHONE4, PHONE5, SCANNED,
         )
         val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED)
     }
 }
 
-/** Remembers the column order and which columns are hidden. */
+/** A column for one of the user's own fields. */
+data class CustomColumn(val def: CustomField) : SheetField {
+    override val key: String get() = keyFor(def.id)
+    override val widthDp: Int get() = 190
+    override val multiline: Boolean get() = true
+    override val editable: Boolean get() = true
+    override fun label(context: Context): String = def.name
+    override fun get(c: CardEntity): String = c.customValues[def.id].orEmpty()
+    override fun set(c: CardEntity, raw: String): CardEntity {
+        val v = raw.trim()
+        return c.copy(customValues = if (v.isEmpty()) c.customValues - def.id else c.customValues + (def.id to v))
+    }
+
+    companion object {
+        fun keyFor(id: Long) = "custom:$id"
+    }
+}
+
+/** Remembers the column order and which columns are hidden (built-in and custom). */
 class ColumnPrefs(context: Context) {
     private val prefs = context.getSharedPreferences("columns", Context.MODE_PRIVATE)
 
-    var order by mutableStateOf(loadOrder())
+    /** Saved order of column keys; custom fields not in it yet are added at the end. */
+    var orderKeys by mutableStateOf(loadOrder())
         private set
-    var hidden by mutableStateOf(loadHidden())
+    var hiddenKeys by mutableStateOf(loadHidden())
         private set
 
-    val visible: List<Column> get() = order.filter { it !in hidden }
-
-    fun move(column: Column, delta: Int) {
-        val list = order.toMutableList()
-        val from = list.indexOf(column)
-        val to = (from + delta).coerceIn(0, list.lastIndex)
-        if (from == to) return
-        list.removeAt(from); list.add(to, column)
-        order = list; save()
+    /** All columns (built-in + custom) in the user's order. */
+    fun ordered(custom: List<CustomField>): List<SheetField> {
+        val byKey: Map<String, SheetField> =
+            (Column.entries + custom.map { CustomColumn(it) }).associateBy { it.key }
+        val known = orderKeys.mapNotNull { byKey[it] }
+        return known + byKey.values.filter { f -> f.key !in orderKeys }
     }
 
-    fun setVisible(column: Column, show: Boolean) {
-        hidden = if (show) hidden - column else hidden + column
+    fun visible(custom: List<CustomField>): List<SheetField> = ordered(custom).filter { it.key !in hiddenKeys }
+
+    fun move(all: List<SheetField>, field: SheetField, delta: Int) {
+        val list = all.map { it.key }.toMutableList()
+        val from = list.indexOf(field.key)
+        val to = (from + delta).coerceIn(0, list.lastIndex)
+        if (from < 0 || from == to) return
+        list.removeAt(from); list.add(to, field.key)
+        orderKeys = list; save()
+    }
+
+    fun setVisible(field: SheetField, show: Boolean) {
+        hiddenKeys = if (show) hiddenKeys - field.key else hiddenKeys + field.key
         save()
     }
 
+    fun forget(field: SheetField) {
+        orderKeys = orderKeys - field.key; hiddenKeys = hiddenKeys - field.key; save()
+    }
+
     fun reset() {
-        order = Column.DEFAULT_ORDER; hidden = Column.DEFAULT_HIDDEN; save()
+        orderKeys = Column.DEFAULT_ORDER.map { it.key }; hiddenKeys = Column.DEFAULT_HIDDEN.map { it.key }.toSet(); save()
     }
 
     private fun save() {
         prefs.edit()
-            .putString("order", order.joinToString(",") { it.name })
-            .putString("hidden", hidden.joinToString(",") { it.name })
+            .putString("order", orderKeys.joinToString(","))
+            .putString("hidden", hiddenKeys.joinToString(","))
             .apply()
     }
 
-    private fun parse(s: String?) = s.orEmpty().split(',').mapNotNull { n -> Column.entries.firstOrNull { it.name == n } }
+    private fun parse(s: String?) = s.orEmpty().split(',').filter { it.isNotBlank() }
 
-    private fun loadOrder(): List<Column> {
+    private fun loadOrder(): List<String> {
         val saved = parse(prefs.getString("order", null)).distinct()
-        return saved + Column.DEFAULT_ORDER.filter { it !in saved } // new columns appear at the end
+        // New built-in columns appear in their default place relative to the saved ones.
+        val missing = Column.DEFAULT_ORDER.map { it.key }.filter { it !in saved }
+        if (missing.isEmpty()) return saved
+        val result = saved.toMutableList()
+        for (key in missing) {
+            val defaultIndex = Column.DEFAULT_ORDER.indexOfFirst { it.key == key }
+            val before = Column.DEFAULT_ORDER.take(defaultIndex).lastOrNull { it.key in result }?.key
+            val at = if (before == null) 0 else result.indexOf(before) + 1
+            result.add(at, key)
+        }
+        return result
     }
 
-    private fun loadHidden(): Set<Column> =
-        if (prefs.contains("hidden")) parse(prefs.getString("hidden", null)).toSet() else Column.DEFAULT_HIDDEN
+    private fun loadHidden(): Set<String> =
+        if (prefs.contains("hidden")) parse(prefs.getString("hidden", null)).toSet()
+        else Column.DEFAULT_HIDDEN.map { it.key }.toSet()
 }

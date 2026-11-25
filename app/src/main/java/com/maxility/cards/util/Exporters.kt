@@ -7,7 +7,8 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.content.FileProvider
 import com.maxility.cards.data.CardEntity
-import com.maxility.cards.data.Column
+import com.maxility.cards.data.SheetField
+import com.maxility.cards.R
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -27,7 +28,7 @@ object Exporters {
     fun share(
         context: Context,
         cards: List<CardEntity>,
-        columns: List<Column>,
+        columns: List<SheetField>,
         withFiles: Boolean,
         projectNames: Map<Long, String> = emptyMap(),
         projectName: String? = null,
@@ -39,7 +40,7 @@ object Exporters {
 
         val csvText = buildString {
             append('\uFEFF') // BOM so Excel reads UTF-8 (incl. Arabic) correctly
-            val header = listOf("Project") + columns.map { it.label } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
+            val header = listOf(context.getString(R.string.col_project)) + columns.map { it.label(context) } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
             append(header.joinToString(",") { csv(it) }).append("\r\n")
             for (c in cards) {
                 val files = if (!withFiles) emptyList() else listOf(

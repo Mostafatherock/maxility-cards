@@ -2,7 +2,11 @@ package com.maxility.cards.data
 
 import java.io.File
 
-class CardRepository(private val dao: CardDao, private val projects: ProjectDao) {
+class CardRepository(
+    private val dao: CardDao,
+    private val projects: ProjectDao,
+    private val customFields: CustomFieldDao,
+) {
     fun observeAll() = dao.observeAll()
     fun search(query: String, filter: ProjectFilter = ProjectFilter.All) = dao.search(query.trim(), filter.code)
     fun observe(id: Long) = dao.observe(id)
@@ -30,5 +34,23 @@ class CardRepository(private val dao: CardDao, private val projects: ProjectDao)
         val cards = dao.getInProject(project.id)
         if (deleteCards) cards.forEach { delete(it) } else dao.moveToProject(cards.map { it.id }, null)
         projects.delete(project)
+    }
+
+    // --- Custom fields -----------------------------------------------------------
+    fun observeCustomFields() = customFields.observeAll()
+    suspend fun allCustomFields() = customFields.getAll()
+    suspend fun createCustomField(name: String): Long = customFields.insert(CustomField(name = name.trim()))
+    suspend fun renameCustomField(field: CustomField, name: String) = customFields.update(field.copy(name = name.trim()))
+
+    /** Deletes a custom field; its values either move into "Other info" or are dropped. */
+    suspend fun deleteCustomField(field: CustomField, keepInOtherInfo: Boolean) {
+        for (card in dao.getAll()) {
+            val value = card.customValues[field.id] ?: continue
+            val other = if (keepInOtherInfo && value.isNotBlank()) {
+                listOf(card.otherInfo, "${field.name}: $value").filter { it.isNotBlank() }.joinToString("\n")
+            } else card.otherInfo
+            dao.update(card.copy(customValues = card.customValues - field.id, otherInfo = other))
+        }
+        customFields.delete(field)
     }
 }

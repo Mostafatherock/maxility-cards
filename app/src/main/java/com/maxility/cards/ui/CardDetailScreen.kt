@@ -1,30 +1,28 @@
 package com.maxility.cards.ui
 
+import android.content.Context
 import android.content.Intent
 import android.media.MediaPlayer
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
@@ -35,6 +33,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,6 +50,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,84 +59,97 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import com.maxility.cards.R
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CardRepository
+import com.maxility.cards.data.CustomField
 import com.maxility.cards.data.Phone
 import com.maxility.cards.data.trimTrailingBlanks
+import com.maxility.cards.util.ContactAction
+import com.maxility.cards.util.ContactActions
 import com.maxility.cards.util.Exporters
 import kotlinx.coroutines.launch
 import java.io.File
 
+/**
+ * One card: photos, every field (editable), and tap-to-contact buttons next to each phone,
+ * email, link, address and social profile.
+ *
+ * [fullShare]: share the full details as text; when false (free plan) sharing sends the photo and name only.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanNext: () -> Unit) {
+fun CardDetailScreen(
+    repo: CardRepository,
+    id: Long,
+    phoneRegion: String,
+    fullShare: Boolean,
+    onBack: () -> Unit,
+    onScanNext: () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var original by remember { mutableStateOf<CardEntity?>(null) }
     LaunchedEffect(id) { original = repo.get(id) }
+    val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
+    val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
     val card = original ?: return
 
     var name by remember(card.id) { mutableStateOf(card.name) }
     var title by remember(card.id) { mutableStateOf(card.title) }
     var company by remember(card.id) { mutableStateOf(card.company) }
+    val defaultLabel = stringResource(R.string.phone_label_default)
     val phones = remember(card.id) {
         mutableStateListOf<Phone>().apply {
             addAll(card.phones)
-            while (size < CardEntity.MAX_PHONES) add(Phone("Phone", ""))
+            while (size < CardEntity.MAX_PHONES) add(Phone(defaultLabel, ""))
         }
     }
     var emails by remember(card.id) { mutableStateOf(card.emails.joinToString("\n")) }
     var websites by remember(card.id) { mutableStateOf(card.websites.joinToString("\n")) }
+    var social by remember(card.id) { mutableStateOf(card.social.joinToString("\n")) }
     var address by remember(card.id) { mutableStateOf(card.address) }
     var memo by remember(card.id) { mutableStateOf(card.memoText) }
     var services by remember(card.id) { mutableStateOf(card.services) }
+    var otherInfo by remember(card.id) { mutableStateOf(card.otherInfo) }
+    val custom = remember(card.id) { mutableStateMapOf<Long, String>().apply { putAll(card.customValues) } }
     var showPhoto by remember { mutableStateOf<String?>(null) }
     var recordMemo by remember { mutableStateOf(false) }
     var pickingProject by remember { mutableStateOf(false) }
-    val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
-    val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
     var confirmDelete by remember { mutableStateOf(false) }
+    val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
 
     fun lines(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
     fun current() = card.copy(
         name = name.trim(), title = title.trim(), company = company.trim(),
         phones = phones.map { it.copy(number = it.number.trim()) }.trimTrailingBlanks(),
-        emails = lines(emails), websites = lines(websites), address = address.trim(), memoText = memo.trim(),
-        services = services.trim(),
+        emails = lines(emails), websites = lines(websites), social = lines(social), address = address.trim(),
+        memoText = memo.trim(), services = services.trim(), otherInfo = otherInfo.trim(),
+        customValues = custom.filterValues { it.isNotBlank() }.mapValues { it.value.trim() },
     )
     val dirty = current() != card
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(name.ifEmpty { "Card" }) },
+                title = { Text(name.ifEmpty { stringResource(R.string.card) }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
                 actions = {
-                    IconButton(onClick = {
-                        val photos = listOf(card.imagePath, card.backImagePath).filter { it.isNotEmpty() }
-                            .map { Exporters.fileUri(context, File(it)) }
-                        val send = Intent(if (photos.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {
-                            type = if (photos.isEmpty()) "text/plain" else "image/jpeg"
-                            putExtra(Intent.EXTRA_TEXT, shareText(current()))
-                            when (photos.size) {
-                                0 -> {}
-                                1 -> putExtra(Intent.EXTRA_STREAM, photos[0])
-                                else -> putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(photos))
-                            }
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        context.startActivity(Intent.createChooser(send, "Share card"))
-                    }) { Icon(Icons.Filled.Share, "Share") }
-                    IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, "Delete") }
+                    IconButton(onClick = { shareCard(context, current(), fullShare) }) {
+                        Icon(Icons.Filled.Share, stringResource(R.string.share))
+                    }
+                    IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) }
                 },
             )
         },
@@ -145,28 +158,34 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            listOf("Front" to card.imagePath, "Back" to card.backImagePath).filter { it.second.isNotEmpty() }.forEach { (side, path) ->
-                if (card.backImagePath.isNotEmpty()) Text(side, style = MaterialTheme.typography.labelMedium)
+            val sides = listOf(R.string.front to card.imagePath, R.string.back_side to card.backImagePath)
+                .filter { it.second.isNotEmpty() }
+            sides.forEach { (side, path) ->
+                if (sides.size > 1) Text(stringResource(side), style = MaterialTheme.typography.labelMedium)
                 AsyncImage(
-                    model = File(path), contentDescription = "$side of card (tap to enlarge)",
+                    model = File(path), contentDescription = stringResource(R.string.photo_tap_to_enlarge),
                     contentScale = ContentScale.FillWidth,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = path },
                 )
             }
 
-            // Project (event folder) this card belongs to.
             OutlinedButton(onClick = { pickingProject = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Folder, null); Spacer(Modifier.width(8.dp))
-                Text("Project: " + (projectName ?: "No project"), modifier = Modifier.weight(1f))
-                Text("Change", color = MaterialTheme.colorScheme.primary)
+                Text(
+                    stringResource(R.string.project_label, projectName ?: stringResource(R.string.no_project)),
+                    modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Text(stringResource(R.string.change), color = MaterialTheme.colorScheme.primary)
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { Exporters.addToContacts(context, current()) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(6.dp)); Text("Add to contacts")
+                    Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.add_to_contacts), maxLines = 1)
                 }
                 OutlinedButton(onClick = onScanNext, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.PhotoCamera, null); Spacer(Modifier.width(6.dp)); Text("Scan next")
+                    Icon(Icons.Filled.PhotoCamera, null); Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.scan_next), maxLines = 1)
                 }
             }
 
@@ -174,48 +193,69 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
 
             OutlinedButton(onClick = { recordMemo = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Mic, null); Spacer(Modifier.width(6.dp))
-                Text(if (card.audioPath.isEmpty() && card.memoText.isEmpty()) "Record a memo" else "Add to memo / re-record")
+                Text(
+                    stringResource(
+                        if (card.audioPath.isEmpty() && card.memoText.isEmpty()) R.string.record_memo else R.string.add_to_memo
+                    )
+                )
             }
-            Field("Memo", memo, { memo = it }, singleLine = false)
+            Field(stringResource(R.string.col_memo), memo, { memo = it }, singleLine = false)
             HorizontalDivider()
-            Field("Name", name, { name = it })
-            Field("Title", title, { title = it })
-            Field("Company", company, { company = it })
+            Field(stringResource(R.string.col_name), name, { name = it })
+            Field(stringResource(R.string.col_title), title, { title = it })
+            Field(stringResource(R.string.col_company), company, { company = it })
 
-            Text("Phones (up to ${CardEntity.MAX_PHONES})", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.phones_header, CardEntity.MAX_PHONES), style = MaterialTheme.typography.titleSmall)
             phones.forEachIndexed { i, p ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         value = p.label, onValueChange = { phones[i] = p.copy(label = it) },
-                        label = { Text("Label") }, singleLine = true, modifier = Modifier.width(110.dp),
+                        label = { Text(stringResource(R.string.phone_label)) }, singleLine = true,
+                        modifier = Modifier.width(104.dp),
                     )
                     Spacer(Modifier.width(8.dp))
                     OutlinedTextField(
                         value = p.number, onValueChange = { phones[i] = p.copy(number = it) },
-                        label = { Text("Number") }, singleLine = true, modifier = Modifier.weight(1f),
+                        label = { Text(stringResource(R.string.phone_number)) }, singleLine = true,
+                        modifier = Modifier.weight(1f),
                     )
-                    if (p.number.isNotBlank()) {
-                        IconButton(onClick = {
-                            Exporters.open(context, Uri.parse("tel:" + p.number.filter { it.isDigit() || it == '+' }), Intent.ACTION_DIAL)
-                        }) { Icon(Icons.Filled.Call, "Call") }
-                    }
+                }
+                if (p.number.isNotBlank()) ActionRow(ContactActions.forPhone(p.number, phoneRegion))
+            }
+
+            Field(stringResource(R.string.emails_one_per_line), emails, { emails = it }, singleLine = false)
+            lines(emails).forEach { e -> LinkButton(e, ContactActions.forEmail(e).first()) }
+
+            Field(stringResource(R.string.websites_one_per_line), websites, { websites = it }, singleLine = false)
+            lines(websites).forEach { w -> LinkButton(w, ContactActions.forWeb(w).first()) }
+
+            Field(stringResource(R.string.social_one_per_line), social, { social = it }, singleLine = false)
+            lines(social).forEach { s ->
+                val actions = ContactActions.forSocial(s)
+                if (actions.size == 1) {
+                    LinkButton("${stringResource(ContactActions.platformName(s))} · ${s.substringAfter("://")}", actions[0])
+                } else {
+                    Text(s, style = MaterialTheme.typography.bodyMedium)
+                    ActionRow(actions)
                 }
             }
 
-            Field("Emails (one per line)", emails, { emails = it }, singleLine = false)
-            lines(emails).forEach { e ->
-                LinkRow(Icons.Filled.Email, e) { Exporters.open(context, Uri.parse("mailto:$e"), Intent.ACTION_SENDTO) }
+            Field(stringResource(R.string.col_address), address, { address = it }, singleLine = false)
+            if (address.isNotBlank()) LinkButton(stringResource(R.string.open_in_maps), ContactActions.forAddress(address).first())
+
+            Field(stringResource(R.string.col_services), services, { services = it }, singleLine = false)
+
+            customFields.forEach { f: CustomField ->
+                Field(f.name, custom[f.id].orEmpty(), { custom[f.id] = it }, singleLine = false)
             }
-            Field("Websites (one per line)", websites, { websites = it }, singleLine = false)
-            lines(websites).forEach { w -> LinkRow(Icons.AutoMirrored.Filled.OpenInNew, w) { Exporters.open(context, Exporters.webUri(w)) } }
-            Field("Address", address, { address = it }, singleLine = false)
-            Field("Services provided", services, { services = it }, singleLine = false)
+
+            Field(stringResource(R.string.col_other_info), otherInfo, { otherInfo = it }, singleLine = false)
 
             if (card.qrCodes.isNotEmpty()) {
-                Text("QR codes", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.qr_codes), style = MaterialTheme.typography.titleSmall)
                 card.qrCodes.forEach { q ->
                     if (q.startsWith("http", ignoreCase = true) || q.startsWith("www.", ignoreCase = true)) {
-                        LinkRow(Icons.AutoMirrored.Filled.OpenInNew, q) { Exporters.open(context, Exporters.webUri(q)) }
+                        LinkButton(q, ContactActions.forWeb(q).first())
                     } else {
                         Text(q, style = MaterialTheme.typography.bodySmall)
                     }
@@ -224,7 +264,9 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
 
             if (card.rawText.isNotEmpty()) {
                 var showRaw by remember { mutableStateOf(false) }
-                TextButton(onClick = { showRaw = !showRaw }) { Text(if (showRaw) "Hide text read from card" else "Show all text read from card") }
+                TextButton(onClick = { showRaw = !showRaw }) {
+                    Text(stringResource(if (showRaw) R.string.hide_raw_text else R.string.show_raw_text))
+                }
                 if (showRaw) Text(card.rawText, style = MaterialTheme.typography.bodySmall)
             }
 
@@ -232,7 +274,7 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
                 onClick = { scope.launch { val c = current(); repo.update(c); original = c } },
                 enabled = dirty,
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text(if (dirty) "Save changes" else "Saved") }
+            ) { Text(stringResource(if (dirty) R.string.save_changes else R.string.saved)) }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -241,7 +283,7 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
         Dialog(onDismissRequest = { showPhoto = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(Color.Black).clickable { showPhoto = null }, contentAlignment = Alignment.Center) {
                 AsyncImage(
-                    model = File(path), contentDescription = "Card photo",
+                    model = File(path), contentDescription = stringResource(R.string.card_photo),
                     contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -256,12 +298,12 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             }
         }
         ProjectPickerDialog(
-            title = "Move card to",
+            title = stringResource(R.string.move_card_to),
             projects = projects,
             current = card.projectId,
             onDismiss = { pickingProject = false },
             onPick = { pickingProject = false; assign(it) },
-            onCreate = { name -> pickingProject = false; scope.launch { assign(repo.createProject(name)) } },
+            onCreate = { n -> pickingProject = false; scope.launch { assign(repo.createProject(n)) } },
         )
     }
 
@@ -270,7 +312,7 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             card = current(),
             readMillis = -1,
             initialMemo = memo,
-            dismissLabel = "Cancel",
+            dismissLabel = stringResource(R.string.cancel),
             onRetake = { recordMemo = false },
             onSave = { text, audio ->
                 recordMemo = false
@@ -291,12 +333,12 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete this card?") },
-            text = { Text("The photo, data and memo will be removed.") },
+            title = { Text(stringResource(R.string.delete_card_title)) },
+            text = { Text(stringResource(R.string.delete_card_text)) },
             confirmButton = {
-                TextButton(onClick = { scope.launch { repo.delete(card); onBack() } }) { Text("Delete") }
+                TextButton(onClick = { scope.launch { repo.delete(card); onBack() } }) { Text(stringResource(R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -309,10 +351,28 @@ private fun Field(label: String, value: String, onChange: (String) -> Unit, sing
     )
 }
 
+/** Big, thumb-friendly buttons: Call · WhatsApp · SMS. */
 @Composable
-private fun LinkRow(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, onClick: () -> Unit) {
-    TextButton(onClick = onClick) {
-        Icon(icon, null); Spacer(Modifier.width(8.dp)); Text(text, maxLines = 2)
+private fun ActionRow(actions: List<ContactAction>) {
+    val context = LocalContext.current
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 4.dp)) {
+        actions.forEach { a ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                FilledTonalIconButton(onClick = { a.run(context) }, modifier = Modifier.size(48.dp)) {
+                    Icon(a.icon, stringResource(a.label))
+                }
+                Text(stringResource(a.label), style = MaterialTheme.typography.labelSmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinkButton(text: String, action: ContactAction) {
+    val context = LocalContext.current
+    TextButton(onClick = { action.run(context) }) {
+        Icon(action.icon, stringResource(action.label)); Spacer(Modifier.width(8.dp))
+        Text(text, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -332,17 +392,47 @@ private fun AudioPlayer(path: String) {
         Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null)
         Spacer(Modifier.width(8.dp))
         val secs = runCatching { player.duration / 1000 }.getOrDefault(0)
-        Text((if (playing) "Pause" else "Play") + " voice memo (${secs / 60}:${"%02d".format(secs % 60)})", fontWeight = FontWeight.Medium)
+        val time = "${secs / 60}:${"%02d".format(secs % 60)}"
+        Text(
+            stringResource(if (playing) R.string.pause_voice_memo else R.string.play_voice_memo, time),
+            fontWeight = FontWeight.Medium,
+        )
     }
 }
 
-private fun shareText(c: CardEntity) = buildString {
-    listOf(c.name, c.title, c.company).filter { it.isNotEmpty() }.forEach { appendLine(it) }
-    c.phones.filter { it.number.isNotBlank() }.forEach { appendLine("${it.label}: ${it.number}") }
-    c.emails.forEach { appendLine(it) }
-    c.websites.forEach { appendLine(it) }
-    if (c.address.isNotEmpty()) appendLine(c.address)
-    if (c.services.isNotEmpty()) appendLine("Services: ${c.services}")
-    c.qrCodes.forEach { appendLine("QR: $it") }
-    if (c.memoText.isNotEmpty()) { appendLine(); appendLine("Note: ${c.memoText}") }
-}.trim()
+/**
+ * Shares one card. Paid plans send every detail as text; the free plan sends the photo and name only.
+ * Both end with a short "Scanned with Maxility Cards" line.
+ */
+fun shareCard(context: Context, c: CardEntity, full: Boolean) {
+    val text = buildString {
+        if (full) {
+            listOf(c.name, c.title, c.company).filter { it.isNotEmpty() }.forEach { appendLine(it) }
+            c.phones.filter { it.number.isNotBlank() }.forEach { appendLine("${it.label}: ${it.number}") }
+            c.emails.forEach { appendLine(it) }
+            c.websites.forEach { appendLine(it) }
+            c.social.forEach { appendLine(it) }
+            if (c.address.isNotEmpty()) appendLine(c.address)
+            if (c.services.isNotEmpty()) appendLine(context.getString(R.string.col_services) + ": " + c.services)
+            c.qrCodes.forEach { appendLine("QR: $it") }
+            if (c.memoText.isNotEmpty()) { appendLine(); appendLine(context.getString(R.string.col_memo) + ": " + c.memoText) }
+        } else {
+            appendLine(c.name.ifEmpty { c.company })
+        }
+        appendLine()
+        append(context.getString(R.string.share_footer))
+    }.trim()
+    val photos = listOf(c.imagePath, c.backImagePath).filter { it.isNotEmpty() && File(it).exists() }
+        .map { Exporters.fileUri(context, File(it)) }
+    val send = Intent(if (photos.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {
+        type = if (photos.isEmpty()) "text/plain" else "image/jpeg"
+        putExtra(Intent.EXTRA_TEXT, text)
+        when (photos.size) {
+            0 -> {}
+            1 -> putExtra(Intent.EXTRA_STREAM, photos[0])
+            else -> putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(photos))
+        }
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_card)))
+}

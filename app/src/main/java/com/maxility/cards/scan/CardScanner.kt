@@ -64,11 +64,12 @@ class CardScanner {
         SideScan(lines, barcodeJob.await(), text.text, System.currentTimeMillis() - start)
     }
 
-    suspend fun scan(bitmap: Bitmap, rotationDegrees: Int): ScanResult = combine(listOf(read(bitmap, rotationDegrees)))
+    suspend fun scan(bitmap: Bitmap, rotationDegrees: Int, customFields: List<String> = emptyList()): ScanResult =
+        combine(listOf(read(bitmap, rotationDegrees)), customFields)
 
     /** Treats the front and back as one card: all text is parsed together, QR codes from both sides kept. */
-    fun combine(sides: List<SideScan>): ScanResult {
-        var parsed = CardParser.parse(sides.flatMap { it.lines })
+    fun combine(sides: List<SideScan>, customFields: List<String> = emptyList()): ScanResult {
+        var parsed = CardParser.parse(sides.flatMap { it.lines }, customFields)
         val qr = mutableListOf<String>()
         for (b in sides.flatMap { it.barcodes }) {
             when (b.valueType) {

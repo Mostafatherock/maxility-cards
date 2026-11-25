@@ -74,6 +74,8 @@ dependencies {
     ksp("androidx.room:room-compiler:$room")
 
     implementation("io.coil-kt:coil-compose:2.7.0")
+    // International phone numbers (for WhatsApp links and the default country code).
+    implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")
 
     testImplementation("junit:junit:4.13.2")
 }

@@ -51,12 +51,14 @@ class MainActivity : ComponentActivity() {
                         SettingsScreen(settings = app.settings, onBack = { nav.popBackStack() })
                     }
                     composable("columns") {
-                        ColumnsScreen(prefs = app.columns, onBack = { nav.popBackStack() })
+                        ColumnsScreen(prefs = app.columns, repo = repo, onBack = { nav.popBackStack() })
                     }
                     composable("card/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) {
                         CardDetailScreen(
                             repo = repo,
                             id = it.arguments!!.getLong("id"),
+                            phoneRegion = app.settings.phoneRegion,
+                            fullShare = true,
                             onBack = { nav.popBackStack() },
                             onScanNext = { nav.popBackStack("scan", inclusive = false) },
                         )

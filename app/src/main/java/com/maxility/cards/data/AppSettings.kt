@@ -1,6 +1,8 @@
 package com.maxility.cards.data
 
 import android.content.Context
+import android.telephony.TelephonyManager
+import java.util.Locale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +26,20 @@ class AppSettings(context: Context) {
     /** Last project filter on the dashboard (see [ProjectFilter.code]). */
     var dashboardFilter by mutableStateOf(ProjectFilter.from(prefs.getLong("dashboardFilter", -1L)))
         private set
+
+    /** Country (ISO code, e.g. "AE") used for local phone numbers without a + code. */
+    var phoneRegion by mutableStateOf(prefs.getString("phoneRegion", null) ?: detectRegion(context))
+        private set
+
+    fun updatePhoneRegion(region: String) {
+        phoneRegion = region; prefs.edit().putString("phoneRegion", region).apply()
+    }
+
+    private fun detectRegion(context: Context): String {
+        val tm = context.getSystemService(TelephonyManager::class.java)
+        return listOf(tm?.simCountryIso, tm?.networkCountryIso, Locale.getDefault().country)
+            .firstOrNull { !it.isNullOrBlank() }?.uppercase() ?: "US"
+    }
 
     fun updateSkipSide(side: SkipSide) {
         skipSide = side; prefs.edit().putString("skipSide", side.name).apply()

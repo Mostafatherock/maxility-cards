@@ -15,6 +15,12 @@ data class ParsedCard(
     val websites: List<String> = emptyList(),
     val address: String = "",
     val services: String = "",
+    /** Social profile links (full URLs, or "@handle" when the platform isn't known). */
+    val social: List<String> = emptyList(),
+    /** Text that didn't fit any field. */
+    val otherInfo: String = "",
+    /** Values for the user's custom fields, by field name. */
+    val custom: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -79,9 +85,35 @@ object CardParser {
         "ph" to "Phone", "t" to "Phone", "p" to "Phone", "home" to "Home", "h" to "Home",
     )
 
-    fun parse(lines: List<OcrLine>): ParsedCard {
+    /** [customFields] are the names of the user's own fields; labelled lines ("Sister company: ABC") fill them. */
+    fun parse(lines: List<OcrLine>, customFields: List<String> = emptyList()): ParsedCard {
         val clean = lines.map { it.copy(text = it.text.trim()) }.filter { it.text.isNotEmpty() }
         val consumed = BooleanArray(clean.size)
+
+        // --- Custom fields: "Label: value" lines whose label matches one of the user's fields ---------
+        val custom = linkedMapOf<String, String>()
+        if (customFields.isNotEmpty()) clean.forEachIndexed { i, line ->
+            val m = LABELLED.find(line.text) ?: return@forEachIndexed
+            val field = customFields.firstOrNull { labelMatches(m.groupValues[1], it) } ?: return@forEachIndexed
+            val value = m.groupValues[2].trim()
+            if (value.isEmpty()) return@forEachIndexed
+            custom[field] = listOfNotNull(custom[field], value).joinToString("; ")
+            consumed[i] = true
+        }
+
+        // --- Social profiles ----------------------------------------------------------
+        val social = linkedSetOf<String>()
+        clean.forEachIndexed { i, line ->
+            if (consumed[i]) return@forEachIndexed
+            val found = findSocial(line.text)
+            if (found.isNotEmpty()) {
+                social += found
+                // The whole line was social links/handles (plus maybe a label).
+                val rest = SOCIAL_URL.replace(line.text, " ").replace(HANDLE, " ")
+                    .replace(SOCIAL_LABEL_WORDS, " ").filter { it.isLetterOrDigit() }
+                if (rest.length <= 3) consumed[i] = true
+            }
+        }
 
         // --- Emails ---------------------------------------------------------------
         val emails = linkedSetOf<String>()
@@ -95,7 +127,7 @@ object CardParser {
         // --- Websites -------------------------------------------------------------
         val websites = linkedSetOf<String>()
         clean.forEachIndexed { i, line ->
-            val textWithoutEmails = EMAIL.replace(line.text, " ")
+            val textWithoutEmails = SOCIAL_URL.replace(EMAIL.replace(line.text, " "), " ")
             URL.findAll(textWithoutEmails).forEach { m ->
                 val url = m.value.trimEnd('.', ',', '/')
                 if (looksLikeWebsite(url)) {
@@ -147,9 +179,18 @@ object CardParser {
         val nameIdx = pickName(clean, candidates.filter { it !in used }, titleIdx, emails)
 
         var company = companyByKeyword?.let { clean[it].text } ?: ""
+        var companyIdx = companyByKeyword
         if (company.isEmpty()) {
-            company = guessCompanyFromDomain(clean, candidates.filter { it !in used && it != nameIdx }, emails, websites)
+            val (guess, idx) = guessCompanyFromDomain(clean, candidates.filter { it !in used && it != nameIdx }, emails, websites)
+            company = guess; companyIdx = idx
         }
+
+        // --- Everything left over goes to "Other info", so nothing on the card is lost ------------
+        val otherInfo = candidates
+            .filter { it !in used && it != nameIdx && it != companyIdx }
+            .map { clean[it].text }
+            .filter { t -> t.count { it.isLetterOrDigit() } >= 3 }
+            .joinToString("\n")
 
         return ParsedCard(
             name = nameIdx?.let { toNiceCase(clean[it].text) } ?: "",
@@ -160,10 +201,105 @@ object CardParser {
             websites = websites.toList(),
             address = address,
             services = services,
+            social = social.toList(),
+            otherInfo = otherInfo,
+            custom = custom,
         )
     }
 
-    fun parse(text: String): ParsedCard = parse(text.lines().map { OcrLine(it) })
+    fun parse(text: String, customFields: List<String> = emptyList()): ParsedCard =
+        parse(text.lines().map { OcrLine(it) }, customFields)
+
+    // --- Social profiles ---------------------------------------------------------------
+
+    private val SOCIAL_DOMAINS = mapOf(
+        "instagram.com" to "instagram.com", "instagr.am" to "instagram.com",
+        "linkedin.com" to "linkedin.com", "lnkd.in" to "lnkd.in",
+        "facebook.com" to "facebook.com", "fb.com" to "facebook.com", "fb.me" to "facebook.com",
+        "twitter.com" to "x.com", "x.com" to "x.com",
+        "tiktok.com" to "tiktok.com", "youtube.com" to "youtube.com", "youtu.be" to "youtu.be",
+        "t.me" to "t.me", "telegram.me" to "t.me", "snapchat.com" to "snapchat.com",
+        "wa.me" to "wa.me", "threads.net" to "threads.net", "pinterest.com" to "pinterest.com",
+        "behance.net" to "behance.net", "github.com" to "github.com",
+    )
+    private val SOCIAL_URL = Regex(
+        """(?i)(?:https?://)?(?:www\.|[a-z]{2}\.|m\.)?(""" +
+            SOCIAL_DOMAINS.keys.joinToString("|") { Regex.escape(it) } +
+            """)(/[^\s,;]*)?"""
+    )
+
+    /** Platform words that may label a handle: "Instagram: @name", "IG name", "in/name". */
+    private val SOCIAL_LABELS = linkedMapOf(
+        "instagram" to "https://instagram.com/", "insta" to "https://instagram.com/", "ig" to "https://instagram.com/",
+        "linkedin" to "https://linkedin.com/in/", "facebook" to "https://facebook.com/", "fb" to "https://facebook.com/",
+        "twitter" to "https://x.com/", "x" to "https://x.com/", "tiktok" to "https://tiktok.com/@",
+        "youtube" to "https://youtube.com/@", "yt" to "https://youtube.com/@", "telegram" to "https://t.me/",
+        "snapchat" to "https://snapchat.com/add/", "snap" to "https://snapchat.com/add/",
+        "threads" to "https://threads.net/@",
+    )
+    private val SOCIAL_LABEL_WORDS = Regex("""(?i)\b(""" + SOCIAL_LABELS.keys.joinToString("|") + """)\b""")
+    private val LABELLED_HANDLE = Regex(
+        """(?i)\b(""" + SOCIAL_LABELS.keys.joinToString("|") + """)\b(?:\s*[:：\-–|/]\s*@?|\s*@)([A-Za-z0-9_.]*[A-Za-z][A-Za-z0-9_.]*)"""
+    )
+    private val HANDLE = Regex("""(?<![\w.@])@([A-Za-z0-9_.]{2,40})\b""")
+    private val LINKEDIN_SHORT = Regex("""(?i)(?<![\w/])in/([A-Za-z0-9_\-]{2,60})""")
+
+    private fun findSocial(text: String): List<String> {
+        val out = mutableListOf<String>()
+        SOCIAL_URL.findAll(text).forEach { m ->
+            val domain = SOCIAL_DOMAINS[m.groupValues[1].lowercase()] ?: return@forEach
+            val path = m.groupValues[2].trimEnd('.', ',', '/')
+            out += "https://$domain$path"
+        }
+        if (out.isNotEmpty()) return out
+        if (EMAIL.containsMatchIn(text)) return out
+        LINKEDIN_SHORT.find(text)?.let { out += "https://linkedin.com/in/${it.groupValues[1]}" }
+        LABELLED_HANDLE.findAll(text).forEach { m ->
+            val base = SOCIAL_LABELS[m.groupValues[1].lowercase()] ?: return@forEach
+            out += base + m.groupValues[2].trimEnd('.')
+        }
+        if (out.isEmpty()) HANDLE.findAll(text).forEach { out += "@" + it.groupValues[1].trimEnd('.') }
+        return out.distinct()
+    }
+
+    // --- Custom field labels ------------------------------------------------------------
+
+    private val LABELLED = Regex("""^([\p{L}][\p{L}\p{N} .'&/]{1,40}?)\s*[:：\-–—]\s*(.+)$""")
+
+    /** Lowercase letters/digits, with simple English plurals made singular ("companies" → "company"). */
+    private fun norm(s: String) = s.lowercase().split(Regex("""[^\p{L}\p{N}]+""")).joinToString("") { singular(it) }
+
+    private fun singular(w: String) = when {
+        w.length > 4 && w.endsWith("ies") -> w.dropLast(3) + "y"
+        w.length > 3 && w.endsWith("s") && !w.endsWith("ss") -> w.dropLast(1)
+        else -> w
+    }
+
+    /** "Sister Co." matches "Sister company"; small typos are tolerated. */
+    internal fun labelMatches(label: String, field: String): Boolean {
+        val a = norm(label); val b = norm(field)
+        if (a.length < 2 || b.length < 2) return false
+        if (a == b) return true
+        if (a.length >= 4 && b.startsWith(a)) return true
+        if (b.length >= 4 && a.startsWith(b)) return true
+        // Word-by-word prefixes: "sister co" vs "sister company".
+        val wa = label.lowercase().split(Regex("""[^\p{L}\p{N}]+""")).filter { it.isNotEmpty() }
+        val wb = field.lowercase().split(Regex("""[^\p{L}\p{N}]+""")).filter { it.isNotEmpty() }
+        if (wa.size == wb.size && wa.size > 1 && wa.zip(wb).all { (x, y) -> y.startsWith(x) || x.startsWith(y) }) return true
+        return b.length >= 6 && levenshtein(a, b) <= 2
+    }
+
+    private fun levenshtein(a: String, b: String): Int {
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1); cur[0] = i
+            for (j in 1..b.length) {
+                cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+            }
+            prev = cur
+        }
+        return prev[b.length]
+    }
 
     // ---------------------------------------------------------------------------------
 
@@ -269,17 +405,17 @@ object CardParser {
 
     private fun guessCompanyFromDomain(
         lines: List<OcrLine>, candidates: List<Int>, emails: Set<String>, websites: Set<String>,
-    ): String {
+    ): Pair<String, Int?> {
         val domain = (emails.map { it.substringAfter('@') } + websites.map {
             it.removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore('/')
-        }).firstOrNull { it.substringBefore('.') !in FREE_MAIL } ?: return ""
+        }).firstOrNull { it.substringBefore('.') !in FREE_MAIL } ?: return "" to null
         val stem = domain.substringBefore('.').lowercase()
         // Prefer a line on the card whose letters match the domain (e.g. "ACME Corp" for acme.com).
         candidates.firstOrNull { i ->
             val squashed = lines[i].text.lowercase().filter { it.isLetterOrDigit() }
             squashed.isNotEmpty() && (squashed.startsWith(stem) || stem.startsWith(squashed))
-        }?.let { return lines[it].text }
-        return stem.replaceFirstChar { it.uppercase() }
+        }?.let { return lines[it].text to it }
+        return stem.replaceFirstChar { it.uppercase() } to null
     }
 
     /** "JOHN SMITH" -> "John Smith"; leaves mixed case (e.g. "McDonald") alone. */

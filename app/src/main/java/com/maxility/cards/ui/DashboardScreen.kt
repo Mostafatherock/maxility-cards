@@ -115,6 +115,7 @@ fun DashboardScreen(
     val filter = settings.dashboardFilter
     val cards by remember(query, filter) { repo.search(query, filter) }.collectAsState(initial = emptyList())
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val currentProject = (filter as? ProjectFilter.In)?.let { f -> projects.firstOrNull { it.project.id == f.id }?.project }
     var moving by remember { mutableStateOf(false) }
     var creatingProject by remember { mutableStateOf(false) }
@@ -266,7 +267,8 @@ fun DashboardScreen(
                 }
                 ViewMode.Sheet -> SheetView(
                     cards = cards,
-                    columns = columns.visible,
+                    columns = columns.visible(customFields),
+                    phoneRegion = settings.phoneRegion,
                     selected = activeSelection,
                     onToggle = ::toggle,
                     onToggleAll = { selected = if (activeSelection.size == cards.size) emptySet() else visibleIds },
@@ -284,7 +286,7 @@ fun DashboardScreen(
             onExport = { withFiles, allColumns ->
                 exportCards = null
                 scope.launch {
-                    val cols = if (allColumns) columns.order else columns.visible
+                    val cols = if (allColumns) columns.ordered(customFields) else columns.visible(customFields)
                     // Re-read so the export has the latest edits.
                     val fresh = withContext(Dispatchers.IO) { repo.getByIds(list.map { it.id }) }
                     val names = projects.associate { it.project.id to it.project.name }
