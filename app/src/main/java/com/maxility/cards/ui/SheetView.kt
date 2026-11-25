@@ -93,7 +93,7 @@ fun SheetView(
                     },
                     onClick = onToggleAll,
                 )
-                Text("Card", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.card), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             }
             Row(Modifier.horizontalScroll(hScroll)) {
                 columns.forEach { col ->
@@ -124,7 +124,7 @@ fun SheetView(
                         Checkbox(checked = isSelected, onCheckedChange = { onToggle(card.id) })
                         AsyncImage(
                             model = File(card.imagePath),
-                            contentDescription = "Open card",
+                            contentDescription = stringResource(R.string.open_card),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.size(width = 52.dp, height = 34.dp).clip(RoundedCornerShape(4.dp))
                                 .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -222,14 +222,14 @@ private fun CellEditDialog(
                 )
                 if (keyboard == KeyboardType.Email || keyboard == KeyboardType.Uri) {
                     Text(
-                        "Separate several with ;",
+                        stringResource(R.string.separate_with_semicolon),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(value) }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onSave(value) }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

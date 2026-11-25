@@ -17,6 +17,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.maxility.cards.R
+import com.maxility.cards.scan.CardScript
+import android.content.Context
+import android.widget.Toast
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Checkbox
+import androidx.compose.ui.platform.LocalContext
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import java.util.Locale
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,17 +58,16 @@ fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                title = { Text(stringResource(R.string.settings)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
             )
         },
     ) { padding ->
         Column(Modifier.padding(padding).padding(16.dp)) {
-            Text("“No back” button position", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_skip_title), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             Text(
-                "After the front photo, a big ✕ button lets you skip the back of the card. " +
-                    "Put it on the side your thumb reaches when holding the phone in one hand.",
+                stringResource(R.string.settings_skip_help),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(8.dp))
@@ -73,7 +80,27 @@ fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
                 ) {
                     RadioButton(selected = settings.skipSide == side, onClick = null)
                     Spacer(Modifier.width(10.dp))
-                    Text(if (side == SkipSide.Right) "Right side (right hand)" else "Left side (left hand)")
+                    Text(stringResource(if (side == SkipSide.Right) R.string.side_right else R.string.side_left))
+                }
+            }
+
+            Spacer(Modifier.height(24.dp))
+            Text(stringResource(R.string.settings_languages_title), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.settings_languages_help), style = MaterialTheme.typography.bodyMedium)
+            val context = LocalContext.current
+            CardScript.entries.forEach { script ->
+                val on = script in settings.cardScripts
+                Row(
+                    Modifier.fillMaxWidth().clickable {
+                        settings.setCardScript(script, !on)
+                        if (!on) requestDownload(context, script)
+                    }.padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = on, onCheckedChange = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text(scriptName(script))
                 }
             }
 
@@ -93,6 +120,23 @@ fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
             onDismiss = { pickingCountry = false },
             onPick = { settings.updatePhoneRegion(it); pickingCountry = false },
         )
+    }
+}
+
+/** Names shown in their own script, so they're recognisable whatever the app language. */
+private fun scriptName(script: CardScript) = when (script) {
+    CardScript.Chinese -> "中文 (Chinese)"
+    CardScript.Japanese -> "日本語 (Japanese)"
+    CardScript.Korean -> "한국어 (Korean)"
+    CardScript.Devanagari -> "हिन्दी / देवनागरी (Hindi, Marathi, Nepali)"
+}
+
+/** Asks Google Play services to download that language's reader now, rather than at the first scan. */
+private fun requestDownload(context: Context, script: CardScript) {
+    runCatching {
+        ModuleInstall.getClient(context)
+            .installModules(ModuleInstallRequest.newBuilder().addApi(script.client()).build())
+            .addOnSuccessListener { Toast.makeText(context, R.string.language_ready, Toast.LENGTH_SHORT).show() }
     }
 }
 

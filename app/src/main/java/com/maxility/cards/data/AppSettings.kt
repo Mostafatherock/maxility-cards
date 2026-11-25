@@ -2,6 +2,7 @@ package com.maxility.cards.data
 
 import android.content.Context
 import android.telephony.TelephonyManager
+import com.maxility.cards.scan.CardScript
 import java.util.Locale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,17 @@ class AppSettings(context: Context) {
         val tm = context.getSystemService(TelephonyManager::class.java)
         return listOf(tm?.simCountryIso, tm?.networkCountryIso, Locale.getDefault().country)
             .firstOrNull { !it.isNullOrBlank() }?.uppercase() ?: "US"
+    }
+
+    /** Extra card languages (writing systems) to read. */
+    var cardScripts by mutableStateOf(
+        prefs.getStringSet("cardScripts", emptySet())!!.mapNotNull { n -> CardScript.entries.firstOrNull { it.name == n } }.toSet()
+    )
+        private set
+
+    fun setCardScript(script: CardScript, on: Boolean) {
+        cardScripts = if (on) cardScripts + script else cardScripts - script
+        prefs.edit().putStringSet("cardScripts", cardScripts.map { it.name }.toSet()).apply()
     }
 
     fun updateSkipSide(side: SkipSide) {

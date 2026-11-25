@@ -1,5 +1,7 @@
 package com.maxility.cards.ui
 
+import com.maxility.cards.R
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
@@ -61,11 +64,14 @@ import com.maxility.cards.data.CardEntity
 import kotlinx.coroutines.delay
 import java.io.File
 
-private enum class MemoMode(val label: String) { Text("Speak → text"), Audio("Keep voice file") }
+private enum class MemoMode(@androidx.annotation.StringRes val label: Int) {
+    Text(R.string.memo_mode_text), Audio(R.string.memo_mode_audio)
+}
 
-/** Speech-to-text language. null tag = the phone's language. */
-private enum class MemoLanguage(val label: String, val tag: String?) {
-    Auto("Phone default", null), English("English", "en-US"), Arabic("العربية", "ar-AE")
+/** Speech-to-text language. null tag = the phone's language. Names are shown in their own language. */
+private enum class MemoLanguage(val nativeName: String?, val tag: String?) {
+    Auto(null, null), English("English", "en-US"), German("Deutsch", "de-DE"), Spanish("Español", "es-ES"),
+    French("Français", "fr-FR"), Portuguese("Português", "pt-PT"), Italian("Italiano", "it-IT"), Arabic("العربية", "ar-AE"),
 }
 
 /**
@@ -79,7 +85,7 @@ fun MemoDialog(
     onSave: (memoText: String, audioPath: String?) -> Unit,
     onRetake: () -> Unit,
     initialMemo: String = "",
-    dismissLabel: String = "Retake",
+    dismissLabel: String? = null,
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
@@ -116,7 +122,7 @@ fun MemoDialog(
                 audioFile = recorder.start(File(context.filesDir, "cards"))
                 recordStart = System.currentTimeMillis()
                 recording = true
-            }.onFailure { error = "Couldn't start recording: ${it.message}" }
+            }.onFailure { error = context.getString(R.string.recording_failed, it.message.orEmpty()) }
         }
     }
 
@@ -129,7 +135,7 @@ fun MemoDialog(
     }
 
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) startCurrentMode() else error = "Microphone permission is needed for voice memos."
+        if (granted) startCurrentMode() else error = context.getString(R.string.mic_needed_memo)
     }
 
     fun toggle() {
@@ -157,7 +163,7 @@ fun MemoDialog(
         properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = false),
         title = {
             Column {
-                Text(card.name.ifEmpty { "Card saved" }, fontWeight = FontWeight.Bold)
+                Text(card.name.ifEmpty { stringResource(R.string.card_saved) }, fontWeight = FontWeight.Bold)
                 val sub = listOf(card.title, card.company).filter { it.isNotEmpty() }.joinToString(" · ")
                 if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium)
             }
@@ -168,7 +174,7 @@ fun MemoDialog(
                     ExtractedSummary(card, readMillis)
                     Spacer(Modifier.height(16.dp))
                 }
-                Text("Add a memo", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.add_a_memo), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     MemoMode.entries.forEachIndexed { i, m ->
@@ -181,12 +187,12 @@ fun MemoDialog(
                                 }
                             },
                             shape = SegmentedButtonDefaults.itemShape(i, MemoMode.entries.size),
-                        ) { Text(m.label, style = MaterialTheme.typography.labelMedium) }
+                        ) { Text(stringResource(m.label), style = MaterialTheme.typography.labelMedium) }
                     }
                 }
                 if (mode == MemoMode.Text) {
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
                         MemoLanguage.entries.forEach { l ->
                             FilterChip(
                                 selected = language == l,
@@ -199,7 +205,7 @@ fun MemoDialog(
                                         if (wasListening) transcriber.start(memo, l.tag)
                                     }
                                 },
-                                label = { Text(l.label, style = MaterialTheme.typography.labelSmall) },
+                                label = { Text(l.nativeName ?: stringResource(R.string.lang_phone_default), style = MaterialTheme.typography.labelSmall) },
                             )
                         }
                     }
@@ -214,14 +220,14 @@ fun MemoDialog(
                         modifier = Modifier.size(56.dp).scale(if (busy) pulse.value else 1f),
                         colors = if (busy) IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFFD32F2F))
                         else IconButtonDefaults.filledIconButtonColors(),
-                    ) { Icon(if (busy) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = "Record") }
+                    ) { Icon(if (busy) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = stringResource(R.string.record)) }
                     Spacer(Modifier.width(12.dp))
                     Text(
                         when {
-                            listening -> "Listening… talk naturally, tap ■ when done"
-                            recording -> "Recording ${elapsed / 60000}:${"%02d".format((elapsed / 1000) % 60)}"
-                            mode == MemoMode.Audio && audioFile != null -> "Voice memo recorded ✓ (tap to redo)"
-                            else -> "Tap the mic to start"
+                            listening -> stringResource(R.string.listening)
+                            recording -> stringResource(R.string.recording_time, "${elapsed / 60000}:${"%02d".format((elapsed / 1000) % 60)}")
+                            mode == MemoMode.Audio && audioFile != null -> stringResource(R.string.voice_recorded)
+                            else -> stringResource(R.string.tap_mic)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -234,8 +240,8 @@ fun MemoDialog(
                 OutlinedTextField(
                     value = if (partial.isEmpty()) memo else (memo + " " + partial).trim(),
                     onValueChange = { if (!listening) memo = it },
-                    label = { Text("Note") },
-                    placeholder = { Text("Met at…, interested in…, follow up on…") },
+                    label = { Text(stringResource(R.string.note)) },
+                    placeholder = { Text(stringResource(R.string.note_hint)) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp),
                 )
             }
@@ -244,11 +250,11 @@ fun MemoDialog(
             Button(onClick = {
                 stopAll()
                 onSave(memo.trim(), audioFile?.takeIf { it.exists() && it.length() > 0 }?.absolutePath)
-            }) { Text("OK") }
+            }) { Text(stringResource(R.string.ok)) }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { stopAll(); audioFile?.delete(); onRetake() }) { Text(dismissLabel) }
+                TextButton(onClick = { stopAll(); audioFile?.delete(); onRetake() }) { Text(dismissLabel ?: stringResource(R.string.retake)) }
             }
         },
     )
@@ -264,9 +270,9 @@ private fun ExtractedSummary(card: CardEntity, readMillis: Long) {
     }
     Column {
         rows.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
-        if (rows.isEmpty()) Text("No contact details found. You can edit after saving.", style = MaterialTheme.typography.bodySmall)
+        if (rows.isEmpty()) Text(stringResource(R.string.no_details_found), style = MaterialTheme.typography.bodySmall)
         Text(
-            "Read in %.1f s".format(readMillis / 1000.0),
+            stringResource(R.string.read_in, "%.1f".format(readMillis / 1000.0)),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.padding(top = 4.dp),

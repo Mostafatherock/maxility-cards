@@ -150,4 +150,40 @@ class CardParserTest {
         assertTrue(CardParser.labelMatches("Sistr company", "Sister company"))
         assertTrue(!CardParser.labelMatches("Tel", "Sister company"))
     }
+
+    @Test
+    fun germanCard() {
+        val card = CardParser.parse(
+            """
+            Müller Logistik GmbH
+            Anna Schmidt
+            Vertriebsleiterin
+            Mobil: +49 170 1234567
+            Telefon: +49 89 123456-0
+            anna.schmidt@mueller-logistik.de
+            Hauptstraße 12, 80331 München
+            """.trimIndent()
+        )
+        assertEquals("Anna Schmidt", card.name)
+        assertEquals("Vertriebsleiterin", card.title)
+        assertEquals("Müller Logistik GmbH", card.company)
+        assertEquals("Mobile", card.phones[0].label)
+        assertEquals("Phone", card.phones[1].label)
+        assertTrue(card.address.contains("Hauptstraße"))
+    }
+
+    @Test
+    fun frenchAndSpanishCards() {
+        val fr = CardParser.parse("Dupont Conseil SARL\nMarie Dupont\nDirectrice commerciale\nTél. 01 23 45 67 89\n12 rue de la Paix, 75002 Paris")
+        assertEquals("Marie Dupont", fr.name)
+        assertEquals("Directrice commerciale", fr.title)
+        assertEquals("Dupont Conseil SARL", fr.company)
+        assertTrue(fr.address.contains("rue de la Paix"))
+
+        val es = CardParser.parse("Carlos Ruiz\nGerente de Ventas\nGrupo Ibérica S.L.\nMóvil: +34 612 345 678\nCalle Mayor 5, Madrid")
+        assertEquals("Carlos Ruiz", es.name)
+        assertEquals("Gerente de Ventas", es.title)
+        assertEquals("Grupo Ibérica S.L.", es.company)
+        assertEquals("Mobile", es.phones[0].label)
+    }
 }

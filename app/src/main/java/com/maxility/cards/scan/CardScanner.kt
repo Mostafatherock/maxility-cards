@@ -7,6 +7,11 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
+import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
@@ -17,6 +22,18 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+
+/** Writing systems that need their own reader (downloaded on demand by Google Play services). */
+enum class CardScript {
+    Chinese, Japanese, Korean, Devanagari;
+
+    fun client(): TextRecognizer = when (this) {
+        Chinese -> TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+        Japanese -> TextRecognition.getClient(JapaneseTextRecognizerOptions.Builder().build())
+        Korean -> TextRecognition.getClient(KoreanTextRecognizerOptions.Builder().build())
+        Devanagari -> TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
+    }
+}
 
 /** What was read from one side of a card. */
 class SideScan(val lines: List<OcrLine>, val barcodes: List<Barcode>, val text: String, val millis: Long)
@@ -32,8 +49,12 @@ data class ScanResult(
  * On-device OCR + QR reading. The models ship inside the APK, so there is no network
  * round-trip: a typical card is read in well under a second.
  */
-class CardScanner {
+class CardScanner(
+    /** Extra writing systems switched on in Settings (Chinese, Japanese, …). */
+    private val extraScripts: () -> Set<CardScript> = { emptySet() },
+) {
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    private val extraRecognizers = mutableMapOf<CardScript, TextRecognizer>()
     private val barcodeScanner = BarcodeScanning.getClient(
         BarcodeScannerOptions.Builder()
             .setBarcodeFormats(
@@ -55,13 +76,16 @@ class CardScanner {
     suspend fun read(bitmap: Bitmap, rotationDegrees: Int): SideScan = coroutineScope {
         val start = System.currentTimeMillis()
         val image = InputImage.fromBitmap(bitmap, rotationDegrees)
-        val textJob = async { textRecognizer.process(image).await() }
         val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
-        val text = textJob.await()
-        val lines = text.textBlocks.flatMap { block ->
-            block.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) }
-        }
-        SideScan(lines, barcodeJob.await(), text.text, System.currentTimeMillis() - start)
+        // Chinese/Japanese/Korean/Hindi readers also read Latin text, so when one is on it replaces the Latin reader.
+        val scripts = extraScripts()
+        val results = if (scripts.isEmpty()) listOf(async { textRecognizer.process(image).await() })
+        else scripts.map { script -> async { runCatching { recognizerFor(script).process(image).await() }.getOrNull() } }
+        var texts = results.mapNotNull { it.await() }
+        if (texts.isEmpty()) texts = listOf(textRecognizer.process(image).await()) // model not downloaded yet
+        val lines = texts.flatMap { t -> t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) } } }
+            .distinctBy { it.text }
+        SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start)
     }
 
     suspend fun scan(bitmap: Bitmap, rotationDegrees: Int, customFields: List<String> = emptyList()): ScanResult =
@@ -119,6 +143,8 @@ class CardScanner {
             address = card.address.ifEmpty { info.addresses.firstOrNull()?.addressLines?.joinToString(", ").orEmpty() },
         )
     }
+
+    private fun recognizerFor(script: CardScript): TextRecognizer = extraRecognizers.getOrPut(script) { script.client() }
 
     companion object {
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")

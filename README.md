@@ -27,6 +27,10 @@ Saved cards dashboard:
 
 Planned features (cloud sync etc.) are in [ROADMAP.md](ROADMAP.md).
 
+**Languages:** the app is in English, German, Spanish, French, Portuguese and Italian (follows the phone's
+language). Cards in any Latin-alphabet language are read; Chinese, Japanese, Korean and Hindi can be switched on
+in Settings (downloaded on demand). Voice memos can be dictated in the phone's language or a chosen one.
+
 ## Install
 
 - Download the APK from the latest run under **Actions → Build APK → Artifacts**, or build it yourself (below).

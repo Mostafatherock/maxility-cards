@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Maxility Cards</string>
+    <string name="app_name" translatable="false">Maxility Cards</string>
 
     <!-- Columns -->
     <string name="col_name">Name</string>
@@ -50,22 +50,22 @@
 
     <!-- Contact actions -->
     <string name="action_call">Call</string>
-    <string name="action_whatsapp">WhatsApp</string>
-    <string name="action_sms">SMS</string>
+    <string name="action_whatsapp" translatable="false">WhatsApp</string>
+    <string name="action_sms" translatable="false">SMS</string>
     <string name="action_email">Email</string>
     <string name="action_open">Open</string>
     <string name="action_map">Map</string>
     <string name="choose_whatsapp">Open with</string>
     <string name="no_app_for_action">No app found for this</string>
     <string name="actions_for">Actions</string>
-    <string name="platform_instagram">Instagram</string>
-    <string name="platform_linkedin">LinkedIn</string>
-    <string name="platform_facebook">Facebook</string>
-    <string name="platform_x">X (Twitter)</string>
-    <string name="platform_tiktok">TikTok</string>
-    <string name="platform_youtube">YouTube</string>
-    <string name="platform_telegram">Telegram</string>
-    <string name="platform_snapchat">Snapchat</string>
+    <string name="platform_instagram" translatable="false">Instagram</string>
+    <string name="platform_linkedin" translatable="false">LinkedIn</string>
+    <string name="platform_facebook" translatable="false">Facebook</string>
+    <string name="platform_x" translatable="false">X (Twitter)</string>
+    <string name="platform_tiktok" translatable="false">TikTok</string>
+    <string name="platform_youtube" translatable="false">YouTube</string>
+    <string name="platform_telegram" translatable="false">Telegram</string>
+    <string name="platform_snapchat" translatable="false">Snapchat</string>
     <string name="platform_profile">Profile</string>
 
     <!-- Settings: country -->
@@ -125,4 +125,95 @@
     <string name="not_now">Not now</string>
     <string name="counter">%1$d / %2$d cards</string>
     <string name="running_low">Running low</string>
+
+    <!-- General UI -->
+    <string name="add_a_memo">Add a memo</string>
+    <string name="all">All</string>
+    <string name="all_cards">All cards</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="camera_needed">Camera access is needed to scan cards.</string>
+    <string name="cancel_selection">Cancel selection</string>
+    <string name="capture_failed">Couldn’t capture the card</string>
+    <string name="card_photo_back">Card photo (back)</string>
+    <string name="card_saved">Card saved</string>
+    <string name="delete_cards_too">Delete the cards too</string>
+    <string name="delete_n_cards">Delete %1$d card(s)?</string>
+    <string name="delete_n_cards_text">Their photos, data and memos will be removed.</string>
+    <string name="delete_project">Delete project</string>
+    <string name="delete_project_title">Delete “%1$s”?</string>
+    <string name="delete_selected">Delete selected</string>
+    <string name="empty_project">No cards in this project yet.\nTap Scan to add some, or move cards here.</string>
+    <string name="export">Export</string>
+    <string name="export_all">Export all</string>
+    <string name="export_csv">CSV file (Excel / Google Sheets)</string>
+    <string name="export_n_cards">Export %1$d card(s)</string>
+    <string name="export_order_note">Columns are exported in the order set under Columns.</string>
+    <string name="export_selected">Export selected</string>
+    <string name="export_subject">Business cards (%1$d)</string>
+    <string name="export_zip">ZIP: CSV + card photos + voice memos</string>
+    <string name="fit_card">Fit the card in the frame</string>
+    <string name="flash">Flash</string>
+    <string name="flip_card">Flip the card and shoot the back</string>
+    <string name="front_of_card">Front of the card</string>
+    <string name="front_saved">Front saved</string>
+    <string name="has_memo">Has memo</string>
+    <string name="has_qr">Has QR code</string>
+    <string name="has_voice_memo">Has voice memo</string>
+    <string name="include_hidden_columns">Include hidden columns too</string>
+    <string name="keep_cards">Keep the cards (move to No project)</string>
+    <string name="lang_phone_default">Phone default</string>
+    <string name="listening">Listening… talk naturally, tap ■ when done</string>
+    <string name="memo_mode_audio">Keep voice file</string>
+    <string name="memo_mode_text">Speak → text</string>
+    <string name="mic_needed">Microphone permission is needed.</string>
+    <string name="mic_needed_memo">Microphone permission is needed for voice memos.</string>
+    <string name="move_n_cards_to">Move %1$d card(s) to</string>
+    <string name="move_to_project">Move to project</string>
+    <string name="n_cards">%1$d card(s)</string>
+    <string name="n_selected">%1$d selected</string>
+    <string name="new_project">New project</string>
+    <string name="no_back">No back</string>
+    <string name="no_back_continue">No back side, continue</string>
+    <string name="no_cards_yet">No cards yet. Tap Scan.</string>
+    <string name="no_details_found">No contact details found. You can edit after saving.</string>
+    <string name="no_matches">No matches</string>
+    <string name="note">Note</string>
+    <string name="note_hint">Met at…, interested in…, follow up on…</string>
+    <string name="ok">OK</string>
+    <string name="open_card">Open card</string>
+    <string name="photo_taken">Photo taken: you can hand the card back</string>
+    <string name="project_cards_question">What should happen to its %1$d card(s)?</string>
+    <string name="project_empty">This project is empty.</string>
+    <string name="project_name">Project name</string>
+    <string name="project_name_hint">e.g. Gitex 2026</string>
+    <string name="project_options">Project options</string>
+    <string name="read_failed">Couldn’t read the card</string>
+    <string name="read_in">Read in %1$s s</string>
+    <string name="record">Record</string>
+    <string name="recording_failed">Couldn’t start recording: %1$s</string>
+    <string name="recording_time">Recording %1$s</string>
+    <string name="rename">Rename</string>
+    <string name="rename_project">Rename project</string>
+    <string name="retake">Retake</string>
+    <string name="save_new_cards_into">Save new cards into</string>
+    <string name="saved_cards">Saved cards</string>
+    <string name="scan">Scan</string>
+    <string name="search">Search…</string>
+    <string name="select_all">Select all</string>
+    <string name="select_cards">Select cards</string>
+    <string name="separate_with_semicolon">Separate several with ;</string>
+    <string name="settings">Settings</string>
+    <string name="settings_skip_help">After the front photo, a big ✕ button lets you skip the back of the card. Put it on the side your thumb reaches when holding the phone in one hand.</string>
+    <string name="settings_skip_title">“No back” button position</string>
+    <string name="side_left">Left side (left hand)</string>
+    <string name="side_right">Right side (right hand)</string>
+    <string name="speech_needs_network">Speech-to-text needs internet or an offline language pack on this phone.</string>
+    <string name="speech_unavailable">Speech recognition isn’t available on this phone.</string>
+    <string name="tap_mic">Tap the mic to start</string>
+    <string name="unnamed_card">Unnamed card</string>
+    <string name="voice_memo">Voice memo</string>
+    <string name="voice_recorded">Voice memo recorded ✓ (tap to redo)</string>
+    <string name="settings_languages_title">Card languages</string>
+    <string name="settings_languages_help">Cards in English, German, French, Spanish, Portuguese, Italian and other Latin-alphabet languages are always read. Also read:</string>
+    <string name="language_ready">Language downloaded and ready</string>
 </resources>

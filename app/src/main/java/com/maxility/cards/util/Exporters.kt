@@ -40,7 +40,7 @@ object Exporters {
 
         val csvText = buildString {
             append('\uFEFF') // BOM so Excel reads UTF-8 (incl. Arabic) correctly
-            val header = listOf(context.getString(R.string.col_project)) + columns.map { it.label(context) } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
+            val header = listOf(context.getString(R.string.col_project)) + columns.map { it.label(context) } + if (withFiles) listOf(context.getString(R.string.card_photo), context.getString(R.string.card_photo_back), context.getString(R.string.voice_memo)) else emptyList()
             append(header.joinToString(",") { csv(it) }).append("\r\n")
             for (c in cards) {
                 val files = if (!withFiles) emptyList() else listOf(
@@ -73,11 +73,11 @@ object Exporters {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = mime
             putExtra(Intent.EXTRA_STREAM, fileUri(context, out))
-            putExtra(Intent.EXTRA_SUBJECT, "Business cards (${cards.size})")
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.export_subject, cards.size))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(
-            Intent.createChooser(send, "Export ${cards.size} card(s)").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            Intent.createChooser(send, context.getString(R.string.export_n_cards, cards.size)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     }
 

@@ -1,5 +1,7 @@
 package com.maxility.cards.ui
 
+import com.maxility.cards.R
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -131,7 +133,7 @@ fun ScanScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
-    val scanner = remember { CardScanner() }
+    val scanner = remember { CardScanner { settings.cardScripts } }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }
@@ -205,7 +207,7 @@ fun ScanScreen(
                     state = ScanState.AwaitingBack(front, frontPath, preview)
                 }
             } catch (e: Exception) {
-                state = ScanState.Failed(e.message ?: "Couldn't capture the card")
+                state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
             }
         }
     }
@@ -217,7 +219,7 @@ fun ScanScreen(
             try {
                 finish(current, back = null, backPath = "")
             } catch (e: Exception) {
-                state = ScanState.Failed(e.message ?: "Couldn't read the card")
+                state = ScanState.Failed(e.message ?: context.getString(R.string.read_failed))
             }
         }
     }
@@ -250,9 +252,9 @@ fun ScanScreen(
                 Modifier.align(Alignment.Center).padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Camera access is needed to scan cards.", color = Color.White)
+                Text(stringResource(R.string.camera_needed), color = Color.White)
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) { Text("Allow camera") }
+                Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) { Text(stringResource(R.string.allow_camera)) }
             }
         }
 
@@ -315,7 +317,7 @@ fun ScanScreen(
 
     if (pickingProject) {
         ProjectPickerDialog(
-            title = "Save new cards into",
+            title = stringResource(R.string.save_new_cards_into),
             projects = projects,
             current = activeProject?.id,
             onDismiss = { pickingProject = false },
@@ -342,7 +344,7 @@ private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> U
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                preview, contentDescription = "Front of the card",
+                preview, contentDescription = stringResource(R.string.front_of_card),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth(0.62f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp))
                     .border(2.dp, Color(0xFF4CD964), RoundedCornerShape(10.dp)),
@@ -351,10 +353,10 @@ private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> U
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964), modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Front saved", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.front_saved), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
             Text(
-                "Flip the card and shoot the back",
+                stringResource(R.string.flip_card),
                 color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -370,10 +372,10 @@ private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> U
                 modifier = Modifier.size(84.dp),
                 colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.White, contentColor = Color(0xFFD32F2F)),
             ) {
-                Icon(Icons.Filled.Close, contentDescription = "No back side, continue", modifier = Modifier.size(48.dp))
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.no_back_continue), modifier = Modifier.size(48.dp))
             }
             Spacer(Modifier.height(4.dp))
-            Text("No back", color = Color.White, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.no_back), color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -397,7 +399,7 @@ internal fun ScanControls(
                 .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
         )
         Text(
-            "Fit the card in the frame", color = Color.White, style = MaterialTheme.typography.bodySmall,
+            stringResource(R.string.fit_card), color = Color.White, style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.align(Alignment.Center).offset(y = frameHeight / 2 + 16.dp),
         )
 
@@ -407,14 +409,14 @@ internal fun ScanControls(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             FilledIconButton(onClick = onToggleTorch, colors = darkButton()) {
-                Icon(if (torch) Icons.Filled.FlashOn else Icons.Filled.FlashOff, contentDescription = "Flash")
+                Icon(if (torch) Icons.Filled.FlashOn else Icons.Filled.FlashOff, contentDescription = stringResource(R.string.flash))
             }
             // Which project (event folder) new cards go into. Tap to change.
             AssistChip(
                 onClick = onPickProject,
                 label = {
                     Text(
-                        projectName ?: "No project", maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        projectName ?: stringResource(R.string.no_project), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.widthIn(max = 170.dp),
                     )
                 },
@@ -427,7 +429,7 @@ internal fun ScanControls(
                 border = null,
             )
             FilledIconButton(onClick = onOpenList, colors = darkButton()) {
-                Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = "Saved cards")
+                Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = stringResource(R.string.saved_cards))
             }
         }
 
@@ -461,7 +463,7 @@ internal fun ReadingOverlay() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964))
                 Spacer(Modifier.size(8.dp))
-                Text("Photo taken: you can hand the card back", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.photo_taken), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
             CircularProgressIndicator(color = Color.White)

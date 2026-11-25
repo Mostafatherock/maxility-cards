@@ -59,6 +59,30 @@ object CardParser {
         "administrator", "secretary", "intern", "trainer", "photographer", "producer", "editor", "strategist",
         "planner", "buyer", "realtor", "surveyor", "pharmacist", "nurse", "dentist", "general", "senior",
         "principal", "managing",
+        // German
+        "geschäftsführer", "geschäftsführerin", "inhaber", "inhaberin", "direktor", "direktorin", "prokurist",
+        "vorstand", "leiter", "leiterin", "vertrieb", "berater", "beraterin", "ingenieur", "ingenieurin", "referent",
+        "referentin", "sachbearbeiter", "sachbearbeiterin", "assistentin", "gründer", "gründerin",
+        // Spanish
+        "director", "directora", "gerente", "jefe", "jefa", "ingeniero", "ingeniera", "asesor", "asesora",
+        "consultor", "consultora", "ventas", "presidente", "presidenta", "fundador", "fundadora", "socio", "socia",
+        "responsable", "coordinador", "coordinadora", "comercial", "ejecutivo", "ejecutiva", "abogado", "abogada",
+        // French
+        "directeur", "directrice", "gérant", "gérante", "ingénieur", "conseiller", "conseillère", "fondateur",
+        "fondatrice", "président", "présidente", "chef", "chargé", "chargée", "commerciale", "avocat", "avocate",
+        "associé", "associée",
+        // Portuguese
+        "diretor", "diretora", "engenheiro", "engenheira", "vendas", "sócio", "sócia", "coordenador",
+        "coordenadora", "assessor", "assessora", "advogado", "advogada", "executivo",
+        // Italian
+        "direttore", "direttrice", "amministratore", "amministratrice", "ingegnere", "consulente", "fondatore",
+        "fondatrice", "titolare", "avvocato", "commerciale", "delegato",
+    )
+
+    /** German job titles are often compounds ("Vertriebsleiter", "Marketingberaterin"). */
+    private val TITLE_SUFFIXES = listOf(
+        "leiter", "leiterin", "berater", "beraterin", "führer", "führerin", "manager", "managerin",
+        "ingenieur", "ingenieurin", "referent", "referentin", "direktor", "direktorin",
     )
 
     private val COMPANY_WORDS = listOf(
@@ -68,6 +92,12 @@ object CardParser {
         "consulting", "consultants", "partners", "enterprises", "industries", "international", "global",
         "studio", "studios", "agency", "labs", "bank", "university", "hospital", "clinic", "media", "realty",
         "properties", "contracting", "logistics",
+        // International company forms
+        "kg", "ohg", "ug", "e.k.", "e.v.", "mbh", "gbr", "sarl", "s.a.r.l.", "sas", "s.a.s.", "srl", "s.r.l.",
+        "spa", "s.p.a.", "s.l.", "s.l.u.", "lda", "ltda", "b.v.", "bv", "n.v.", "a/s", "oy", "s.c.",
+        "gruppe", "grupo", "groupe", "gruppo", "empresa", "société", "società", "sociedad", "compañía", "companhia",
+        "unternehmen", "soluciones", "soluções", "consultoría", "consultoria", "technologies", "tecnología",
+        "tecnologia", "logística", "logistica", "logistique",
     )
 
     private val ADDRESS_WORDS = listOf(
@@ -76,6 +106,17 @@ object CardParser {
         "box ", "zip", "district", "plaza", "center", "centre", "city", "dubai", "abu dhabi", "sharjah", "riyadh",
         "jeddah", "doha", "kuwait", "cairo", "manama", "muscat", "amman", "beirut", "london", "new york",
         "uae", "u.a.e", "united arab emirates", "saudi", "ksa", "qatar", "egypt", "usa", "united kingdom",
+        // German
+        "straße", "strasse", "str.", "platz", "allee", "gasse", "weg ", "ring ", "postfach", "etage", "stock",
+        "deutschland", "österreich", "schweiz",
+        // Spanish
+        "calle", "c/", "avenida", "avda", "plaza", "paseo", "piso", "planta", "carrer", "españa", "méxico",
+        // French
+        "rue", "avenue", "boulevard", "bd ", "place", "chemin", "cedex", "étage", "bp ", "france", "belgique",
+        // Portuguese
+        "rua", "travessa", "largo", "praça", "andar", "sala", "portugal", "brasil",
+        // Italian
+        "via ", "viale", "piazza", "corso", "piano", "cap ", "italia",
     )
 
     private val PHONE_LABELS = linkedMapOf(
@@ -83,6 +124,13 @@ object CardParser {
         "m" to "Mobile", "fax" to "Fax", "f" to "Fax", "direct" to "Direct", "dir" to "Direct", "d" to "Direct",
         "office" to "Office", "off" to "Office", "o" to "Office", "tel" to "Phone", "phone" to "Phone",
         "ph" to "Phone", "t" to "Phone", "p" to "Phone", "home" to "Home", "h" to "Home",
+        // Other languages
+        "mobil" to "Mobile", "handy" to "Mobile", "móvil" to "Mobile", "movil" to "Mobile", "cel" to "Mobile",
+        "celular" to "Mobile", "portable" to "Mobile", "port" to "Mobile", "telemóvel" to "Mobile",
+        "telemovel" to "Mobile", "cellulare" to "Mobile", "cell." to "Mobile",
+        "telefon" to "Phone", "teléfono" to "Phone", "telefono" to "Phone", "telefone" to "Phone",
+        "tél" to "Phone", "tél." to "Phone", "telf" to "Phone", "büro" to "Office", "bureau" to "Office",
+        "oficina" to "Office", "escritório" to "Office", "ufficio" to "Office", "durchwahl" to "Direct",
     )
 
     /** [customFields] are the names of the user's own fields; labelled lines ("Sister company: ABC") fill them. */
@@ -325,26 +373,35 @@ object CardParser {
 
     private fun labelFor(line: String, matchStart: Int): String {
         val prefix = line.substring(0, matchStart).lowercase()
-        val words = Regex("""[a-z]+""").findAll(prefix).map { it.value }.toList()
+        val words = Regex("""\p{L}+""").findAll(prefix).map { it.value }.toList()
         for (w in words.asReversed()) PHONE_LABELS[w]?.let { return it }
         return "Phone"
     }
 
     private fun containsWord(text: String, words: List<String>): Boolean {
         val lower = " " + text.lowercase() + " "
-        return words.any { w ->
-            if (w.any { !it.isLetter() }) lower.contains(w)
-            else Regex("""(?<![a-z])${Regex.escape(w)}(?![a-z])""").containsMatchIn(lower)
+        return words.any { word ->
+            val w = word.trim()
+            if (w.any { !it.isLetter() }) lower.contains(word)
+            else Regex("""(?<!\p{L})${Regex.escape(w)}(?!\p{L})""").containsMatchIn(lower)
         }
     }
 
-    private fun isTitle(text: String): Boolean =
-        text.length <= 60 && text.count { it.isDigit() } <= 1 && containsWord(text, TITLE_WORDS)
+    private fun isTitle(text: String): Boolean {
+        if (text.length > 60 || text.count { it.isDigit() } > 1) return false
+        if (containsWord(text, TITLE_WORDS)) return true
+        return text.lowercase().split(Regex("""[^\p{L}]+""")).any { w -> w.length > 7 && TITLE_SUFFIXES.any { w.endsWith(it) } }
+    }
 
     private fun isCompany(text: String): Boolean = text.length <= 60 && containsWord(text, COMPANY_WORDS)
 
+    /** German street names are compounds ("Hauptstraße", "Marienplatz", "Goetheweg"). */
+    private val ADDRESS_SUFFIXES = listOf("straße", "strasse", "platz", "allee", "gasse", "weg", "ring", "damm", "ufer")
+
     private fun isAddress(text: String): Boolean {
         if (containsWord(text, ADDRESS_WORDS)) return true
+        val words = text.lowercase().split(Regex("""[^\p{L}]+"""))
+        if (text.any { it.isDigit() } && words.any { w -> w.length > 5 && ADDRESS_SUFFIXES.any { w.endsWith(it) } }) return true
         // "123 Something ..." style lines.
         return Regex("""^\d{1,5}[,\s]+[A-Za-z]""").containsMatchIn(text) && text.length > 10
     }

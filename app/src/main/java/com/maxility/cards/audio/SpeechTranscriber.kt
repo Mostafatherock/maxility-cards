@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import com.maxility.cards.R
 
 /**
  * Continuous dictation built on Android's speech recognizer. Android stops listening after a
@@ -29,7 +30,7 @@ class SpeechTranscriber(
 
     fun start(existingText: String, language: String? = null) {
         languageTag = language
-        if (!isAvailable) { onError("Speech recognition isn't available on this phone."); return }
+        if (!isAvailable) { onError(context.getString(R.string.speech_unavailable)); return }
         committed.clear().append(existingText.trim())
         active = true
         onListeningChanged(true)
@@ -69,9 +70,9 @@ class SpeechTranscriber(
                 when (error) {
                     SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> if (active) listen()
                     SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> if (active) listen()
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> { onError("Microphone permission is needed."); stop() }
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> { onError(context.getString(R.string.mic_needed)); stop() }
                     SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> {
-                        onError("Speech-to-text needs internet or an offline language pack on this phone."); stop()
+                        onError(context.getString(R.string.speech_needs_network)); stop()
                     }
                     else -> if (active) listen()
                 }

@@ -1,5 +1,7 @@
 package com.maxility.cards.ui
 
+import com.maxility.cards.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +37,7 @@ import com.maxility.cards.data.ProjectWithCount
 fun ProjectNameDialog(
     title: String,
     initial: String = "",
-    confirmLabel: String = "Create",
+    confirmLabel: String? = null,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -46,14 +48,14 @@ fun ProjectNameDialog(
         text = {
             OutlinedTextField(
                 value = name, onValueChange = { name = it }, singleLine = true,
-                label = { Text("Project name") }, placeholder = { Text("e.g. Gitex 2026") },
+                label = { Text(stringResource(R.string.project_name)) }, placeholder = { Text(stringResource(R.string.project_name_hint)) },
                 modifier = Modifier.fillMaxWidth(),
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(name.trim()) }, enabled = name.isNotBlank()) { Text(confirmLabel) }
+            TextButton(onClick = { onConfirm(name.trim()) }, enabled = name.isNotBlank()) { Text(confirmLabel ?: stringResource(R.string.create)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -73,7 +75,7 @@ fun ProjectPickerDialog(
     var creating by remember { mutableStateOf(false) }
     if (creating) {
         ProjectNameDialog(
-            title = "New project",
+            title = stringResource(R.string.new_project),
             onDismiss = { creating = false },
             onConfirm = { creating = false; onCreate(it) },
         )
@@ -88,22 +90,22 @@ fun ProjectPickerDialog(
                     items(projects, key = { it.project.id }) { p ->
                         PickRow(
                             label = p.project.name,
-                            detail = "${p.cardCount} card(s)",
+                            detail = stringResource(R.string.n_cards, p.cardCount),
                             selected = current == p.project.id,
                             onClick = { onPick(p.project.id) },
                         )
                     }
                     item {
-                        PickRow(label = "No project", detail = null, selected = current == null, onClick = { onPick(null) })
+                        PickRow(label = stringResource(R.string.no_project), detail = null, selected = current == null, onClick = { onPick(null) })
                     }
                 }
                 TextButton(onClick = { creating = true }) {
-                    Icon(Icons.Filled.Add, null); Spacer(Modifier.width(6.dp)); Text("New project")
+                    Icon(Icons.Filled.Add, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.new_project))
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

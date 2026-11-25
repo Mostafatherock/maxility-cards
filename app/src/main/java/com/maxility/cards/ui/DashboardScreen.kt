@@ -1,5 +1,7 @@
 package com.maxility.cards.ui
 
+import com.maxility.cards.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -149,21 +151,21 @@ fun DashboardScreen(
         topBar = {
             if (inSelection) {
                 TopAppBar(
-                    navigationIcon = { IconButton(onClick = ::clearSelection) { Icon(Icons.Filled.Close, "Cancel selection") } },
-                    title = { Text("${activeSelection.size} selected") },
+                    navigationIcon = { IconButton(onClick = ::clearSelection) { Icon(Icons.Filled.Close, stringResource(R.string.cancel_selection)) } },
+                    title = { Text(stringResource(R.string.n_selected, activeSelection.size)) },
                     actions = {
                         IconButton(onClick = {
                             selected = if (activeSelection.size == cards.size) emptySet() else visibleIds
-                        }) { Icon(Icons.Filled.SelectAll, "Select all") }
+                        }) { Icon(Icons.Filled.SelectAll, stringResource(R.string.select_all)) }
                         IconButton(
                             onClick = { export(cards.filter { it.id in activeSelection }) },
                             enabled = activeSelection.isNotEmpty(),
-                        ) { Icon(Icons.Filled.FileDownload, "Export selected") }
+                        ) { Icon(Icons.Filled.FileDownload, stringResource(R.string.export_selected)) }
                         IconButton(onClick = { moving = true }, enabled = activeSelection.isNotEmpty()) {
-                            Icon(Icons.AutoMirrored.Filled.DriveFileMove, "Move to project")
+                            Icon(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.move_to_project))
                         }
                         IconButton(onClick = { confirmDelete = true }, enabled = activeSelection.isNotEmpty()) {
-                            Icon(Icons.Filled.Delete, "Delete selected")
+                            Icon(Icons.Filled.Delete, stringResource(R.string.delete_selected))
                         }
                     },
                 )
@@ -171,19 +173,19 @@ fun DashboardScreen(
                 TopAppBar(
                     title = {
                         val name = when (filter) {
-                            ProjectFilter.All -> "All cards"
-                            ProjectFilter.None -> "No project"
-                            is ProjectFilter.In -> currentProject?.name ?: "Project"
+                            ProjectFilter.All -> stringResource(R.string.all_cards)
+                            ProjectFilter.None -> stringResource(R.string.no_project)
+                            is ProjectFilter.In -> currentProject?.name ?: stringResource(R.string.col_project)
                         }
                         Text("$name (${cards.size})", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
                     actions = {
-                        IconButton(onClick = { selecting = true }) { Icon(Icons.Filled.Checklist, "Select cards") }
-                        IconButton(onClick = onColumns) { Icon(Icons.Filled.ViewColumn, "Columns") }
+                        IconButton(onClick = { selecting = true }) { Icon(Icons.Filled.Checklist, stringResource(R.string.select_cards)) }
+                        IconButton(onClick = onColumns) { Icon(Icons.Filled.ViewColumn, stringResource(R.string.columns_title)) }
                         IconButton(onClick = { export(cards) }, enabled = cards.isNotEmpty()) {
-                            Icon(Icons.Filled.FileDownload, "Export all")
+                            Icon(Icons.Filled.FileDownload, stringResource(R.string.export_all))
                         }
-                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings") }
+                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                     },
                 )
             }
@@ -201,7 +203,7 @@ fun DashboardScreen(
                         onScan()
                     },
                     icon = { Icon(Icons.Filled.PhotoCamera, null) },
-                    text = { Text("Scan") },
+                    text = { Text(stringResource(R.string.scan)) },
                 )
             }
         },
@@ -215,7 +217,7 @@ fun DashboardScreen(
                     value = query,
                     onValueChange = { query = it },
                     leadingIcon = { Icon(Icons.Filled.Search, null) },
-                    placeholder = { Text("Search…") },
+                    placeholder = { Text(stringResource(R.string.search)) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -250,9 +252,9 @@ fun DashboardScreen(
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         when {
-                            query.isNotEmpty() -> "No matches"
-                            filter is ProjectFilter.In -> "No cards in this project yet.\nTap Scan to add some, or move cards here."
-                            else -> "No cards yet. Tap Scan."
+                            query.isNotEmpty() -> stringResource(R.string.no_matches)
+                            filter is ProjectFilter.In -> stringResource(R.string.empty_project)
+                            else -> stringResource(R.string.no_cards_yet)
                         },
                         textAlign = TextAlign.Center,
                     )
@@ -309,7 +311,7 @@ fun DashboardScreen(
     if (moving) {
         val ids = activeSelection
         ProjectPickerDialog(
-            title = "Move ${ids.size} card(s) to",
+            title = stringResource(R.string.move_n_cards_to, ids.size),
             projects = projects,
             current = currentProject?.id,
             onDismiss = { moving = false },
@@ -323,7 +325,7 @@ fun DashboardScreen(
 
     if (creatingProject) {
         ProjectNameDialog(
-            title = "New project",
+            title = stringResource(R.string.new_project),
             onDismiss = { creatingProject = false },
             onConfirm = { name ->
                 creatingProject = false
@@ -339,7 +341,7 @@ fun DashboardScreen(
 
     renamingProject?.let { p ->
         ProjectNameDialog(
-            title = "Rename project", initial = p.name, confirmLabel = "Save",
+            title = stringResource(R.string.rename_project), initial = p.name, confirmLabel = stringResource(R.string.save),
             onDismiss = { renamingProject = null },
             onConfirm = { name -> renamingProject = null; scope.launch { repo.renameProject(p, name) } },
         )
@@ -357,21 +359,21 @@ fun DashboardScreen(
         }
         AlertDialog(
             onDismissRequest = { deletingProject = null },
-            title = { Text("Delete “${p.name}”?") },
+            title = { Text(stringResource(R.string.delete_project_title, p.name)) },
             text = {
                 Column {
-                    Text(if (count == 0) "This project is empty." else "What should happen to its $count card(s)?")
+                    Text(if (count == 0) stringResource(R.string.project_empty) else stringResource(R.string.project_cards_question, count))
                     Spacer(Modifier.size(8.dp))
                     if (count > 0) {
-                        TextButton(onClick = { delete(false) }) { Text("Keep the cards (move to No project)") }
+                        TextButton(onClick = { delete(false) }) { Text(stringResource(R.string.keep_cards)) }
                         TextButton(onClick = { delete(true) }) {
-                            Text("Delete the cards too", color = MaterialTheme.colorScheme.error)
+                            Text(stringResource(R.string.delete_cards_too), color = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
             },
-            confirmButton = { if (count == 0) TextButton(onClick = { delete(false) }) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = { deletingProject = null }) { Text("Cancel") } },
+            confirmButton = { if (count == 0) TextButton(onClick = { delete(false) }) { Text(stringResource(R.string.delete)) } },
+            dismissButton = { TextButton(onClick = { deletingProject = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
@@ -380,8 +382,8 @@ fun DashboardScreen(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete ${activeSelection.size} card(s)?") },
-            text = { Text("Their photos, data and memos will be removed.") },
+            title = { Text(stringResource(R.string.delete_n_cards, activeSelection.size)) },
+            text = { Text(stringResource(R.string.delete_n_cards_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -389,9 +391,9 @@ fun DashboardScreen(
                         cards.filter { it.id in activeSelection }.forEach { repo.delete(it) }
                         clearSelection()
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -412,7 +414,7 @@ private fun ProjectTabs(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            FilterChip(selected = filter == ProjectFilter.All, onClick = { onSelect(ProjectFilter.All) }, label = { Text("All") })
+            FilterChip(selected = filter == ProjectFilter.All, onClick = { onSelect(ProjectFilter.All) }, label = { Text(stringResource(R.string.all)) })
         }
         items(projects, key = { it.project.id }) { p ->
             val selected = filter == ProjectFilter.In(p.project.id)
@@ -422,19 +424,19 @@ private fun ProjectTabs(
                     onClick = { if (selected) menuFor = p.project else onSelect(ProjectFilter.In(p.project.id)) },
                     label = { Text("${p.project.name} (${p.cardCount})", maxLines = 1) },
                     leadingIcon = { Icon(Icons.Filled.Folder, null, Modifier.size(18.dp)) },
-                    trailingIcon = if (selected) ({ Icon(Icons.Filled.MoreVert, "Project options", Modifier.size(18.dp)) }) else null,
+                    trailingIcon = if (selected) ({ Icon(Icons.Filled.MoreVert, stringResource(R.string.project_options), Modifier.size(18.dp)) }) else null,
                 )
                 DropdownMenu(expanded = menuFor?.id == p.project.id, onDismissRequest = { menuFor = null }) {
-                    DropdownMenuItem(text = { Text("Rename") }, onClick = { menuFor = null; onRename(p.project) })
-                    DropdownMenuItem(text = { Text("Delete project") }, onClick = { menuFor = null; onDelete(p.project) })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.rename)) }, onClick = { menuFor = null; onRename(p.project) })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.delete_project)) }, onClick = { menuFor = null; onDelete(p.project) })
                 }
             }
         }
         item {
-            FilterChip(selected = filter == ProjectFilter.None, onClick = { onSelect(ProjectFilter.None) }, label = { Text("No project") })
+            FilterChip(selected = filter == ProjectFilter.None, onClick = { onSelect(ProjectFilter.None) }, label = { Text(stringResource(R.string.no_project)) })
         }
         item {
-            AssistChip(onClick = onNew, label = { Text("New project") }, leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)) })
+            AssistChip(onClick = onNew, label = { Text(stringResource(R.string.new_project)) }, leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)) })
         }
     }
 }
@@ -445,24 +447,24 @@ private fun ExportDialog(count: Int, onDismiss: () -> Unit, onExport: (withFiles
     var allColumns by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Export $count card(s)") },
+        title = { Text(stringResource(R.string.export_n_cards, count)) },
         text = {
             Column {
-                Choice("CSV file (Excel / Google Sheets)", !withFiles) { withFiles = false }
-                Choice("ZIP: CSV + card photos + voice memos", withFiles) { withFiles = true }
+                Choice(stringResource(R.string.export_csv), !withFiles) { withFiles = false }
+                Choice(stringResource(R.string.export_zip), withFiles) { withFiles = true }
                 Spacer(Modifier.size(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = allColumns, onCheckedChange = { allColumns = it })
-                    Text("Include hidden columns too")
+                    Text(stringResource(R.string.include_hidden_columns))
                 }
                 Text(
-                    "Columns are exported in the order set under Columns.",
+                    stringResource(R.string.export_order_note),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onExport(withFiles, allColumns) }) { Text("Export") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onExport(withFiles, allColumns) }) { Text(stringResource(R.string.export)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -505,7 +507,7 @@ private fun CardRow(
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    card.name.ifEmpty { card.company.ifEmpty { "Unnamed card" } },
+                    card.name.ifEmpty { card.company.ifEmpty { stringResource(R.string.unnamed_card) } },
                     fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 val sub = listOf(card.title, card.company).filter { it.isNotEmpty() && it != card.name }.joinToString(" · ")
@@ -519,9 +521,9 @@ private fun CardRow(
             }
             Row {
                 val tint = MaterialTheme.colorScheme.primary
-                if (card.memoText.isNotEmpty()) Icon(Icons.AutoMirrored.Filled.Notes, "Has memo", Modifier.size(18.dp), tint)
-                if (card.audioPath.isNotEmpty()) Icon(Icons.Filled.GraphicEq, "Has voice memo", Modifier.size(18.dp), tint)
-                if (card.qrCodes.isNotEmpty()) Icon(Icons.Filled.QrCode2, "Has QR", Modifier.size(18.dp), tint)
+                if (card.memoText.isNotEmpty()) Icon(Icons.AutoMirrored.Filled.Notes, stringResource(R.string.has_memo), Modifier.size(18.dp), tint)
+                if (card.audioPath.isNotEmpty()) Icon(Icons.Filled.GraphicEq, stringResource(R.string.has_voice_memo), Modifier.size(18.dp), tint)
+                if (card.qrCodes.isNotEmpty()) Icon(Icons.Filled.QrCode2, stringResource(R.string.has_qr), Modifier.size(18.dp), tint)
             }
         }
     }
