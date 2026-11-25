@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -17,6 +19,24 @@ android {
         versionName = "0.1.0"
     }
 
+    // Signing keys live in /signing (not in git). Without them, builds fall back to the debug key.
+    val keys = Properties().apply {
+        val f = rootProject.file("signing/keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    fun hasKey(prefix: String) = keys.getProperty("$prefix.storeFile")?.let { rootProject.file("signing/$it").exists() } == true
+    signingConfigs {
+        for (prefix in listOf("personal", "store")) {
+            if (!hasKey(prefix)) continue
+            create(prefix) {
+                storeFile = rootProject.file("signing/" + keys.getProperty("$prefix.storeFile"))
+                storePassword = keys.getProperty("$prefix.storePassword")
+                keyAlias = keys.getProperty("$prefix.keyAlias")
+                keyPassword = keys.getProperty("$prefix.keyPassword")
+            }
+        }
+    }
+
     // Two versions of the app:
     //  - personal: your own copy, unlimited, no payments
     //  - store:    the Google Play version with the free limit and Event Pass / Yearly / Lifetime
@@ -25,10 +45,13 @@ android {
         create("personal") {
             dimension = "edition"
             buildConfigField("boolean", "STORE_EDITION", "false")
+            signingConfig = signingConfigs.findByName("personal") ?: signingConfigs.getByName("debug")
         }
         create("store") {
             dimension = "edition"
             buildConfigField("boolean", "STORE_EDITION", "true")
+            // Upload key for Google Play (Play App Signing re-signs for users).
+            signingConfig = signingConfigs.findByName("store") ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -37,9 +60,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so the APK can be installed directly on your phone.
-            // Replace with your own key before publishing to the Play Store.
-            signingConfig = signingConfigs.getByName("debug")
             // Real phones are ARM; dropping x86 emulator libraries halves the APK size.
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         }
