@@ -7,46 +7,76 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.core.content.FileProvider
 import com.maxility.cards.data.CardEntity
+import com.maxility.cards.data.Column
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 object Exporters {
 
     fun fileUri(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, context.packageName + ".files", file)
 
-    /** Writes every card to a CSV (opens in Excel / Google Sheets) and opens the share sheet. */
-    fun shareCsv(context: Context, cards: List<CardEntity>) {
-        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, "business_cards.csv")
-        val date = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
-        val header = listOf("Name", "Title", "Company") +
-            (1..CardEntity.MAX_PHONES).map { "Phone $it" } +
-            listOf("Emails", "Websites", "Address", "QR codes", "Memo", "Scanned at", "Has voice memo")
-        file.bufferedWriter().use { w ->
-            w.write("﻿") // BOM so Excel reads UTF-8 correctly
-            w.write(header.joinToString(",") { csv(it) }); w.write("\r\n")
+    /**
+     * Exports [cards] using the given columns (in the user's order) and opens the share sheet.
+     * With [withFiles] it makes a ZIP holding the CSV plus each card's photo and voice memo.
+     */
+    fun share(context: Context, cards: List<CardEntity>, columns: List<Column>, withFiles: Boolean) {
+        val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
+        val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val fileNames = cards.associate { c -> c.id to fileBase(c) }
+
+        val csvText = buildString {
+            append('\uFEFF') // BOM so Excel reads UTF-8 (incl. Arabic) correctly
+            val header = columns.map { it.label } + if (withFiles) listOf("Card photo", "Voice memo") else emptyList()
+            append(header.joinToString(",") { csv(it) }).append("\r\n")
             for (c in cards) {
-                val phones = (0 until CardEntity.MAX_PHONES).map { i ->
-                    c.phones.getOrNull(i)?.let { "${it.label}: ${it.number}" }.orEmpty()
-                }
-                val row = listOf(c.name, c.title, c.company) + phones + listOf(
-                    c.emails.joinToString("; "), c.websites.joinToString("; "), c.address,
-                    c.qrCodes.joinToString("; "), c.memoText, date.format(Date(c.createdAt)),
-                    if (c.audioPath.isNotEmpty()) "yes" else "",
+                val files = if (!withFiles) emptyList() else listOf(
+                    if (c.imagePath.isNotEmpty()) "photos/${fileNames[c.id]}.jpg" else "",
+                    if (c.audioPath.isNotEmpty()) "voice/${fileNames[c.id]}.m4a" else "",
                 )
-                w.write(row.joinToString(",") { csv(it) }); w.write("\r\n")
+                append((columns.map { it.get(c) } + files).joinToString(",") { csv(it) }).append("\r\n")
             }
         }
+
+        val out: File
+        val mime: String
+        if (!withFiles) {
+            out = File(dir, "business_cards_$stamp.csv").apply { writeText(csvText) }
+            mime = "text/csv"
+        } else {
+            out = File(dir, "business_cards_$stamp.zip")
+            ZipOutputStream(out.outputStream().buffered()).use { zip ->
+                zip.putNextEntry(ZipEntry("business_cards.csv")); zip.write(csvText.toByteArray()); zip.closeEntry()
+                for (c in cards) {
+                    addFile(zip, c.imagePath, "photos/${fileNames[c.id]}.jpg")
+                    addFile(zip, c.audioPath, "voice/${fileNames[c.id]}.m4a")
+                }
+            }
+            mime = "application/zip"
+        }
         val send = Intent(Intent.ACTION_SEND).apply {
-            type = "text/csv"
-            putExtra(Intent.EXTRA_STREAM, fileUri(context, file))
-            putExtra(Intent.EXTRA_SUBJECT, "Business cards")
+            type = mime
+            putExtra(Intent.EXTRA_STREAM, fileUri(context, out))
+            putExtra(Intent.EXTRA_SUBJECT, "Business cards (${cards.size})")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Export cards"))
+        context.startActivity(Intent.createChooser(send, "Export ${cards.size} card(s)"))
+    }
+
+    private fun addFile(zip: ZipOutputStream, path: String, name: String) {
+        val f = File(path)
+        if (path.isEmpty() || !f.exists()) return
+        zip.putNextEntry(ZipEntry(name)); f.inputStream().use { it.copyTo(zip) }; zip.closeEntry()
+    }
+
+    private fun fileBase(c: CardEntity): String {
+        val n = (c.name.ifEmpty { c.company }.ifEmpty { "card" })
+            .replace(Regex("""[^\p{L}\p{N}]+"""), "_").trim('_').take(40)
+        return "${n}_${c.id}"
     }
 
     private fun csv(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
@@ -54,7 +84,7 @@ object Exporters {
     /** Opens the phone's "new contact" screen pre-filled with this card. */
     fun addToContacts(context: Context, c: CardEntity) {
         val data = ArrayList<ContentValues>()
-        c.phones.forEach { p ->
+        c.phones.filter { it.number.isNotBlank() }.forEach { p ->
             data += ContentValues().apply {
                 put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE)
                 put(ContactsContract.CommonDataKinds.Phone.NUMBER, p.number)
@@ -86,7 +116,7 @@ object Exporters {
             putExtra(ContactsContract.Intents.Insert.JOB_TITLE, c.title)
             putExtra(ContactsContract.Intents.Insert.COMPANY, c.company)
             putExtra(ContactsContract.Intents.Insert.POSTAL, c.address)
-            putExtra(ContactsContract.Intents.Insert.NOTES, c.memoText)
+            putExtra(ContactsContract.Intents.Insert.NOTES, listOf(c.memoText, c.services).filter { it.isNotEmpty() }.joinToString("\n"))
             putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data)
         }
         context.startActivity(intent)

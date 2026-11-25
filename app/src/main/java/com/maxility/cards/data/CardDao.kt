@@ -16,6 +16,7 @@ interface CardDao {
         """SELECT * FROM cards WHERE name LIKE '%' || :q || '%' OR company LIKE '%' || :q || '%'
            OR title LIKE '%' || :q || '%' OR emails LIKE '%' || :q || '%'
            OR phones LIKE '%' || :q || '%' OR memoText LIKE '%' || :q || '%'
+           OR services LIKE '%' || :q || '%' OR address LIKE '%' || :q || '%'
            ORDER BY createdAt DESC"""
     )
     fun search(q: String): Flow<List<CardEntity>>
@@ -28,6 +29,9 @@ interface CardDao {
 
     @Query("SELECT * FROM cards ORDER BY createdAt DESC")
     suspend fun getAll(): List<CardEntity>
+
+    @Query("SELECT * FROM cards WHERE id IN (:ids) ORDER BY createdAt DESC")
+    suspend fun getByIds(ids: Collection<Long>): List<CardEntity>
 
     @Insert
     suspend fun insert(card: CardEntity): Long

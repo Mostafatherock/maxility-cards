@@ -3,7 +3,11 @@ package com.maxility.cards.ui
 import android.content.Intent
 import android.media.MediaPlayer
 import android.net.Uri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PhotoCamera
@@ -51,6 +56,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +67,7 @@ import coil.compose.AsyncImage
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.Phone
+import com.maxility.cards.data.trimTrailingBlanks
 import com.maxility.cards.util.Exporters
 import kotlinx.coroutines.launch
 import java.io.File
@@ -85,13 +94,17 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
     var websites by remember(card.id) { mutableStateOf(card.websites.joinToString("\n")) }
     var address by remember(card.id) { mutableStateOf(card.address) }
     var memo by remember(card.id) { mutableStateOf(card.memoText) }
+    var services by remember(card.id) { mutableStateOf(card.services) }
+    var showPhoto by remember { mutableStateOf(false) }
+    var recordMemo by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     fun lines(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
     fun current() = card.copy(
         name = name.trim(), title = title.trim(), company = company.trim(),
-        phones = phones.filter { it.number.isNotBlank() }.map { it.copy(number = it.number.trim()) },
+        phones = phones.map { it.copy(number = it.number.trim()) }.trimTrailingBlanks(),
         emails = lines(emails), websites = lines(websites), address = address.trim(), memoText = memo.trim(),
+        services = services.trim(),
     )
     val dirty = current() != card
 
@@ -126,9 +139,9 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
         ) {
             if (card.imagePath.isNotEmpty()) {
                 AsyncImage(
-                    model = File(card.imagePath), contentDescription = "Card photo",
+                    model = File(card.imagePath), contentDescription = "Card photo (tap to enlarge)",
                     contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = true },
                 )
             }
 
@@ -143,6 +156,10 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
 
             if (card.audioPath.isNotEmpty() && File(card.audioPath).exists()) AudioPlayer(card.audioPath)
 
+            OutlinedButton(onClick = { recordMemo = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Filled.Mic, null); Spacer(Modifier.width(6.dp))
+                Text(if (card.audioPath.isEmpty() && card.memoText.isEmpty()) "Record a memo" else "Add to memo / re-record")
+            }
             Field("Memo", memo, { memo = it }, singleLine = false)
             HorizontalDivider()
             Field("Name", name, { name = it })
@@ -176,6 +193,7 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             Field("Websites (one per line)", websites, { websites = it }, singleLine = false)
             lines(websites).forEach { w -> LinkRow(Icons.AutoMirrored.Filled.OpenInNew, w) { Exporters.open(context, Exporters.webUri(w)) } }
             Field("Address", address, { address = it }, singleLine = false)
+            Field("Services provided", services, { services = it }, singleLine = false)
 
             if (card.qrCodes.isNotEmpty()) {
                 Text("QR codes", style = MaterialTheme.typography.titleSmall)
@@ -201,6 +219,40 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
             ) { Text(if (dirty) "Save changes" else "Saved") }
             Spacer(Modifier.height(24.dp))
         }
+    }
+
+    if (showPhoto && card.imagePath.isNotEmpty()) {
+        Dialog(onDismissRequest = { showPhoto = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Box(Modifier.fillMaxSize().background(Color.Black).clickable { showPhoto = false }, contentAlignment = Alignment.Center) {
+                AsyncImage(
+                    model = File(card.imagePath), contentDescription = "Card photo",
+                    contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+
+    if (recordMemo) {
+        MemoDialog(
+            card = current(),
+            readMillis = -1,
+            initialMemo = memo,
+            dismissLabel = "Cancel",
+            onRetake = { recordMemo = false },
+            onSave = { text, audio ->
+                recordMemo = false
+                memo = text
+                scope.launch {
+                    var updated = current().copy(memoText = text)
+                    if (audio != null) {
+                        if (card.audioPath.isNotEmpty() && card.audioPath != audio) File(card.audioPath).delete()
+                        updated = updated.copy(audioPath = audio)
+                    }
+                    repo.update(updated)
+                    original = updated
+                }
+            },
+        )
     }
 
     if (confirmDelete) {
@@ -253,10 +305,11 @@ private fun AudioPlayer(path: String) {
 
 private fun shareText(c: CardEntity) = buildString {
     listOf(c.name, c.title, c.company).filter { it.isNotEmpty() }.forEach { appendLine(it) }
-    c.phones.forEach { appendLine("${it.label}: ${it.number}") }
+    c.phones.filter { it.number.isNotBlank() }.forEach { appendLine("${it.label}: ${it.number}") }
     c.emails.forEach { appendLine(it) }
     c.websites.forEach { appendLine(it) }
     if (c.address.isNotEmpty()) appendLine(c.address)
+    if (c.services.isNotEmpty()) appendLine("Services: ${c.services}")
     c.qrCodes.forEach { appendLine("QR: $it") }
     if (c.memoText.isNotEmpty()) { appendLine(); appendLine("Note: ${c.memoText}") }
 }.trim()

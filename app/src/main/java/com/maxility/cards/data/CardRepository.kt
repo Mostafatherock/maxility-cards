@@ -8,6 +8,7 @@ class CardRepository(private val dao: CardDao) {
     fun observe(id: Long) = dao.observe(id)
     suspend fun get(id: Long) = dao.get(id)
     suspend fun getAll() = dao.getAll()
+    suspend fun getByIds(ids: Collection<Long>) = dao.getByIds(ids)
     suspend fun insert(card: CardEntity) = dao.insert(card)
     suspend fun update(card: CardEntity) = dao.update(card)
 

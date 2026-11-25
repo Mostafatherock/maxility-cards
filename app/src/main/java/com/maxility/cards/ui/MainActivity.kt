@@ -21,7 +21,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val repo = (application as MaxilityApp).repository
+        val app = application as MaxilityApp
+        val repo = app.repository
         setContent {
             AppTheme {
                 val nav = rememberNavController()
@@ -35,11 +36,16 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("list") {
-                        CardListScreen(
+                        DashboardScreen(
                             repo = repo,
+                            columns = app.columns,
                             onScan = { nav.popBackStack("scan", inclusive = false) },
                             onOpen = { id -> nav.navigate("card/$id") },
+                            onColumns = { nav.navigate("columns") },
                         )
+                    }
+                    composable("columns") {
+                        ColumnsScreen(prefs = app.columns, onBack = { nav.popBackStack() })
                     }
                     composable("card/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) {
                         CardDetailScreen(

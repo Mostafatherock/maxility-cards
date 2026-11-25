@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -60,7 +61,12 @@ import com.maxility.cards.data.CardEntity
 import kotlinx.coroutines.delay
 import java.io.File
 
-private enum class MemoMode(val label: String) { Text("Speak → text"), Audio("Voice recording") }
+private enum class MemoMode(val label: String) { Text("Speak → text"), Audio("Keep voice file") }
+
+/** Speech-to-text language. null tag = the phone's language. */
+private enum class MemoLanguage(val label: String, val tag: String?) {
+    Auto("Phone default", null), English("English", "en-US"), Arabic("العربية", "ar-AE")
+}
 
 /**
  * Pops up right after a scan: shows what was read and lets you dictate a note (converted to
@@ -73,11 +79,15 @@ fun MemoDialog(
     onSave: (memoText: String, audioPath: String?) -> Unit,
     onRetake: () -> Unit,
     initialMemo: String = "",
+    dismissLabel: String = "Retake",
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
 
     var mode by remember { mutableStateOf(MemoMode.valueOf(prefs.getString("memoMode", MemoMode.Text.name)!!)) }
+    var language by remember {
+        mutableStateOf(MemoLanguage.entries.firstOrNull { it.name == prefs.getString("memoLang", null) } ?: MemoLanguage.Auto)
+    }
     var memo by remember { mutableStateOf(initialMemo) }
     var partial by remember { mutableStateOf("") }
     var listening by remember { mutableStateOf(false) }
@@ -100,7 +110,7 @@ fun MemoDialog(
     fun startCurrentMode() {
         error = null
         when (mode) {
-            MemoMode.Text -> transcriber.start(memo)
+            MemoMode.Text -> transcriber.start(memo, language.tag)
             MemoMode.Audio -> runCatching {
                 audioFile?.delete()
                 audioFile = recorder.start(File(context.filesDir, "cards"))
@@ -154,8 +164,10 @@ fun MemoDialog(
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                ExtractedSummary(card, readMillis)
-                Spacer(Modifier.height(16.dp))
+                if (readMillis >= 0) {
+                    ExtractedSummary(card, readMillis)
+                    Spacer(Modifier.height(16.dp))
+                }
                 Text("Add a memo", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -172,6 +184,26 @@ fun MemoDialog(
                         ) { Text(m.label, style = MaterialTheme.typography.labelMedium) }
                     }
                 }
+                if (mode == MemoMode.Text) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        MemoLanguage.entries.forEach { l ->
+                            FilterChip(
+                                selected = language == l,
+                                onClick = {
+                                    if (language != l) {
+                                        val wasListening = listening
+                                        stopAll()
+                                        language = l
+                                        prefs.edit().putString("memoLang", l.name).apply()
+                                        if (wasListening) transcriber.start(memo, l.tag)
+                                    }
+                                },
+                                label = { Text(l.label, style = MaterialTheme.typography.labelSmall) },
+                            )
+                        }
+                    }
+                }
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val pulse = rememberInfiniteTransition(label = "pulse").animateFloat(
@@ -186,7 +218,7 @@ fun MemoDialog(
                     Spacer(Modifier.width(12.dp))
                     Text(
                         when {
-                            listening -> "Listening… speak naturally"
+                            listening -> "Listening… talk naturally, tap ■ when done"
                             recording -> "Recording ${elapsed / 60000}:${"%02d".format((elapsed / 1000) % 60)}"
                             mode == MemoMode.Audio && audioFile != null -> "Voice memo recorded ✓ (tap to redo)"
                             else -> "Tap the mic to start"
@@ -216,7 +248,7 @@ fun MemoDialog(
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { stopAll(); audioFile?.delete(); onRetake() }) { Text("Retake") }
+                TextButton(onClick = { stopAll(); audioFile?.delete(); onRetake() }) { Text(dismissLabel) }
             }
         },
     )

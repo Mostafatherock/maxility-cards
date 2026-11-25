@@ -126,7 +126,7 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
                 val p = result.card
                 val card = CardEntity(
                     name = p.name, title = p.title, company = p.company, phones = p.phones,
-                    emails = p.emails, websites = p.websites, address = p.address,
+                    emails = p.emails, websites = p.websites, address = p.address, services = p.services,
                     qrCodes = result.qrCodes, rawText = result.rawText, imagePath = save.await(),
                 )
                 // Saved right away, so nothing is lost even if the memo is skipped.

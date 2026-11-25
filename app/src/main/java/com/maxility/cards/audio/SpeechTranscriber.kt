@@ -2,6 +2,7 @@ package com.maxility.cards.audio
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -24,7 +25,10 @@ class SpeechTranscriber(
 
     val isAvailable get() = SpeechRecognizer.isRecognitionAvailable(context)
 
-    fun start(existingText: String) {
+    private var languageTag: String? = null
+
+    fun start(existingText: String, language: String? = null) {
+        languageTag = language
         if (!isAvailable) { onError("Speech recognition isn't available on this phone."); return }
         committed.clear().append(existingText.trim())
         active = true
@@ -85,6 +89,14 @@ class SpeechTranscriber(
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L)
             putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L)
+            languageTag?.let {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, it)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, it)
+            }
+            // Android 13+: ask for punctuation and capitalisation, like dictation in chat apps.
+            if (Build.VERSION.SDK_INT >= 33) {
+                putExtra(RecognizerIntent.EXTRA_ENABLE_FORMATTING, RecognizerIntent.FORMATTING_OPTIMIZE_QUALITY)
+            }
         }
         r.startListening(intent)
     }

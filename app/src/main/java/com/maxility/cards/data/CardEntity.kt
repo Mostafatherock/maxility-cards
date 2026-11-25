@@ -1,5 +1,6 @@
 package com.maxility.cards.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -17,6 +18,8 @@ data class CardEntity(
     val emails: List<String> = emptyList(),
     val websites: List<String> = emptyList(),
     val address: String = "",
+    /** Products / services listed on the card. */
+    @ColumnInfo(defaultValue = "") val services: String = "",
     /** Raw contents of every QR code / barcode found on the card (usually a link). */
     val qrCodes: List<String> = emptyList(),
     /** Everything the OCR read, kept so nothing is lost if a field was missed. */
@@ -28,7 +31,15 @@ data class CardEntity(
     val audioPath: String = "",
     val createdAt: Long = System.currentTimeMillis(),
 ) {
+    /** The first web link found in a QR code on the card, or the raw QR text. */
+    val qrLink: String
+        get() = qrCodes.firstOrNull { it.startsWith("http", true) || it.startsWith("www.", true) }
+            ?: qrCodes.firstOrNull().orEmpty()
+
     companion object {
         const val MAX_PHONES = 5
     }
 }
+
+/** Drops empty entries at the end but keeps positions (so "Phone 3" stays Phone 3). */
+fun List<Phone>.trimTrailingBlanks(): List<Phone> = dropLastWhile { it.number.isBlank() }

@@ -64,12 +64,18 @@ class CardScanner {
         val qr = mutableListOf<String>()
         for (b in barcodes) {
             when (b.valueType) {
-                Barcode.TYPE_URL -> b.url?.url?.let { qr += it } ?: b.rawValue?.let { qr += it }
+                Barcode.TYPE_URL -> (b.url?.url ?: b.rawValue)?.let { qr += it }
                 Barcode.TYPE_CONTACT_INFO -> {
-                    b.rawValue?.let { qr += it }
+                    // A digital business card: keep its link(s), and use its exact data to fill gaps.
+                    val urls = b.contactInfo?.urls.orEmpty().filter { it.isNotBlank() }
+                    if (urls.isNotEmpty()) qr += urls
+                    else qr += "vCard: " + (b.contactInfo?.name?.formattedName ?: b.displayValue.orEmpty())
                     parsed = mergeContact(parsed, b.contactInfo)
                 }
-                else -> b.rawValue?.let { qr += it }
+                else -> b.rawValue?.let { raw ->
+                    // Plain-text QR codes often still contain a link.
+                    qr += URL_IN_TEXT.find(raw)?.value ?: raw
+                }
             }
         }
         ScanResult(parsed, qr.distinct(), text.text, System.currentTimeMillis() - start)
@@ -105,6 +111,8 @@ class CardScanner {
     }
 
     companion object {
+        private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
+
         /** Rotates upright and writes a JPEG copy of the card; returns the file path. */
         suspend fun saveImage(dir: File, bitmap: Bitmap, rotationDegrees: Int): String = withContext(Dispatchers.IO) {
             dir.mkdirs()

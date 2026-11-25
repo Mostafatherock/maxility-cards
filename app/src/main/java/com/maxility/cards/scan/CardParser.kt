@@ -14,6 +14,7 @@ data class ParsedCard(
     val emails: List<String> = emptyList(),
     val websites: List<String> = emptyList(),
     val address: String = "",
+    val services: String = "",
 )
 
 /**
@@ -126,6 +127,11 @@ object CardParser {
             ) consumed[i] = true
         }
 
+        // --- Services ("Freight • Customs • Warehousing", "Services: ...") ----------------
+        val serviceLines = clean.indices.filter { !consumed[it] && isServices(clean[it].text) }
+        serviceLines.forEach { consumed[it] = true }
+        val services = serviceLines.joinToString("; ") { cleanServices(clean[it].text) }
+
         // --- Remaining lines: title, company, address, name -------------------------
         val candidates = clean.indices.filter { !consumed[it] }
 
@@ -153,6 +159,7 @@ object CardParser {
             emails = emails.toList(),
             websites = websites.toList(),
             address = address,
+            services = services,
         )
     }
 
@@ -205,6 +212,26 @@ object CardParser {
         // "123 Something ..." style lines.
         return Regex("""^\d{1,5}[,\s]+[A-Za-z]""").containsMatchIn(text) && text.length > 10
     }
+
+    private val SERVICE_PREFIX = Regex(
+        """(?i)^(our\s+)?(services|products|specialists?\s+in|specializ(ing|ed)\s+in|specialis(ing|ed)\s+in|we\s+offer|expertise|solutions)\b\s*:?\s*"""
+    )
+    private val SERVICE_SEPARATORS = Regex("""\s*[•·|▪►◆●]\s*""")
+
+    private fun isServices(text: String): Boolean {
+        if (text.contains('@') || text.count { it.isDigit() } > 2) return false
+        if (SERVICE_PREFIX.containsMatchIn(text)) return true
+        if (isTitle(text)) return false // "CEO | Founder" is a job title, not services
+        // Two or more items separated by bullets/pipes.
+        if (text.split(SERVICE_SEPARATORS).count { it.isNotBlank() } >= 2) return true
+        // "Freight, Customs, Warehousing" — 3+ short comma-separated items that aren't an address.
+        val parts = text.split(',').map { it.trim() }
+        return parts.size >= 3 && parts.all { it.isNotEmpty() && it.split(' ').size <= 4 } && !isAddress(text)
+    }
+
+    private fun cleanServices(text: String): String =
+        text.replace(SERVICE_PREFIX, "").split(SERVICE_SEPARATORS).map { it.trim() }.filter { it.isNotEmpty() }
+            .joinToString(", ")
 
     private fun isNameLike(text: String): Boolean {
         val words = text.split(Regex("""\s+""")).filter { it.isNotEmpty() }

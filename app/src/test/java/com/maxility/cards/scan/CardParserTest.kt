@@ -81,4 +81,23 @@ class CardParserTest {
         assertEquals("Lina Haddad", card.name)
         assertEquals("Global Imports", card.company)
     }
+
+    @Test
+    fun servicesLine() {
+        val card = CardParser.parse(
+            """
+            Northwind Logistics LLC
+            Jordan Rivers
+            Sales Manager
+            Freight • Customs Clearance • Warehousing
+            jordan@northwind.com
+            """.trimIndent()
+        )
+        assertEquals("Freight, Customs Clearance, Warehousing", card.services)
+        assertEquals("Jordan Rivers", card.name)
+
+        val card2 = CardParser.parse("Lina Haddad\nDirector\nServices: Web design, SEO, Branding\nlina@site.com")
+        assertEquals("Web design, SEO, Branding", card2.services)
+        assertEquals("Director", card2.title)
+    }
 }

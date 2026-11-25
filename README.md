@@ -5,13 +5,22 @@ Take a photo of a business card and the app instantly:
 1. **Reads the card** on the device (Google ML Kit OCR, bundled in the app, so it works offline and needs no upload).
    It usually takes a fraction of a second, so you can hand the card straight back.
 2. **Reads any QR code** on the card (links, vCards, etc.). A vCard QR is also used to fill in missing fields.
-3. **Saves everything to a local database:** name, title, company, up to 5 labelled phone numbers
+3. **Saves everything to a local database:** name, title, company, services, up to 5 labelled phone numbers
    (Mobile, Office, Fax, WhatsApp…), emails, websites, address, QR links, all raw text, and **a copy of the photo**.
 4. **Pops up a memo**: talk and it's converted to text live, or switch to **Voice recording** to keep the audio.
    Tap **OK** and the memo is saved with the card.
 
-Other features: search, edit any field, call/email/open links, **Add to phone contacts**, share a card,
-and **export all cards to CSV** (opens in Excel / Google Sheets).
+Saved cards dashboard:
+
+- **Cards view** (photo + name, title, company) or **Sheet view**: a spreadsheet with one row per card.
+  Tap any cell to edit it; tap the photo to open the full card.
+- Columns: Name, Title, Company, Phone 1–5, Email, Email 2, Address, Websites, Services provided, QR link,
+  Memo, Scanned date. **Columns** screen: show/hide and reorder them (the order is used in exports too).
+- **Select** one, several or all cards (long-press, or the checklist button) and **export** as CSV
+  or as a ZIP with the CSV plus each card's photo and voice memo.
+- Card page: edit everything, view the photo full-screen, record or add to the memo, call/email/open links,
+  **Add to phone contacts**, share, delete.
+- Speech-to-text memo language: phone default, English or Arabic.
 
 ## Install
 
