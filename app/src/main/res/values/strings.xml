@@ -107,4 +107,22 @@
     <string name="delete_card_text">The photos, data and memo will be removed.</string>
     <string name="play_voice_memo">Play voice memo (%1$s)</string>
     <string name="pause_voice_memo">Pause voice memo (%1$s)</string>
+
+    <!-- Pricing -->
+    <string name="paywall_limit_title">You’ve used your free cards for this month</string>
+    <string name="paywall_export_title">Export is part of the paid plans</string>
+    <string name="paywall_project_title">Going to an event?</string>
+    <string name="paywall_counter_title">%1$d free cards left this month</string>
+    <string name="paywall_subtitle">Get unlimited cards, export to Excel/CSV and full card sharing.</string>
+    <string name="plan_event_pass">Event Pass</string>
+    <string name="plan_event_pass_detail">30 days unlimited · doesn’t renew</string>
+    <string name="plan_yearly">Pro Yearly</string>
+    <string name="plan_yearly_detail">Unlimited for a year</string>
+    <string name="plan_lifetime">Lifetime</string>
+    <string name="plan_lifetime_detail">Pay once, unlimited forever</string>
+    <string name="best_value">BEST VALUE</string>
+    <string name="paywall_note">Your saved cards always stay viewable on your phone, on any plan.</string>
+    <string name="not_now">Not now</string>
+    <string name="counter">%1$d / %2$d cards</string>
+    <string name="running_low">Running low</string>
 </resources>

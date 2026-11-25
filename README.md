@@ -33,10 +33,29 @@ Planned features (cloud sync etc.) are in [ROADMAP.md](ROADMAP.md).
 - On the phone, allow "Install unknown apps" for your browser/file manager, then open the APK.
 - Requires Android 8.0+.
 
+## Two editions
+
+| Edition | Build | What it is |
+|---|---|---|
+| **personal** | `./gradlew :app:assemblePersonalRelease` | Your own copy: unlimited, no payments |
+| **store** | `./gradlew :app:assembleStoreRelease` | Google Play version: free plan (25 cards the first month, then 20/month), card counter, Event Pass / Pro Yearly / Lifetime, export and full sharing are paid |
+
+### Google Play Console setup (store edition)
+
+Create these products with exactly these IDs:
+
+| Product ID | Type | Set up as |
+|---|---|---|
+| `event_pass` | Subscription | one **prepaid** base plan, 30 days (does not auto-renew), $1.99 |
+| `pro_yearly` | Subscription | one auto-renewing base plan, 1 year, $9.99 |
+| `lifetime` | One-time product | $19.99–24.99 |
+
+Payments are checked with Google Play on the phone (no server needed).
+
 ## Build
 
 ```bash
-./gradlew :app:assembleRelease      # app/build/outputs/apk/release/app-release.apk
+./gradlew :app:assemblePersonalRelease   # app/build/outputs/apk/personal/release/
 ./gradlew :app:testDebugUnitTest    # card-parser tests
 ```
 

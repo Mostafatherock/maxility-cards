@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
+import com.maxility.cards.billing.Monetization
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.SkipSide
 import kotlinx.coroutines.Dispatchers
@@ -116,6 +117,7 @@ private sealed interface ScanState {
 fun ScanScreen(
     repo: CardRepository,
     settings: AppSettings,
+    monetization: Monetization,
     onOpenList: () -> Unit,
     onSaved: (Long) -> Unit,
 ) {
@@ -153,6 +155,9 @@ fun ScanScreen(
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
     var pickingProject by remember { mutableStateOf(false) }
+    var paywall by remember { mutableStateOf<PaywallReason?>(null) }
+    /** Card to open once the upgrade offer is closed. */
+    var openAfterPaywall by remember { mutableStateOf<Long?>(null) }
     val configuration = LocalConfiguration.current
     val screenAspect = configuration.screenWidthDp.toFloat() / configuration.screenHeightDp.coerceAtLeast(1)
 
@@ -178,6 +183,8 @@ fun ScanScreen(
     fun capture() {
         val current = state
         if (current !is ScanState.Ready && current !is ScanState.AwaitingBack) return
+        // Free plan used up (after one grace card): offer the Event Pass instead of scanning.
+        if (current is ScanState.Ready && !monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
@@ -268,8 +275,13 @@ fun ScanScreen(
                 onSave = { memo, audio ->
                     scope.launch {
                         repo.update(s.card.copy(memoText = memo, audioPath = audio.orEmpty()))
+                        monetization.recordScan()
                         state = ScanState.Ready
-                        onSaved(s.cardId)
+                        if (monetization.shouldOfferUpgrade()) {
+                            // The card is saved; offer the upgrade, then open it.
+                            openAfterPaywall = s.cardId
+                            paywall = PaywallReason.Limit
+                        } else onSaved(s.cardId)
                     }
                 },
                 onRetake = {
@@ -285,6 +297,20 @@ fun ScanScreen(
             }
             ScanState.Ready -> {}
         }
+
+        // Free cards left this month (store edition only).
+        if (state is ScanState.Ready) {
+            Box(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp)) {
+                CardCounter(monetization) { paywall = PaywallReason.Counter }
+            }
+        }
+    }
+
+    paywall?.let { reason ->
+        PaywallDialog(monetization, reason) {
+            paywall = null
+            openAfterPaywall?.let { openAfterPaywall = null; onSaved(it) }
+        }
     }
 
     if (pickingProject) {
@@ -297,6 +323,7 @@ fun ScanScreen(
             onCreate = { name ->
                 pickingProject = false
                 scope.launch { settings.updateActiveProject(repo.createProject(name)) }
+                if (!monetization.unlimited) paywall = PaywallReason.NewProject
             },
         )
     }

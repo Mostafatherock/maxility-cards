@@ -17,6 +17,21 @@ android {
         versionName = "0.1.0"
     }
 
+    // Two versions of the app:
+    //  - personal: your own copy, unlimited, no payments
+    //  - store:    the Google Play version with the free limit and Event Pass / Yearly / Lifetime
+    flavorDimensions += "edition"
+    productFlavors {
+        create("personal") {
+            dimension = "edition"
+            buildConfigField("boolean", "STORE_EDITION", "false")
+        }
+        create("store") {
+            dimension = "edition"
+            buildConfigField("boolean", "STORE_EDITION", "true")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -34,7 +49,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 ksp {
@@ -74,6 +92,8 @@ dependencies {
     ksp("androidx.room:room-compiler:$room")
 
     implementation("io.coil-kt:coil-compose:2.7.0")
+    // Google Play payments (store edition).
+    implementation("com.android.billingclient:billing:9.1.0")
     // International phone numbers (for WhatsApp links and the default country code).
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")
 

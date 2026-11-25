@@ -26,6 +26,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.ui.text.style.TextAlign
+import com.maxility.cards.billing.Monetization
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.Project
 import com.maxility.cards.data.ProjectFilter
@@ -102,6 +103,7 @@ fun DashboardScreen(
     repo: CardRepository,
     columns: ColumnPrefs,
     settings: AppSettings,
+    monetization: Monetization,
     onScan: () -> Unit,
     onOpen: (Long) -> Unit,
     onColumns: () -> Unit,
@@ -121,10 +123,15 @@ fun DashboardScreen(
     var creatingProject by remember { mutableStateOf(false) }
     var renamingProject by remember { mutableStateOf<Project?>(null) }
     var deletingProject by remember { mutableStateOf<Project?>(null) }
+    var paywall by remember { mutableStateOf<PaywallReason?>(null) }
     var view by remember { mutableStateOf(ViewMode.valueOf(prefs.getString("view", ViewMode.Cards.name)!!)) }
     var selected by remember { mutableStateOf(setOf<Long>()) }
     var selecting by remember { mutableStateOf(false) }
     var exportCards by remember { mutableStateOf<List<CardEntity>?>(null) }
+    // Export is a paid feature; free users see the upgrade offer instead.
+    fun export(list: List<CardEntity>) {
+        if (monetization.unlimited) exportCards = list else paywall = PaywallReason.Export
+    }
     var confirmDelete by remember { mutableStateOf(false) }
 
     // Drop selections that no longer exist (deleted / filtered out).
@@ -149,7 +156,7 @@ fun DashboardScreen(
                             selected = if (activeSelection.size == cards.size) emptySet() else visibleIds
                         }) { Icon(Icons.Filled.SelectAll, "Select all") }
                         IconButton(
-                            onClick = { exportCards = cards.filter { it.id in activeSelection } },
+                            onClick = { export(cards.filter { it.id in activeSelection }) },
                             enabled = activeSelection.isNotEmpty(),
                         ) { Icon(Icons.Filled.FileDownload, "Export selected") }
                         IconButton(onClick = { moving = true }, enabled = activeSelection.isNotEmpty()) {
@@ -173,7 +180,7 @@ fun DashboardScreen(
                     actions = {
                         IconButton(onClick = { selecting = true }) { Icon(Icons.Filled.Checklist, "Select cards") }
                         IconButton(onClick = onColumns) { Icon(Icons.Filled.ViewColumn, "Columns") }
-                        IconButton(onClick = { exportCards = cards }, enabled = cards.isNotEmpty()) {
+                        IconButton(onClick = { export(cards) }, enabled = cards.isNotEmpty()) {
                             Icon(Icons.Filled.FileDownload, "Export all")
                         }
                         IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings") }
@@ -325,6 +332,7 @@ fun DashboardScreen(
                     settings.updateDashboardFilter(ProjectFilter.In(id))
                     settings.updateActiveProject(id) // new scans go into the new project
                 }
+                if (!monetization.unlimited) paywall = PaywallReason.NewProject
             },
         )
     }
@@ -366,6 +374,8 @@ fun DashboardScreen(
             dismissButton = { TextButton(onClick = { deletingProject = null }) { Text("Cancel") } },
         )
     }
+
+    paywall?.let { reason -> PaywallDialog(monetization, reason) { paywall = null } }
 
     if (confirmDelete) {
         AlertDialog(

@@ -1,6 +1,7 @@
 package com.maxility.cards
 
 import android.app.Application
+import com.maxility.cards.billing.Monetization
 import com.maxility.cards.data.AppDatabase
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.CardRepository
@@ -12,4 +13,5 @@ class MaxilityApp : Application() {
     }
     val columns: ColumnPrefs by lazy { ColumnPrefs(this) }
     val settings: AppSettings by lazy { AppSettings(this) }
+    val monetization: Monetization by lazy { Monetization(this) }
 }

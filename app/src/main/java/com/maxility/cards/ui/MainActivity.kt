@@ -18,6 +18,12 @@ import androidx.navigation.navArgument
 import com.maxility.cards.MaxilityApp
 
 class MainActivity : ComponentActivity() {
+    override fun onResume() {
+        super.onResume()
+        // Purchases may have changed (bought, expired, refunded) and a new month may have started.
+        (application as MaxilityApp).monetization.apply { billing?.refresh(); quota.refresh() }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,6 +38,7 @@ class MainActivity : ComponentActivity() {
                         ScanScreen(
                             repo = repo,
                             settings = app.settings,
+                            monetization = app.monetization,
                             onOpenList = { nav.navigate("list") { launchSingleTop = true } },
                             onSaved = { id -> nav.navigate("card/$id") },
                         )
@@ -41,6 +48,7 @@ class MainActivity : ComponentActivity() {
                             repo = repo,
                             columns = app.columns,
                             settings = app.settings,
+                            monetization = app.monetization,
                             onSettings = { nav.navigate("settings") },
                             onScan = { nav.popBackStack("scan", inclusive = false) },
                             onOpen = { id -> nav.navigate("card/$id") },
@@ -58,7 +66,7 @@ class MainActivity : ComponentActivity() {
                             repo = repo,
                             id = it.arguments!!.getLong("id"),
                             phoneRegion = app.settings.phoneRegion,
-                            fullShare = true,
+                            fullShare = app.monetization.unlimited,
                             onBack = { nav.popBackStack() },
                             onScanNext = { nav.popBackStack("scan", inclusive = false) },
                         )

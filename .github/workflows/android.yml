@@ -18,8 +18,8 @@ jobs:
       - name: Unit tests
         run: ./gradlew :app:testDebugUnitTest
       - name: Build APK
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assemblePersonalRelease :app:assembleStoreRelease
       - uses: actions/upload-artifact@v4
         with:
           name: maxility-cards-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: app/build/outputs/apk/*/release/*.apk
