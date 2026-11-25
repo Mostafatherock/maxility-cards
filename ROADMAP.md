@@ -53,7 +53,9 @@ Competitors are cloud-based and cost roughly $30–90/year.
   reader models, downloaded on demand. Multi-language keywords for titles, company types, addresses
   (GmbH, SARL, S.L., Geschäftsführer, Directeur…). International phone formatting (libphonenumber).
 - **Voice memos:** language picker lists the user's own languages.
-- **Arabic (personal use first):** offline Arabic reading with Tesseract (about 5–10 MB, slower, less accurate
+- **Arabic (postponed):** options when picked up again: A) build Tesseract 5 from source (better accuracy, ~8–9 MB,
+  needs explicit OK to run its build from GitHub), or B) older Tesseract 3 from Maven Central (less accurate, ~11 MB).
+  Original note: offline Arabic reading with Tesseract (about 5–10 MB, slower, less accurate
   than English), separate "(Arabic)" columns for name, title, company, address.
 
 ## Custom fields and "Other info"
