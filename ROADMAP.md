@@ -32,6 +32,11 @@ Competitors are cloud-based and cost roughly $30–90/year.
   - **Pro Yearly:** **$9.99/year**, marked "Best value".
   - **Lifetime:** **$19.99–24.99** (final price to decide).
 - Google Play adjusts prices per country; prices can be changed later without an app update.
+- **Payments handled by Google Play Billing, no own server at launch:** the app checks purchases with Google Play
+  (works offline). Event Pass = Google "prepaid plan" (expires by itself, no auto-renew); Yearly = subscription;
+  Lifetime = one-time purchase.
+- Later, if needed: server-side receipt check (small PHP script on the existing shared hosting) or RevenueCat
+  (best when the iPhone version is added).
 - **"Add to contacts":** free.
 - **Sharing a single card:** free plan shares the **card photo + name only**; sharing the full details as text
   (phones, emails, address, memo…) is paid. Shared cards end with a small "Scanned with Maxility Cards" line,
