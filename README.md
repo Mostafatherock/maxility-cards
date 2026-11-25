@@ -10,6 +10,9 @@ Take a photo of a business card and the app instantly:
 4. **Pops up a memo**: talk and it's converted to text live, or switch to **Voice recording** to keep the audio.
    Tap **OK** and the memo is saved with the card.
 
+**Projects** work like a folder per event or exhibition: choose the active project on the camera screen
+and new cards go straight into it. Move cards between projects, rename or delete projects.
+
 Saved cards dashboard:
 
 - **Cards view** (photo + name, title, company) or **Sheet view**: a spreadsheet with one row per card.
@@ -21,6 +24,8 @@ Saved cards dashboard:
 - Card page: edit everything, view the photo full-screen, record or add to the memo, call/email/open links,
   **Add to phone contacts**, share, delete.
 - Speech-to-text memo language: phone default, English or Arabic.
+
+Planned features (cloud sync etc.) are in [ROADMAP.md](ROADMAP.md).
 
 ## Install
 

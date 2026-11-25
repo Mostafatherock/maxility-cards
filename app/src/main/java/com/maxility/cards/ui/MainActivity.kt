@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
                     composable("scan") {
                         ScanScreen(
                             repo = repo,
+                            settings = app.settings,
                             onOpenList = { nav.navigate("list") { launchSingleTop = true } },
                             onSaved = { id -> nav.navigate("card/$id") },
                         )
@@ -39,10 +40,15 @@ class MainActivity : ComponentActivity() {
                         DashboardScreen(
                             repo = repo,
                             columns = app.columns,
+                            settings = app.settings,
+                            onSettings = { nav.navigate("settings") },
                             onScan = { nav.popBackStack("scan", inclusive = false) },
                             onOpen = { id -> nav.navigate("card/$id") },
                             onColumns = { nav.navigate("columns") },
                         )
+                    }
+                    composable("settings") {
+                        SettingsScreen(settings = app.settings, onBack = { nav.popBackStack() })
                     }
                     composable("columns") {
                         ColumnsScreen(prefs = app.columns, onBack = { nav.popBackStack() })

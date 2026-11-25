@@ -122,6 +122,22 @@ class CardScanner {
     companion object {
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
 
+        /**
+         * A small upright crop of roughly what was inside the on-screen card frame, for showing the
+         * photo that was just taken. [screenAspect] is the screen's width / height.
+         */
+        fun framePreview(bitmap: Bitmap, rotationDegrees: Int, screenAspect: Float): Bitmap {
+            val scale = 900f / maxOf(bitmap.width, bitmap.height)
+            val m = Matrix().apply { postScale(scale, scale); postRotate(rotationDegrees.toFloat()) }
+            val upright = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, m, true)
+            val w = upright.width; val h = upright.height
+            // The preview fills the screen, cropping the photo's sides; the frame is 88% of the visible width.
+            val visibleW = minOf(w.toFloat(), h * screenAspect)
+            val cropW = (visibleW * 0.94f).toInt().coerceIn(1, w)
+            val cropH = (cropW / 1.75f).toInt().coerceIn(1, h)
+            return Bitmap.createBitmap(upright, (w - cropW) / 2, (h - cropH) / 2, cropW, cropH)
+        }
+
         /** Rotates upright and writes a JPEG copy of the card; returns the file path. */
         suspend fun saveImage(dir: File, bitmap: Bitmap, rotationDegrees: Int, suffix: String = ""): String = withContext(Dispatchers.IO) {
             dir.mkdirs()

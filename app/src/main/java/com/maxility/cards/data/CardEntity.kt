@@ -32,6 +32,8 @@ data class CardEntity(
     /** Path of the recorded voice memo (m4a), empty if none. */
     val audioPath: String = "",
     val createdAt: Long = System.currentTimeMillis(),
+    /** The project (event / exhibition folder) this card belongs to; null = no project. */
+    val projectId: Long? = null,
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

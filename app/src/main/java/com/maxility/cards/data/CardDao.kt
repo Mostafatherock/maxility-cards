@@ -12,14 +12,23 @@ interface CardDao {
     @Query("SELECT * FROM cards ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<CardEntity>>
 
+    /** [project]: -1 = all cards, 0 = cards in no project, otherwise that project's id. */
     @Query(
-        """SELECT * FROM cards WHERE name LIKE '%' || :q || '%' OR company LIKE '%' || :q || '%'
+        """SELECT * FROM cards WHERE
+           (:project = -1 OR (:project = 0 AND projectId IS NULL) OR projectId = :project)
+           AND (:q = '' OR name LIKE '%' || :q || '%' OR company LIKE '%' || :q || '%'
            OR title LIKE '%' || :q || '%' OR emails LIKE '%' || :q || '%'
            OR phones LIKE '%' || :q || '%' OR memoText LIKE '%' || :q || '%'
-           OR services LIKE '%' || :q || '%' OR address LIKE '%' || :q || '%'
+           OR services LIKE '%' || :q || '%' OR address LIKE '%' || :q || '%')
            ORDER BY createdAt DESC"""
     )
-    fun search(q: String): Flow<List<CardEntity>>
+    fun search(q: String, project: Long): Flow<List<CardEntity>>
+
+    @Query("UPDATE cards SET projectId = :projectId WHERE id IN (:ids)")
+    suspend fun moveToProject(ids: Collection<Long>, projectId: Long?)
+
+    @Query("SELECT * FROM cards WHERE projectId = :projectId")
+    suspend fun getInProject(projectId: Long): List<CardEntity>
 
     @Query("SELECT * FROM cards WHERE id = :id")
     fun observe(id: Long): Flow<CardEntity?>

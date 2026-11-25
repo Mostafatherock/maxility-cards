@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PersonAdd
@@ -47,6 +48,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +99,9 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
     var services by remember(card.id) { mutableStateOf(card.services) }
     var showPhoto by remember { mutableStateOf<String?>(null) }
     var recordMemo by remember { mutableStateOf(false) }
+    var pickingProject by remember { mutableStateOf(false) }
+    val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
     var confirmDelete by remember { mutableStateOf(false) }
 
     fun lines(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
@@ -147,6 +152,13 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
                     contentScale = ContentScale.FillWidth,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = path },
                 )
+            }
+
+            // Project (event folder) this card belongs to.
+            OutlinedButton(onClick = { pickingProject = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Filled.Folder, null); Spacer(Modifier.width(8.dp))
+                Text("Project: " + (projectName ?: "No project"), modifier = Modifier.weight(1f))
+                Text("Change", color = MaterialTheme.colorScheme.primary)
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -234,6 +246,23 @@ fun CardDetailScreen(repo: CardRepository, id: Long, onBack: () -> Unit, onScanN
                 )
             }
         }
+    }
+
+    if (pickingProject) {
+        fun assign(pid: Long?) {
+            scope.launch {
+                repo.moveToProject(listOf(card.id), pid)
+                original = card.copy(projectId = pid)
+            }
+        }
+        ProjectPickerDialog(
+            title = "Move card to",
+            projects = projects,
+            current = card.projectId,
+            onDismiss = { pickingProject = false },
+            onPick = { pickingProject = false; assign(it) },
+            onCreate = { name -> pickingProject = false; scope.launch { assign(repo.createProject(name)) } },
+        )
     }
 
     if (recordMemo) {

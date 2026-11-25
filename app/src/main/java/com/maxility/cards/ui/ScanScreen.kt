@@ -18,6 +18,27 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.style.TextOverflow
+import com.maxility.cards.data.AppSettings
+import com.maxility.cards.data.SkipSide
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +60,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
@@ -82,14 +102,23 @@ import kotlin.coroutines.resumeWithException
 private sealed interface ScanState {
     data object Ready : ScanState
     /** Front photo taken (and already being read); waiting for the back, or a skip. */
-    data class AwaitingBack(val front: Deferred<Result<SideScan>>, val frontPath: Deferred<Result<String>>) : ScanState
+    data class AwaitingBack(
+        val front: Deferred<Result<SideScan>>,
+        val frontPath: Deferred<Result<String>>,
+        val preview: ImageBitmap,
+    ) : ScanState
     data object Reading : ScanState
     data class Done(val cardId: Long, val card: CardEntity, val result: ScanResult) : ScanState
     data class Failed(val message: String) : ScanState
 }
 
 @Composable
-fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> Unit) {
+fun ScanScreen(
+    repo: CardRepository,
+    settings: AppSettings,
+    onOpenList: () -> Unit,
+    onSaved: (Long) -> Unit,
+) {
     val context = LocalContext.current
     val view = LocalView.current
     val scope = rememberCoroutineScope()
@@ -120,6 +149,11 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
     LaunchedEffect(torch, camera) { camera?.cameraControl?.enableTorch(torch) }
 
     val cardsDir = remember { File(context.filesDir, "cards") }
+    val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
+    var pickingProject by remember { mutableStateOf(false) }
+    val configuration = LocalConfiguration.current
+    val screenAspect = configuration.screenWidthDp.toFloat() / configuration.screenHeightDp.coerceAtLeast(1)
 
     /** Reads front (+ back) together, saves the card, then shows the memo pop-up. */
     suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
@@ -131,6 +165,7 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
             emails = p.emails, websites = p.websites, address = p.address, services = p.services,
             qrCodes = result.qrCodes, rawText = result.rawText,
             imagePath = s.frontPath.await().getOrThrow(), backImagePath = backPath,
+            projectId = activeProject?.id,
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
@@ -152,10 +187,12 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
                     finish(current, back, backPath.await())
                 } else {
                     // Front side: start reading straight away while the card is flipped.
-                    state = ScanState.AwaitingBack(
-                        front = async { runCatching { scanner.read(bitmap, rotation) } },
-                        frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, rotation) } },
-                    )
+                    val front = async { runCatching { scanner.read(bitmap, rotation) } }
+                    val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, rotation) } }
+                    val preview = withContext(Dispatchers.Default) {
+                        CardScanner.framePreview(bitmap, rotation, screenAspect).asImageBitmap()
+                    }
+                    state = ScanState.AwaitingBack(front, frontPath, preview)
                 }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: "Couldn't capture the card")
@@ -213,12 +250,14 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
             torch = torch,
             onToggleTorch = { torch = !torch },
             onOpenList = onOpenList,
+            projectName = activeProject?.name,
+            onPickProject = { pickingProject = true },
             onShutter = ::capture,
             shutterEnabled = hasCamera && (state is ScanState.Ready || state is ScanState.AwaitingBack),
         )
 
         when (val s = state) {
-            is ScanState.AwaitingBack -> BackSidePrompt(onSkip = ::skipBack)
+            is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
             ScanState.Reading -> ReadingOverlay()
             is ScanState.Done -> MemoDialog(
                 card = s.card,
@@ -244,30 +283,67 @@ fun ScanScreen(repo: CardRepository, onOpenList: () -> Unit, onSaved: (Long) -> 
             ScanState.Ready -> {}
         }
     }
+
+    if (pickingProject) {
+        ProjectPickerDialog(
+            title = "Save new cards into",
+            projects = projects,
+            current = activeProject?.id,
+            onDismiss = { pickingProject = false },
+            onPick = { settings.updateActiveProject(it); pickingProject = false },
+            onCreate = { name ->
+                pickingProject = false
+                scope.launch { settings.updateActiveProject(repo.createProject(name)) }
+            },
+        )
+    }
 }
 
-/** Shown after the front photo: take the back with the shutter, or ✕ to skip. */
+/**
+ * Shown after the front photo: the photo just taken at the top, and a big "No back" button next to
+ * the shutter (on the side chosen in Settings) so it can all be done with one thumb.
+ */
 @Composable
-private fun BackSidePrompt(onSkip: () -> Unit) {
-    Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 72.dp, start = 16.dp, end = 16.dp)) {
-        Row(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth()
-                .background(Color(0xE6000000), RoundedCornerShape(16.dp))
-                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 68.dp)
+                .background(Color(0xCC000000), RoundedCornerShape(16.dp)).padding(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964))
-            Spacer(Modifier.size(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text("Front captured", color = Color.White, fontWeight = FontWeight.SemiBold)
-                Text(
-                    "Has a back? Flip the card and take another photo. No back? Tap ✕.",
-                    color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall,
-                )
+            Image(
+                preview, contentDescription = "Front of the card",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth(0.62f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp))
+                    .border(2.dp, Color(0xFF4CD964), RoundedCornerShape(10.dp)),
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964), modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Front saved", color = Color.White, fontWeight = FontWeight.SemiBold)
             }
-            IconButton(onClick = onSkip) {
-                Icon(Icons.Filled.Close, contentDescription = "No back side, continue", tint = Color.White)
+            Text(
+                "Flip the card and shoot the back",
+                color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall,
+            )
+        }
+
+        // Big skip button, level with the shutter.
+        Column(
+            Modifier.align(if (side == SkipSide.Left) Alignment.BottomStart else Alignment.BottomEnd)
+                .navigationBarsPadding().padding(bottom = 14.dp, start = 24.dp, end = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            FilledIconButton(
+                onClick = onSkip,
+                modifier = Modifier.size(84.dp),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.White, contentColor = Color(0xFFD32F2F)),
+            ) {
+                Icon(Icons.Filled.Close, contentDescription = "No back side, continue", modifier = Modifier.size(48.dp))
             }
+            Spacer(Modifier.height(4.dp))
+            Text("No back", color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -278,14 +354,21 @@ internal fun ScanControls(
     torch: Boolean,
     onToggleTorch: () -> Unit,
     onOpenList: () -> Unit,
+    projectName: String?,
+    onPickProject: () -> Unit,
     onShutter: () -> Unit,
     shutterEnabled: Boolean,
 ) {
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         // Card-shaped guide (business cards are ~1.75:1).
+        val frameHeight = maxWidth * 0.88f / 1.75f
         Box(
             Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f)
                 .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
+        )
+        Text(
+            "Fit the card in the frame", color = Color.White, style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.align(Alignment.Center).offset(y = frameHeight / 2 + 16.dp),
         )
 
         Row(
@@ -296,9 +379,25 @@ internal fun ScanControls(
             FilledIconButton(onClick = onToggleTorch, colors = darkButton()) {
                 Icon(if (torch) Icons.Filled.FlashOn else Icons.Filled.FlashOff, contentDescription = "Flash")
             }
-            Text("Fit the card in the frame", color = Color.White, style = MaterialTheme.typography.titleSmall)
+            // Which project (event folder) new cards go into. Tap to change.
+            AssistChip(
+                onClick = onPickProject,
+                label = {
+                    Text(
+                        projectName ?: "No project", maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 170.dp),
+                    )
+                },
+                leadingIcon = { Icon(Icons.Filled.Folder, null, Modifier.size(18.dp)) },
+                trailingIcon = { Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp)) },
+                colors = AssistChipDefaults.assistChipColors(
+                    containerColor = Color.Black.copy(alpha = 0.55f), labelColor = Color.White,
+                    leadingIconContentColor = Color.White, trailingIconContentColor = Color.White,
+                ),
+                border = null,
+            )
             FilledIconButton(onClick = onOpenList, colors = darkButton()) {
-                Icon(Icons.Filled.ViewList, contentDescription = "Saved cards")
+                Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = "Saved cards")
             }
         }
 

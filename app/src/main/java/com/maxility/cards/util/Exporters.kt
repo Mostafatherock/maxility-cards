@@ -24,14 +24,22 @@ object Exporters {
      * Exports [cards] using the given columns (in the user's order) and opens the share sheet.
      * With [withFiles] it makes a ZIP holding the CSV plus each card's photo and voice memo.
      */
-    fun share(context: Context, cards: List<CardEntity>, columns: List<Column>, withFiles: Boolean) {
+    fun share(
+        context: Context,
+        cards: List<CardEntity>,
+        columns: List<Column>,
+        withFiles: Boolean,
+        projectNames: Map<Long, String> = emptyMap(),
+        projectName: String? = null,
+    ) {
         val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
-        val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val stamp = (projectName?.let { safeName(it) + "_" }.orEmpty()) +
+            SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val fileNames = cards.associate { c -> c.id to fileBase(c) }
 
         val csvText = buildString {
             append('\uFEFF') // BOM so Excel reads UTF-8 (incl. Arabic) correctly
-            val header = columns.map { it.label } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
+            val header = listOf("Project") + columns.map { it.label } + if (withFiles) listOf("Card photo", "Card photo (back)", "Voice memo") else emptyList()
             append(header.joinToString(",") { csv(it) }).append("\r\n")
             for (c in cards) {
                 val files = if (!withFiles) emptyList() else listOf(
@@ -39,7 +47,8 @@ object Exporters {
                     if (c.backImagePath.isNotEmpty()) "photos/${fileNames[c.id]}_back.jpg" else "",
                     if (c.audioPath.isNotEmpty()) "voice/${fileNames[c.id]}.m4a" else "",
                 )
-                append((columns.map { it.get(c) } + files).joinToString(",") { csv(it) }).append("\r\n")
+                val project = c.projectId?.let { projectNames[it] }.orEmpty()
+                append((listOf(project) + columns.map { it.get(c) } + files).joinToString(",") { csv(it) }).append("\r\n")
             }
         }
 
@@ -66,7 +75,9 @@ object Exporters {
             putExtra(Intent.EXTRA_SUBJECT, "Business cards (${cards.size})")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Export ${cards.size} card(s)"))
+        context.startActivity(
+            Intent.createChooser(send, "Export ${cards.size} card(s)").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
     }
 
     private fun addFile(zip: ZipOutputStream, path: String, name: String) {
@@ -75,11 +86,9 @@ object Exporters {
         zip.putNextEntry(ZipEntry(name)); f.inputStream().use { it.copyTo(zip) }; zip.closeEntry()
     }
 
-    private fun fileBase(c: CardEntity): String {
-        val n = (c.name.ifEmpty { c.company }.ifEmpty { "card" })
-            .replace(Regex("""[^\p{L}\p{N}]+"""), "_").trim('_').take(40)
-        return "${n}_${c.id}"
-    }
+    private fun safeName(s: String) = s.replace(Regex("""[^\p{L}\p{N}]+"""), "_").trim('_').take(40)
+
+    private fun fileBase(c: CardEntity): String = "${safeName(c.name.ifEmpty { c.company }.ifEmpty { "card" })}_${c.id}"
 
     private fun csv(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
 

@@ -15,6 +15,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.material.icons.automirrored.filled.DriveFileMove
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.ui.text.style.TextAlign
+import com.maxility.cards.data.AppSettings
+import com.maxility.cards.data.Project
+import com.maxility.cards.data.ProjectFilter
+import com.maxility.cards.data.ProjectWithCount
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,16 +101,25 @@ private enum class ViewMode { Cards, Sheet }
 fun DashboardScreen(
     repo: CardRepository,
     columns: ColumnPrefs,
+    settings: AppSettings,
     onScan: () -> Unit,
     onOpen: (Long) -> Unit,
     onColumns: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
 
     var query by remember { mutableStateOf("") }
-    val cards by remember(query) { repo.search(query) }.collectAsState(initial = emptyList())
+    val filter = settings.dashboardFilter
+    val cards by remember(query, filter) { repo.search(query, filter) }.collectAsState(initial = emptyList())
+    val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    val currentProject = (filter as? ProjectFilter.In)?.let { f -> projects.firstOrNull { it.project.id == f.id }?.project }
+    var moving by remember { mutableStateOf(false) }
+    var creatingProject by remember { mutableStateOf(false) }
+    var renamingProject by remember { mutableStateOf<Project?>(null) }
+    var deletingProject by remember { mutableStateOf<Project?>(null) }
     var view by remember { mutableStateOf(ViewMode.valueOf(prefs.getString("view", ViewMode.Cards.name)!!)) }
     var selected by remember { mutableStateOf(setOf<Long>()) }
     var selecting by remember { mutableStateOf(false) }
@@ -127,6 +151,9 @@ fun DashboardScreen(
                             onClick = { exportCards = cards.filter { it.id in activeSelection } },
                             enabled = activeSelection.isNotEmpty(),
                         ) { Icon(Icons.Filled.FileDownload, "Export selected") }
+                        IconButton(onClick = { moving = true }, enabled = activeSelection.isNotEmpty()) {
+                            Icon(Icons.AutoMirrored.Filled.DriveFileMove, "Move to project")
+                        }
                         IconButton(onClick = { confirmDelete = true }, enabled = activeSelection.isNotEmpty()) {
                             Icon(Icons.Filled.Delete, "Delete selected")
                         }
@@ -134,13 +161,21 @@ fun DashboardScreen(
                 )
             } else {
                 TopAppBar(
-                    title = { Text("Cards (${cards.size})") },
+                    title = {
+                        val name = when (filter) {
+                            ProjectFilter.All -> "All cards"
+                            ProjectFilter.None -> "No project"
+                            is ProjectFilter.In -> currentProject?.name ?: "Project"
+                        }
+                        Text("$name (${cards.size})", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
                     actions = {
                         IconButton(onClick = { selecting = true }) { Icon(Icons.Filled.Checklist, "Select cards") }
                         IconButton(onClick = onColumns) { Icon(Icons.Filled.ViewColumn, "Columns") }
                         IconButton(onClick = { exportCards = cards }, enabled = cards.isNotEmpty()) {
                             Icon(Icons.Filled.FileDownload, "Export all")
                         }
+                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings") }
                     },
                 )
             }
@@ -148,7 +183,15 @@ fun DashboardScreen(
         floatingActionButton = {
             if (!inSelection) {
                 ExtendedFloatingActionButton(
-                    onClick = onScan,
+                    onClick = {
+                        // Scanning from inside a project saves the new cards into that project.
+                        when (filter) {
+                            is ProjectFilter.In -> settings.updateActiveProject(filter.id)
+                            ProjectFilter.None -> settings.updateActiveProject(null)
+                            ProjectFilter.All -> {}
+                        }
+                        onScan()
+                    },
                     icon = { Icon(Icons.Filled.PhotoCamera, null) },
                     text = { Text("Scan") },
                 )
@@ -186,9 +229,25 @@ fun DashboardScreen(
                 }
             }
 
+            ProjectTabs(
+                projects = projects,
+                filter = filter,
+                onSelect = { settings.updateDashboardFilter(it); clearSelection() },
+                onNew = { creatingProject = true },
+                onRename = { renamingProject = it },
+                onDelete = { deletingProject = it },
+            )
+
             if (cards.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(if (query.isEmpty()) "No cards yet. Tap Scan." else "No matches")
+                    Text(
+                        when {
+                            query.isNotEmpty() -> "No matches"
+                            filter is ProjectFilter.In -> "No cards in this project yet.\nTap Scan to add some, or move cards here."
+                            else -> "No cards yet. Tap Scan."
+                        },
+                        textAlign = TextAlign.Center,
+                    )
                 }
             } else when (view) {
                 ViewMode.Cards -> LazyColumn(
@@ -228,10 +287,81 @@ fun DashboardScreen(
                     val cols = if (allColumns) columns.order else columns.visible
                     // Re-read so the export has the latest edits.
                     val fresh = withContext(Dispatchers.IO) { repo.getByIds(list.map { it.id }) }
-                    Exporters.share(context, fresh, cols, withFiles)
+                    val names = projects.associate { it.project.id to it.project.name }
+                    withContext(Dispatchers.IO) {
+                        Exporters.share(context, fresh, cols, withFiles, names, currentProject?.name)
+                    }
                     clearSelection()
                 }
             },
+        )
+    }
+
+    if (moving) {
+        val ids = activeSelection
+        ProjectPickerDialog(
+            title = "Move ${ids.size} card(s) to",
+            projects = projects,
+            current = currentProject?.id,
+            onDismiss = { moving = false },
+            onPick = { pid -> moving = false; scope.launch { repo.moveToProject(ids, pid); clearSelection() } },
+            onCreate = { name ->
+                moving = false
+                scope.launch { repo.moveToProject(ids, repo.createProject(name)); clearSelection() }
+            },
+        )
+    }
+
+    if (creatingProject) {
+        ProjectNameDialog(
+            title = "New project",
+            onDismiss = { creatingProject = false },
+            onConfirm = { name ->
+                creatingProject = false
+                scope.launch {
+                    val id = repo.createProject(name)
+                    settings.updateDashboardFilter(ProjectFilter.In(id))
+                    settings.updateActiveProject(id) // new scans go into the new project
+                }
+            },
+        )
+    }
+
+    renamingProject?.let { p ->
+        ProjectNameDialog(
+            title = "Rename project", initial = p.name, confirmLabel = "Save",
+            onDismiss = { renamingProject = null },
+            onConfirm = { name -> renamingProject = null; scope.launch { repo.renameProject(p, name) } },
+        )
+    }
+
+    deletingProject?.let { p ->
+        val count = projects.firstOrNull { it.project.id == p.id }?.cardCount ?: 0
+        fun delete(withCards: Boolean) {
+            deletingProject = null
+            scope.launch {
+                repo.deleteProject(p, withCards)
+                if (settings.activeProjectId == p.id) settings.updateActiveProject(null)
+                settings.updateDashboardFilter(ProjectFilter.All)
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { deletingProject = null },
+            title = { Text("Delete “${p.name}”?") },
+            text = {
+                Column {
+                    Text(if (count == 0) "This project is empty." else "What should happen to its $count card(s)?")
+                    Spacer(Modifier.size(8.dp))
+                    if (count > 0) {
+                        TextButton(onClick = { delete(false) }) { Text("Keep the cards (move to No project)") }
+                        TextButton(onClick = { delete(true) }) {
+                            Text("Delete the cards too", color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                }
+            },
+            confirmButton = { if (count == 0) TextButton(onClick = { delete(false) }) { Text("Delete") } },
+            dismissButton = { TextButton(onClick = { deletingProject = null }) { Text("Cancel") } },
         )
     }
 
@@ -251,6 +381,49 @@ fun DashboardScreen(
             },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
         )
+    }
+}
+
+/** Folder tabs: All · each project · No project · + New. Tap the selected project again to rename/delete it. */
+@Composable
+private fun ProjectTabs(
+    projects: List<ProjectWithCount>,
+    filter: ProjectFilter,
+    onSelect: (ProjectFilter) -> Unit,
+    onNew: () -> Unit,
+    onRename: (Project) -> Unit,
+    onDelete: (Project) -> Unit,
+) {
+    var menuFor by remember { mutableStateOf<Project?>(null) }
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item {
+            FilterChip(selected = filter == ProjectFilter.All, onClick = { onSelect(ProjectFilter.All) }, label = { Text("All") })
+        }
+        items(projects, key = { it.project.id }) { p ->
+            val selected = filter == ProjectFilter.In(p.project.id)
+            Box {
+                FilterChip(
+                    selected = selected,
+                    onClick = { if (selected) menuFor = p.project else onSelect(ProjectFilter.In(p.project.id)) },
+                    label = { Text("${p.project.name} (${p.cardCount})", maxLines = 1) },
+                    leadingIcon = { Icon(Icons.Filled.Folder, null, Modifier.size(18.dp)) },
+                    trailingIcon = if (selected) ({ Icon(Icons.Filled.MoreVert, "Project options", Modifier.size(18.dp)) }) else null,
+                )
+                DropdownMenu(expanded = menuFor?.id == p.project.id, onDismissRequest = { menuFor = null }) {
+                    DropdownMenuItem(text = { Text("Rename") }, onClick = { menuFor = null; onRename(p.project) })
+                    DropdownMenuItem(text = { Text("Delete project") }, onClick = { menuFor = null; onDelete(p.project) })
+                }
+            }
+        }
+        item {
+            FilterChip(selected = filter == ProjectFilter.None, onClick = { onSelect(ProjectFilter.None) }, label = { Text("No project") })
+        }
+        item {
+            AssistChip(onClick = onNew, label = { Text("New project") }, leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)) })
+        }
     }
 }
 
