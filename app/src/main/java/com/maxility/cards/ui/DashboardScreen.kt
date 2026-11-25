@@ -4,6 +4,24 @@ import com.maxility.cards.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.ui.graphics.Color
+import com.maxility.cards.data.LeadStage
+import com.maxility.cards.data.ListFilter
+import com.maxility.cards.data.ListSort
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -110,6 +128,7 @@ fun DashboardScreen(
     onOpen: (Long) -> Unit,
     onColumns: () -> Unit,
     onSettings: () -> Unit,
+    bottomPadding: PaddingValues = PaddingValues(),
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -117,7 +136,10 @@ fun DashboardScreen(
 
     var query by remember { mutableStateOf("") }
     val filter = settings.dashboardFilter
-    val cards by remember(query, filter) { repo.search(query, filter) }.collectAsState(initial = emptyList())
+    val allCards by remember(query, filter) { repo.search(query, filter) }.collectAsState(initial = emptyList())
+    val listFilter = settings.listFilter
+    val cards = remember(allCards, listFilter) { listFilter.apply(allCards) }
+    var showFilters by remember { mutableStateOf(false) }
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val currentProject = (filter as? ProjectFilter.In)?.let { f -> projects.firstOrNull { it.project.id == f.id }?.project }
@@ -190,25 +212,8 @@ fun DashboardScreen(
                 )
             }
         },
-        floatingActionButton = {
-            if (!inSelection) {
-                ExtendedFloatingActionButton(
-                    onClick = {
-                        // Scanning from inside a project saves the new cards into that project.
-                        when (filter) {
-                            is ProjectFilter.In -> settings.updateActiveProject(filter.id)
-                            ProjectFilter.None -> settings.updateActiveProject(null)
-                            ProjectFilter.All -> {}
-                        }
-                        onScan()
-                    },
-                    icon = { Icon(Icons.Filled.PhotoCamera, null) },
-                    text = { Text(stringResource(R.string.scan)) },
-                )
-            }
-        },
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize()) {
+        Column(Modifier.padding(padding).padding(bottom = bottomPadding.calculateBottomPadding()).fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -221,7 +226,10 @@ fun DashboardScreen(
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
-                Spacer(Modifier.width(8.dp))
+                // Filter & sort; a dot shows when a filter is on.
+                BadgedBox(badge = { if (listFilter.active) Badge() }) {
+                    IconButton(onClick = { showFilters = true }) { Icon(Icons.Filled.FilterList, stringResource(R.string.filter_sort)) }
+                }
                 SingleChoiceSegmentedButtonRow {
                     ViewMode.entries.forEachIndexed { i, m ->
                         SegmentedButton(
@@ -242,17 +250,30 @@ fun DashboardScreen(
             ProjectTabs(
                 projects = projects,
                 filter = filter,
-                onSelect = { settings.updateDashboardFilter(it); clearSelection() },
+                onSelect = {
+                    settings.updateDashboardFilter(it)
+                    // Scanning while a project is open saves new cards into it.
+                    when (it) {
+                        is ProjectFilter.In -> settings.updateActiveProject(it.id)
+                        ProjectFilter.None -> settings.updateActiveProject(null)
+                        ProjectFilter.All -> {}
+                    }
+                    clearSelection()
+                },
                 onNew = { creatingProject = true },
                 onRename = { renamingProject = it },
                 onDelete = { deletingProject = it },
             )
 
+            if (listFilter.active) {
+                ActiveFilterBar(listFilter, onClear = { settings.updateListFilter(listFilter.copy(favoritesOnly = false, stages = emptySet(), tags = emptySet())) })
+            }
+
             if (cards.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
                         when {
-                            query.isNotEmpty() -> stringResource(R.string.no_matches)
+                            query.isNotEmpty() || listFilter.active -> stringResource(R.string.no_matches)
                             filter is ProjectFilter.In -> stringResource(R.string.empty_project)
                             else -> stringResource(R.string.no_cards_yet)
                         },
@@ -260,19 +281,30 @@ fun DashboardScreen(
                     )
                 }
             } else when (view) {
-                ViewMode.Cards -> LazyColumn(
-                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 96.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    items(cards, key = { it.id }) { card ->
-                        CardRow(
-                            card = card,
-                            selecting = inSelection,
-                            isSelected = card.id in activeSelection,
-                            onClick = { if (inSelection) toggle(card.id) else onOpen(card.id) },
-                            onLongClick = { toggle(card.id) },
-                        )
+                ViewMode.Cards -> Box(Modifier.fillMaxSize()) {
+                    val listState = rememberLazyListState()
+                    val alphabetical = listFilter.sort == ListSort.NameAZ
+                    LazyColumn(
+                        state = listState,
+                        contentPadding = PaddingValues(start = 12.dp, end = if (alphabetical) 28.dp else 12.dp, top = 4.dp, bottom = 40.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        items(cards, key = { it.id }) { card ->
+                            CardRow(
+                                card = card,
+                                selecting = inSelection,
+                                isSelected = card.id in activeSelection,
+                                onClick = { if (inSelection) toggle(card.id) else onOpen(card.id) },
+                                onLongClick = { toggle(card.id) },
+                                onToggleFavorite = { scope.launch { repo.setFavorite(card.id, !card.favorite) } },
+                            )
+                        }
                     }
+                    // A–Z side index when sorted by name.
+                    if (alphabetical) AlphabetIndex(
+                        cards = cards,
+                        modifier = Modifier.align(Alignment.CenterEnd).padding(end = 2.dp),
+                    ) { index -> scope.launch { listState.scrollToItem(index) } }
                 }
                 ViewMode.Sheet -> SheetView(
                     cards = cards,
@@ -286,6 +318,15 @@ fun DashboardScreen(
                 )
             }
         }
+    }
+
+    if (showFilters) {
+        FilterSheet(
+            filter = listFilter,
+            allTags = allCards.flatMap { it.tags }.distinct().sortedBy { it.lowercase() },
+            onChange = settings::updateListFilter,
+            onDismiss = { showFilters = false },
+        )
     }
 
     exportCards?.let { list ->
@@ -480,7 +521,7 @@ private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun CardRow(
     card: CardEntity,
@@ -488,43 +529,201 @@ private fun CardRow(
     isSelected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
 ) {
     Card(
         Modifier.fillMaxWidth().clip(CardDefaults.shape).combinedClickable(onClick = onClick, onLongClick = onLongClick),
-        colors = if (isSelected) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-        else CardDefaults.cardColors(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
-        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (selecting) {
-                Checkbox(checked = isSelected, onCheckedChange = { onClick() })
-            }
-            AsyncImage(
-                model = File(card.imagePath),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(width = 88.dp, height = 52.dp).clip(RoundedCornerShape(6.dp)),
-            )
+        Row(Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (selecting) Checkbox(checked = isSelected, onCheckedChange = { onClick() })
+            Avatar(card, 48.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     card.name.ifEmpty { card.company.ifEmpty { stringResource(R.string.unnamed_card) } },
                     fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                val sub = listOf(card.title, card.company).filter { it.isNotEmpty() && it != card.name }.joinToString(" · ")
-                if (sub.isNotEmpty()) {
-                    Text(sub, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (card.company.isNotEmpty() && card.company != card.name) {
+                    Text(card.company, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Text(
-                    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(card.createdAt)),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline,
-                )
+                if (card.title.isNotEmpty()) {
+                    Text(card.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                val stage = LeadStage.of(card.stage)
+                if (stage != null || card.tags.isNotEmpty()) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        if (stage != null) StageBadge(stage)
+                        card.tags.take(3).forEach { SmallChip(it) }
+                        if (card.tags.size > 3) SmallChip("+${card.tags.size - 3}")
+                    }
+                }
             }
-            Row {
-                val tint = MaterialTheme.colorScheme.primary
-                if (card.memoText.isNotEmpty()) Icon(Icons.AutoMirrored.Filled.Notes, stringResource(R.string.has_memo), Modifier.size(18.dp), tint)
-                if (card.audioPath.isNotEmpty()) Icon(Icons.Filled.GraphicEq, stringResource(R.string.has_voice_memo), Modifier.size(18.dp), tint)
-                if (card.qrCodes.isNotEmpty()) Icon(Icons.Filled.QrCode2, stringResource(R.string.has_qr), Modifier.size(18.dp), tint)
+            Column(horizontalAlignment = Alignment.End) {
+                IconButton(onClick = onToggleFavorite) {
+                    Icon(
+                        if (card.favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
+                        stringResource(R.string.favorite),
+                        tint = if (card.favorite) Brand.Accent else MaterialTheme.colorScheme.outline,
+                    )
+                }
+                Row(Modifier.padding(end = 10.dp)) {
+                    val tint = MaterialTheme.colorScheme.primary
+                    if (card.memoText.isNotEmpty()) Icon(Icons.AutoMirrored.Filled.Notes, stringResource(R.string.has_memo), Modifier.size(16.dp), tint)
+                    if (card.audioPath.isNotEmpty()) Icon(Icons.Filled.GraphicEq, stringResource(R.string.has_voice_memo), Modifier.size(16.dp), tint)
+                    if (card.qrCodes.isNotEmpty()) Icon(Icons.Filled.QrCode2, stringResource(R.string.has_qr), Modifier.size(16.dp), tint)
+                }
             }
         }
     }
+}
+
+@Composable
+fun SmallChip(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelSmall,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
+}
+
+@Composable
+fun StageBadge(stage: LeadStage) {
+    val color = stageColor(stage)
+    Text(
+        stringResource(stageLabel(stage)),
+        style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = color,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.14f))
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
+}
+
+fun stageColor(stage: LeadStage) = when (stage) {
+    LeadStage.Lead -> Color(0xFF2457F5)
+    LeadStage.Prospect -> Color(0xFFE65100)
+    LeadStage.Customer -> Color(0xFF00897B)
+    LeadStage.Partner -> Color(0xFF8E24AA)
+    LeadStage.Inactive -> Color(0xFF757575)
+}
+
+fun stageLabel(stage: LeadStage) = when (stage) {
+    LeadStage.Lead -> R.string.stage_lead
+    LeadStage.Prospect -> R.string.stage_prospect
+    LeadStage.Customer -> R.string.stage_customer
+    LeadStage.Partner -> R.string.stage_partner
+    LeadStage.Inactive -> R.string.stage_inactive
+}
+
+/** Thin A–Z strip; tap a letter to jump to the first name starting with it. */
+@Composable
+private fun AlphabetIndex(cards: List<CardEntity>, modifier: Modifier, onJump: (Int) -> Unit) {
+    val firstIndex = remember(cards) {
+        val map = linkedMapOf<Char, Int>()
+        cards.forEachIndexed { i, c ->
+            val ch = c.name.ifBlank { c.company }.firstOrNull()?.uppercaseChar()?.takeIf { it in 'A'..'Z' } ?: '#'
+            map.putIfAbsent(ch, i)
+        }
+        map
+    }
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        ('A'..'Z').forEach { ch ->
+            val index = firstIndex[ch]
+            Text(
+                ch.toString(),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (index != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                fontWeight = if (index != null) FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.clickable(enabled = index != null) { index?.let(onJump) }.padding(horizontal = 6.dp, vertical = 1.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActiveFilterBar(filter: ListFilter, onClear: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.FilterList, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(6.dp))
+        val parts = buildList {
+            if (filter.favoritesOnly) add(stringResource(R.string.favorites_only))
+            filter.stages.mapNotNull { LeadStage.of(it) }.forEach { add(stringResource(stageLabel(it))) }
+            addAll(filter.tags)
+        }
+        Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        TextButton(onClick = onClear) { Text(stringResource(R.string.clear)) }
+    }
+}
+
+/** Filter by favourites, lead stage and tags; sort by date, name, company or title. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun FilterSheet(filter: ListFilter, allTags: List<String>, onChange: (ListFilter) -> Unit, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 32.dp).verticalScroll(rememberScrollState())) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.filter_sort), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                TextButton(onClick = { onChange(ListFilter(sort = filter.sort)) }) { Text(stringResource(R.string.reset)) }
+            }
+            Spacer(Modifier.height(8.dp))
+            FilterChip(
+                selected = filter.favoritesOnly,
+                onClick = { onChange(filter.copy(favoritesOnly = !filter.favoritesOnly)) },
+                label = { Text(stringResource(R.string.favorites_only)) },
+                leadingIcon = { Icon(Icons.Filled.Star, null, Modifier.size(18.dp), tint = Brand.Accent) },
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.col_stage), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LeadStage.entries.forEach { st ->
+                    val on = st.name in filter.stages
+                    FilterChip(
+                        selected = on,
+                        onClick = { onChange(filter.copy(stages = if (on) filter.stages - st.name else filter.stages + st.name)) },
+                        label = { Text(stringResource(stageLabel(st))) },
+                    )
+                }
+            }
+            if (allTags.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.col_tags), style = MaterialTheme.typography.titleSmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    allTags.forEach { t ->
+                        val on = t in filter.tags
+                        FilterChip(
+                            selected = on,
+                            onClick = { onChange(filter.copy(tags = if (on) filter.tags - t else filter.tags + t)) },
+                            label = { Text(t) },
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.sort_by), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ListSort.entries.forEach { so ->
+                    FilterChip(
+                        selected = filter.sort == so,
+                        onClick = { onChange(filter.copy(sort = so)) },
+                        label = { Text(stringResource(sortLabel(so))) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun sortLabel(s: ListSort) = when (s) {
+    ListSort.Newest -> R.string.sort_newest
+    ListSort.Oldest -> R.string.sort_oldest
+    ListSort.NameAZ -> R.string.sort_name_az
+    ListSort.NameZA -> R.string.sort_name_za
+    ListSort.Company -> R.string.sort_company
+    ListSort.Title -> R.string.sort_title
 }

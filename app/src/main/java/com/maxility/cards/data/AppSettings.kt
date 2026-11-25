@@ -53,6 +53,26 @@ class AppSettings(context: Context) {
         prefs.edit().putStringSet("cardScripts", cardScripts.map { it.name }.toSet()).apply()
     }
 
+    /** Which screen the app opens on: the camera (fastest at events) or Home. */
+    var startOnCamera by mutableStateOf(prefs.getBoolean("startOnCamera", true))
+        private set
+
+    fun updateStartOnCamera(on: Boolean) {
+        startOnCamera = on; prefs.edit().putBoolean("startOnCamera", on).apply()
+    }
+
+    /** Filter & sort for the card list (sort is remembered; filters last for this session). */
+    var listFilter by mutableStateOf(
+        ListFilter(
+            sort = ListSort.entries.firstOrNull { it.name == prefs.getString("sort", null) } ?: ListSort.Newest,
+        )
+    )
+        private set
+
+    fun updateListFilter(f: ListFilter) {
+        listFilter = f; prefs.edit().putString("sort", f.sort.name).apply()
+    }
+
     fun updateSkipSide(side: SkipSide) {
         skipSide = side; prefs.edit().putString("skipSide", side.name).apply()
     }
@@ -63,5 +83,34 @@ class AppSettings(context: Context) {
 
     fun updateDashboardFilter(filter: ProjectFilter) {
         dashboardFilter = filter; prefs.edit().putLong("dashboardFilter", filter.code).apply()
+    }
+}
+
+enum class ListSort { Newest, Oldest, NameAZ, NameZA, Company, Title }
+
+/** Card-list filters: favourites only, lead stages, tags. Empty = no filter. */
+data class ListFilter(
+    val favoritesOnly: Boolean = false,
+    val stages: Set<String> = emptySet(),
+    val tags: Set<String> = emptySet(),
+    val sort: ListSort = ListSort.Newest,
+) {
+    val active: Boolean get() = favoritesOnly || stages.isNotEmpty() || tags.isNotEmpty()
+
+    fun apply(cards: List<CardEntity>): List<CardEntity> {
+        val filtered = cards.filter { c ->
+            (!favoritesOnly || c.favorite) &&
+                (stages.isEmpty() || c.stage in stages) &&
+                (tags.isEmpty() || c.tags.any { it in tags })
+        }
+        val byName = compareBy<CardEntity, String>(String.CASE_INSENSITIVE_ORDER) { it.name.ifBlank { it.company }.ifBlank { "~" } }
+        return when (sort) {
+            ListSort.Newest -> filtered.sortedByDescending { it.createdAt }
+            ListSort.Oldest -> filtered.sortedBy { it.createdAt }
+            ListSort.NameAZ -> filtered.sortedWith(byName)
+            ListSort.NameZA -> filtered.sortedWith(byName.reversed())
+            ListSort.Company -> filtered.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.company.ifBlank { "~" } })
+            ListSort.Title -> filtered.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title.ifBlank { "~" } })
+        }
     }
 }

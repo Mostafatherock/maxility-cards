@@ -64,6 +64,20 @@ fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
         },
     ) { padding ->
         Column(Modifier.padding(padding).padding(16.dp)) {
+            Text(stringResource(R.string.settings_start_title), style = MaterialTheme.typography.titleMedium)
+            listOf(true to R.string.start_camera, false to R.string.start_home).forEach { (cam, label) ->
+                Row(
+                    Modifier.fillMaxWidth()
+                        .selectable(settings.startOnCamera == cam, onClick = { settings.updateStartOnCamera(cam) }, role = Role.RadioButton)
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = settings.startOnCamera == cam, onClick = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(label))
+                }
+            }
+            Spacer(Modifier.height(24.dp))
             Text(stringResource(R.string.settings_skip_title), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             Text(

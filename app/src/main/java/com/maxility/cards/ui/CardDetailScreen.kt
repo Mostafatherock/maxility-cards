@@ -3,6 +3,29 @@ package com.maxility.cards.ui
 import android.content.Context
 import android.content.Intent
 import android.media.MediaPlayer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import com.maxility.cards.data.LeadStage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +109,7 @@ import java.io.File
  *
  * [fullShare]: share the full details as text; when false (free plan) sharing sends the photo and name only.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun CardDetailScreen(
     repo: CardRepository,
@@ -121,6 +144,18 @@ fun CardDetailScreen(
     var memo by remember(card.id) { mutableStateOf(card.memoText) }
     var services by remember(card.id) { mutableStateOf(card.services) }
     var otherInfo by remember(card.id) { mutableStateOf(card.otherInfo) }
+    var stage by remember(card.id) { mutableStateOf(card.stage) }
+    val tags = remember(card.id) { mutableStateListOf<String>().apply { addAll(card.tags) } }
+    var newTag by remember(card.id) { mutableStateOf("") }
+    // Contact photo: picked from the gallery, saved straight away.
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch {
+            val path = savePhoto(context, uri, card.id) ?: return@launch
+            if (card.photoPath.isNotEmpty() && card.photoPath != path) File(card.photoPath).delete()
+            val updated = card.copy(photoPath = path)
+            repo.update(updated); original = updated
+        }
+    }
     val custom = remember(card.id) { mutableStateMapOf<Long, String>().apply { putAll(card.customValues) } }
     var showPhoto by remember { mutableStateOf<String?>(null) }
     var recordMemo by remember { mutableStateOf(false) }
@@ -135,6 +170,7 @@ fun CardDetailScreen(
         emails = lines(emails), websites = lines(websites), social = lines(social), address = address.trim(),
         memoText = memo.trim(), services = services.trim(), otherInfo = otherInfo.trim(),
         customValues = custom.filterValues { it.isNotBlank() }.mapValues { it.value.trim() },
+        stage = stage, tags = tags.toList(),
     )
     val dirty = current() != card
 
@@ -146,6 +182,14 @@ fun CardDetailScreen(
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
                 actions = {
+                    IconButton(onClick = {
+                        scope.launch { repo.setFavorite(card.id, !card.favorite); original = card.copy(favorite = !card.favorite) }
+                    }) {
+                        Icon(
+                            if (card.favorite) Icons.Filled.Star else Icons.Filled.StarBorder, stringResource(R.string.favorite),
+                            tint = if (card.favorite) Brand.Accent else LocalContentColor.current,
+                        )
+                    }
                     IconButton(onClick = { shareCard(context, current(), fullShare) }) {
                         Icon(Icons.Filled.Share, stringResource(R.string.share))
                     }
@@ -158,6 +202,76 @@ fun CardDetailScreen(
             Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            // Header: photo (tap to change), name, title, company, quick actions.
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box {
+                    Avatar(current(), 96.dp, Modifier.clickable {
+                        pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    })
+                    Icon(
+                        Icons.Filled.PhotoCamera, stringResource(R.string.change_photo),
+                        tint = Color.White,
+                        modifier = Modifier.align(Alignment.BottomEnd).size(30.dp).clip(CircleShape)
+                            .background(Brand.Primary).padding(6.dp),
+                    )
+                }
+                if (card.photoPath.isNotEmpty()) {
+                    TextButton(onClick = {
+                        scope.launch {
+                            File(card.photoPath).delete()
+                            val updated = card.copy(photoPath = ""); repo.update(updated); original = updated
+                        }
+                    }) { Text(stringResource(R.string.remove_photo), style = MaterialTheme.typography.labelSmall) }
+                } else Spacer(Modifier.height(8.dp))
+                Text(name.ifEmpty { stringResource(R.string.unnamed_card) }, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                if (title.isNotEmpty()) Text(title, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
+                if (company.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        company, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primaryContainer)
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                QuickActions(current(), phoneRegion)
+            }
+
+            // Lead stage (tap again to clear) and tags.
+            Text(stringResource(R.string.col_stage), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LeadStage.entries.forEach { st ->
+                    FilterChip(
+                        selected = stage == st.name,
+                        onClick = { stage = if (stage == st.name) "" else st.name },
+                        label = { Text(stringResource(stageLabel(st))) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = stageColor(st).copy(alpha = 0.18f), selectedLabelColor = stageColor(st),
+                        ),
+                    )
+                }
+            }
+            Text(stringResource(R.string.col_tags), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                tags.forEach { t ->
+                    InputChip(
+                        selected = true, onClick = { tags.remove(t) }, label = { Text(t) },
+                        trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.remove_tag, t), Modifier.size(16.dp)) },
+                    )
+                }
+            }
+            OutlinedTextField(
+                value = newTag, onValueChange = { newTag = it.replace("\n", "") },
+                placeholder = { Text(stringResource(R.string.add_tag_hint)) }, singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = {
+                    val t = newTag.trim().trim(',', ';')
+                    if (t.isNotEmpty() && tags.none { it.equals(t, true) }) tags.add(t)
+                    newTag = ""
+                }),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
             val sides = listOf(R.string.front to card.imagePath, R.string.back_side to card.backImagePath)
                 .filter { it.second.isNotEmpty() }
             sides.forEach { (side, path) ->
@@ -435,4 +549,44 @@ fun shareCard(context: Context, c: CardEntity, full: Boolean) {
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, context.getString(R.string.share_card)))
+}
+
+/** Round quick buttons under the name: call, WhatsApp, email, website, map (only those available). */
+@Composable
+private fun QuickActions(card: CardEntity, region: String) {
+    val context = LocalContext.current
+    val phone = card.phones.firstOrNull { it.number.isNotBlank() }?.number
+    val actions = buildList {
+        if (phone != null) addAll(ContactActions.forPhone(phone, region).take(2)) // Call, WhatsApp
+        card.emails.firstOrNull()?.let { addAll(ContactActions.forEmail(it)) }
+        card.websites.firstOrNull()?.let { w ->
+            add(ContactAction(R.string.website, Icons.Filled.Language) { ContactActions.web(it, w) })
+        }
+        if (card.address.isNotBlank()) addAll(ContactActions.forAddress(card.address))
+    }
+    if (actions.isEmpty()) return
+    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        actions.forEach { a ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                FilledIconButton(
+                    onClick = { a.run(context) }, modifier = Modifier.size(52.dp),
+                    colors = IconButtonDefaults.filledIconButtonColors(containerColor = Brand.Primary, contentColor = Color.White),
+                ) { Icon(a.icon, stringResource(a.label)) }
+                Text(stringResource(a.label), style = MaterialTheme.typography.labelSmall)
+            }
+        }
+    }
+}
+
+/** Copies a picked picture into app storage, shrunk to at most 512 px. Returns its path. */
+private suspend fun savePhoto(context: Context, uri: android.net.Uri, cardId: Long): String? = withContext(Dispatchers.IO) {
+    runCatching {
+        val src = context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) } ?: return@runCatching null
+        val scale = 512f / maxOf(src.width, src.height)
+        val bmp = if (scale < 1f) android.graphics.Bitmap.createScaledBitmap(src, (src.width * scale).toInt(), (src.height * scale).toInt(), true) else src
+        val dir = File(context.filesDir, "cards").apply { mkdirs() }
+        val file = File(dir, "photo_${cardId}_${System.currentTimeMillis()}.jpg")
+        file.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }
+        file.absolutePath
+    }.getOrNull()
 }

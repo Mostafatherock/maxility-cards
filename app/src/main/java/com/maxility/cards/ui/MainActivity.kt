@@ -4,11 +4,29 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Contacts
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.maxility.cards.R
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -32,28 +50,50 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 val nav = rememberNavController()
-                // Opens straight on the camera: the fastest path when someone is handing you a card.
-                NavHost(navController = nav, startDestination = "scan") {
+                fun goScan() { if (!nav.popBackStack("scan", inclusive = false)) nav.navigate("scan") }
+                fun goTab(route: String) {
+                    nav.navigate(route) { popUpTo(nav.graph.startDestinationId) { saveState = true }; launchSingleTop = true; restoreState = true }
+                }
+                // Opens on the camera by default: the fastest path when someone is handing you a card.
+                NavHost(navController = nav, startDestination = if (app.settings.startOnCamera) "scan" else "home") {
+                    composable("home") {
+                        WithBottomBar("home", onHome = { goTab("home") }, onScan = ::goScan, onCards = { goTab("list") }) { pad ->
+                            HomeScreen(
+                                repo = repo, settings = app.settings, monetization = app.monetization,
+                                onScan = ::goScan,
+                                onOpen = { id -> nav.navigate("card/$id") },
+                                onOpenCards = { favs ->
+                                    app.settings.updateListFilter(app.settings.listFilter.copy(favoritesOnly = favs))
+                                    goTab("list")
+                                },
+                                onSettings = { nav.navigate("settings") },
+                                contentPadding = pad,
+                            )
+                        }
+                    }
                     composable("scan") {
                         ScanScreen(
                             repo = repo,
                             settings = app.settings,
                             monetization = app.monetization,
-                            onOpenList = { nav.navigate("list") { launchSingleTop = true } },
+                            onOpenList = { goTab("home") },
                             onSaved = { id -> nav.navigate("card/$id") },
                         )
                     }
                     composable("list") {
-                        DashboardScreen(
-                            repo = repo,
-                            columns = app.columns,
-                            settings = app.settings,
-                            monetization = app.monetization,
-                            onSettings = { nav.navigate("settings") },
-                            onScan = { nav.popBackStack("scan", inclusive = false) },
-                            onOpen = { id -> nav.navigate("card/$id") },
-                            onColumns = { nav.navigate("columns") },
-                        )
+                        WithBottomBar("list", onHome = { goTab("home") }, onScan = ::goScan, onCards = { goTab("list") }) { pad ->
+                            DashboardScreen(
+                                repo = repo,
+                                columns = app.columns,
+                                settings = app.settings,
+                                monetization = app.monetization,
+                                onSettings = { nav.navigate("settings") },
+                                onScan = ::goScan,
+                                onOpen = { id -> nav.navigate("card/$id") },
+                                onColumns = { nav.navigate("columns") },
+                                bottomPadding = pad,
+                            )
+                        }
                     }
                     composable("settings") {
                         SettingsScreen(settings = app.settings, onBack = { nav.popBackStack() })
@@ -67,8 +107,8 @@ class MainActivity : ComponentActivity() {
                             id = it.arguments!!.getLong("id"),
                             phoneRegion = app.settings.phoneRegion,
                             fullShare = app.monetization.unlimited,
-                            onBack = { nav.popBackStack() },
-                            onScanNext = { nav.popBackStack("scan", inclusive = false) },
+                            onBack = { if (!nav.popBackStack()) goTab("home") },
+                            onScanNext = ::goScan,
                         )
                     }
                 }
@@ -77,13 +117,38 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Bottom bar: Home · big camera button · Cards. */
 @Composable
-fun AppTheme(content: @Composable () -> Unit) {
-    val brand = Color(0xFF1E5BD8)
-    val scheme = if (isSystemInDarkTheme()) {
-        darkColorScheme(primary = Color(0xFF9DB7FF), secondary = Color(0xFF9DB7FF))
-    } else {
-        lightColorScheme(primary = brand, secondary = brand)
-    }
-    MaterialTheme(colorScheme = scheme, content = content)
+fun WithBottomBar(
+    current: String,
+    onHome: () -> Unit,
+    onScan: () -> Unit,
+    onCards: () -> Unit,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        bottomBar = {
+            Box {
+                NavigationBar(tonalElevation = 6.dp) {
+                    NavigationBarItem(
+                        selected = current == "home", onClick = onHome,
+                        icon = { Icon(Icons.Filled.Home, null) }, label = { Text(stringResource(R.string.nav_home)) },
+                    )
+                    Spacer(Modifier.weight(1f))
+                    NavigationBarItem(
+                        selected = current == "list", onClick = onCards,
+                        icon = { Icon(Icons.Filled.Contacts, null) }, label = { Text(stringResource(R.string.nav_cards)) },
+                    )
+                }
+                FloatingActionButton(
+                    onClick = onScan,
+                    shape = CircleShape,
+                    containerColor = Brand.Primary,
+                    contentColor = Color.White,
+                    modifier = Modifier.align(Alignment.TopCenter).offset(y = (-22).dp).size(68.dp),
+                ) { Icon(Icons.Filled.PhotoCamera, stringResource(R.string.scan), Modifier.size(30.dp)) }
+            }
+        },
+    ) { pad -> content(pad) }
 }
+

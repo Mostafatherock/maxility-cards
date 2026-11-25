@@ -15,11 +15,12 @@ class CardRepository(
     suspend fun getByIds(ids: Collection<Long>) = dao.getByIds(ids)
     suspend fun insert(card: CardEntity) = dao.insert(card)
     suspend fun update(card: CardEntity) = dao.update(card)
+    suspend fun setFavorite(id: Long, favorite: Boolean) = dao.setFavorite(id, favorite)
 
     /** Deletes a card and its files, except any file listed in [keepFiles] (e.g. reused by a merged card). */
     suspend fun delete(card: CardEntity, keepFiles: Set<String> = emptySet()) {
         dao.delete(card)
-        listOf(card.imagePath, card.backImagePath, card.audioPath)
+        listOf(card.imagePath, card.backImagePath, card.audioPath, card.photoPath)
             .filter { it.isNotEmpty() && it !in keepFiles }.forEach { File(it).delete() }
     }
 

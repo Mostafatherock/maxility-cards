@@ -40,6 +40,14 @@ data class CardEntity(
     @ColumnInfo(defaultValue = "") val otherInfo: String = "",
     /** Values of the user's own custom fields, by [CustomField.id]. */
     @ColumnInfo(defaultValue = "") val customValues: Map<Long, String> = emptyMap(),
+    /** Starred card. */
+    @ColumnInfo(defaultValue = "0") val favorite: Boolean = false,
+    /** Contact's own photo (picked by the user); empty = letter avatar. */
+    @ColumnInfo(defaultValue = "") val photoPath: String = "",
+    /** Free tags, e.g. "Client", "Gitex", "VIP". */
+    @ColumnInfo(defaultValue = "") val tags: List<String> = emptyList(),
+    /** Lead stage (see [LeadStage]); empty = not set. */
+    @ColumnInfo(defaultValue = "") val stage: String = "",
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String
@@ -49,6 +57,11 @@ data class CardEntity(
     companion object {
         const val MAX_PHONES = 5
     }
+}
+
+/** Where a contact is in the sales pipeline. */
+enum class LeadStage { Lead, Prospect, Customer, Partner, Inactive;
+    companion object { fun of(s: String) = entries.firstOrNull { it.name == s } }
 }
 
 /** Drops empty entries at the end but keeps positions (so "Phone 3" stays Phone 3). */

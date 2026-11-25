@@ -61,6 +61,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
@@ -467,7 +468,7 @@ internal fun ScanControls(
                 border = null,
             )
             FilledIconButton(onClick = onOpenList, colors = darkButton()) {
-                Icon(Icons.AutoMirrored.Filled.ViewList, contentDescription = stringResource(R.string.saved_cards))
+                Icon(Icons.Filled.Home, contentDescription = stringResource(R.string.nav_home))
             }
         }
 

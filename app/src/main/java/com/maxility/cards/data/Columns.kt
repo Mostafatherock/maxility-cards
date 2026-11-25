@@ -46,6 +46,9 @@ enum class Column(
     QR_LINK(R.string.col_qr_link, 220),
     OTHER_INFO(R.string.col_other_info, 260, multiline = true),
     MEMO(R.string.col_memo, 260, multiline = true),
+    TAGS(R.string.col_tags, 200),
+    STAGE(R.string.col_stage, 120),
+    FAVORITE(R.string.col_favorite, 90),
     SCANNED(R.string.col_scanned, 140, editable = false);
 
     override val key: String get() = name
@@ -68,6 +71,9 @@ enum class Column(
         QR_LINK -> c.qrLink
         OTHER_INFO -> c.otherInfo
         MEMO -> c.memoText
+        TAGS -> c.tags.joinToString("; ")
+        STAGE -> c.stage
+        FAVORITE -> if (c.favorite) "★" else ""
         SCANNED -> DATE.format(Date(c.createdAt))
     }
 
@@ -96,6 +102,9 @@ enum class Column(
             }
             OTHER_INFO -> c.copy(otherInfo = v)
             MEMO -> c.copy(memoText = v)
+            TAGS -> c.copy(tags = split(v))
+            STAGE -> c.copy(stage = LeadStage.entries.firstOrNull { it.name.equals(v, true) }?.name ?: v)
+            FAVORITE -> c.copy(favorite = v.isNotEmpty() && v != "0" && !v.equals("no", true))
             SCANNED -> c
         }
     }
@@ -108,9 +117,9 @@ enum class Column(
 
         val DEFAULT_ORDER = listOf(
             NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, WEBSITES, SOCIAL, SERVICES,
-            QR_LINK, OTHER_INFO, MEMO, PHONE4, PHONE5, SCANNED,
+            QR_LINK, OTHER_INFO, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, SCANNED,
         )
-        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED)
+        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED, FAVORITE)
     }
 }
 
