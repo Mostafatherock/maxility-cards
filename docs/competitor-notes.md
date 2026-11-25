@@ -45,3 +45,29 @@ Batches 1–2 (22 images). Analysis and "can we build it" to follow once all ima
 - CRM sync / Zapier (15)
 - AI research & meeting summaries (1, 14), which need online AI, unlike our offline-first approach
 - Visual polish: colourful onboarding / store screenshots, card-image carousel on the card page
+
+## Analysis (all 22 screenshots)
+
+| # | Feature (screens) | Offline? | Buildable? | Tokens (rough) |
+|---|---|---|---|---|
+| 1 | Design refresh: brand colour, bottom bar with central camera, round icon buttons, letter avatars (2–4, 17–22) | yes | yes | 0.3–0.6M |
+| 2 | Home dashboard: totals, favourites, recent scans, big Scan button (22) | yes | yes | 0.1–0.2M |
+| 3 | Favourites / stars (17, 19, 22) | yes | yes | 0.05–0.1M |
+| 4 | Contact photo or letter avatar (17–19) | yes | yes | 0.1–0.15M |
+| 5 | Tags as chips + lead stages (7, 8, 18) | yes | yes | 0.2–0.4M |
+| 6 | Filter & sort, A–Z index (11, 17) | yes | yes | 0.2–0.35M |
+| 7 | Custom field types: dropdown, toggle, multi-select, long text (12) | yes | yes | 0.2–0.35M |
+| 8 | Batch scanning + review & save selected (20, 21) | yes | yes | 0.3–0.5M |
+| 9 | Import card photo from gallery (21) | yes | yes | 0.05–0.1M |
+| 10 | Activity history (note/call/meeting/deal) + reminders (9, 13) | yes | yes | 0.3–0.5M |
+| 11 | Auto-save to phone contacts (18, 19) | yes | yes | 0.1–0.2M |
+| 12 | Own digital card + design + QR share (3, 4, 6, 10) | yes | yes | 0.3–0.5M |
+| 13 | Web link page for own card (6) | needs hosting | yes (existing shared host) | 0.2–0.4M |
+| 14 | Email signature generator (2) | yes | yes | 0.15–0.3M |
+| 15 | Google Wallet pass (6) | needs server | later | 0.3–0.5M |
+| 16 | CRM sync: Zapier first, then direct CRMs (15) | online | yes | 0.15–2M |
+| 17 | Team management (12) | server (or offline merge) | yes | 0.3–0.6M / 1–2M |
+| 18 | AI transcription/summary, AI person research (1, 14) | online AI only | optional extra, conflicts with offline-first | 0.4–0.8M + running costs |
+
+Offline set (1–12, 14): ~2.5–4.5M tokens.
+Suggested order: (1–4) design refresh → (5–6) tags & filters → (8–9) batch scan → (12, 14) own card → (10, 11, 7).
