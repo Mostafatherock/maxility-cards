@@ -32,9 +32,12 @@ Competitors are cloud-based and cost roughly $30–90/year.
   - **Pro Yearly:** **$9.99/year**, marked "Best value".
   - **Lifetime:** **$19.99–24.99** (final price to decide).
 - Google Play adjusts prices per country; prices can be changed later without an app update.
-- **Free (not counted as export):** "Add to contacts" and sharing a single card (photo + details via WhatsApp,
-  email, etc.). Shared cards end with a small "Scanned with Maxility Cards" line, which advertises the app for free.
-  Sharing stays free pending final confirmation.
+- **"Add to contacts":** free.
+- **Sharing a single card:** free plan shares the **card photo + name only**; sharing the full details as text
+  (phones, emails, address, memo…) is paid. Shared cards end with a small "Scanned with Maxility Cards" line,
+  which advertises the app for free.
+- Why this is enough: the free limit is on scanning (20 new cards/month), so workarounds like sharing cards to
+  yourself and pasting them into an AI chat can never export more than that.
 
 ## Going global
 
