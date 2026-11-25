@@ -67,7 +67,8 @@ Batches 1–2 (22 images). Analysis and "can we build it" to follow once all ima
 | 15 | Google Wallet pass (6) | needs server | later | 0.3–0.5M |
 | 16 | CRM sync: Zapier first, then direct CRMs (15) | online | yes | 0.15–2M |
 | 17 | Team management (12) | server (or offline merge) | yes | 0.3–0.6M / 1–2M |
+| 19 | Add to calendar (Google / Microsoft): follow-up or meeting event pre-filled with name, company, phone, email, memo; via the phone's calendar app (Google Calendar, Outlook) or an .ics file (user request) | yes | yes | 0.1–0.2M |
 | 18 | AI transcription/summary, AI person research (1, 14) | online AI only | optional extra, conflicts with offline-first | 0.4–0.8M + running costs |
 
-Offline set (1–12, 14): ~2.5–4.5M tokens.
+Offline set (1–12, 14, 19): ~2.6–4.7M tokens.
 Suggested order: (1–4) design refresh → (5–6) tags & filters → (8–9) batch scan → (12, 14) own card → (10, 11, 7).
