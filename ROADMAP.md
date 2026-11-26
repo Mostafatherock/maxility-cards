@@ -33,6 +33,26 @@ Users can't check a digit or letter the scan may have missed.
 - **Later:** automatic edge detection that crops exactly to the card's edges and straightens a tilted card.
 - Estimate: ~0.15–0.3M tokens.
 
+## Future: Gallery view and card pictures in lists
+
+### Gallery view
+
+- A third view next to **Contact view** (today's "Cards" view) and **Table view** (today's "Sheet" view).
+- Card photos shown big, one at a time: **swipe left / right** to go through them, like a phone's photo gallery.
+  Easier to find a card by its look or logo than opening cards one by one.
+- Name and company under each photo; tap to open the card. A button flips to the back of the card, if there is one.
+- A thin strip of small thumbnails at the bottom to jump quickly.
+- Uses the current project, search, filter and sort, so you can swipe through only one event's cards.
+- Works best after "Better card photos" (cropped to the card, sharper, zoomable).
+
+### Card picture instead of the initial
+
+- In Contact view and Table view, show a small **card photo** (card-shaped thumbnail) instead of the coloured
+  first-letter circle.
+- **Setting** "Picture in lists": *Card photo* (default) or *Contact photo / initials* (today's look).
+- Fallbacks: no card photo → contact photo → initials.
+- Estimate (both): ~0.2–0.35M tokens.
+
 ## Future: three ways to capture a contact
 
 On the camera screen, a **mode switch just below the card frame** (pill-shaped, like the reference screenshot):
