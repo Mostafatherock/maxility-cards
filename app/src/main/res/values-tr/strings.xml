@@ -283,4 +283,11 @@
     <string name="business_card">Kartvizit</string>
     <string name="edit_card">Kartı düzenle</string>
     <string name="more_options">Diğer seçenekler</string>
+    <string name="view_contacts">Kişi görünümü</string>
+    <string name="view_table">Tablo görünümü</string>
+    <string name="view_gallery">Galeri görünümü</string>
+    <string name="no_card_photo">Kart fotoğrafı yok</string>
+    <string name="settings_list_picture">Listelerdeki resim</string>
+    <string name="list_picture_card">Kart fotoğrafı</string>
+    <string name="list_picture_contact">Kişi fotoğrafı veya baş harfler</string>
 </resources>

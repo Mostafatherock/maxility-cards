@@ -358,7 +358,7 @@ fun CardDetailScreen(
 
     showPhoto?.let { path ->
         val photos = listOf(card.imagePath, card.backImagePath).filter { it.isNotEmpty() }
-        PhotoViewer(photos, startIndex = photos.indexOf(path).coerceAtLeast(0), onClose = { showPhoto = null })
+        PhotoViewer(photos, startIndex = photos.indexOf(path).coerceAtLeast(0), secure = !fullShare, onClose = { showPhoto = null })
     }
 
     if (pickingProject) {

@@ -93,6 +93,21 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
                 }
             Spacer(Modifier.height(24.dp))
 
+            Text(stringResource(R.string.settings_list_picture), style = MaterialTheme.typography.titleMedium)
+            listOf(true to R.string.list_picture_card, false to R.string.list_picture_contact).forEach { (on, label) ->
+                Row(
+                    Modifier.fillMaxWidth()
+                        .selectable(settings.listCardPhoto == on, onClick = { settings.updateListCardPhoto(on) }, role = Role.RadioButton)
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = settings.listCardPhoto == on, onClick = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(label))
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+
             // QR code on "My card": show / hide and size (used on the card screen and full screen).
             Text(stringResource(R.string.settings_my_card_qr), style = MaterialTheme.typography.titleMedium)
             QrSizeControl(myCard.card, onChange = myCard::save)

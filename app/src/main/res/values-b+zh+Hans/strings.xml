@@ -283,4 +283,11 @@
     <string name="business_card">名片</string>
     <string name="edit_card">编辑名片</string>
     <string name="more_options">更多选项</string>
+    <string name="view_contacts">联系人视图</string>
+    <string name="view_table">表格视图</string>
+    <string name="view_gallery">图库视图</string>
+    <string name="no_card_photo">无名片照片</string>
+    <string name="settings_list_picture">列表中的图片</string>
+    <string name="list_picture_card">名片照片</string>
+    <string name="list_picture_contact">联系人照片或姓名首字母</string>
 </resources>

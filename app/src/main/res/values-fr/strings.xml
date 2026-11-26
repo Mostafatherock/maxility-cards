@@ -284,4 +284,11 @@
     <string name="business_card">Carte de visite</string>
     <string name="edit_card">Modifier la carte</string>
     <string name="more_options">Plus d’options</string>
+    <string name="view_contacts">Vue contacts</string>
+    <string name="view_table">Vue tableau</string>
+    <string name="view_gallery">Vue galerie</string>
+    <string name="no_card_photo">Pas de photo de carte</string>
+    <string name="settings_list_picture">Image dans les listes</string>
+    <string name="list_picture_card">Photo de la carte</string>
+    <string name="list_picture_contact">Photo du contact ou initiales</string>
 </resources>

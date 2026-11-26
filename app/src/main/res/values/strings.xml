@@ -310,4 +310,11 @@
     <string name="business_card">Business card</string>
     <string name="edit_card">Edit card</string>
     <string name="more_options">More options</string>
+    <string name="view_contacts">Contact view</string>
+    <string name="view_table">Table view</string>
+    <string name="view_gallery">Gallery view</string>
+    <string name="no_card_photo">No card photo</string>
+    <string name="settings_list_picture">Picture in lists</string>
+    <string name="list_picture_card">Card photo</string>
+    <string name="list_picture_contact">Contact photo or initials</string>
 </resources>

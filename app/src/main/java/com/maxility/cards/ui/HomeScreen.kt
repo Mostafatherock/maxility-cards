@@ -188,7 +188,7 @@ fun HomeScreen(
         items(cards.take(8), key = { it.id }) { card ->
             ContactRow(card, onClick = { onOpen(card.id) }, onToggleFavorite = {
                 scope.launch { repo.setFavorite(card.id, !card.favorite) }
-            })
+            }, cardPhoto = settings.listCardPhoto)
         }
         item { Spacer(Modifier.height(24.dp)) }
     }
@@ -217,12 +217,12 @@ private fun SectionTitle(text: String) {
 
 /** A contact line used on Home: avatar, name, company · title, star. */
 @Composable
-fun ContactRow(card: CardEntity, onClick: () -> Unit, onToggleFavorite: () -> Unit) {
+fun ContactRow(card: CardEntity, onClick: () -> Unit, onToggleFavorite: () -> Unit, cardPhoto: Boolean = true) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(card, 46.dp)
+        ListPicture(card, cardPhoto, 46.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(

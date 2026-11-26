@@ -80,6 +80,14 @@ class AppSettings(context: Context) {
     var onboarded by mutableStateOf(prefs.getBoolean("onboarded", false))
         private set
 
+    /** Lists show the card photo (default) or the contact photo / initials. */
+    var listCardPhoto by mutableStateOf(prefs.getBoolean("listCardPhoto", true))
+        private set
+
+    fun updateListCardPhoto(on: Boolean) {
+        listCardPhoto = on; prefs.edit().putBoolean("listCardPhoto", on).apply()
+    }
+
     /** Light / dark theme choice (Settings). */
     var themeMode by mutableStateOf(ThemeMode.entries.firstOrNull { it.name == prefs.getString("themeMode", null) } ?: ThemeMode.System)
         private set

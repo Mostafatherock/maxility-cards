@@ -283,4 +283,11 @@
     <string name="business_card">Wizytówka</string>
     <string name="edit_card">Edytuj wizytówkę</string>
     <string name="more_options">Więcej opcji</string>
+    <string name="view_contacts">Widok kontaktów</string>
+    <string name="view_table">Widok tabeli</string>
+    <string name="view_gallery">Widok galerii</string>
+    <string name="no_card_photo">Brak zdjęcia wizytówki</string>
+    <string name="settings_list_picture">Obraz na listach</string>
+    <string name="list_picture_card">Zdjęcie wizytówki</string>
+    <string name="list_picture_contact">Zdjęcie kontaktu lub inicjały</string>
 </resources>

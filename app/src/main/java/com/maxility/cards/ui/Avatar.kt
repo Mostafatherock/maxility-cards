@@ -17,6 +17,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.maxility.cards.data.CardEntity
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.shape.RoundedCornerShape
 import java.io.File
 
 /** The contact's photo, or their initials on a colour that stays the same for that person. */
@@ -44,5 +48,22 @@ fun initials(name: String): String {
         words.isEmpty() -> "?"
         words.size == 1 -> words[0].take(1).uppercase()
         else -> (words.first().take(1) + words.last().take(1)).uppercase()
+    }
+}
+
+/**
+ * Picture for list rows: a small card-shaped photo of the business card when [cardPhoto] is on and the
+ * card has one; otherwise the contact photo or initials ([Avatar]).
+ */
+@Composable
+fun ListPicture(card: CardEntity, cardPhoto: Boolean, size: Dp = 48.dp) {
+    if (cardPhoto && card.imagePath.isNotEmpty() && File(card.imagePath).exists()) {
+        AsyncImage(
+            model = File(card.imagePath), contentDescription = null, contentScale = ContentScale.Crop,
+            modifier = Modifier.width(size * 1.6f).height(size * 1.6f / 1.75f)
+                .shadow(2.dp, RoundedCornerShape(4.dp)).clip(RoundedCornerShape(4.dp)),
+        )
+    } else {
+        Box(Modifier.width(if (cardPhoto) size * 1.6f else size), contentAlignment = Alignment.Center) { Avatar(card, size) }
     }
 }

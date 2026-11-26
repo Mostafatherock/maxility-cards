@@ -283,4 +283,11 @@
     <string name="business_card">Visitekaartje</string>
     <string name="edit_card">Kaartje bewerken</string>
     <string name="more_options">Meer opties</string>
+    <string name="view_contacts">Contactweergave</string>
+    <string name="view_table">Tabelweergave</string>
+    <string name="view_gallery">Galerijweergave</string>
+    <string name="no_card_photo">Geen foto van kaartje</string>
+    <string name="settings_list_picture">Afbeelding in lijsten</string>
+    <string name="list_picture_card">Foto van kaartje</string>
+    <string name="list_picture_contact">Contactfoto of initialen</string>
 </resources>

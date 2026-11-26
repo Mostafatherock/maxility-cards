@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import coil.compose.AsyncImage
 import com.maxility.cards.R
 import java.io.File
@@ -52,9 +53,13 @@ import java.io.File
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun PhotoViewer(paths: List<String>, startIndex: Int = 0, onClose: () -> Unit) {
+fun PhotoViewer(paths: List<String>, startIndex: Int = 0, secure: Boolean = false, onClose: () -> Unit) {
     if (paths.isEmpty()) return
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    // secure (free plan): screenshots / screen recordings of the photo come out black.
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false, securePolicy = if (secure) SecureFlagPolicy.SecureOn else SecureFlagPolicy.Inherit),
+    ) {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             val pager = rememberPagerState(initialPage = startIndex.coerceIn(0, paths.lastIndex)) { paths.size }
             var zoomed by remember { mutableStateOf(false) }

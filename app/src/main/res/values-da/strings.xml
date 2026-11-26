@@ -283,4 +283,11 @@
     <string name="business_card">Visitkort</string>
     <string name="edit_card">Rediger kort</string>
     <string name="more_options">Flere valg</string>
+    <string name="view_contacts">Kontaktvisning</string>
+    <string name="view_table">Tabelvisning</string>
+    <string name="view_gallery">Gallerivisning</string>
+    <string name="no_card_photo">Intet foto af kortet</string>
+    <string name="settings_list_picture">Billede i lister</string>
+    <string name="list_picture_card">Foto af kortet</string>
+    <string name="list_picture_contact">Kontaktfoto eller initialer</string>
 </resources>

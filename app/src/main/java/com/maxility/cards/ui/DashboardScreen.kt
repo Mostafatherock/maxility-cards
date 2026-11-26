@@ -66,6 +66,7 @@ import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.AlertDialog
@@ -114,7 +115,7 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
-private enum class ViewMode { Cards, Sheet }
+private enum class ViewMode { Cards, Sheet, Gallery }
 
 /** Home for saved cards: a card list or an editable spreadsheet, with selection and export. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -239,8 +240,19 @@ fun DashboardScreen(
                             icon = {},
                         ) {
                             Icon(
-                                if (m == ViewMode.Cards) Icons.Filled.ViewAgenda else Icons.Filled.TableChart,
-                                contentDescription = m.name, modifier = Modifier.size(20.dp),
+                                when (m) {
+                                    ViewMode.Cards -> Icons.Filled.ViewAgenda
+                                    ViewMode.Sheet -> Icons.Filled.TableChart
+                                    ViewMode.Gallery -> Icons.Filled.ViewCarousel
+                                },
+                                contentDescription = stringResource(
+                                    when (m) {
+                                        ViewMode.Cards -> R.string.view_contacts
+                                        ViewMode.Sheet -> R.string.view_table
+                                        ViewMode.Gallery -> R.string.view_gallery
+                                    }
+                                ),
+                                modifier = Modifier.size(20.dp),
                             )
                         }
                     }
@@ -297,6 +309,7 @@ fun DashboardScreen(
                                 onClick = { if (inSelection) toggle(card.id) else onOpen(card.id) },
                                 onLongClick = { toggle(card.id) },
                                 onToggleFavorite = { scope.launch { repo.setFavorite(card.id, !card.favorite) } },
+                                cardPhoto = settings.listCardPhoto,
                             )
                         }
                     }
@@ -306,6 +319,12 @@ fun DashboardScreen(
                         modifier = Modifier.align(Alignment.CenterEnd).padding(end = 2.dp),
                     ) { index -> scope.launch { listState.scrollToItem(index) } }
                 }
+                ViewMode.Gallery -> GalleryView(
+                    cards = cards,
+                    // Free plan: medium-size photos and no screenshots (export is the paid way out).
+                    protect = !monetization.unlimited,
+                    onOpen = onOpen,
+                )
                 ViewMode.Sheet -> SheetView(
                     cards = cards,
                     columns = columns.visible(customFields),
@@ -530,6 +549,7 @@ private fun CardRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onToggleFavorite: () -> Unit,
+    cardPhoto: Boolean = true,
 ) {
     Card(
         Modifier.fillMaxWidth().clip(CardDefaults.shape).combinedClickable(onClick = onClick, onLongClick = onLongClick),
@@ -540,7 +560,7 @@ private fun CardRow(
     ) {
         Row(Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (selecting) Checkbox(checked = isSelected, onCheckedChange = { onClick() })
-            Avatar(card, 48.dp)
+            ListPicture(card, cardPhoto, 48.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
