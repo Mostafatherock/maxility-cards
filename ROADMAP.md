@@ -21,10 +21,10 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [Gallery view + card pictures in lists (+ screenshot protection)](#gallery-view) | To do | ~0.2–0.35M |
-| [More languages (10 for rich trade-show markets) + flags in the picker; store listings later](#going-global) | Partly done (18 languages) | ~0.1–0.15M; listings ~0.05–0.1M |
-| [Three ways to capture: Card · QR code · NFC + gallery import](#capture-modes) | To do | ~0.2–0.35M * |
-| [Add to calendar](#calendar) | To do | ~0.1–0.2M |
+| [Gallery view + card pictures in lists (+ screenshot protection)](#gallery-view) | Done (to test on phone) | ~0.2–0.35M |
+| [More languages (10 for rich trade-show markets) + flags in the picker; store listings later](#going-global) | 28 languages + flags done; store listings later | ~0.1–0.15M; listings ~0.05–0.1M |
+| [Three ways to capture: Card · QR code · NFC + gallery import](#capture-modes) | Done (to test on phone) | ~0.2–0.35M * |
+| [Add to calendar](#calendar) | Done: single card; .ics export of many still to do | ~0.1–0.2M |
 | [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
 | [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | To do | ~0.4–0.7M * |
 | [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
