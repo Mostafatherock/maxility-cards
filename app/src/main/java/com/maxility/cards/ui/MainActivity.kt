@@ -22,6 +22,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -176,7 +177,7 @@ fun WithBottomBar(
                 FloatingActionButton(
                     onClick = onScan,
                     shape = CircleShape,
-                    containerColor = Brand.Primary,
+                    containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White,
                     modifier = Modifier.align(Alignment.TopCenter).offset(y = (-22).dp).size(68.dp),
                 ) { Icon(Icons.Filled.PhotoCamera, stringResource(R.string.scan), Modifier.size(30.dp)) }

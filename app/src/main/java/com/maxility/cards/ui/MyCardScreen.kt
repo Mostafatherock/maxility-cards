@@ -355,7 +355,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
                 MyPhoto(c, 84.dp)
                 Icon(
                     Icons.Filled.PhotoCamera, null, tint = Color.White,
-                    modifier = Modifier.align(Alignment.BottomEnd).size(28.dp).clip(CircleShape).background(Brand.Primary).padding(5.dp),
+                    modifier = Modifier.align(Alignment.BottomEnd).size(28.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary).padding(5.dp),
                 )
             }
             Spacer(Modifier.width(16.dp))

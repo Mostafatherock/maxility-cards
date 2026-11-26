@@ -128,7 +128,7 @@ fun CardCounter(monetization: Monetization, onClick: () -> Unit) {
         },
         leadingIcon = if (low) ({ Icon(Icons.Filled.Warning, stringResource(R.string.running_low), Modifier.size(18.dp)) }) else null,
         colors = AssistChipDefaults.assistChipColors(
-            containerColor = if (low) Color(0xE6D32F2F) else Color.Black.copy(alpha = 0.55f),
+            containerColor = if (low) MaterialTheme.colorScheme.error.copy(alpha = 0.9f) else Color.Black.copy(alpha = 0.55f),
             labelColor = Color.White, leadingIconContentColor = Color.White,
         ),
         border = null,

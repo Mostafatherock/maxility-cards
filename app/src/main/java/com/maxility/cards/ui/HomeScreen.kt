@@ -84,16 +84,16 @@ fun HomeScreen(
         item {
             Box {
                 Column(
-                    Modifier.fillMaxWidth().background(Brand.HeaderGradient).statusBarsPadding()
+                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLow).statusBarsPadding()
                         .padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 56.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.app_name), color = Color.White, style = MaterialTheme.typography.headlineMedium)
-                            Text(stringResource(R.string.home_tagline), color = Color.White.copy(alpha = 0.85f))
+                            Text(stringResource(R.string.app_name), color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineMedium)
+                            Text(stringResource(R.string.home_tagline), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        IconButton(onClick = onMyCard) { Icon(Icons.Filled.QrCode2, stringResource(R.string.my_card), tint = Color.White) }
-                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings), tint = Color.White) }
+                        IconButton(onClick = onMyCard) { Icon(Icons.Filled.QrCode2, stringResource(R.string.my_card)) }
+                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                     }
                 }
             }
@@ -113,8 +113,8 @@ fun HomeScreen(
                 Button(
                     onClick = onScan,
                     modifier = Modifier.fillMaxWidth().height(60.dp),
-                    shape = RoundedCornerShape(30.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Brand.Primary),
+                    shape = MaterialTheme.shapes.large,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Icon(Icons.Filled.PhotoCamera, null); Spacer(Modifier.width(10.dp))
                     Text(stringResource(R.string.scan_business_card), style = MaterialTheme.typography.titleMedium)
@@ -199,8 +199,9 @@ private fun StatTile(value: String, label: String, modifier: Modifier, onClick: 
     Card(
         onClick = onClick,
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        // Flat tiles: separated by tone, not shadow (shadows are reserved for card photos).
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(value, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
