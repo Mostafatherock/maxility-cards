@@ -62,6 +62,12 @@ Users can't check a digit or letter the scan may have missed.
 - Fallbacks: no card photo → contact photo → initials.
 - Estimate (both): ~0.2–0.35M tokens.
 
+## Settings: light / dark theme
+
+- The app already has a dark theme, but it only follows the phone's setting.
+- New option in Settings, **Theme**: *Phone default* (today's behaviour), *Light* or *Dark*. Applies immediately.
+- Estimate: ~0.03–0.05M tokens.
+
 ## Future: three ways to capture a contact
 
 On the camera screen, a **mode switch just below the card frame** (pill-shaped, like the reference screenshot):
