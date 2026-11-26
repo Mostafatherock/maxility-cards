@@ -294,4 +294,6 @@
     <string name="smaller">Smaller</string>
     <string name="bigger">Bigger</string>
     <string name="settings_my_card_qr">My card: QR code</string>
+    <string name="settings_app_language">App language</string>
+    <string name="settings_app_language_help">Choose the app’s language, or follow your phone’s language.</string>
 </resources>

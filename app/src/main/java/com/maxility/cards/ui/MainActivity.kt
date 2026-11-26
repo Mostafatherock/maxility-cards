@@ -1,7 +1,7 @@
 package com.maxility.cards.ui
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 
@@ -43,7 +43,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.maxility.cards.MaxilityApp
 
-class MainActivity : ComponentActivity() {
+// AppCompatActivity (not plain ComponentActivity) so the in-app language choice also works before Android 13.
+class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         // Purchases may have changed (bought, expired, refunded) and a new month may have started.

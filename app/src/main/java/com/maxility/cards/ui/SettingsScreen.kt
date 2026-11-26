@@ -1,6 +1,8 @@
 package com.maxility.cards.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -56,6 +58,7 @@ import com.maxility.cards.data.SkipSide
 @Composable
 fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Unit) {
     var pickingCountry by remember { mutableStateOf(false) }
+    var pickingLanguage by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -64,7 +67,15 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
             )
         },
     ) { padding ->
-        Column(Modifier.padding(padding).padding(16.dp)) {
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp)) {
+            Text(stringResource(R.string.settings_app_language), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.settings_app_language_help), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = { pickingLanguage = true }, modifier = Modifier.padding(top = 8.dp)) {
+                Text(currentAppLanguage()?.let(::nativeLanguageName) ?: stringResource(R.string.lang_phone_default))
+            }
+            Spacer(Modifier.height(24.dp))
+
             // QR code on "My card": show / hide and size (used on the card screen and full screen).
             Text(stringResource(R.string.settings_my_card_qr), style = MaterialTheme.typography.titleMedium)
             QrSizeControl(myCard.card, onChange = myCard::save)
@@ -133,6 +144,8 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
             }
         }
     }
+
+    if (pickingLanguage) AppLanguageDialog(onDismiss = { pickingLanguage = false })
 
     if (pickingCountry) {
         CountryPicker(

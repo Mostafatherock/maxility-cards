@@ -268,4 +268,6 @@
     <string name="smaller">Kleiner</string>
     <string name="bigger">Größer</string>
     <string name="settings_my_card_qr">Meine Karte: QR-Code</string>
+    <string name="settings_app_language">App-Sprache</string>
+    <string name="settings_app_language_help">Wählen Sie die Sprache der App oder folgen Sie der Sprache Ihres Telefons.</string>
 </resources>

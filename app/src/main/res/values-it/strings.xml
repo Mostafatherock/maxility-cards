@@ -268,4 +268,6 @@
     <string name="smaller">Più piccolo</string>
     <string name="bigger">Più grande</string>
     <string name="settings_my_card_qr">Il mio biglietto: codice QR</string>
+    <string name="settings_app_language">Lingua dell’app</string>
+    <string name="settings_app_language_help">Scegli la lingua dell’app o segui quella del telefono.</string>
 </resources>
