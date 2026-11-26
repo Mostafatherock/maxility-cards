@@ -37,7 +37,7 @@
     <string name="field_name_help">Wenn eine Karte eine passende Bezeichnung hat (z. B. „Schwesterfirma: ABC“), wird das Feld automatisch ausgefüllt.</string>
     <string name="delete_field_title">„%1$s“ löschen?</string>
     <string name="delete_field_question">Was soll mit den Werten passieren, die bereits in diesem Feld gespeichert sind?</string>
-    <string name="delete_field_keep">Behalten (nach „Sonstiges“ verschieben)</string>
+    <string name="delete_field_keep">Behalten (zur Notiz hinzufügen)</string>
     <string name="delete_field_drop">Ebenfalls löschen</string>
     <string name="move_up">%1$s nach oben</string>
     <string name="move_down">%1$s nach unten</string>
@@ -281,4 +281,7 @@
     <string name="tag_hot">Heiß</string>
     <string name="tag_warm">Warm</string>
     <string name="tag_cold">Kalt</string>
+    <string name="business_card">Visitenkarte</string>
+    <string name="edit_card">Karte bearbeiten</string>
+    <string name="more_options">Weitere Optionen</string>
 </resources>

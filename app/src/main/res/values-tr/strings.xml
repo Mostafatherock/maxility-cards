@@ -36,7 +36,7 @@
     <string name="field_name_help">Kartta eşleşen bir etiket varsa (örn. “Kardeş şirket: ABC”), otomatik doldurulur.</string>
     <string name="delete_field_title">“%1$s” silinsin mi?</string>
     <string name="delete_field_question">Bu alanda kayıtlı değerlere ne olsun?</string>
-    <string name="delete_field_keep">Sakla (Diğer bilgiler’e taşı)</string>
+    <string name="delete_field_keep">Koru (nota ekle)</string>
     <string name="delete_field_drop">Onları da sil</string>
     <string name="move_up">%1$s yukarı taşı</string>
     <string name="move_down">%1$s aşağı taşı</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Sıcak</string>
     <string name="tag_warm">Ilık</string>
     <string name="tag_cold">Soğuk</string>
+    <string name="business_card">Kartvizit</string>
+    <string name="edit_card">Kartı düzenle</string>
+    <string name="more_options">Diğer seçenekler</string>
 </resources>

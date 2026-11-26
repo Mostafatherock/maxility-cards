@@ -199,7 +199,7 @@ fun ScanScreen(
             qrCodes = result.qrCodes, rawText = result.rawText,
             imagePath = s.frontPath.await().getOrThrow(), backImagePath = backPath,
             projectId = activeProject?.id,
-            social = p.social, otherInfo = p.otherInfo, customValues = customValues,
+            social = p.social, customValues = customValues,
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)

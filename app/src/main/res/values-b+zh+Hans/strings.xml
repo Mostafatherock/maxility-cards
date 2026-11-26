@@ -36,7 +36,7 @@
     <string name="field_name_help">如果名片上有相同的标签（例如“关联公司：ABC”），会自动填写。</string>
     <string name="delete_field_title">删除“%1$s”？</string>
     <string name="delete_field_question">此字段中已保存的值如何处理？</string>
-    <string name="delete_field_keep">保留（移至其他信息）</string>
+    <string name="delete_field_keep">保留（添加到备注）</string>
     <string name="delete_field_drop">一并删除</string>
     <string name="move_up">上移 %1$s</string>
     <string name="move_down">下移 %1$s</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">热</string>
     <string name="tag_warm">温</string>
     <string name="tag_cold">冷</string>
+    <string name="business_card">名片</string>
+    <string name="edit_card">编辑名片</string>
+    <string name="more_options">更多选项</string>
 </resources>

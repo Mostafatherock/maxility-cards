@@ -36,7 +36,7 @@
     <string name="field_name_help">명함에 같은 라벨(예: “자매회사: ABC”)이 있으면 자동으로 채워집니다.</string>
     <string name="delete_field_title">“%1$s”을(를) 삭제할까요?</string>
     <string name="delete_field_question">이 필드에 저장된 값은 어떻게 할까요?</string>
-    <string name="delete_field_keep">유지(기타 정보로 이동)</string>
+    <string name="delete_field_keep">유지(메모에 추가)</string>
     <string name="delete_field_drop">값도 삭제</string>
     <string name="move_up">%1$s 위로 이동</string>
     <string name="move_down">%1$s 아래로 이동</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">핫</string>
     <string name="tag_warm">웜</string>
     <string name="tag_cold">콜드</string>
+    <string name="business_card">명함</string>
+    <string name="edit_card">명함 편집</string>
+    <string name="more_options">옵션 더보기</string>
 </resources>

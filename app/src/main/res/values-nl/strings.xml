@@ -36,7 +36,7 @@
     <string name="field_name_help">Als een kaartje een overeenkomend label heeft (bijv. “Zusterbedrijf: ABC”), wordt het automatisch ingevuld.</string>
     <string name="delete_field_title">“%1$s” verwijderen?</string>
     <string name="delete_field_question">Wat moet er gebeuren met de waarden die al in dit veld staan?</string>
-    <string name="delete_field_keep">Bewaren (naar Overige info)</string>
+    <string name="delete_field_keep">Bewaren (aan notitie toevoegen)</string>
     <string name="delete_field_drop">Ook verwijderen</string>
     <string name="move_up">%1$s omhoog</string>
     <string name="move_down">%1$s omlaag</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Warm</string>
     <string name="tag_warm">Lauw</string>
     <string name="tag_cold">Koud</string>
+    <string name="business_card">Visitekaartje</string>
+    <string name="edit_card">Kaartje bewerken</string>
+    <string name="more_options">Meer opties</string>
 </resources>

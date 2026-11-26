@@ -92,6 +92,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import com.maxility.cards.R
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Edit
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.CustomField
@@ -127,27 +133,30 @@ fun CardDetailScreen(
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
     val card = original ?: return
+    // The page opens as a clean view; the pencil opens the edit form. editKey resets the form on cancel.
+    var editing by remember { mutableStateOf(false) }
+    var editKey by remember { mutableIntStateOf(0) }
+    BackHandler(enabled = editing) { editKey++; editing = false }
 
-    var name by remember(card.id) { mutableStateOf(card.name) }
-    var title by remember(card.id) { mutableStateOf(card.title) }
-    var company by remember(card.id) { mutableStateOf(card.company) }
+    var name by remember(card, editKey) { mutableStateOf(card.name) }
+    var title by remember(card, editKey) { mutableStateOf(card.title) }
+    var company by remember(card, editKey) { mutableStateOf(card.company) }
     val defaultLabel = stringResource(R.string.phone_label_default)
-    val phones = remember(card.id) {
+    val phones = remember(card, editKey) {
         mutableStateListOf<Phone>().apply {
             addAll(card.phones)
             while (size < CardEntity.MAX_PHONES) add(Phone(defaultLabel, ""))
         }
     }
-    var emails by remember(card.id) { mutableStateOf(card.emails.joinToString("\n")) }
-    var websites by remember(card.id) { mutableStateOf(card.websites.joinToString("\n")) }
-    var social by remember(card.id) { mutableStateOf(card.social.joinToString("\n")) }
-    var address by remember(card.id) { mutableStateOf(card.address) }
-    var memo by remember(card.id) { mutableStateOf(card.memoText) }
-    var services by remember(card.id) { mutableStateOf(card.services) }
-    var otherInfo by remember(card.id) { mutableStateOf(card.otherInfo) }
-    var stage by remember(card.id) { mutableStateOf(card.stage) }
-    val tags = remember(card.id) { mutableStateListOf<String>().apply { addAll(card.tags) } }
-    var newTag by remember(card.id) { mutableStateOf("") }
+    var emails by remember(card, editKey) { mutableStateOf(card.emails.joinToString("\n")) }
+    var websites by remember(card, editKey) { mutableStateOf(card.websites.joinToString("\n")) }
+    var social by remember(card, editKey) { mutableStateOf(card.social.joinToString("\n")) }
+    var address by remember(card, editKey) { mutableStateOf(card.address) }
+    var memo by remember(card, editKey) { mutableStateOf(card.memoText) }
+    var services by remember(card, editKey) { mutableStateOf(card.services) }
+    var stage by remember(card, editKey) { mutableStateOf(card.stage) }
+    val tags = remember(card, editKey) { mutableStateListOf<String>().apply { addAll(card.tags) } }
+    var newTag by remember(card, editKey) { mutableStateOf("") }
     // Contact photo: picked from the gallery, saved straight away.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
@@ -157,7 +166,7 @@ fun CardDetailScreen(
             repo.update(updated); original = updated
         }
     }
-    val custom = remember(card.id) { mutableStateMapOf<Long, String>().apply { putAll(card.customValues) } }
+    val custom = remember(card, editKey) { mutableStateMapOf<Long, String>().apply { putAll(card.customValues) } }
     var showPhoto by remember { mutableStateOf<String?>(null) }
     var recordMemo by remember { mutableStateOf(false) }
     var pickingProject by remember { mutableStateOf(false) }
@@ -169,7 +178,7 @@ fun CardDetailScreen(
         name = name.trim(), title = title.trim(), company = company.trim(),
         phones = phones.map { it.copy(number = it.number.trim()) }.trimTrailingBlanks(),
         emails = lines(emails), websites = lines(websites), social = lines(social), address = address.trim(),
-        memoText = memo.trim(), services = services.trim(), otherInfo = otherInfo.trim(),
+        memoText = memo.trim(), services = services.trim(),
         customValues = custom.filterValues { it.isNotBlank() }.mapValues { it.value.trim() },
         stage = stage, tags = tags.toList(),
     )
@@ -177,8 +186,18 @@ fun CardDetailScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(name.ifEmpty { stringResource(R.string.card) }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            if (editing) TopAppBar(
+                title = { Text(stringResource(R.string.edit_card)) },
+                navigationIcon = {
+                    IconButton(onClick = { editKey++; editing = false }) { Icon(Icons.Filled.Close, stringResource(R.string.cancel)) }
+                },
+                actions = {
+                    TextButton(onClick = {
+                        scope.launch { val c = current(); repo.update(c); original = c; editing = false }
+                    }) { Text(stringResource(R.string.save)) }
+                },
+            ) else TopAppBar(
+                title = {},
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
@@ -191,10 +210,50 @@ fun CardDetailScreen(
                             tint = if (card.favorite) Brand.Accent else LocalContentColor.current,
                         )
                     }
-                    IconButton(onClick = { shareCard(context, current(), fullShare) }) {
-                        Icon(Icons.Filled.Share, stringResource(R.string.share))
+                    IconButton(onClick = { editing = true }) { Icon(Icons.Filled.Edit, stringResource(R.string.edit_card)) }
+                    Box {
+                        var menu by remember { mutableStateOf(false) }
+                        IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.more_options)) }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.share)) }, leadingIcon = { Icon(Icons.Filled.Share, null) },
+                                onClick = { menu = false; shareCard(context, card, fullShare) },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.add_to_contacts)) }, leadingIcon = { Icon(Icons.Filled.PersonAdd, null) },
+                                onClick = { menu = false; Exporters.addToContacts(context, card) },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.move_to_project)) }, leadingIcon = { Icon(Icons.Filled.Folder, null) },
+                                onClick = { menu = false; pickingProject = true },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(if (card.photoPath.isEmpty()) R.string.upload_photo else R.string.change_photo)) },
+                                leadingIcon = { Icon(Icons.Filled.PhotoCamera, null) },
+                                onClick = { menu = false; pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                            )
+                            if (card.photoPath.isNotEmpty()) DropdownMenuItem(
+                                text = { Text(stringResource(R.string.remove_photo)) },
+                                onClick = {
+                                    menu = false
+                                    scope.launch {
+                                        File(card.photoPath).delete()
+                                        val updated = card.copy(photoPath = ""); repo.update(updated); original = updated
+                                    }
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.scan_next)) }, leadingIcon = { Icon(Icons.Filled.PhotoCamera, null) },
+                                onClick = { menu = false; onScanNext() },
+                            )
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
+                                leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                                onClick = { menu = false; confirmDelete = true },
+                            )
+                        }
                     }
-                    IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) }
                 },
             )
         },
@@ -203,40 +262,59 @@ fun CardDetailScreen(
             Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            // Header: photo (tap to change), name, title, company, quick actions.
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box {
-                    Avatar(current(), 96.dp, Modifier.clickable {
-                        pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    })
-                    Icon(
-                        Icons.Filled.PhotoCamera, stringResource(R.string.change_photo),
-                        tint = Color.White,
-                        modifier = Modifier.align(Alignment.BottomEnd).size(30.dp).clip(CircleShape)
-                            .background(Brand.Primary).padding(6.dp),
-                    )
-                }
-                if (card.photoPath.isNotEmpty()) {
-                    TextButton(onClick = {
-                        scope.launch {
-                            File(card.photoPath).delete()
-                            val updated = card.copy(photoPath = ""); repo.update(updated); original = updated
-                        }
-                    }) { Text(stringResource(R.string.remove_photo), style = MaterialTheme.typography.labelSmall) }
-                } else Spacer(Modifier.height(8.dp))
-                Text(name.ifEmpty { stringResource(R.string.unnamed_card) }, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-                if (title.isNotEmpty()) Text(title, color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
-                if (company.isNotEmpty()) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        company, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primaryContainer)
-                            .padding(horizontal = 12.dp, vertical = 4.dp),
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                QuickActions(current(), phoneRegion)
+            if (!editing) {
+                CardViewContent(
+                    card = card,
+                    projectName = projectName,
+                    customFields = customFields,
+                    phoneRegion = phoneRegion,
+                    onOpenPhoto = { showPhoto = it },
+                    onAvatarClick = {
+                        if (card.photoPath.isEmpty()) pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        else if (card.imagePath.isNotEmpty()) showPhoto = card.imagePath
+                    },
+                    onRecordMemo = { recordMemo = true },
+                    onPickProject = { pickingProject = true },
+                    audioPlayer = { AudioPlayer(it) },
+                )
+                return@Column
             }
+
+            Field(stringResource(R.string.col_name), name, { name = it })
+            Field(stringResource(R.string.col_title), title, { title = it })
+            Field(stringResource(R.string.col_company), company, { company = it })
+
+            Text(stringResource(R.string.phones_header, CardEntity.MAX_PHONES), style = MaterialTheme.typography.titleSmall)
+            phones.forEachIndexed { i, p ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        value = p.label, onValueChange = { phones[i] = p.copy(label = it) },
+                        label = { Text(stringResource(R.string.phone_label)) }, singleLine = true,
+                        modifier = Modifier.width(104.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    OutlinedTextField(
+                        value = p.number, onValueChange = { phones[i] = p.copy(number = it) },
+                        label = { Text(stringResource(R.string.phone_number)) }, singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+
+            Field(stringResource(R.string.emails_one_per_line), emails, { emails = it }, singleLine = false)
+
+            Field(stringResource(R.string.websites_one_per_line), websites, { websites = it }, singleLine = false)
+
+            Field(stringResource(R.string.social_one_per_line), social, { social = it }, singleLine = false)
+            Field(stringResource(R.string.col_address), address, { address = it }, singleLine = false)
+
+            Field(stringResource(R.string.col_services), services, { services = it }, singleLine = false)
+
+            customFields.forEach { f: CustomField ->
+                Field(f.name, custom[f.id].orEmpty(), { custom[f.id] = it }, singleLine = false)
+            }
+
+            Field(stringResource(R.string.col_memo), memo, { memo = it }, singleLine = false)
 
             // Lead stage (tap again to clear) and tags.
             Text(stringResource(R.string.col_stage), style = MaterialTheme.typography.titleSmall)
@@ -246,9 +324,6 @@ fun CardDetailScreen(
                         selected = stage == st.name,
                         onClick = { stage = if (stage == st.name) "" else st.name },
                         label = { Text(stringResource(stageLabel(st))) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = stageColor(st).copy(alpha = 0.18f), selectedLabelColor = stageColor(st),
-                        ),
                     )
                 }
             }
@@ -273,123 +348,10 @@ fun CardDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            val sides = listOf(R.string.front to card.imagePath, R.string.back_side to card.backImagePath)
-                .filter { it.second.isNotEmpty() }
-            sides.forEach { (side, path) ->
-                if (sides.size > 1) Text(stringResource(side), style = MaterialTheme.typography.labelMedium)
-                AsyncImage(
-                    model = File(path), contentDescription = stringResource(R.string.photo_tap_to_enlarge),
-                    contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { showPhoto = path },
-                )
-            }
-
-            OutlinedButton(onClick = { pickingProject = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.Folder, null); Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(R.string.project_label, projectName ?: stringResource(R.string.no_project)),
-                    modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-                Text(stringResource(R.string.change), color = MaterialTheme.colorScheme.primary)
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { Exporters.addToContacts(context, current()) }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.add_to_contacts), maxLines = 1)
-                }
-                OutlinedButton(onClick = onScanNext, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Filled.PhotoCamera, null); Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.scan_next), maxLines = 1)
-                }
-            }
-
-            if (card.audioPath.isNotEmpty() && File(card.audioPath).exists()) AudioPlayer(card.audioPath)
-
-            OutlinedButton(onClick = { recordMemo = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.Mic, null); Spacer(Modifier.width(6.dp))
-                Text(
-                    stringResource(
-                        if (card.audioPath.isEmpty() && card.memoText.isEmpty()) R.string.record_memo else R.string.add_to_memo
-                    )
-                )
-            }
-            Field(stringResource(R.string.col_memo), memo, { memo = it }, singleLine = false)
-            HorizontalDivider()
-            Field(stringResource(R.string.col_name), name, { name = it })
-            Field(stringResource(R.string.col_title), title, { title = it })
-            Field(stringResource(R.string.col_company), company, { company = it })
-
-            Text(stringResource(R.string.phones_header, CardEntity.MAX_PHONES), style = MaterialTheme.typography.titleSmall)
-            phones.forEachIndexed { i, p ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(
-                        value = p.label, onValueChange = { phones[i] = p.copy(label = it) },
-                        label = { Text(stringResource(R.string.phone_label)) }, singleLine = true,
-                        modifier = Modifier.width(104.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    OutlinedTextField(
-                        value = p.number, onValueChange = { phones[i] = p.copy(number = it) },
-                        label = { Text(stringResource(R.string.phone_number)) }, singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                if (p.number.isNotBlank()) ActionRow(ContactActions.forPhone(p.number, phoneRegion))
-            }
-
-            Field(stringResource(R.string.emails_one_per_line), emails, { emails = it }, singleLine = false)
-            lines(emails).forEach { e -> LinkButton(e, ContactActions.forEmail(e).first()) }
-
-            Field(stringResource(R.string.websites_one_per_line), websites, { websites = it }, singleLine = false)
-            lines(websites).forEach { w -> LinkButton(w, ContactActions.forWeb(w).first()) }
-
-            Field(stringResource(R.string.social_one_per_line), social, { social = it }, singleLine = false)
-            lines(social).forEach { s ->
-                val actions = ContactActions.forSocial(s)
-                if (actions.size == 1) {
-                    LinkButton("${stringResource(ContactActions.platformName(s))} · ${s.substringAfter("://")}", actions[0])
-                } else {
-                    Text(s, style = MaterialTheme.typography.bodyMedium)
-                    ActionRow(actions)
-                }
-            }
-
-            Field(stringResource(R.string.col_address), address, { address = it }, singleLine = false)
-            if (address.isNotBlank()) LinkButton(stringResource(R.string.open_in_maps), ContactActions.forAddress(address).first())
-
-            Field(stringResource(R.string.col_services), services, { services = it }, singleLine = false)
-
-            customFields.forEach { f: CustomField ->
-                Field(f.name, custom[f.id].orEmpty(), { custom[f.id] = it }, singleLine = false)
-            }
-
-            Field(stringResource(R.string.col_other_info), otherInfo, { otherInfo = it }, singleLine = false)
-
-            if (card.qrCodes.isNotEmpty()) {
-                Text(stringResource(R.string.qr_codes), style = MaterialTheme.typography.titleSmall)
-                card.qrCodes.forEach { q ->
-                    if (q.startsWith("http", ignoreCase = true) || q.startsWith("www.", ignoreCase = true)) {
-                        LinkButton(q, ContactActions.forWeb(q).first())
-                    } else {
-                        Text(q, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-
-            if (card.rawText.isNotEmpty()) {
-                var showRaw by remember { mutableStateOf(false) }
-                TextButton(onClick = { showRaw = !showRaw }) {
-                    Text(stringResource(if (showRaw) R.string.hide_raw_text else R.string.show_raw_text))
-                }
-                if (showRaw) Text(card.rawText, style = MaterialTheme.typography.bodySmall)
-            }
-
             Button(
-                onClick = { scope.launch { val c = current(); repo.update(c); original = c } },
-                enabled = dirty,
+                onClick = { scope.launch { val c = current(); repo.update(c); original = c; editing = false } },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(if (dirty) R.string.save_changes else R.string.saved)) }
+            ) { Text(stringResource(R.string.save_changes)) }
             Spacer(Modifier.height(24.dp))
         }
     }

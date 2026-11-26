@@ -36,7 +36,7 @@
     <string name="field_name_help">Når et kort har en tilsvarende etiket (f.eks. “Søsterselskab: ABC”), udfyldes feltet automatisk.</string>
     <string name="delete_field_title">Slet “%1$s”?</string>
     <string name="delete_field_question">Hvad skal der ske med de værdier, der allerede er gemt i feltet?</string>
-    <string name="delete_field_keep">Behold dem (flyt til Andre oplysninger)</string>
+    <string name="delete_field_keep">Behold dem (føj til noten)</string>
     <string name="delete_field_drop">Slet dem også</string>
     <string name="move_up">Flyt %1$s op</string>
     <string name="move_down">Flyt %1$s ned</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Varm</string>
     <string name="tag_warm">Lun</string>
     <string name="tag_cold">Kold</string>
+    <string name="business_card">Visitkort</string>
+    <string name="edit_card">Rediger kort</string>
+    <string name="more_options">Flere valg</string>
 </resources>

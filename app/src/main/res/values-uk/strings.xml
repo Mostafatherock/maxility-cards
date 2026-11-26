@@ -36,7 +36,7 @@
     <string name="field_name_help">Якщо на візитці є такий самий підпис (напр. «Дочірня компанія: ABC»), поле заповниться автоматично.</string>
     <string name="delete_field_title">Видалити «%1$s»?</string>
     <string name="delete_field_question">Що зробити зі значеннями, вже збереженими в цьому полі?</string>
-    <string name="delete_field_keep">Залишити (перенести в «Інше»)</string>
+    <string name="delete_field_keep">Зберегти (додати до нотатки)</string>
     <string name="delete_field_drop">Видалити їх також</string>
     <string name="move_up">Перемістити %1$s вище</string>
     <string name="move_down">Перемістити %1$s нижче</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Гарячий</string>
     <string name="tag_warm">Теплий</string>
     <string name="tag_cold">Холодний</string>
+    <string name="business_card">Візитка</string>
+    <string name="edit_card">Змінити візитку</string>
+    <string name="more_options">Інші дії</string>
 </resources>

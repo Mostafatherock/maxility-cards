@@ -36,7 +36,7 @@
     <string name="field_name_help">Gdy na wizytówce jest pasująca etykieta (np. „Spółka siostrzana: ABC”), pole wypełni się automatycznie.</string>
     <string name="delete_field_title">Usunąć „%1$s”?</string>
     <string name="delete_field_question">Co zrobić z wartościami zapisanymi już w tym polu?</string>
-    <string name="delete_field_keep">Zachowaj (przenieś do Innych informacji)</string>
+    <string name="delete_field_keep">Zachowaj (dodaj do notatki)</string>
     <string name="delete_field_drop">Usuń je również</string>
     <string name="move_up">Przenieś %1$s w górę</string>
     <string name="move_down">Przenieś %1$s w dół</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Gorący</string>
     <string name="tag_warm">Ciepły</string>
     <string name="tag_cold">Zimny</string>
+    <string name="business_card">Wizytówka</string>
+    <string name="edit_card">Edytuj wizytówkę</string>
+    <string name="more_options">Więcej opcji</string>
 </resources>

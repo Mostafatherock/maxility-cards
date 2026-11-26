@@ -20,7 +20,7 @@ interface CardDao {
            OR title LIKE '%' || :q || '%' OR emails LIKE '%' || :q || '%'
            OR phones LIKE '%' || :q || '%' OR memoText LIKE '%' || :q || '%'
            OR services LIKE '%' || :q || '%' OR address LIKE '%' || :q || '%'
-           OR social LIKE '%' || :q || '%' OR otherInfo LIKE '%' || :q || '%' OR customValues LIKE '%' || :q || '%' OR tags LIKE '%' || :q || '%')
+           OR social LIKE '%' || :q || '%' OR otherInfo LIKE '%' || :q || '%' OR rawText LIKE '%' || :q || '%' OR customValues LIKE '%' || :q || '%' OR tags LIKE '%' || :q || '%')
            ORDER BY createdAt DESC"""
     )
     fun search(q: String, project: Long): Flow<List<CardEntity>>

@@ -143,7 +143,7 @@ fun ColumnsScreen(prefs: ColumnPrefs, repo: CardRepository, onBack: () -> Unit) 
         fun delete(keep: Boolean) {
             deleting = null
             scope.launch {
-                repo.deleteCustomField(f, keepInOtherInfo = keep)
+                repo.deleteCustomField(f, keepInMemo = keep)
                 prefs.forget(CustomColumn(f))
             }
         }

@@ -46,13 +46,14 @@ class CardRepository(
     suspend fun renameCustomField(field: CustomField, name: String) = customFields.update(field.copy(name = name.trim()))
 
     /** Deletes a custom field; its values either move into "Other info" or are dropped. */
-    suspend fun deleteCustomField(field: CustomField, keepInOtherInfo: Boolean) {
+    /** Deletes a custom field; with [keepInMemo] its saved values are added to each card's memo. */
+    suspend fun deleteCustomField(field: CustomField, keepInMemo: Boolean) {
         for (card in dao.getAll()) {
             val value = card.customValues[field.id] ?: continue
-            val other = if (keepInOtherInfo && value.isNotBlank()) {
-                listOf(card.otherInfo, "${field.name}: $value").filter { it.isNotBlank() }.joinToString("\n")
-            } else card.otherInfo
-            dao.update(card.copy(customValues = card.customValues - field.id, otherInfo = other))
+            val memo = if (keepInMemo && value.isNotBlank()) {
+                listOf(card.memoText, "${field.name}: $value").filter { it.isNotBlank() }.joinToString("\n")
+            } else card.memoText
+            dao.update(card.copy(customValues = card.customValues - field.id, memoText = memo))
         }
         customFields.delete(field)
     }

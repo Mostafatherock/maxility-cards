@@ -37,7 +37,7 @@
     <string name="field_name_help">Se un biglietto ha un’etichetta corrispondente (es. «Società collegata: ABC»), il campo viene compilato automaticamente.</string>
     <string name="delete_field_title">Eliminare «%1$s»?</string>
     <string name="delete_field_question">Cosa fare con i valori già salvati in questo campo?</string>
-    <string name="delete_field_keep">Conservali (sposta in Altre info)</string>
+    <string name="delete_field_keep">Conservali (aggiungi alla nota)</string>
     <string name="delete_field_drop">Eliminali anche</string>
     <string name="move_up">Sposta su %1$s</string>
     <string name="move_down">Sposta giù %1$s</string>
@@ -281,4 +281,7 @@
     <string name="tag_hot">Caldo</string>
     <string name="tag_warm">Tiepido</string>
     <string name="tag_cold">Freddo</string>
+    <string name="business_card">Biglietto da visita</string>
+    <string name="edit_card">Modifica biglietto</string>
+    <string name="more_options">Altre opzioni</string>
 </resources>

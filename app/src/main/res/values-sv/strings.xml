@@ -36,7 +36,7 @@
     <string name="field_name_help">När ett kort har en matchande etikett (t.ex. ”Systerföretag: ABC”) fylls fältet i automatiskt.</string>
     <string name="delete_field_title">Radera ”%1$s”?</string>
     <string name="delete_field_question">Vad ska hända med värdena som redan sparats i fältet?</string>
-    <string name="delete_field_keep">Behåll dem (flytta till Övrig info)</string>
+    <string name="delete_field_keep">Behåll dem (lägg till i anteckningen)</string>
     <string name="delete_field_drop">Radera dem också</string>
     <string name="move_up">Flytta upp %1$s</string>
     <string name="move_down">Flytta ner %1$s</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">Het</string>
     <string name="tag_warm">Ljummen</string>
     <string name="tag_cold">Kall</string>
+    <string name="business_card">Visitkort</string>
+    <string name="edit_card">Redigera kort</string>
+    <string name="more_options">Fler alternativ</string>
 </resources>

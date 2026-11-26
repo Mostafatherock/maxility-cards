@@ -43,7 +43,7 @@
     <string name="field_name_help">When a card has a matching label (e.g. “Sister company: ABC”), it’s filled in automatically.</string>
     <string name="delete_field_title">Delete “%1$s”?</string>
     <string name="delete_field_question">What should happen to the values already saved in this field?</string>
-    <string name="delete_field_keep">Keep them (move to Other info)</string>
+    <string name="delete_field_keep">Keep them (add to the memo)</string>
     <string name="delete_field_drop">Delete them too</string>
     <string name="move_up">Move %1$s up</string>
     <string name="move_down">Move %1$s down</string>
@@ -307,4 +307,7 @@
     <string name="tag_hot">Hot</string>
     <string name="tag_warm">Warm</string>
     <string name="tag_cold">Cold</string>
+    <string name="business_card">Business card</string>
+    <string name="edit_card">Edit card</string>
+    <string name="more_options">More options</string>
 </resources>

@@ -37,7 +37,7 @@
     <string name="field_name_help">Si une carte contient une étiquette correspondante (ex. « Société sœur : ABC »), le champ est rempli automatiquement.</string>
     <string name="delete_field_title">Supprimer « %1$s » ?</string>
     <string name="delete_field_question">Que faire des valeurs déjà enregistrées dans ce champ ?</string>
-    <string name="delete_field_keep">Les garder (déplacer vers Autres infos)</string>
+    <string name="delete_field_keep">Les garder (ajouter à la note)</string>
     <string name="delete_field_drop">Les supprimer aussi</string>
     <string name="move_up">Monter %1$s</string>
     <string name="move_down">Descendre %1$s</string>
@@ -281,4 +281,7 @@
     <string name="tag_hot">Chaud</string>
     <string name="tag_warm">Tiède</string>
     <string name="tag_cold">Froid</string>
+    <string name="business_card">Carte de visite</string>
+    <string name="edit_card">Modifier la carte</string>
+    <string name="more_options">Plus d’options</string>
 </resources>

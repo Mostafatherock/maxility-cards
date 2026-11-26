@@ -36,7 +36,7 @@
     <string name="field_name_help">名刺に同じラベル（例:「関連会社: ABC」）があれば、自動で入力されます。</string>
     <string name="delete_field_title">「%1$s」を削除しますか？</string>
     <string name="delete_field_question">この項目に保存済みの値はどうしますか？</string>
-    <string name="delete_field_keep">残す（その他の情報に移動）</string>
+    <string name="delete_field_keep">残す（メモに追加）</string>
     <string name="delete_field_drop">値も削除する</string>
     <string name="move_up">%1$s を上へ移動</string>
     <string name="move_down">%1$s を下へ移動</string>
@@ -280,4 +280,7 @@
     <string name="tag_hot">ホット</string>
     <string name="tag_warm">ウォーム</string>
     <string name="tag_cold">コールド</string>
+    <string name="business_card">名刺</string>
+    <string name="edit_card">名刺を編集</string>
+    <string name="more_options">その他のオプション</string>
 </resources>

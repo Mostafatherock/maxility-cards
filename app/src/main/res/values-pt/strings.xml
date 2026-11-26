@@ -37,7 +37,7 @@
     <string name="field_name_help">Quando um cartão tem uma etiqueta correspondente (ex.: “Empresa irmã: ABC”), o campo é preenchido automaticamente.</string>
     <string name="delete_field_title">Eliminar “%1$s”?</string>
     <string name="delete_field_question">O que fazer aos valores já guardados neste campo?</string>
-    <string name="delete_field_keep">Mantê-los (mover para Outras informações)</string>
+    <string name="delete_field_keep">Mantê-los (adicionar à nota)</string>
     <string name="delete_field_drop">Eliminá-los também</string>
     <string name="move_up">Mover %1$s para cima</string>
     <string name="move_down">Mover %1$s para baixo</string>
@@ -281,4 +281,7 @@
     <string name="tag_hot">Quente</string>
     <string name="tag_warm">Morno</string>
     <string name="tag_cold">Frio</string>
+    <string name="business_card">Cartão de visita</string>
+    <string name="edit_card">Editar cartão</string>
+    <string name="more_options">Mais opções</string>
 </resources>

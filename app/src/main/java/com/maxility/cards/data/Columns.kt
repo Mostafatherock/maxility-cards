@@ -117,7 +117,7 @@ enum class Column(
 
         val DEFAULT_ORDER = listOf(
             NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, WEBSITES, SOCIAL, SERVICES,
-            QR_LINK, OTHER_INFO, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, SCANNED,
+            QR_LINK, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, SCANNED,
         )
         val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED, FAVORITE)
     }
@@ -154,7 +154,8 @@ class ColumnPrefs(context: Context) {
     /** All columns (built-in + custom) in the user's order. */
     fun ordered(custom: List<CustomField>): List<SheetField> {
         val byKey: Map<String, SheetField> =
-            (Column.entries + custom.map { CustomColumn(it) }).associateBy { it.key }
+            // "Other info" is no longer shown or exported (raw card text stays hidden, for search only).
+            (Column.entries.filter { it != Column.OTHER_INFO } + custom.map { CustomColumn(it) }).associateBy { it.key }
         val known = orderKeys.mapNotNull { byKey[it] }
         return known + byKey.values.filter { f -> f.key !in orderKeys }
     }
