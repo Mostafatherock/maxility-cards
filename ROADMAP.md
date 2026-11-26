@@ -132,6 +132,10 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 - **Remove live speech-to-text** from the memo pop-up. On-device dictation was tested and is not accurate
   enough; wrong text makes the app look bad.
 - The memo pop-up offers two choices: **record a voice note** (saved as audio) or **type a note**.
+- **No automatic recording:** today the pop-up starts recording as soon as the photo is taken (if microphone
+  permission was already given), which records the conversation before the user is ready. The pop-up must
+  open idle; recording starts only when **Record** is pressed, and stops when pressed again.
+  (Small fix, can be done on its own before the rest of this section.)
 - Free plan keeps both.
 
 ### AI transcription (paid plans)
