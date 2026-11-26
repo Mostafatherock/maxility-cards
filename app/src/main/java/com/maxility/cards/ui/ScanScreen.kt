@@ -32,8 +32,6 @@ import com.google.mlkit.vision.common.InputImage
 import com.maxility.cards.scan.NfcContent
 import com.maxility.cards.scan.NfcReader
 import com.maxility.cards.scan.ParsedCard
-import com.maxility.cards.scan.ScanResult
-import com.maxility.cards.scan.SideScan
 import com.maxility.cards.scan.VCard
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -214,13 +212,6 @@ fun ScanScreen(
     val configuration = LocalConfiguration.current
     val screenAspect = configuration.screenWidthDp.toFloat() / configuration.screenHeightDp.coerceAtLeast(1)
 
-    /** Reads front (+ back) together, saves the card, then shows the memo pop-up. */
-    suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
-        val front = s.front.await().getOrThrow()
-        val result = scanner.combine(listOfNotNull(front, back), customFields.map { it.name })
-        saveScan(result, s.frontPath.await().getOrThrow(), backPath)
-    }
-
     /** Saves a scanned contact (card photo, QR, NFC or imported photo), then shows the memo pop-up. */
     suspend fun saveScan(result: ScanResult, frontPath: String, backPath: String) {
         val p = result.card
@@ -238,6 +229,13 @@ fun ScanScreen(
         val saved = card.copy(id = id)
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)
+    }
+
+    /** Reads front (+ back) together, saves the card, then shows the memo pop-up. */
+    suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
+        val front = s.front.await().getOrThrow()
+        val result = scanner.combine(listOfNotNull(front, back), customFields.map { it.name })
+        saveScan(result, s.frontPath.await().getOrThrow(), backPath)
     }
 
     var mode by remember { mutableStateOf(CaptureMode.Card) }
