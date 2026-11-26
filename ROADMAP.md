@@ -47,6 +47,11 @@ view like Android Contacts.
   WhatsApp icon at the end of the row), emails, websites, address, social, services; then project,
   stage and tags as small chips, memo (voice player or text), date scanned.
 - Top bar: back · edit (pencil) · menu (Share, Move to project, Add to contacts, Favourite, Delete).
+- **Address with a map thumbnail:** a small map tile next to the address; tapping it (or the address)
+  opens the phone's maps app at that address.
+  - Default: a **generic map-style thumbnail** drawn in the app (offline, free, nothing sent anywhere).
+  - Option later: a **real map preview** (Google Static Maps): needs internet, an API key with billing
+    (small cost per preview, cached once per card) and sends the address to Google.
 
 **Edit (pencil):** today's full form, to add or correct anything; Save returns to the view.
 
