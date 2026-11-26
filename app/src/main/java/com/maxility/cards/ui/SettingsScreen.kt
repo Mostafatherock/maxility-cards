@@ -73,7 +73,7 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
             Spacer(Modifier.height(4.dp))
             Text(stringResource(R.string.settings_app_language_help), style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick = { pickingLanguage = true }, modifier = Modifier.padding(top = 8.dp)) {
-                Text(currentAppLanguage()?.let(::nativeLanguageName) ?: stringResource(R.string.lang_phone_default))
+                Text(currentAppLanguage()?.let { "${languageFlag(it)}  ${nativeLanguageName(it)}" } ?: stringResource(R.string.lang_phone_default))
             }
             Spacer(Modifier.height(24.dp))
 

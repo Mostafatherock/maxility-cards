@@ -27,9 +27,22 @@ import java.util.Locale
  * and an entry in res/xml/locales_config.xml (Android 13+ per-app language screen).
  */
 val APP_LANGUAGES = listOf(
-    "en", "de", "es", "fr", "it", "pt-PT", "pt-BR", "nl", "da", "sv",
-    "pl", "ru", "uk", "tr", "ja", "ko", "zh-Hans", "zh-Hant",
+    "en", "de", "es", "fr", "it", "pt-PT", "pt-BR", "nl", "da", "sv", "nb", "fi",
+    "pl", "cs", "sk", "hu", "ro", "sl", "hr", "el", "ru", "uk", "tr",
+    "ja", "ko", "zh-Hans", "zh-Hant", "ms",
 )
+
+/** Country whose flag stands for each language (the name is always shown next to it). */
+private val FLAG_REGION = mapOf(
+    "en" to "GB", "de" to "DE", "es" to "ES", "fr" to "FR", "it" to "IT", "pt-PT" to "PT", "pt-BR" to "BR",
+    "nl" to "NL", "da" to "DK", "sv" to "SE", "nb" to "NO", "fi" to "FI", "pl" to "PL", "cs" to "CZ",
+    "sk" to "SK", "hu" to "HU", "ro" to "RO", "sl" to "SI", "hr" to "HR", "el" to "GR", "ru" to "RU",
+    "uk" to "UA", "tr" to "TR", "ja" to "JP", "ko" to "KR", "zh-Hans" to "CN", "zh-Hant" to "TW", "ms" to "MY",
+)
+
+/** "🇩🇪" for "de". */
+fun languageFlag(tag: String): String =
+    FLAG_REGION[tag]?.map { Character.toChars(0x1F1E6 + (it - 'A')).concatToString() }?.joinToString("") ?: "🌐"
 
 /** The chosen app language tag, or null for "phone default". */
 fun currentAppLanguage(): String? =
@@ -70,7 +83,7 @@ fun AppLanguageDialog(onDismiss: () -> Unit) {
                 items(sorted) { tag ->
                     val native = nativeLanguageName(tag)
                     val local = Locale.forLanguageTag(tag).getDisplayName(here).replaceFirstChar { it.titlecase(here) }
-                    LanguageRow(native, local.takeIf { it != native }, tag == current) {
+                    LanguageRow("${languageFlag(tag)}  $native", local.takeIf { it != native }, tag == current) {
                         onDismiss(); setAppLanguage(tag)
                     }
                 }
