@@ -44,6 +44,15 @@ Users can't check a digit or letter the scan may have missed.
 - A thin strip of small thumbnails at the bottom to jump quickly.
 - Uses the current project, search, filter and sort, so you can swipe through only one event's cards.
 - Works best after "Better card photos" (cropped to the card, sharper, zoomable).
+- **Screenshot protection (free plan only):** so the gallery can't be used to screenshot cards and turn them
+  into text instead of paying for export:
+  - Gallery view shows a **medium-size** photo; full sharpness and zoom only when a card is **opened**.
+  - **Screenshots blocked** (Android "secure" screen: screenshots and screen recordings come out black,
+    preview hidden in recent apps) in Gallery view and the full-screen photo.
+  - **Paid plans:** no restrictions.
+  - Card page and lists are **not** blocked: they'd mostly annoy honest users, and the free scan limit
+    (20 new cards/month) already caps what can be copied. A photo of the screen with another phone can't be
+    blocked by any app.
 
 ### Card picture instead of the initial
 
