@@ -1,0 +1,457 @@
+package com.maxility.cards.ui
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Business
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import coil.compose.AsyncImage
+import com.maxility.cards.R
+import com.maxility.cards.data.MyCard
+import com.maxility.cards.data.MyCardStore
+import com.maxility.cards.util.Exporters
+import com.maxility.cards.util.Photos
+import com.maxility.cards.util.Qr
+import kotlinx.coroutines.launch
+import java.io.File
+
+/** Card colour themes. The first one is the Maxility brand colour (update with maxility.com's exact colour). */
+val MyCardThemes = listOf(
+    Brand.Primary, Color(0xFF00A88E), Color(0xFFE65100), Color(0xFF8E24AA), Color(0xFF1F2937), Color(0xFFC62828),
+)
+
+/** "My card": the user's own digital business card with a scannable QR code. Works offline. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
+    val context = LocalContext.current
+    var editing by remember { mutableStateOf(store.card.isEmpty) }
+    var fullScreenQr by remember { mutableStateOf(false) }
+    var shareMenu by remember { mutableStateOf(false) }
+    val card = store.card
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.my_card)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
+                actions = {
+                    if (!editing) IconButton(onClick = { editing = true }) { Icon(Icons.Filled.Edit, stringResource(R.string.edit_my_card)) }
+                },
+            )
+        },
+    ) { padding ->
+        if (editing) {
+            MyCardEditor(
+                initial = card,
+                modifier = Modifier.padding(padding),
+                onSave = { store.save(it); editing = false },
+                onCancel = if (card.isEmpty) null else ({ editing = false }),
+            )
+        } else {
+            val qr = remember(card) { Qr.bitmap(card.toVCard()).asImageBitmap() }
+            Column(
+                Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                MyCardView(card)
+                Spacer(Modifier.height(20.dp))
+                Image(
+                    qr, stringResource(R.string.my_card_qr),
+                    modifier = Modifier.fillMaxWidth(0.72f).aspectRatio(1f).clip(RoundedCornerShape(16.dp))
+                        .background(Color.White).clickable { fullScreenQr = true }.padding(10.dp),
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.scan_to_save), color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(20.dp))
+                Button(
+                    onClick = { fullScreenQr = true },
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
+                    shape = RoundedCornerShape(28.dp),
+                ) {
+                    Icon(Icons.Filled.QrCode2, null); Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.show_qr_full_screen), style = MaterialTheme.typography.titleMedium)
+                }
+                Spacer(Modifier.height(10.dp))
+                Box {
+                    OutlinedButton(onClick = { shareMenu = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp)) {
+                        Icon(Icons.Filled.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share_my_card))
+                    }
+                    DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.share_as_image)) }, onClick = { shareMenu = false; shareMyCardImage(context, card) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.share_as_contact)) }, onClick = { shareMenu = false; shareMyCardVcf(context, card) })
+                    }
+                }
+            }
+            if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
+        }
+    }
+}
+
+/**
+ * The card as shown in the app: tall colour header with soft shapes, name/title/company in white,
+ * photo overlapping the header edge, contact lines with round icons, then social profiles.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MyCardView(card: MyCard) {
+    val color = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)]
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Box(Modifier.fillMaxWidth().height(210.dp)) {
+            // Decorative shapes on the coloured header.
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                drawRect(color)
+                drawCircle(Color.White.copy(alpha = 0.10f), radius = size.width * 0.45f, center = androidx.compose.ui.geometry.Offset(size.width * 0.95f, 0f))
+                drawCircle(Color.White.copy(alpha = 0.08f), radius = size.width * 0.30f, center = androidx.compose.ui.geometry.Offset(size.width * 0.05f, size.height))
+                val wave = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(0f, size.height * 0.80f)
+                    cubicTo(size.width * 0.35f, size.height * 0.62f, size.width * 0.65f, size.height * 1.02f, size.width, size.height * 0.78f)
+                    lineTo(size.width, size.height); lineTo(0f, size.height); close()
+                }
+                drawPath(wave, Color.White.copy(alpha = 0.16f))
+            }
+            Column(Modifier.padding(start = 22.dp, top = 28.dp, end = 120.dp)) {
+                Text(card.name, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                if (card.title.isNotBlank()) Text(card.title, color = Color.White.copy(alpha = 0.92f))
+                if (card.company.isNotBlank()) Text(card.company, color = Color.White.copy(alpha = 0.92f), fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Box(Modifier.fillMaxWidth()) {
+            MyPhoto(
+                card, 104.dp,
+                Modifier.align(Alignment.TopEnd).offset(x = (-20).dp, y = (-64).dp)
+                    .border(5.dp, MaterialTheme.colorScheme.surface, CircleShape),
+            )
+            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                InfoLine(Icons.Filled.PhoneAndroid, card.mobile, color)
+                InfoLine(Icons.Filled.Phone, card.phone, color)
+                InfoLine(Icons.Filled.Email, card.email, color)
+                InfoLine(Icons.Filled.Language, card.website, color)
+                InfoLine(Icons.Filled.LocationOn, card.address, color)
+                val socials = listOf("in" to card.linkedin, "IG" to card.instagram, "X" to card.x, "f" to card.facebook, "TT" to card.tiktok, "YT" to card.youtube)
+                    .filter { it.second.isNotBlank() }
+                if (socials.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        socials.forEach { (tag, _) ->
+                            Box(
+                                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(12.dp)),
+                                contentAlignment = Alignment.Center,
+                            ) { Text(tag, color = color, fontWeight = FontWeight.ExtraBold) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoLine(icon: ImageVector, text: String, tint: Color) {
+    if (text.isBlank()) return
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(34.dp).clip(CircleShape).background(tint), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = Color.White, modifier = Modifier.size(18.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun MyPhoto(card: MyCard, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+    val color = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)]
+    Box(modifier.size(size).clip(CircleShape).background(color.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+        if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
+            AsyncImage(File(card.photoPath), null, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
+        } else {
+            Text(initials(card.name.ifBlank { card.company }), color = Color.White, style = MaterialTheme.typography.headlineMedium)
+        }
+    }
+}
+
+/** Big QR on white, screen at full brightness, so it scans easily in a busy hall. */
+@Composable
+private fun FullScreenQr(card: MyCard, onClose: () -> Unit) {
+    val qr = remember(card) { Qr.bitmap(card.toVCard(), 1000).asImageBitmap() }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        DisposableEffect(window) {
+            val attrs = window?.attributes
+            val old = attrs?.screenBrightness
+            attrs?.let { it.screenBrightness = 1f; window.attributes = it }
+            onDispose { attrs?.let { it.screenBrightness = old ?: -1f; window.attributes = it } }
+        }
+        Column(
+            Modifier.fillMaxSize().background(Color.White).clickable(onClick = onClose).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(card.name, color = Color.Black, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+            if (card.company.isNotBlank()) Text(card.company, color = Color.DarkGray, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(24.dp))
+            Image(qr, stringResource(R.string.my_card_qr), Modifier.fillMaxWidth().aspectRatio(1f))
+            Spacer(Modifier.height(16.dp))
+            Text(stringResource(R.string.scan_to_save), color = Color.DarkGray, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(24.dp))
+            TextButton(onClick = onClose) { Text(stringResource(R.string.close)) }
+        }
+    }
+}
+
+@Composable
+private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -> Unit, onCancel: (() -> Unit)?) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var c by remember { mutableStateOf(initial) }
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch {
+            val path = Photos.save(context, uri, "my_photo", maxSize = 720) ?: return@launch
+            if (c.photoPath.isNotEmpty() && c.photoPath != initial.photoPath) File(c.photoPath).delete()
+            c = c.copy(photoPath = path)
+        }
+    }
+    fun pick() = pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+
+    Column(
+        modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        if (initial.isEmpty) {
+            Text(stringResource(R.string.my_card_intro), style = MaterialTheme.typography.bodyMedium)
+        }
+        // Photo
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.clickable { pick() }) {
+                MyPhoto(c, 84.dp)
+                Icon(
+                    Icons.Filled.PhotoCamera, null, tint = Color.White,
+                    modifier = Modifier.align(Alignment.BottomEnd).size(28.dp).clip(CircleShape).background(Brand.Primary).padding(5.dp),
+                )
+            }
+            Spacer(Modifier.width(16.dp))
+            Column {
+                OutlinedButton(onClick = { pick() }) { Text(stringResource(R.string.upload_photo)) }
+                if (c.photoPath.isNotEmpty()) {
+                    TextButton(onClick = { c = c.copy(photoPath = "") }) { Text(stringResource(R.string.remove_photo)) }
+                }
+            }
+        }
+        // Theme colour
+        Text(stringResource(R.string.card_colour), style = MaterialTheme.typography.titleSmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MyCardThemes.forEachIndexed { i, color ->
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).background(color).clickable { c = c.copy(theme = i) },
+                    contentAlignment = Alignment.Center,
+                ) { if (c.theme == i) Icon(Icons.Filled.Check, null, tint = Color.White) }
+            }
+        }
+        F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
+        F(stringResource(R.string.col_title), c.title) { c = c.copy(title = it) }
+        F(stringResource(R.string.col_company), c.company) { c = c.copy(company = it) }
+        F(stringResource(R.string.mobile), c.mobile, KeyboardType.Phone) { c = c.copy(mobile = it) }
+        F(stringResource(R.string.office_phone), c.phone, KeyboardType.Phone) { c = c.copy(phone = it) }
+        F(stringResource(R.string.col_email1), c.email, KeyboardType.Email) { c = c.copy(email = it) }
+        F(stringResource(R.string.website), c.website, KeyboardType.Uri) { c = c.copy(website = it) }
+        F("LinkedIn", c.linkedin, KeyboardType.Uri) { c = c.copy(linkedin = it) }
+        F("Instagram", c.instagram, KeyboardType.Uri) { c = c.copy(instagram = it) }
+        F("X (Twitter)", c.x, KeyboardType.Uri) { c = c.copy(x = it) }
+        F("Facebook", c.facebook, KeyboardType.Uri) { c = c.copy(facebook = it) }
+        F("TikTok", c.tiktok, KeyboardType.Uri) { c = c.copy(tiktok = it) }
+        F("YouTube", c.youtube, KeyboardType.Uri) { c = c.copy(youtube = it) }
+        F(stringResource(R.string.col_address), c.address) { c = c.copy(address = it) }
+        Spacer(Modifier.height(4.dp))
+        Button(
+            onClick = { onSave(c.copy(name = c.name.trim())) },
+            enabled = c.name.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = RoundedCornerShape(26.dp),
+            colors = ButtonDefaults.buttonColors(),
+        ) { Text(stringResource(R.string.save_my_card)) }
+        onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun F(label: String, value: String, keyboard: KeyboardType = KeyboardType.Text, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard), modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+// --- Sharing --------------------------------------------------------------------------
+
+/** Shares the card's contact file (.vcf): opens straight into "Add contact" on the other phone. */
+fun shareMyCardVcf(context: Context, card: MyCard) {
+    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+    val file = File(dir, safeFileName(card.name) + ".vcf").apply { writeText(card.toVCard()) }
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/x-vcard"
+        putExtra(Intent.EXTRA_STREAM, Exporters.fileUri(context, file))
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_my_card)))
+}
+
+/** Shares a picture of the card with the QR code (e.g. by WhatsApp). */
+fun shareMyCardImage(context: Context, card: MyCard) {
+    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+    val file = File(dir, safeFileName(card.name) + ".png")
+    file.outputStream().use { renderMyCard(context, card).compress(Bitmap.CompressFormat.PNG, 100, it) }
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "image/png"
+        putExtra(Intent.EXTRA_STREAM, Exporters.fileUri(context, file))
+        putExtra(Intent.EXTRA_TEXT, listOf(card.name, card.title, card.company, card.mobile, card.email, card.website)
+            .filter { it.isNotBlank() }.joinToString("\n"))
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_my_card)))
+}
+
+private fun safeFileName(s: String) = s.replace(Regex("""[^\p{L}\p{N}]+"""), "_").trim('_').ifEmpty { "my_card" }.take(40)
+
+/** Draws the card (header, photo, name, details, QR) into a 1080×1600 image. */
+private fun renderMyCard(context: Context, card: MyCard): Bitmap {
+    val w = 1080; val h = 1600
+    val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val cv = Canvas(bmp)
+    val theme = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)].toArgb()
+    cv.drawColor(android.graphics.Color.WHITE)
+    val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    p.color = theme; cv.drawRect(0f, 0f, w.toFloat(), 260f, p)
+    // Photo or initials
+    val cx = w / 2f; val cy = 260f; val r = 130f
+    p.color = android.graphics.Color.WHITE; cv.drawCircle(cx, cy, r + 10, p)
+    val photo = card.photoPath.takeIf { it.isNotEmpty() && File(it).exists() }?.let { BitmapFactory.decodeFile(it) }
+    if (photo != null) {
+        val side = minOf(photo.width, photo.height)
+        val square = Bitmap.createBitmap(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side)
+        val scaled = Bitmap.createScaledBitmap(square, (r * 2).toInt(), (r * 2).toInt(), true)
+        val shader = android.graphics.BitmapShader(scaled, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
+        val m = android.graphics.Matrix().apply { setTranslate(cx - r, cy - r) }
+        shader.setLocalMatrix(m)
+        val pp = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
+        cv.drawCircle(cx, cy, r, pp)
+    } else {
+        p.color = theme; cv.drawCircle(cx, cy, r, p)
+        p.color = android.graphics.Color.WHITE; p.textSize = 110f; p.typeface = Typeface.DEFAULT_BOLD; p.textAlign = Paint.Align.CENTER
+        cv.drawText(initials(card.name.ifBlank { card.company }), cx, cy + 40f, p)
+    }
+    // Text
+    p.textAlign = Paint.Align.CENTER
+    var y = 470f
+    fun line(text: String, size: Float, color: Int, bold: Boolean = false) {
+        if (text.isBlank()) return
+        p.textSize = size; p.color = color; p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        cv.drawText(text.take(40), cx, y, p); y += size * 1.35f
+    }
+    line(card.name, 68f, 0xFF14161C.toInt(), bold = true)
+    line(card.title, 40f, 0xFF5D6472.toInt())
+    line(card.company, 44f, theme, bold = true)
+    y += 10f
+    line(card.mobile, 38f, 0xFF14161C.toInt())
+    line(card.email, 38f, 0xFF14161C.toInt())
+    line(card.website, 38f, 0xFF14161C.toInt())
+    // QR
+    val qrSize = 560
+    val qr = Qr.bitmap(card.toVCard(), qrSize)
+    val top = maxOf(y + 20f, 900f).coerceAtMost((h - qrSize - 120).toFloat())
+    cv.drawBitmap(qr, null, RectF(cx - qrSize / 2f, top, cx + qrSize / 2f, top + qrSize), null)
+    p.textSize = 34f; p.color = 0xFF5D6472.toInt(); p.typeface = Typeface.DEFAULT
+    cv.drawText(context.getString(R.string.scan_to_save), cx, top + qrSize + 60f, p)
+    return bmp
+}

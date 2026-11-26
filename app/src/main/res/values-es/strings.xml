@@ -247,4 +247,20 @@
     <string name="crash_title">La app se cerró de forma inesperada</string>
     <string name="crash_text">Se guardó un informe técnico en tu teléfono. ¿Enviarlo por email para que podamos arreglarlo? No contiene tarjetas ni contactos.</string>
     <string name="crash_send">Enviar informe</string>
+    <string name="my_card">Mi tarjeta</string>
+    <string name="my_card_show_qr">Mi tarjeta · mostrar mi QR</string>
+    <string name="edit_my_card">Editar mi tarjeta</string>
+    <string name="my_card_qr">Código QR de mi tarjeta</string>
+    <string name="scan_to_save">Escanea con la cámara de cualquier móvil para guardar mi contacto</string>
+    <string name="show_qr_full_screen">Mostrar QR a pantalla completa</string>
+    <string name="share_my_card">Compartir mi tarjeta</string>
+    <string name="share_as_image">Como imagen (con QR)</string>
+    <string name="share_as_contact">Como archivo de contacto (.vcf)</string>
+    <string name="close">Cerrar</string>
+    <string name="my_card_intro">Crea tu propia tarjeta de visita digital. Los demás escanean su código QR con la cámara del móvil y guardan tu contacto, sin app ni internet.</string>
+    <string name="upload_photo">Subir foto</string>
+    <string name="card_colour">Color de la tarjeta</string>
+    <string name="mobile">Móvil</string>
+    <string name="office_phone">Teléfono oficina</string>
+    <string name="save_my_card">Guardar mi tarjeta</string>
 </resources>

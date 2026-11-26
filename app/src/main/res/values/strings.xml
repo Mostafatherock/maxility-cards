@@ -273,4 +273,20 @@
     <string name="crash_title">Sorry, the app closed unexpectedly</string>
     <string name="crash_text">A technical report was saved on your phone. Send it by email so we can fix it? It contains no cards or contacts.</string>
     <string name="crash_send">Send report</string>
+    <string name="my_card">My card</string>
+    <string name="my_card_show_qr">My card · show my QR</string>
+    <string name="edit_my_card">Edit my card</string>
+    <string name="my_card_qr">QR code of my card</string>
+    <string name="scan_to_save">Scan with any phone camera to save my contact</string>
+    <string name="show_qr_full_screen">Show QR full screen</string>
+    <string name="share_my_card">Share my card</string>
+    <string name="share_as_image">As an image (with QR)</string>
+    <string name="share_as_contact">As a contact file (.vcf)</string>
+    <string name="close">Close</string>
+    <string name="my_card_intro">Create your own digital business card. People scan its QR code with their phone camera to save your contact, with no app and no internet needed.</string>
+    <string name="upload_photo">Upload photo</string>
+    <string name="card_colour">Card colour</string>
+    <string name="mobile">Mobile</string>
+    <string name="office_phone">Office phone</string>
+    <string name="save_my_card">Save my card</string>
 </resources>

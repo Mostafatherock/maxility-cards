@@ -95,6 +95,7 @@ class MainActivity : ComponentActivity() {
                                     goTab("list")
                                 },
                                 onSettings = { nav.navigate("settings") },
+                                onMyCard = { nav.navigate("mycard") },
                                 contentPadding = pad,
                             )
                         }
@@ -122,6 +123,9 @@ class MainActivity : ComponentActivity() {
                                 bottomPadding = pad,
                             )
                         }
+                    }
+                    composable("mycard") {
+                        MyCardScreen(store = app.myCard, onBack = { if (!nav.popBackStack()) goTab("home") })
                     }
                     composable("settings") {
                         SettingsScreen(settings = app.settings, onBack = { nav.popBackStack() })

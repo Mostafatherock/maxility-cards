@@ -7,6 +7,7 @@ import com.maxility.cards.data.AppDatabase
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.ColumnPrefs
+import com.maxility.cards.data.MyCardStore
 
 class MaxilityApp : Application() {
     override fun onCreate() {
@@ -20,4 +21,5 @@ class MaxilityApp : Application() {
     val columns: ColumnPrefs by lazy { ColumnPrefs(this) }
     val settings: AppSettings by lazy { AppSettings(this) }
     val monetization: Monetization by lazy { Monetization(this) }
+    val myCard: MyCardStore by lazy { MyCardStore(this) }
 }

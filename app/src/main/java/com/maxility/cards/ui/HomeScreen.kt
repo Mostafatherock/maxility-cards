@@ -23,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -66,6 +68,7 @@ fun HomeScreen(
     onOpen: (Long) -> Unit,
     onOpenCards: (favoritesOnly: Boolean) -> Unit,
     onSettings: () -> Unit,
+    onMyCard: () -> Unit,
     contentPadding: PaddingValues,
 ) {
     val scope = rememberCoroutineScope()
@@ -89,6 +92,7 @@ fun HomeScreen(
                             Text(stringResource(R.string.app_name), color = Color.White, style = MaterialTheme.typography.headlineMedium)
                             Text(stringResource(R.string.home_tagline), color = Color.White.copy(alpha = 0.85f))
                         }
+                        IconButton(onClick = onMyCard) { Icon(Icons.Filled.QrCode2, stringResource(R.string.my_card), tint = Color.White) }
                         IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings), tint = Color.White) }
                     }
                 }
@@ -121,6 +125,16 @@ fun HomeScreen(
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                 )
+                Spacer(Modifier.height(10.dp))
+                // My digital card: show my QR so people can save my contact.
+                OutlinedButton(
+                    onClick = onMyCard,
+                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                    shape = RoundedCornerShape(26.dp),
+                ) {
+                    Icon(Icons.Filled.QrCode2, null); Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.my_card_show_qr))
+                }
                 if (!monetization.unlimited) {
                     Spacer(Modifier.height(6.dp))
                     Box(Modifier.align(Alignment.CenterHorizontally)) { CardCounter(monetization) {} }

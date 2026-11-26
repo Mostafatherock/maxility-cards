@@ -100,6 +100,7 @@ import com.maxility.cards.data.trimTrailingBlanks
 import com.maxility.cards.util.ContactAction
 import com.maxility.cards.util.ContactActions
 import com.maxility.cards.util.Exporters
+import com.maxility.cards.util.Photos
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -150,7 +151,7 @@ fun CardDetailScreen(
     // Contact photo: picked from the gallery, saved straight away.
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
-            val path = savePhoto(context, uri, card.id) ?: return@launch
+            val path = Photos.save(context, uri, "photo_${card.id}") ?: return@launch
             if (card.photoPath.isNotEmpty() && card.photoPath != path) File(card.photoPath).delete()
             val updated = card.copy(photoPath = path)
             repo.update(updated); original = updated
@@ -576,17 +577,4 @@ private fun QuickActions(card: CardEntity, region: String) {
             }
         }
     }
-}
-
-/** Copies a picked picture into app storage, shrunk to at most 512 px. Returns its path. */
-private suspend fun savePhoto(context: Context, uri: android.net.Uri, cardId: Long): String? = withContext(Dispatchers.IO) {
-    runCatching {
-        val src = context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) } ?: return@runCatching null
-        val scale = 512f / maxOf(src.width, src.height)
-        val bmp = if (scale < 1f) android.graphics.Bitmap.createScaledBitmap(src, (src.width * scale).toInt(), (src.height * scale).toInt(), true) else src
-        val dir = File(context.filesDir, "cards").apply { mkdirs() }
-        val file = File(dir, "photo_${cardId}_${System.currentTimeMillis()}.jpg")
-        file.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }
-        file.absolutePath
-    }.getOrNull()
 }

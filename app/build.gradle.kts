@@ -120,6 +120,8 @@ dependencies {
     ksp("androidx.room:room-compiler:$room")
 
     implementation("io.coil-kt:coil-compose:2.7.0")
+    // QR code generation for "My card".
+    implementation("com.google.zxing:core:3.5.3")
     // Google Play payments (store edition).
     implementation("com.android.billingclient:billing:9.1.0")
     // International phone numbers (for WhatsApp links and the default country code).

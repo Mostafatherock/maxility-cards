@@ -247,4 +247,20 @@
     <string name="crash_title">A app fechou inesperadamente</string>
     <string name="crash_text">Foi guardado um relatório técnico no telemóvel. Enviá-lo por e-mail para corrigirmos? Não contém cartões nem contactos.</string>
     <string name="crash_send">Enviar relatório</string>
+    <string name="my_card">O meu cartão</string>
+    <string name="my_card_show_qr">O meu cartão · mostrar QR</string>
+    <string name="edit_my_card">Editar o meu cartão</string>
+    <string name="my_card_qr">Código QR do meu cartão</string>
+    <string name="scan_to_save">Digitalize com a câmara de qualquer telemóvel para guardar o meu contacto</string>
+    <string name="show_qr_full_screen">Mostrar QR em ecrã inteiro</string>
+    <string name="share_my_card">Partilhar o meu cartão</string>
+    <string name="share_as_image">Como imagem (com QR)</string>
+    <string name="share_as_contact">Como ficheiro de contacto (.vcf)</string>
+    <string name="close">Fechar</string>
+    <string name="my_card_intro">Crie o seu cartão de visita digital. Os outros digitalizam o código QR com a câmara do telemóvel e guardam o seu contacto, sem app nem internet.</string>
+    <string name="upload_photo">Carregar foto</string>
+    <string name="card_colour">Cor do cartão</string>
+    <string name="mobile">Telemóvel</string>
+    <string name="office_phone">Telefone escritório</string>
+    <string name="save_my_card">Guardar o meu cartão</string>
 </resources>
