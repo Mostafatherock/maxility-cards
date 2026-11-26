@@ -292,4 +292,11 @@
     <string name="list_picture_contact">Фото контакту або ініціали</string>
     <string name="add_to_calendar">Додати до календаря</string>
     <string name="follow_up_title">Зв’язатися: %1$s</string>
+    <string name="mode_card">Візитка</string>
+    <string name="mode_qr">QR-код</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Наведіть камеру на QR-код: його буде збережено автоматично</string>
+    <string name="nfc_hint">Піднесіть NFC-візитку, мітку або телефон до задньої частини телефона</string>
+    <string name="nfc_off">NFC вимкнено. Увімкніть його в налаштуваннях телефона.</string>
+    <string name="import_photo">Імпортувати фото візитки з галереї</string>
 </resources>

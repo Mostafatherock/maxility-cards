@@ -293,4 +293,11 @@
     <string name="list_picture_contact">Photo du contact ou initiales</string>
     <string name="add_to_calendar">Ajouter à l’agenda</string>
     <string name="follow_up_title">Relance : %1$s</string>
+    <string name="mode_card">Carte</string>
+    <string name="mode_qr">Code QR</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Visez un code QR : il est enregistré automatiquement</string>
+    <string name="nfc_hint">Approchez une carte NFC, un tag ou un téléphone du dos de votre téléphone</string>
+    <string name="nfc_off">Le NFC est désactivé. Activez-le dans les réglages du téléphone.</string>
+    <string name="import_photo">Importer une photo de carte depuis la galerie</string>
 </resources>

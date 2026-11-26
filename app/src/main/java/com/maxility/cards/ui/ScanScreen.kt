@@ -16,6 +16,27 @@ import android.view.HapticFeedbackConstants
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
+import androidx.camera.core.ExperimentalGetImage
+import androidx.camera.core.ImageAnalysis
+import android.app.Activity
+import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
+import android.net.Uri
+import android.nfc.NfcAdapter
+import android.os.Build
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.foundation.layout.offset
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.common.InputImage
+import com.maxility.cards.scan.NfcContent
+import com.maxility.cards.scan.NfcReader
+import com.maxility.cards.scan.ParsedCard
+import com.maxility.cards.scan.ScanResult
+import com.maxility.cards.scan.SideScan
+import com.maxility.cards.scan.VCard
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -26,6 +47,8 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
@@ -111,6 +134,9 @@ import java.io.File
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
+/** How a contact is captured: photo of a card, a QR code, or an NFC tap. */
+enum class CaptureMode { Card, Qr, Nfc }
+
 private sealed interface ScanState {
     data object Ready : ScanState
     /** Front photo taken (and already being read); waiting for the back, or a skip. */
@@ -134,6 +160,7 @@ private sealed interface ScanState {
     data class Failed(val message: String) : ScanState
 }
 
+@androidx.annotation.OptIn(ExperimentalGetImage::class)
 @Composable
 fun ScanScreen(
     repo: CardRepository,
@@ -191,13 +218,18 @@ fun ScanScreen(
     suspend fun finish(s: ScanState.AwaitingBack, back: SideScan?, backPath: String) {
         val front = s.front.await().getOrThrow()
         val result = scanner.combine(listOfNotNull(front, back), customFields.map { it.name })
+        saveScan(result, s.frontPath.await().getOrThrow(), backPath)
+    }
+
+    /** Saves a scanned contact (card photo, QR, NFC or imported photo), then shows the memo pop-up. */
+    suspend fun saveScan(result: ScanResult, frontPath: String, backPath: String) {
         val p = result.card
         val customValues = customFields.mapNotNull { f -> p.custom[f.name]?.let { f.id to it } }.toMap()
         val card = CardEntity(
             name = p.name, title = p.title, company = p.company, phones = p.phones,
             emails = p.emails, websites = p.websites, address = p.address, services = p.services,
             qrCodes = result.qrCodes, rawText = result.rawText,
-            imagePath = s.frontPath.await().getOrThrow(), backImagePath = backPath,
+            imagePath = frontPath, backImagePath = backPath,
             projectId = activeProject?.id,
             social = p.social, customValues = customValues,
         )
@@ -206,6 +238,82 @@ fun ScanScreen(
         val saved = card.copy(id = id)
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)
+    }
+
+    var mode by remember { mutableStateOf(CaptureMode.Card) }
+    val nfcAdapter = remember { NfcAdapter.getDefaultAdapter(context) }
+    var nfcOff by remember { mutableStateOf(false) }
+    val qrBusy = remember { AtomicBoolean(false) }
+    LaunchedEffect(state) { if (state is ScanState.Ready) qrBusy.set(false) }
+
+    /** A QR code / NFC record became a contact: saved like a scanned card (no photo). */
+    fun saveContact(parsed: ParsedCard, links: List<String>, raw: String) {
+        if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
+        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        scope.launch {
+            runCatching { saveScan(ScanResult(parsed, links, raw, 0), "", "") }
+                .onFailure { state = ScanState.Failed(it.message ?: context.getString(R.string.read_failed)) }
+        }
+    }
+
+    // QR mode: codes are read continuously from the camera; the first one is saved.
+    val qrScanner = remember { BarcodeScanning.getClient() }
+    val analysis = remember {
+        ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
+    }
+    val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
+    DisposableEffect(Unit) { onDispose { analysisExecutor.shutdown() } }
+    DisposableEffect(mode) {
+        if (mode == CaptureMode.Qr) analysis.setAnalyzer(analysisExecutor) { proxy ->
+            val img = proxy.image
+            if (img == null || qrBusy.get() || state !is ScanState.Ready) { proxy.close(); return@setAnalyzer }
+            qrScanner.process(InputImage.fromMediaImage(img, proxy.imageInfo.rotationDegrees))
+                .addOnSuccessListener { codes ->
+                    val code = codes.firstOrNull { !it.rawValue.isNullOrBlank() } ?: return@addOnSuccessListener
+                    if (!qrBusy.compareAndSet(false, true)) return@addOnSuccessListener
+                    val result = scanner.combine(listOf(SideScan(emptyList(), listOf(code), code.rawValue.orEmpty(), 0)), customFields.map { it.name })
+                    saveContact(result.card, result.qrCodes, result.rawText)
+                }
+                .addOnCompleteListener { proxy.close() }
+        }
+        onDispose { analysis.clearAnalyzer() }
+    }
+
+    // NFC mode: tap an NFC business card, tag or phone.
+    DisposableEffect(mode) {
+        val activity = context as? Activity
+        if (mode == CaptureMode.Nfc && nfcAdapter != null && activity != null) {
+            nfcOff = !nfcAdapter.isEnabled
+            nfcAdapter.enableReaderMode(activity, { tag ->
+                val content = NfcReader.read(tag) ?: return@enableReaderMode
+                activity.runOnUiThread {
+                    if (state !is ScanState.Ready) return@runOnUiThread
+                    when (content) {
+                        is NfcContent.Contact -> saveContact(VCard.parse(content.vcard), emptyList(), content.vcard)
+                        is NfcContent.Link -> saveContact(ParsedCard(), listOf(content.url), content.url)
+                        is NfcContent.Text -> saveContact(ParsedCard(), emptyList(), content.text)
+                    }
+                }
+            }, NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V, null)
+        }
+        onDispose { if (activity != null) runCatching { nfcAdapter?.disableReaderMode(activity) } }
+    }
+
+    // Import an existing card photo from the gallery (read like a front side, no back).
+    val importPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return@rememberLauncherForActivityResult }
+        state = ScanState.Reading
+        scope.launch {
+            try {
+                val bitmap = withContext(Dispatchers.IO) { decodePhoto(context, uri) } ?: error(context.getString(R.string.read_failed))
+                val path = CardScanner.saveImage(cardsDir, bitmap, 0)
+                val side = scanner.read(bitmap, 0)
+                saveScan(scanner.combine(listOf(side), customFields.map { it.name }), path, "")
+            } catch (e: Exception) {
+                state = ScanState.Failed(e.message ?: context.getString(R.string.read_failed))
+            }
+        }
     }
 
     fun capture() {
@@ -253,23 +361,25 @@ fun ScanScreen(
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (hasCamera) {
             val lifecycleOwner = LocalLifecycleOwner.current
+            var previewView by remember { mutableStateOf<PreviewView?>(null) }
             AndroidView(
                 modifier = Modifier.fillMaxSize(),
-                factory = { ctx ->
-                    PreviewView(ctx).also { previewView ->
-                        previewView.scaleType = PreviewView.ScaleType.FILL_CENTER
-                        val providerFuture = ProcessCameraProvider.getInstance(ctx)
-                        providerFuture.addListener({
-                            val provider = providerFuture.get()
-                            val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
-                            provider.unbindAll()
-                            camera = provider.bindToLifecycle(
-                                lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture,
-                            )
-                        }, ContextCompat.getMainExecutor(ctx))
-                    }
-                },
+                factory = { ctx -> PreviewView(ctx).also { it.scaleType = PreviewView.ScaleType.FILL_CENTER; previewView = it } },
             )
+            // Card / NFC: preview + photo capture. QR: preview + live code reading.
+            LaunchedEffect(previewView, mode) {
+                val pv = previewView ?: return@LaunchedEffect
+                val providerFuture = ProcessCameraProvider.getInstance(context)
+                providerFuture.addListener({
+                    val provider = providerFuture.get()
+                    val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }
+                    provider.unbindAll()
+                    camera = runCatching {
+                        if (mode == CaptureMode.Qr) provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+                        else provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                    }.getOrNull()
+                }, ContextCompat.getMainExecutor(context))
+            }
             DisposableEffect(Unit) {
                 onDispose { runCatching { ProcessCameraProvider.getInstance(context).get().unbindAll() } }
             }
@@ -292,6 +402,11 @@ fun ScanScreen(
             onPickProject = { pickingProject = true },
             onShutter = ::capture,
             shutterEnabled = hasCamera && (state is ScanState.Ready || state is ScanState.AwaitingBack),
+            mode = mode,
+            onMode = { if (state is ScanState.Ready) mode = it },
+            showNfc = nfcAdapter != null,
+            nfcOff = nfcOff,
+            onImport = { importPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
         )
 
         when (val s = state) {
@@ -442,6 +557,11 @@ internal fun ScanControls(
     onPickProject: () -> Unit,
     onShutter: () -> Unit,
     shutterEnabled: Boolean,
+    mode: CaptureMode = CaptureMode.Card,
+    onMode: (CaptureMode) -> Unit = {},
+    showNfc: Boolean = false,
+    nfcOff: Boolean = false,
+    onImport: () -> Unit = {},
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Card-shaped guide (business cards are ~1.75:1). Everything outside it is darkened, so it's
@@ -449,8 +569,8 @@ internal fun ScanControls(
         val frameHeight = maxWidth * 0.88f / 1.75f
         Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
             drawRect(Color.Black.copy(alpha = 0.55f))
-            val fw = size.width * 0.88f
-            val fh = fw / 1.75f
+            val fw = size.width * (if (mode == CaptureMode.Qr) 0.62f else 0.88f)
+            val fh = if (mode == CaptureMode.Qr) fw else fw / 1.75f
             drawRoundRect(
                 color = Color.Transparent,
                 topLeft = Offset((size.width - fw) / 2f, (size.height - fh) / 2f),
@@ -460,10 +580,41 @@ internal fun ScanControls(
             )
         }
         Box(
-            Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f)
+            Modifier.align(Alignment.Center).fillMaxWidth(if (mode == CaptureMode.Qr) 0.62f else 0.88f)
+                .aspectRatio(if (mode == CaptureMode.Qr) 1f else 1.75f)
                 .border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(10.dp))
         )
-        Text(
+        // Mode switch just below the frame: Card · QR code · NFC (NFC only on phones that have it).
+        val modes = CaptureMode.entries.filter { it != CaptureMode.Nfc || showNfc }
+        val frameH = if (mode == CaptureMode.Qr) maxWidth * 0.62f else frameHeight
+        Column(
+            Modifier.align(Alignment.Center).offset(y = frameH / 2 + 64.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.55f)).padding(4.dp),
+            ) {
+                modes.forEach { m ->
+                    val sel = m == mode
+                    Text(
+                        stringResource(when (m) { CaptureMode.Card -> R.string.mode_card; CaptureMode.Qr -> R.string.mode_qr; CaptureMode.Nfc -> R.string.mode_nfc }),
+                        color = if (sel) Color.Black else Color.White,
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (sel) Color.White else Color.Transparent)
+                            .clickable { onMode(m) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+            }
+            if (mode != CaptureMode.Card) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    stringResource(if (mode == CaptureMode.Qr) R.string.qr_hint else if (nfcOff) R.string.nfc_off else R.string.nfc_hint),
+                    color = Color.White, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                )
+            }
+        }
+        if (mode == CaptureMode.Card) Text(
             stringResource(R.string.fit_card), color = Color.White, style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.align(Alignment.Center).offset(y = frameHeight / 2 + 16.dp),
         )
@@ -498,8 +649,14 @@ internal fun ScanControls(
             }
         }
 
+        // Gallery import, left of the shutter.
+        if (mode == CaptureMode.Card) FilledIconButton(
+            onClick = onImport, colors = darkButton(),
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 53.dp).offset(x = (-96).dp).size(48.dp),
+        ) { Icon(Icons.Filled.PhotoLibrary, stringResource(R.string.import_photo)) }
+
         // Shutter
-        Box(
+        if (mode == CaptureMode.Card) Box(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp)
                 .size(82.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
         ) {
@@ -596,3 +753,20 @@ private fun DuplicateDialog(
         confirmButton = {},
     )
 }
+
+/** Loads a picked photo upright, at most ~3200 px on the long side. */
+private fun decodePhoto(context: android.content.Context, uri: Uri): Bitmap? = runCatching {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            val long = maxOf(info.size.width, info.size.height)
+            if (long > 3200) { val f = 3200f / long; decoder.setTargetSize((info.size.width * f).toInt(), (info.size.height * f).toInt()) }
+        }
+    } else {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 3200) sample *= 2
+        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
+    }
+}.getOrNull()

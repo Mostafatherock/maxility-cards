@@ -293,4 +293,11 @@
     <string name="list_picture_contact">Foto del contatto o iniziali</string>
     <string name="add_to_calendar">Aggiungi al calendario</string>
     <string name="follow_up_title">Ricontattare: %1$s</string>
+    <string name="mode_card">Biglietto</string>
+    <string name="mode_qr">Codice QR</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Inquadra un codice QR: viene salvato automaticamente</string>
+    <string name="nfc_hint">Avvicina un biglietto NFC, un tag o un telefono al retro del telefono</string>
+    <string name="nfc_off">L’NFC è disattivato. Attivalo nelle impostazioni del telefono.</string>
+    <string name="import_photo">Importa una foto del biglietto dalla galleria</string>
 </resources>

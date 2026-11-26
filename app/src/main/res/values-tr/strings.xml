@@ -292,4 +292,11 @@
     <string name="list_picture_contact">Kişi fotoğrafı veya baş harfler</string>
     <string name="add_to_calendar">Takvime ekle</string>
     <string name="follow_up_title">Takip: %1$s</string>
+    <string name="mode_card">Kart</string>
+    <string name="mode_qr">QR kod</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Kamerayı bir QR koda tutun: otomatik kaydedilir</string>
+    <string name="nfc_hint">NFC kartvizit, etiket veya telefonu telefonunuzun arkasına yaklaştırın</string>
+    <string name="nfc_off">NFC kapalı. Telefon ayarlarından açın.</string>
+    <string name="import_photo">Galeriden kart fotoğrafı içe aktar</string>
 </resources>

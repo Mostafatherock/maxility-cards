@@ -292,4 +292,11 @@
     <string name="list_picture_contact">Zdjęcie kontaktu lub inicjały</string>
     <string name="add_to_calendar">Dodaj do kalendarza</string>
     <string name="follow_up_title">Kontakt: %1$s</string>
+    <string name="mode_card">Wizytówka</string>
+    <string name="mode_qr">Kod QR</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Skieruj aparat na kod QR: zapisze się automatycznie</string>
+    <string name="nfc_hint">Przyłóż wizytówkę NFC, tag lub telefon do tyłu telefonu</string>
+    <string name="nfc_off">NFC jest wyłączone. Włącz je w ustawieniach telefonu.</string>
+    <string name="import_photo">Importuj zdjęcie wizytówki z galerii</string>
 </resources>

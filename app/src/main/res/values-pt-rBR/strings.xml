@@ -292,4 +292,11 @@
     <string name="list_picture_contact">Foto do contato ou iniciais</string>
     <string name="add_to_calendar">Adicionar à agenda</string>
     <string name="follow_up_title">Retorno: %1$s</string>
+    <string name="mode_card">Cartão</string>
+    <string name="mode_qr">QR code</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Aponte a câmera para um QR code: ele é salvo automaticamente</string>
+    <string name="nfc_hint">Aproxime um cartão NFC, tag ou celular da parte de trás do seu celular</string>
+    <string name="nfc_off">O NFC está desativado. Ative nas configurações do celular.</string>
+    <string name="import_photo">Importar foto do cartão da galeria</string>
 </resources>

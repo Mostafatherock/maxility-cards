@@ -292,4 +292,11 @@
     <string name="list_picture_contact">Kontaktfoto eller initialer</string>
     <string name="add_to_calendar">Føj til kalender</string>
     <string name="follow_up_title">Følg op: %1$s</string>
+    <string name="mode_card">Kort</string>
+    <string name="mode_qr">QR-kode</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Ret kameraet mod en QR-kode: den gemmes automatisk</string>
+    <string name="nfc_hint">Hold et NFC-visitkort, tag eller telefon mod bagsiden af din telefon</string>
+    <string name="nfc_off">NFC er slået fra. Slå det til i telefonens indstillinger.</string>
+    <string name="import_photo">Importér foto af kort fra galleriet</string>
 </resources>

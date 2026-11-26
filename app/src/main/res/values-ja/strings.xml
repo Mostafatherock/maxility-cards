@@ -292,4 +292,11 @@
     <string name="list_picture_contact">連絡先の写真またはイニシャル</string>
     <string name="add_to_calendar">カレンダーに追加</string>
     <string name="follow_up_title">フォローアップ：%1$s</string>
+    <string name="mode_card">名刺</string>
+    <string name="mode_qr">QRコード</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">カメラをQRコードに向けると自動で保存されます</string>
+    <string name="nfc_hint">NFC名刺、タグ、またはスマホを端末の背面にかざしてください</string>
+    <string name="nfc_off">NFCがオフです。端末の設定でオンにしてください。</string>
+    <string name="import_photo">ギャラリーから名刺の写真を読み込む</string>
 </resources>

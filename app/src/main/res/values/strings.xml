@@ -319,4 +319,11 @@
     <string name="list_picture_contact">Contact photo or initials</string>
     <string name="add_to_calendar">Add to calendar</string>
     <string name="follow_up_title">Follow up: %1$s</string>
+    <string name="mode_card">Card</string>
+    <string name="mode_qr">QR code</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">Point the camera at a QR code: it’s saved automatically</string>
+    <string name="nfc_hint">Hold an NFC business card, tag or phone near the back of your phone</string>
+    <string name="nfc_off">NFC is turned off. Turn it on in the phone’s settings.</string>
+    <string name="import_photo">Import a card photo from the gallery</string>
 </resources>

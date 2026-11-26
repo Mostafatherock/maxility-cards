@@ -292,4 +292,11 @@
     <string name="list_picture_contact">聯絡人照片或姓名縮寫</string>
     <string name="add_to_calendar">加入日曆</string>
     <string name="follow_up_title">追蹤：%1$s</string>
+    <string name="mode_card">名片</string>
+    <string name="mode_qr">QR 碼</string>
+    <string name="mode_nfc">NFC</string>
+    <string name="qr_hint">將相機對準 QR 碼，會自動儲存</string>
+    <string name="nfc_hint">將 NFC 名片、標籤或手機靠近手機背面</string>
+    <string name="nfc_off">NFC 已關閉。請在手機設定中開啟。</string>
+    <string name="import_photo">從圖庫匯入名片照片</string>
 </resources>
