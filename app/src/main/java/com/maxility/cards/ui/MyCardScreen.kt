@@ -43,7 +43,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.QrCode2
@@ -218,7 +218,7 @@ private fun MyCardView(card: MyCard) {
                 InfoLine(Icons.Filled.Phone, card.phone, color)
                 InfoLine(Icons.Filled.Email, card.email, color)
                 InfoLine(Icons.Filled.Language, card.website, color)
-                InfoLine(Icons.Filled.LocationOn, card.address, color)
+                InfoLine(Icons.Filled.Work, card.address, color) // "address" field is used for Services
                 val socials = listOf("in" to card.linkedin, "IG" to card.instagram, "X" to card.x, "f" to card.facebook, "TT" to card.tiktok, "YT" to card.youtube)
                     .filter { it.second.isNotBlank() }
                 if (socials.isNotEmpty()) {
@@ -351,7 +351,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         F("Facebook", c.facebook, KeyboardType.Uri) { c = c.copy(facebook = it) }
         F("TikTok", c.tiktok, KeyboardType.Uri) { c = c.copy(tiktok = it) }
         F("YouTube", c.youtube, KeyboardType.Uri) { c = c.copy(youtube = it) }
-        F(stringResource(R.string.col_address), c.address) { c = c.copy(address = it) }
+        F(stringResource(R.string.col_services), c.address) { c = c.copy(address = it) }
         Spacer(Modifier.height(4.dp))
         Button(
             onClick = { onSave(c.copy(name = c.name.trim())) },

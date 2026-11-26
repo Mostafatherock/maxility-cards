@@ -51,7 +51,7 @@ data class MyCard(
         if (facebook.isNotBlank()) append("URL;TYPE=Facebook:${socialUrl(facebook, "https://facebook.com/")}\r\n")
         if (tiktok.isNotBlank()) append("URL;TYPE=TikTok:${socialUrl(tiktok, "https://tiktok.com/@")}\r\n")
         if (youtube.isNotBlank()) append("URL;TYPE=YouTube:${socialUrl(youtube, "https://youtube.com/@")}\r\n")
-        if (address.isNotBlank()) append("ADR;TYPE=WORK:;;${esc(address)};;;;\r\n")
+        if (address.isNotBlank()) append("NOTE:${esc("Services: " + address)}\r\n") // shown as Services on the card
         append("END:VCARD")
     }
 

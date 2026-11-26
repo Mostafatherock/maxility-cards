@@ -29,7 +29,7 @@ class MyCardTest {
         assertTrue(v.contains("TEL;TYPE=CELL:+971 50 123 4567"))
         assertTrue(v.contains("URL;TYPE=LinkedIn:https://linkedin.com/in/jordanrivers"))
         assertTrue(v.contains("URL;TYPE=Instagram:https://instagram.com/jordan.r"))
-        assertTrue(v.contains("ADR;TYPE=WORK:;;Business Bay\\, Dubai\\; UAE;;;;"))
+        assertTrue(v.contains("NOTE:Services: Business Bay\\, Dubai\\; UAE"))
         assertTrue(v.endsWith("END:VCARD"))
     }
 
