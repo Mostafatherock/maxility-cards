@@ -23,6 +23,9 @@ data class MyCard(
     val tiktok: String = "",
     val youtube: String = "",
     val photoPath: String = "",
+    /** QR size as % of the screen width (25–100), and whether it's shown at all. */
+    val qrSize: Int = 70,
+    val qrVisible: Boolean = true,
     val theme: Int = 0,
 ) {
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
@@ -79,7 +82,7 @@ class MyCardStore(context: Context) {
             .put("website", c.website).put("address", c.address)
             .put("linkedin", c.linkedin).put("instagram", c.instagram)
             .put("x", c.x).put("facebook", c.facebook).put("tiktok", c.tiktok).put("youtube", c.youtube)
-            .put("photoPath", c.photoPath).put("theme", c.theme)
+            .put("photoPath", c.photoPath).put("qrSize", c.qrSize).put("qrVisible", c.qrVisible).put("theme", c.theme)
         prefs.edit().putString("card", o.toString()).apply()
     }
 
@@ -91,7 +94,8 @@ class MyCardStore(context: Context) {
             website = o.optString("website"), address = o.optString("address"),
             linkedin = o.optString("linkedin"), instagram = o.optString("instagram"),
             x = o.optString("x"), facebook = o.optString("facebook"), tiktok = o.optString("tiktok"), youtube = o.optString("youtube"),
-            photoPath = o.optString("photoPath"), theme = o.optInt("theme"),
+            photoPath = o.optString("photoPath"),
+            qrSize = o.optInt("qrSize", 70), qrVisible = o.optBoolean("qrVisible", true), theme = o.optInt("theme"),
         )
     }
 }

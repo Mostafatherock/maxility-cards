@@ -38,6 +38,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
@@ -142,15 +146,18 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
             ) {
                 MyCardView(card)
                 Spacer(Modifier.height(20.dp))
-                Image(
-                    qr, stringResource(R.string.my_card_qr),
-                    modifier = Modifier.fillMaxWidth(0.72f).aspectRatio(1f).clip(RoundedCornerShape(16.dp))
-                        .background(Color.White).clickable { fullScreenQr = true }.padding(10.dp),
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.scan_to_save), color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(20.dp))
-                Button(
+                if (card.qrVisible) {
+                    Image(
+                        qr, stringResource(R.string.my_card_qr),
+                        modifier = Modifier.fillMaxWidth(card.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f).clip(RoundedCornerShape(16.dp))
+                            .background(Color.White).clickable { fullScreenQr = true }.padding(10.dp),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.scan_to_save), color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
+                }
+                QrSizeControl(card, onChange = store::save)
+                Spacer(Modifier.height(12.dp))
+                if (card.qrVisible) Button(
                     onClick = { fullScreenQr = true },
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(28.dp),
@@ -169,7 +176,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                     }
                 }
             }
-            if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
+            if (fullScreenQr) FullScreenQr(card, onChange = store::save) { fullScreenQr = false }
         }
     }
 }
@@ -263,7 +270,7 @@ private fun MyPhoto(card: MyCard, size: androidx.compose.ui.unit.Dp, modifier: M
 
 /** Big QR on white, screen at full brightness, so it scans easily in a busy hall. */
 @Composable
-private fun FullScreenQr(card: MyCard, onClose: () -> Unit) {
+private fun FullScreenQr(card: MyCard, onChange: (MyCard) -> Unit, onClose: () -> Unit) {
     val qr = remember(card) { Qr.bitmap(card.toVCard(), 1000).asImageBitmap() }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
@@ -274,18 +281,52 @@ private fun FullScreenQr(card: MyCard, onClose: () -> Unit) {
             onDispose { attrs?.let { it.screenBrightness = old ?: -1f; window.attributes = it } }
         }
         Column(
-            Modifier.fillMaxSize().background(Color.White).clickable(onClick = onClose).padding(24.dp),
+            Modifier.fillMaxSize().background(Color.White).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
             Text(card.name, color = Color.Black, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             if (card.company.isNotBlank()) Text(card.company, color = Color.DarkGray, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
-            Image(qr, stringResource(R.string.my_card_qr), Modifier.fillMaxWidth().aspectRatio(1f))
+            if (card.qrVisible) {
+                Image(qr, stringResource(R.string.my_card_qr), Modifier.fillMaxWidth(card.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f))
+                Spacer(Modifier.height(16.dp))
+                Text(stringResource(R.string.scan_to_save), color = Color.DarkGray, textAlign = TextAlign.Center)
+            }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.scan_to_save), color = Color.DarkGray, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(24.dp))
+            QrSizeControl(card, onChange = onChange, onWhite = true)
+            Spacer(Modifier.height(8.dp))
             TextButton(onClick = onClose) { Text(stringResource(R.string.close)) }
+        }
+    }
+}
+
+/** Show/hide the QR and make it smaller or bigger (25–100% of the screen width). Remembered. */
+@Composable
+private fun QrSizeControl(card: MyCard, onChange: (MyCard) -> Unit, onWhite: Boolean = false) {
+    val textColor = if (onWhite) Color.Black else MaterialTheme.colorScheme.onSurface
+    var size by remember(card.qrSize) { mutableStateOf(card.qrSize.coerceIn(25, 100).toFloat()) }
+    Column(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.show_qr), color = textColor, modifier = Modifier.weight(1f))
+            Switch(checked = card.qrVisible, onCheckedChange = { onChange(card.copy(qrVisible = it)) })
+        }
+        if (card.qrVisible) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.qr_size), color = textColor)
+                Spacer(Modifier.width(8.dp))
+                IconButton(onClick = { size = (size - 10f).coerceAtLeast(25f); onChange(card.copy(qrSize = size.toInt())) }) {
+                    Icon(Icons.Filled.Remove, stringResource(R.string.smaller), tint = textColor)
+                }
+                Slider(
+                    value = size, onValueChange = { size = it }, valueRange = 25f..100f,
+                    onValueChangeFinished = { onChange(card.copy(qrSize = size.toInt())) },
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { size = (size + 10f).coerceAtMost(100f); onChange(card.copy(qrSize = size.toInt())) }) {
+                    Icon(Icons.Filled.Add, stringResource(R.string.bigger), tint = textColor)
+                }
+            }
         }
     }
 }
@@ -449,6 +490,7 @@ private fun renderMyCard(context: Context, card: MyCard): Bitmap {
     // QR
     val qrSize = 560
     val qr = Qr.bitmap(card.toVCard(), qrSize)
+    if (!card.qrVisible) return bmp
     val top = maxOf(y + 20f, 900f).coerceAtMost((h - qrSize - 120).toFloat())
     cv.drawBitmap(qr, null, RectF(cx - qrSize / 2f, top, cx + qrSize / 2f, top + qrSize), null)
     p.textSize = 34f; p.color = 0xFF5D6472.toInt(); p.typeface = Typeface.DEFAULT

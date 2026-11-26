@@ -263,4 +263,8 @@
     <string name="mobile">Telemóvel</string>
     <string name="office_phone">Telefone escritório</string>
     <string name="save_my_card">Guardar o meu cartão</string>
+    <string name="show_qr">Mostrar código QR</string>
+    <string name="qr_size">Tamanho QR</string>
+    <string name="smaller">Mais pequeno</string>
+    <string name="bigger">Maior</string>
 </resources>
