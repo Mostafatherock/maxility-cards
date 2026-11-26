@@ -14,6 +14,25 @@ Buttons next to each detail on the card page (and on long-press in the sheet):
   Telegram, Snapchat. Detected from links or "@handle"; opens the app if installed, otherwise the website.
 - **Default country code** in Settings, added to local numbers for WhatsApp.
 
+## Fix: better card photos (crop, sharper, zoom)
+
+Problem found while scanning: the whole camera picture is saved (not just the card inside the frame), at only
+~3 MP (2048×1536), so the card itself is ~1,000–1,200 px wide; and the full-screen photo can't be zoomed.
+Users can't check a digit or letter the scan may have missed.
+
+- **Save only the card:** crop the saved photo to the on-screen frame plus a small margin (the app already
+  computes this crop for the preview after the shot; reuse it at full resolution).
+- **Sharper photo:** capture at ~8 MP and crop to the card, so the saved card is about twice as sharp.
+  Text reading runs on the cropped card only, so speed should stay about the same; measure before
+  fixing the final resolution.
+- **Zoom in full screen:** pinch to zoom, drag to pan, double-tap to zoom in/out.
+- **Focus while scanning:** darken everything outside the card frame, card area stays clear (like banking apps
+  scanning an ID); it also shows exactly what will be saved. Real blur outside the frame only on Android 12+
+  (optional; costs camera smoothness).
+- **Optional:** re-crop cards already saved with the same frame position (tidier, not sharper).
+- **Later:** automatic edge detection that crops exactly to the card's edges and straightens a tilted card.
+- Estimate: ~0.15–0.3M tokens.
+
 ## Future: three ways to capture a contact
 
 On the camera screen, a **mode switch just below the card frame** (pill-shaped, like the reference screenshot):
