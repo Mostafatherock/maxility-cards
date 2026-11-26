@@ -1,6 +1,53 @@
 # Future plans
 
-Ideas agreed for later. Not built yet.
+Ideas agreed for later. Sections marked Built in the index are already in the app.
+
+## Index
+
+Tap a feature to jump to it. Estimates are rough token costs to build; * = rough estimate added for the index.
+
+**Fixes (do first)**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Memo pop-up: no automatic recording; voice note or typed note](#memo) | To do | ~0.03–0.06M * |
+| [Better card photos: crop to card, sharper, zoom, focus mask](#card-photos) | To do | ~0.15–0.3M |
+| [Card page as a clean "view" + remove "Other info" + map thumbnail](#card-view) | To do | ~0.15–0.3M |
+| [Pick tags right after scanning](#tags-after-scan) | To do | ~0.08–0.15M |
+| [Settings: light / dark theme](#theme) | To do | ~0.03–0.05M |
+
+**Next features**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Gallery view + card pictures in lists (+ screenshot protection)](#gallery-view) | To do | ~0.2–0.35M |
+| [More languages (about 20 more) + translated store listings](#going-global) | Partly done (18 languages) | ~0.2–0.35M * |
+| [Three ways to capture: Card · QR code · NFC + gallery import](#capture-modes) | To do | ~0.2–0.35M * |
+| [Add to calendar](#calendar) | To do | ~0.1–0.2M |
+| [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
+| [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | To do | ~0.4–0.7M * |
+| [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
+
+**AI features (online, paid)**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Relay script on your hosting (needed first)](#relay-script) | To do | ~0.3–0.5M |
+| [AI credits (Google Play packs)](#ai-credits) | To do | included in relay script |
+| [AI transcription of voice notes](#ai-transcription) | To do | ~0.2–0.4M |
+| [Research this lead](#research-lead) | To do | ~0.3–0.5M |
+
+**Already built (kept for reference)**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Tap to contact (Call, WhatsApp, SMS, email, social, country code)](#tap-to-contact) | Built | n/a |
+| [My card (own digital card + QR); templates/logo/web link still to do](#my-card) | Built (basics) | web link ~0.2–0.4M |
+| [Pricing: free plan, Event Pass, Yearly, Lifetime](#pricing) | Built | n/a |
+| [Custom fields](#custom-fields) | Built | n/a |
+| [Product features overview (for selling)](#product-features) | Overview | n/a |
+
+<a id="tap-to-contact"></a>
 
 ## Next release: tap to contact
 
@@ -13,6 +60,8 @@ Buttons next to each detail on the card page (and on long-press in the sheet):
 - **Social handles** (new "Social" field and column): Instagram, LinkedIn, Facebook, X, TikTok, YouTube,
   Telegram, Snapchat. Detected from links or "@handle"; opens the app if installed, otherwise the website.
 - **Default country code** in Settings, added to local numbers for WhatsApp.
+
+<a id="card-photos"></a>
 
 ## Fix: better card photos (crop, sharper, zoom)
 
@@ -32,6 +81,8 @@ Users can't check a digit or letter the scan may have missed.
 - **Optional:** re-crop cards already saved with the same frame position (tidier, not sharper).
 - **Later:** automatic edge detection that crops exactly to the card's edges and straightens a tilted card.
 - Estimate: ~0.15–0.3M tokens.
+
+<a id="card-view"></a>
 
 ## Fix: card page as a clean "view", edit separately
 
@@ -64,6 +115,8 @@ view like Android Contacts.
 - Deleting a custom field: "Keep them (move to Other info)" becomes "Move them to the memo".
 - Estimate: ~0.15–0.3M tokens.
 
+<a id="tags-after-scan"></a>
+
 ## After scanning: pick tags before saving
 
 - In the pop-up that appears right after a scan (with the memo), a **Tags** row so the lead is tagged
@@ -74,6 +127,8 @@ view like Android Contacts.
 - Tags chosen are remembered as the most-used for next time; the list can be managed in Settings.
 - Optional: "keep the same tags for the next scan" for when a whole stand gets the same tag.
 - Estimate: ~0.08–0.15M tokens.
+
+<a id="gallery-view"></a>
 
 ## Future: Gallery view and card pictures in lists
 
@@ -104,11 +159,15 @@ view like Android Contacts.
 - Fallbacks: no card photo → contact photo → initials.
 - Estimate (both): ~0.2–0.35M tokens.
 
+<a id="theme"></a>
+
 ## Settings: light / dark theme
 
 - The app already has a dark theme, but it only follows the phone's setting.
 - New option in Settings, **Theme**: *Phone default* (today's behaviour), *Light* or *Dark*. Applies immediately.
 - Estimate: ~0.03–0.05M tokens.
+
+<a id="capture-modes"></a>
 
 ## Future: three ways to capture a contact
 
@@ -125,6 +184,8 @@ A **gallery button** to the left of the shutter imports an existing card photo.
 - Whatever is scanned is saved as a normal card (same fields, project, memo pop-up, export).
 
 
+
+<a id="icon-recognition"></a>
 
 ## Future: icon recognition (social + phone icons)
 
@@ -149,6 +210,8 @@ Cards often show only a logo next to a handle (Instagram logo + "@maxility"). To
 - **Testing:** 30–50 photos of real cards with social / WhatsApp icons to measure accuracy before release.
 - Estimate: ~0.5–0.8M tokens, +1–3 MB app size.
 
+<a id="my-card"></a>
+
 ## Future: my own digital business card (QR)
 
 - **"My card"** screen: the user fills in their own details (photo, name, title, company, phones, emails,
@@ -161,6 +224,8 @@ Cards often show only a logo next to a handle (Instagram logo + "@maxility"). To
 - Several cards possible (e.g. personal and company).
 - Estimate: ~0.3–0.5M tokens (QR + vCard + design); web link ~0.2–0.4M extra.
 
+<a id="calendar"></a>
+
 ## Future: add to calendar
 
 - "Add to calendar" button on a card (and on follow-up reminders): opens the phone's calendar app
@@ -170,10 +235,14 @@ Cards often show only a logo next to a handle (Instagram logo + "@maxility"). To
 - Also: export one or many follow-ups as an .ics file (opens in any calendar).
 - Estimate: ~0.1–0.2M tokens.
 
+<a id="ai-features"></a>
+
 ## AI features (online, Pro)
 
 Competitors offer AI meeting transcription/summaries and "Research with AI" (see docs/competitor-notes.md).
 Everything else stays on the phone; AI only runs when the user taps it, and only what's needed is sent.
+
+<a id="memo"></a>
 
 ### Memo: voice note or typed text (all plans)
 
@@ -186,6 +255,8 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
   (Small fix, can be done on its own before the rest of this section.)
 - Free plan keeps both.
 
+<a id="ai-transcription"></a>
+
 ### AI transcription (paid plans)
 
 - On a card's voice note: **"Transcribe"** sends the audio to an online speech-to-text model through our own
@@ -197,6 +268,8 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
   allowance (fair use, e.g. 60 minutes/month); beyond that it uses AI credits.
 - Estimate: ~0.2–0.4M tokens.
 
+<a id="research-lead"></a>
+
 ### Research this lead (AI credits)
 
 - Button on the card page: sends only **name, company and website** to an AI with web search.
@@ -204,6 +277,8 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
   "Add to card" saves it into the card's fields or notes.
 - **1 credit per research.** Costs us roughly $0.02–0.05 each, so it can't be unlimited, especially on Lifetime.
 - Estimate: ~0.3–0.5M tokens.
+
+<a id="ai-credits"></a>
 
 ### AI credits (Google Play one-time packs)
 
@@ -213,6 +288,8 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 - Store listing must say clearly: "Lifetime covers all offline features. AI features use credits."
 - Credit balance is kept **on our server, not on the phone** (can't be tampered with).
 
+<a id="relay-script"></a>
+
 ### Relay script (needed for all AI features)
 
 - Small PHP script on the existing shared hosting: holds the AI API keys (never inside the app),
@@ -220,6 +297,8 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
   and forwards requests to the AI provider.
 - Also usable for the server-side receipt check mentioned under Pricing.
 - Estimate: ~0.3–0.5M tokens.
+
+<a id="pricing"></a>
 
 ## Pricing (Google Play)
 
@@ -251,6 +330,8 @@ Competitors are cloud-based and cost roughly $30–90/year.
 - Why this is enough: the free limit is on scanning (20 new cards/month), so workarounds like sharing cards to
   yourself and pasting them into an AI chat can never export more than that.
 
+<a id="going-global"></a>
+
 ## Going global
 
 - **App interface in several languages:** move all on-screen text to translation files, then add
@@ -265,6 +346,8 @@ Competitors are cloud-based and cost roughly $30–90/year.
   Original note: offline Arabic reading with Tesseract (about 5–10 MB, slower, less accurate
   than English), separate "(Arabic)" columns for name, title, company, address.
 
+<a id="custom-fields"></a>
+
 ## Custom fields and "Other info"
 
 - User-created fields (e.g. "Sister company"), working like built-in columns: sheet, card page, export, reorder.
@@ -274,6 +357,8 @@ Competitors are cloud-based and cost roughly $30–90/year.
 - Existing fields and data are not changed.
 - An offline AI model was considered and rejected: the smallest useful ones are hundreds of MB.
 
+<a id="product-features"></a>
+
 ## Product features (for selling)
 
 - **Must-haves:** iOS version, cloud backup, duplicate detection ("merge?"), CRM export (HubSpot, Salesforce, Zoho),
@@ -281,6 +366,8 @@ Competitors are cloud-based and cost roughly $30–90/year.
 - **Differentiators:** lead tags (Hot / Warm / Cold, interests), follow-up reminders, ready-made follow-up
   email / WhatsApp messages, team mode (shared event project, leads per staff member), after-event report.
 - **Later:** badge scanning, email-signature scanning (own digital card: see its own section above).
+
+<a id="cloud-sync"></a>
 
 ## Cloud sync (Google Drive, then OneDrive)
 
@@ -310,6 +397,8 @@ Competitors are cloud-based and cost roughly $30–90/year.
 Updates only install over the existing app if they're signed with the same key, and Google/Microsoft
 sign-in is tied to that key too. Create a permanent release key, keep it safe (outside the repository),
 and sign every build with it.
+
+<a id="other-ideas"></a>
 
 ## Other ideas
 
