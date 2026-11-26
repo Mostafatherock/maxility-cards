@@ -7,8 +7,8 @@ Take a photo of a business card and the app instantly:
 2. **Reads any QR code** on the card (links, vCards, etc.). A vCard QR is also used to fill in missing fields.
 3. **Saves everything to a local database:** name, title, company, services, up to 5 labelled phone numbers
    (Mobile, Office, Fax, WhatsApp…), emails, websites, address, QR links, all raw text, and **a copy of the photo**.
-4. **Pops up a memo**: talk and it's converted to text live, or switch to **Voice recording** to keep the audio.
-   Tap **OK** and the memo is saved with the card.
+4. **Pops up a memo**: tag the lead (Hot / Warm / Cold or your own, plus the stage), record a voice note
+   (only when you press Record) and/or type a note. Tap **OK** and it's saved with the card.
 
 **Projects** work like a folder per event or exhibition: choose the active project on the camera screen
 and new cards go straight into it. Move cards between projects, rename or delete projects.
@@ -23,7 +23,6 @@ Saved cards dashboard:
   or as a ZIP with the CSV plus each card's photo and voice memo.
 - Card page: edit everything, view the photo full-screen, record or add to the memo, call/email/open links,
   **Add to phone contacts**, share, delete.
-- Speech-to-text memo language: phone default, English or Arabic.
 
 Planned features (cloud sync etc.) are in [ROADMAP.md](ROADMAP.md).
 
@@ -75,7 +74,7 @@ Open the folder in Android Studio to run on a device.
 | OCR / QR | ML Kit Text Recognition + Barcode Scanning (bundled models), run in parallel |
 | Field extraction | `CardParser`: on-device heuristics (`app/src/main/java/com/maxility/cards/scan/CardParser.kt`) |
 | Database | Room (SQLite), photos and audio in app storage |
-| Memo | Android SpeechRecognizer (continuous dictation) or MediaRecorder (.m4a) |
+| Memo | MediaRecorder (.m4a) voice notes + typed notes |
 
 ## Notes / limits
 

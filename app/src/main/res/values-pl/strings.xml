@@ -182,7 +182,7 @@
     <string name="side_right">Prawa strona (prawa ręka)</string>
     <string name="speech_needs_network">Zamiana mowy na tekst wymaga internetu lub pakietu językowego offline w tym telefonie.</string>
     <string name="speech_unavailable">Rozpoznawanie mowy nie jest dostępne w tym telefonie.</string>
-    <string name="tap_mic">Dotknij mikrofonu, aby zacząć</string>
+    <string name="tap_mic">Dotknij mikrofonu, aby nagrać notatkę głosową</string>
     <string name="unnamed_card">Wizytówka bez nazwy</string>
     <string name="voice_memo">Notatka głosowa</string>
     <string name="voice_recorded">Notatka głosowa nagrana ✓ (dotknij, aby powtórzyć)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Zaczynamy</string>
     <string name="onb1_title">Skan w sekundę</string>
     <string name="onb1_text">Zrób zdjęcie wizytówki i od razu ją oddaj. Imię, telefony, e-maile, strony i kody QR są odczytywane w telefonie, nawet offline.</string>
-    <string name="onb2_title">Mów, nie pisz</string>
-    <string name="onb2_text">Po każdym skanie powiedz, o czym rozmawialiście. Powstanie notatka tekstowa albo zostanie notatka głosowa.</string>
+    <string name="onb2_title">Otaguj i zanotuj</string>
+    <string name="onb2_text">Po każdym skanie otaguj kontakt (Gorący, Ciepły, Zimny lub własne) i nagraj notatkę głosową albo wpisz krótką notatkę.</string>
     <string name="onb3_title">Każde wydarzenie uporządkowane</string>
     <string name="onb3_text">Projekt na każde targi, tagi i gwiazdki dla leadów, a po powrocie eksport do Excela.</string>
     <string name="crash_title">Przepraszamy, aplikacja nieoczekiwanie się zamknęła</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Jak w telefonie</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="keep_tags_next">Zachowaj te tagi dla następnego skanu</string>
+    <string name="stage_none">Bez etapu</string>
+    <string name="tag_more">Więcej…</string>
+    <string name="tag_new">Nowy tag</string>
+    <string name="tag_hot">Gorący</string>
+    <string name="tag_warm">Ciepły</string>
+    <string name="tag_cold">Zimny</string>
 </resources>

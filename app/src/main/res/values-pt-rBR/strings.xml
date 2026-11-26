@@ -182,7 +182,7 @@
     <string name="side_right">Lado direito (mão direita)</string>
     <string name="speech_needs_network">A conversão de fala em texto precisa de internet ou de um pacote de idioma off-line neste celular.</string>
     <string name="speech_unavailable">O reconhecimento de voz não está disponível neste celular.</string>
-    <string name="tap_mic">Toque no microfone para começar</string>
+    <string name="tap_mic">Toque no microfone para gravar uma nota de voz</string>
     <string name="unnamed_card">Cartão sem nome</string>
     <string name="voice_memo">Nota de voz</string>
     <string name="voice_recorded">Nota de voz gravada ✓ (toque para regravar)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Começar</string>
     <string name="onb1_title">Escaneie em um segundo</string>
     <string name="onb1_text">Fotografe o cartão e devolva na hora. Nome, telefones, e-mails, sites e códigos QR são lidos no seu celular, mesmo off-line.</string>
-    <string name="onb2_title">Fale, não digite</string>
-    <string name="onb2_text">Depois de cada cartão, diga o que vocês conversaram. Vira uma nota escrita ou fica como nota de voz.</string>
+    <string name="onb2_title">Marque e anote</string>
+    <string name="onb2_text">Depois de cada cartão, marque o contato (Quente, Morno, Frio ou suas tags) e grave uma nota de voz ou digite uma nota rápida.</string>
     <string name="onb3_title">Organize cada evento</string>
     <string name="onb3_text">Um projeto por feira, tags e estrelas nos seus leads, e exportação para Excel quando voltar.</string>
     <string name="crash_title">Desculpe, o app fechou inesperadamente</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Igual ao celular</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+    <string name="keep_tags_next">Manter estas tags no próximo escaneamento</string>
+    <string name="stage_none">Sem etapa</string>
+    <string name="tag_more">Mais…</string>
+    <string name="tag_new">Nova tag</string>
+    <string name="tag_hot">Quente</string>
+    <string name="tag_warm">Morno</string>
+    <string name="tag_cold">Frio</string>
 </resources>

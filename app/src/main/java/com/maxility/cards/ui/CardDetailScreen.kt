@@ -429,7 +429,8 @@ fun CardDetailScreen(
             initialMemo = memo,
             dismissLabel = stringResource(R.string.cancel),
             onRetake = { recordMemo = false },
-            onSave = { text, audio ->
+            onSave = { r ->
+                val text = r.memo; val audio = r.audioPath
                 recordMemo = false
                 memo = text
                 scope.launch {

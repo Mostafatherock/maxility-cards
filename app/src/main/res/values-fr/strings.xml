@@ -183,7 +183,7 @@
     <string name="side_right">À droite (main droite)</string>
     <string name="speech_needs_network">La dictée nécessite Internet ou un pack de langue hors ligne sur ce téléphone.</string>
     <string name="speech_unavailable">La reconnaissance vocale n’est pas disponible sur ce téléphone.</string>
-    <string name="tap_mic">Touchez le micro pour commencer</string>
+    <string name="tap_mic">Touchez le micro pour enregistrer un mémo vocal</string>
     <string name="unnamed_card">Carte sans nom</string>
     <string name="voice_memo">Mémo vocal</string>
     <string name="voice_recorded">Mémo vocal enregistré ✓ (touchez pour refaire)</string>
@@ -240,8 +240,8 @@
     <string name="get_started">Commencer</string>
     <string name="onb1_title">Scannez en une seconde</string>
     <string name="onb1_text">Photographiez la carte et rendez-la aussitôt. Nom, numéros, e-mails, sites et codes QR sont lus sur votre téléphone, même hors ligne.</string>
-    <string name="onb2_title">Parlez, n’écrivez pas</string>
-    <string name="onb2_text">Après chaque scan, dites de quoi vous avez parlé. C’est transformé en note ou gardé en mémo vocal.</string>
+    <string name="onb2_title">Taguez, notez</string>
+    <string name="onb2_text">Après chaque scan, taguez le contact (Chaud, Tiède, Froid ou vos propres tags) et enregistrez un mémo vocal ou tapez une note.</string>
     <string name="onb3_title">Organisez chaque salon</string>
     <string name="onb3_text">Un projet par salon, taguez et mettez en favori vos contacts, puis exportez-les vers Excel au retour.</string>
     <string name="crash_title">L’app s’est fermée de façon inattendue</string>
@@ -274,4 +274,11 @@
     <string name="theme_system">Comme le téléphone</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
+    <string name="keep_tags_next">Garder ces tags pour le prochain scan</string>
+    <string name="stage_none">Aucune étape</string>
+    <string name="tag_more">Plus…</string>
+    <string name="tag_new">Nouveau tag</string>
+    <string name="tag_hot">Chaud</string>
+    <string name="tag_warm">Tiède</string>
+    <string name="tag_cold">Froid</string>
 </resources>

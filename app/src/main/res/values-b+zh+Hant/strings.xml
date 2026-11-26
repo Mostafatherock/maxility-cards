@@ -182,7 +182,7 @@
     <string name="side_right">右側（右手）</string>
     <string name="speech_needs_network">語音轉文字需要網路，或此手機上有離線語言套件。</string>
     <string name="speech_unavailable">此手機無法使用語音辨識。</string>
-    <string name="tap_mic">輕觸麥克風開始</string>
+    <string name="tap_mic">輕觸麥克風錄製語音備註</string>
     <string name="unnamed_card">未命名名片</string>
     <string name="voice_memo">語音備註</string>
     <string name="voice_recorded">語音備註已錄製 ✓（輕觸重錄）</string>
@@ -239,8 +239,8 @@
     <string name="get_started">開始使用</string>
     <string name="onb1_title">一秒掃描</string>
     <string name="onb1_text">拍下名片，馬上歸還。姓名、電話、電子郵件、網站和 QR 碼都在手機上讀取，離線也能用。</string>
-    <string name="onb2_title">用說的，不用打字</string>
-    <string name="onb2_text">每次掃描後，說出你們聊了什麼。它會變成文字備註，或保存為語音備註。</string>
+    <string name="onb2_title">標籤和備註</string>
+    <string name="onb2_text">每次掃描後，為聯絡人加上標籤（熱、溫、冷或自訂），並錄製語音備註或輸入簡短備註。</string>
     <string name="onb3_title">每場活動都井然有序</string>
     <string name="onb3_text">每個展覽一個專案，為名單加上標籤和星號，回來後匯出到 Excel。</string>
     <string name="crash_title">抱歉，應用程式意外關閉</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">依照手機設定</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="keep_tags_next">下次掃描保留這些標籤</string>
+    <string name="stage_none">無階段</string>
+    <string name="tag_more">更多…</string>
+    <string name="tag_new">新標籤</string>
+    <string name="tag_hot">熱</string>
+    <string name="tag_warm">溫</string>
+    <string name="tag_cold">冷</string>
 </resources>

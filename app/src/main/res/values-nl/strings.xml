@@ -182,7 +182,7 @@
     <string name="side_right">Rechts (rechterhand)</string>
     <string name="speech_needs_network">Spraak-naar-tekst heeft internet nodig of een offline taalpakket op deze telefoon.</string>
     <string name="speech_unavailable">Spraakherkenning is niet beschikbaar op deze telefoon.</string>
-    <string name="tap_mic">Tik op de microfoon om te beginnen</string>
+    <string name="tap_mic">Tik op de microfoon om een spraaknotitie op te nemen</string>
     <string name="unnamed_card">Kaartje zonder naam</string>
     <string name="voice_memo">Spraaknotitie</string>
     <string name="voice_recorded">Spraaknotitie opgenomen ✓ (tik om opnieuw te doen)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Aan de slag</string>
     <string name="onb1_title">Scan in een seconde</string>
     <string name="onb1_text">Fotografeer het kaartje en geef het meteen terug. Naam, telefoons, e-mails, websites en QR-codes worden op je telefoon gelezen, ook offline.</string>
-    <string name="onb2_title">Praat, niet typen</string>
-    <string name="onb2_text">Vertel na elke scan waar jullie het over hadden. Het wordt een notitie of blijft een spraaknotitie.</string>
+    <string name="onb2_title">Taggen en noteren</string>
+    <string name="onb2_text">Tag na elke scan het contact (Warm, Lauw, Koud of je eigen tags) en neem een spraaknotitie op of typ een korte notitie.</string>
     <string name="onb3_title">Elk evenement georganiseerd</string>
     <string name="onb3_text">Eén project per beurs, tag en markeer je leads, en exporteer ze naar Excel als je terug bent.</string>
     <string name="crash_title">Sorry, de app is onverwacht gesloten</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Zoals telefoon</string>
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
+    <string name="keep_tags_next">Deze tags houden voor de volgende scan</string>
+    <string name="stage_none">Geen fase</string>
+    <string name="tag_more">Meer…</string>
+    <string name="tag_new">Nieuwe tag</string>
+    <string name="tag_hot">Warm</string>
+    <string name="tag_warm">Lauw</string>
+    <string name="tag_cold">Koud</string>
 </resources>

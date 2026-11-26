@@ -183,7 +183,7 @@
     <string name="side_right">Derecha (mano derecha)</string>
     <string name="speech_needs_network">La voz a texto necesita internet o un paquete de idioma sin conexión en este teléfono.</string>
     <string name="speech_unavailable">El reconocimiento de voz no está disponible en este teléfono.</string>
-    <string name="tap_mic">Toca el micrófono para empezar</string>
+    <string name="tap_mic">Toque el micrófono para grabar una nota de voz</string>
     <string name="unnamed_card">Tarjeta sin nombre</string>
     <string name="voice_memo">Nota de voz</string>
     <string name="voice_recorded">Nota de voz grabada ✓ (toca para repetir)</string>
@@ -240,8 +240,8 @@
     <string name="get_started">Empezar</string>
     <string name="onb1_title">Escanea en un segundo</string>
     <string name="onb1_text">Haz la foto y devuelve la tarjeta al instante. Nombre, teléfonos, emails, webs y códigos QR se leen en tu teléfono, incluso sin conexión.</string>
-    <string name="onb2_title">Habla, no escribas</string>
-    <string name="onb2_text">Tras cada escaneo, di de qué hablasteis. Se convierte en nota o se guarda como nota de voz.</string>
+    <string name="onb2_title">Etiqueta y anota</string>
+    <string name="onb2_text">Tras cada escaneo, etiquete el contacto (Caliente, Tibio, Frío o los suyos) y grabe una nota de voz o escriba una nota rápida.</string>
     <string name="onb3_title">Organiza cada evento</string>
     <string name="onb3_text">Un proyecto por feria, etiqueta y marca tus contactos, y expórtalos a Excel al volver.</string>
     <string name="crash_title">La app se cerró de forma inesperada</string>
@@ -274,4 +274,11 @@
     <string name="theme_system">Igual que el teléfono</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="keep_tags_next">Mantener estas etiquetas para el próximo escaneo</string>
+    <string name="stage_none">Sin etapa</string>
+    <string name="tag_more">Más…</string>
+    <string name="tag_new">Nueva etiqueta</string>
+    <string name="tag_hot">Caliente</string>
+    <string name="tag_warm">Tibio</string>
+    <string name="tag_cold">Frío</string>
 </resources>

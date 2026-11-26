@@ -209,7 +209,7 @@
     <string name="side_right">Right side (right hand)</string>
     <string name="speech_needs_network">Speech-to-text needs internet or an offline language pack on this phone.</string>
     <string name="speech_unavailable">Speech recognition isn’t available on this phone.</string>
-    <string name="tap_mic">Tap the mic to start</string>
+    <string name="tap_mic">Tap the mic to record a voice note</string>
     <string name="unnamed_card">Unnamed card</string>
     <string name="voice_memo">Voice memo</string>
     <string name="voice_recorded">Voice memo recorded ✓ (tap to redo)</string>
@@ -266,8 +266,8 @@
     <string name="get_started">Get started</string>
     <string name="onb1_title">Scan in a second</string>
     <string name="onb1_text">Snap the card and hand it straight back. Name, phones, emails, websites and QR codes are read on your phone, even offline.</string>
-    <string name="onb2_title">Talk, don’t type</string>
-    <string name="onb2_text">After each scan, say what you discussed. It’s turned into a note, or kept as a voice memo.</string>
+    <string name="onb2_title">Tag it, note it</string>
+    <string name="onb2_text">After each scan, tag the lead (Hot, Warm, Cold or your own) and record a voice note or type a quick note.</string>
     <string name="onb3_title">Organize every event</string>
     <string name="onb3_text">Keep a project per exhibition, tag and star your leads, and export them to Excel when you’re back.</string>
     <string name="crash_title">Sorry, the app closed unexpectedly</string>
@@ -300,4 +300,11 @@
     <string name="theme_system">Phone default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="keep_tags_next">Keep these tags for the next scan</string>
+    <string name="stage_none">No stage</string>
+    <string name="tag_more">More…</string>
+    <string name="tag_new">New tag</string>
+    <string name="tag_hot">Hot</string>
+    <string name="tag_warm">Warm</string>
+    <string name="tag_cold">Cold</string>
 </resources>

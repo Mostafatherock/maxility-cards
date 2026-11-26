@@ -182,7 +182,7 @@
     <string name="side_right">右側（右手）</string>
     <string name="speech_needs_network">音声入力には、インターネット接続か端末のオフライン言語パックが必要です。</string>
     <string name="speech_unavailable">この端末では音声認識を利用できません。</string>
-    <string name="tap_mic">マイクをタップして開始</string>
+    <string name="tap_mic">マイクをタップしてボイスメモを録音</string>
     <string name="unnamed_card">名前のない名刺</string>
     <string name="voice_memo">ボイスメモ</string>
     <string name="voice_recorded">ボイスメモを録音しました ✓（タップで録り直し）</string>
@@ -239,8 +239,8 @@
     <string name="get_started">はじめる</string>
     <string name="onb1_title">一瞬でスキャン</string>
     <string name="onb1_text">名刺を撮ってすぐにお返しできます。氏名、電話、メール、ウェブサイト、QRコードは端末上で読み取るので、オフラインでも使えます。</string>
-    <string name="onb2_title">入力せずに話すだけ</string>
-    <string name="onb2_text">スキャンのたびに話した内容を声で残せます。テキストのメモにするか、ボイスメモとして保存します。</string>
+    <string name="onb2_title">タグとメモ</string>
+    <string name="onb2_text">スキャンのたびにタグ（ホット、ウォーム、コールドや独自のタグ）を付け、ボイスメモを録音するか短いメモを入力できます。</string>
     <string name="onb3_title">イベントごとに整理</string>
     <string name="onb3_text">展示会ごとにプロジェクトを作り、リードにタグや星を付け、戻ったらExcelにエクスポートできます。</string>
     <string name="crash_title">申し訳ありません。アプリが予期せず終了しました</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">端末の設定</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="keep_tags_next">次のスキャンでもこのタグを使う</string>
+    <string name="stage_none">ステージなし</string>
+    <string name="tag_more">その他…</string>
+    <string name="tag_new">新しいタグ</string>
+    <string name="tag_hot">ホット</string>
+    <string name="tag_warm">ウォーム</string>
+    <string name="tag_cold">コールド</string>
 </resources>

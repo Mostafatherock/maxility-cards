@@ -182,7 +182,7 @@
     <string name="side_right">오른쪽(오른손)</string>
     <string name="speech_needs_network">음성 입력에는 인터넷 또는 이 휴대폰의 오프라인 언어 팩이 필요합니다.</string>
     <string name="speech_unavailable">이 휴대폰에서는 음성 인식을 사용할 수 없습니다.</string>
-    <string name="tap_mic">마이크를 눌러 시작</string>
+    <string name="tap_mic">마이크를 눌러 음성 메모 녹음</string>
     <string name="unnamed_card">이름 없는 명함</string>
     <string name="voice_memo">음성 메모</string>
     <string name="voice_recorded">음성 메모 녹음됨 ✓(탭하여 다시 녹음)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">시작하기</string>
     <string name="onb1_title">1초 만에 스캔</string>
     <string name="onb1_text">명함을 찍고 바로 돌려주세요. 이름, 전화, 이메일, 웹사이트, QR 코드를 휴대폰에서 읽으므로 오프라인에서도 됩니다.</string>
-    <string name="onb2_title">입력 대신 말하기</string>
-    <string name="onb2_text">스캔할 때마다 나눈 이야기를 말하세요. 텍스트 메모로 바뀌거나 음성 메모로 저장됩니다.</string>
+    <string name="onb2_title">태그와 메모</string>
+    <string name="onb2_text">스캔할 때마다 태그(핫, 웜, 콜드 또는 직접 만든 태그)를 달고 음성 메모를 녹음하거나 짧은 메모를 입력하세요.</string>
     <string name="onb3_title">행사별로 정리</string>
     <string name="onb3_text">전시회마다 프로젝트를 만들고, 리드에 태그와 별표를 달고, 돌아와서 Excel로 내보내세요.</string>
     <string name="crash_title">죄송합니다. 앱이 예기치 않게 종료되었습니다</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">휴대폰 설정</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="keep_tags_next">다음 스캔에도 이 태그 유지</string>
+    <string name="stage_none">단계 없음</string>
+    <string name="tag_more">더보기…</string>
+    <string name="tag_new">새 태그</string>
+    <string name="tag_hot">핫</string>
+    <string name="tag_warm">웜</string>
+    <string name="tag_cold">콜드</string>
 </resources>

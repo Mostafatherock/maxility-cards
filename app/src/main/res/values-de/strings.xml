@@ -183,7 +183,7 @@
     <string name="side_right">Rechts (rechte Hand)</string>
     <string name="speech_needs_network">Spracherkennung braucht Internet oder ein Offline-Sprachpaket auf diesem Handy.</string>
     <string name="speech_unavailable">Spracherkennung ist auf diesem Handy nicht verfügbar.</string>
-    <string name="tap_mic">Zum Starten auf das Mikrofon tippen</string>
+    <string name="tap_mic">Mikrofon antippen, um eine Sprachnotiz aufzunehmen</string>
     <string name="unnamed_card">Karte ohne Namen</string>
     <string name="voice_memo">Sprachnotiz</string>
     <string name="voice_recorded">Sprachnotiz aufgenommen ✓ (zum Wiederholen tippen)</string>
@@ -240,8 +240,8 @@
     <string name="get_started">Los geht’s</string>
     <string name="onb1_title">In Sekunden gescannt</string>
     <string name="onb1_text">Karte fotografieren und sofort zurückgeben. Name, Nummern, E-Mails, Websites und QR-Codes werden auf deinem Handy gelesen, auch offline.</string>
-    <string name="onb2_title">Sprechen statt tippen</string>
-    <string name="onb2_text">Sag nach jedem Scan, worüber ihr gesprochen habt. Daraus wird eine Notiz oder eine Sprachnachricht.</string>
+    <string name="onb2_title">Taggen und notieren</string>
+    <string name="onb2_text">Nach jedem Scan den Kontakt taggen (Heiß, Warm, Kalt oder eigene Tags) und eine Sprachnotiz aufnehmen oder kurz etwas notieren.</string>
     <string name="onb3_title">Jede Messe im Griff</string>
     <string name="onb3_text">Ein Projekt pro Messe, Kontakte taggen und markieren, danach nach Excel exportieren.</string>
     <string name="crash_title">Die App wurde unerwartet beendet</string>
@@ -274,4 +274,11 @@
     <string name="theme_system">Wie Telefon</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="keep_tags_next">Diese Tags für den nächsten Scan behalten</string>
+    <string name="stage_none">Keine Phase</string>
+    <string name="tag_more">Mehr…</string>
+    <string name="tag_new">Neuer Tag</string>
+    <string name="tag_hot">Heiß</string>
+    <string name="tag_warm">Warm</string>
+    <string name="tag_cold">Kalt</string>
 </resources>

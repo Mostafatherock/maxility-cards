@@ -182,7 +182,7 @@
     <string name="side_right">右侧（右手）</string>
     <string name="speech_needs_network">语音转文字需要联网，或此手机上有离线语言包。</string>
     <string name="speech_unavailable">此手机不支持语音识别。</string>
-    <string name="tap_mic">点按麦克风开始</string>
+    <string name="tap_mic">点按麦克风录制语音备注</string>
     <string name="unnamed_card">未命名名片</string>
     <string name="voice_memo">语音备注</string>
     <string name="voice_recorded">语音备注已录制 ✓（点按重录）</string>
@@ -239,8 +239,8 @@
     <string name="get_started">开始使用</string>
     <string name="onb1_title">一秒扫描</string>
     <string name="onb1_text">拍下名片，立即归还。姓名、电话、邮箱、网站和二维码都在手机上读取，离线也能用。</string>
-    <string name="onb2_title">动口不动手</string>
-    <string name="onb2_text">每次扫描后，说出你们聊了什么。它会变成文字备注，或保存为语音备注。</string>
+    <string name="onb2_title">标签和备注</string>
+    <string name="onb2_text">每次扫描后，为联系人添加标签（热、温、冷或自定义），并录制语音备注或输入简短备注。</string>
     <string name="onb3_title">每场活动井然有序</string>
     <string name="onb3_text">每场展会一个项目，为线索添加标签和星标，回来后导出到 Excel。</string>
     <string name="crash_title">抱歉，应用意外关闭</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">跟随手机</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="keep_tags_next">下次扫描保留这些标签</string>
+    <string name="stage_none">无阶段</string>
+    <string name="tag_more">更多…</string>
+    <string name="tag_new">新标签</string>
+    <string name="tag_hot">热</string>
+    <string name="tag_warm">温</string>
+    <string name="tag_cold">冷</string>
 </resources>

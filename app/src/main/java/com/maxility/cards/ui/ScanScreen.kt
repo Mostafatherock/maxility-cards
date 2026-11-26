@@ -167,6 +167,10 @@ fun ScanScreen(
 
     val cardsDir = remember { File(context.filesDir, "cards") }
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
+    // Tags for the after-scan pop-up: the user's most used first, then Hot / Warm / Cold.
+    val savedCards by remember { repo.observeAll() }.collectAsState(initial = emptyList())
+    val defaultTags = listOf(stringResource(R.string.tag_hot), stringResource(R.string.tag_warm), stringResource(R.string.tag_cold))
+    val tagOptions = remember(savedCards, defaultTags) { tagSuggestions(savedCards, defaultTags) }
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
     var pickingProject by remember { mutableStateOf(false) }
@@ -310,11 +314,13 @@ fun ScanScreen(
                 card = s.card,
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
-                onSave = { memo, audio ->
+                tagOptions = tagOptions,
+                onSave = { r ->
+                    val audio = r.audioPath
                     scope.launch {
                         // A new recording replaces the old one; otherwise keep what the card had.
                         if (audio != null && s.card.audioPath.isNotEmpty() && s.card.audioPath != audio) File(s.card.audioPath).delete()
-                        repo.update(s.card.copy(memoText = memo, audioPath = audio ?: s.card.audioPath))
+                        repo.update(s.card.copy(memoText = r.memo, audioPath = audio ?: s.card.audioPath, tags = r.tags, stage = r.stage))
                         if (s.isNew) monetization.recordScan()
                         state = ScanState.Ready
                         if (monetization.shouldOfferUpgrade()) {

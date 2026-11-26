@@ -182,7 +182,7 @@
     <string name="side_right">Справа (правая рука)</string>
     <string name="speech_needs_network">Для распознавания речи нужен интернет или офлайн-пакет языка на этом телефоне.</string>
     <string name="speech_unavailable">Распознавание речи на этом телефоне недоступно.</string>
-    <string name="tap_mic">Нажмите на микрофон, чтобы начать</string>
+    <string name="tap_mic">Нажмите на микрофон, чтобы записать голосовую заметку</string>
     <string name="unnamed_card">Визитка без имени</string>
     <string name="voice_memo">Голосовая заметка</string>
     <string name="voice_recorded">Голосовая заметка записана ✓ (нажмите, чтобы перезаписать)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Начать</string>
     <string name="onb1_title">Сканирование за секунду</string>
     <string name="onb1_text">Сфотографируйте визитку и сразу верните её. Имя, телефоны, почта, сайты и QR-коды распознаются прямо на телефоне, даже без интернета.</string>
-    <string name="onb2_title">Говорите, а не печатайте</string>
-    <string name="onb2_text">После каждого скана расскажите, о чём говорили. Это станет текстовой заметкой или сохранится как голосовая.</string>
+    <string name="onb2_title">Теги и заметки</string>
+    <string name="onb2_text">После каждого скана добавьте теги (Горячий, Тёплый, Холодный или свои) и запишите голосовую заметку или коротко напишите.</string>
     <string name="onb3_title">Порядок на каждом мероприятии</string>
     <string name="onb3_text">Отдельный проект для каждой выставки, теги и звёздочки для лидов, а после возвращения экспорт в Excel.</string>
     <string name="crash_title">Извините, приложение неожиданно закрылось</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Как на телефоне</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+    <string name="keep_tags_next">Оставить эти теги для следующего скана</string>
+    <string name="stage_none">Без этапа</string>
+    <string name="tag_more">Ещё…</string>
+    <string name="tag_new">Новый тег</string>
+    <string name="tag_hot">Горячий</string>
+    <string name="tag_warm">Тёплый</string>
+    <string name="tag_cold">Холодный</string>
 </resources>

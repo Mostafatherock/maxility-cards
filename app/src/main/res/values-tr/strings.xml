@@ -182,7 +182,7 @@
     <string name="side_right">Sağ taraf (sağ el)</string>
     <string name="speech_needs_network">Konuşmayı metne çevirmek için internet veya bu telefonda çevrimdışı dil paketi gerekir.</string>
     <string name="speech_unavailable">Bu telefonda konuşma tanıma kullanılamıyor.</string>
-    <string name="tap_mic">Başlamak için mikrofona dokunun</string>
+    <string name="tap_mic">Sesli not kaydetmek için mikrofona dokunun</string>
     <string name="unnamed_card">Adsız kart</string>
     <string name="voice_memo">Sesli not</string>
     <string name="voice_recorded">Sesli not kaydedildi ✓ (yeniden kaydetmek için dokunun)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Başlayın</string>
     <string name="onb1_title">Bir saniyede tarayın</string>
     <string name="onb1_text">Kartın fotoğrafını çekin ve hemen geri verin. Ad, telefonlar, e-postalar, web siteleri ve QR kodları telefonunuzda, çevrimdışı bile okunur.</string>
-    <string name="onb2_title">Yazmayın, konuşun</string>
-    <string name="onb2_text">Her taramadan sonra ne konuştuğunuzu söyleyin. Metin nota dönüşür ya da sesli not olarak saklanır.</string>
+    <string name="onb2_title">Etiketle, not al</string>
+    <string name="onb2_text">Her taramadan sonra kişiyi etiketleyin (Sıcak, Ilık, Soğuk veya kendi etiketleriniz) ve sesli not kaydedin ya da kısa bir not yazın.</string>
     <string name="onb3_title">Her etkinlik düzenli</string>
     <string name="onb3_text">Her fuar için bir proje açın, potansiyel müşterileri etiketleyip yıldızlayın, dönünce Excel’e aktarın.</string>
     <string name="crash_title">Üzgünüz, uygulama beklenmedik şekilde kapandı</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Telefonla aynı</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
+    <string name="keep_tags_next">Bu etiketleri sonraki tarama için koru</string>
+    <string name="stage_none">Aşama yok</string>
+    <string name="tag_more">Daha fazla…</string>
+    <string name="tag_new">Yeni etiket</string>
+    <string name="tag_hot">Sıcak</string>
+    <string name="tag_warm">Ilık</string>
+    <string name="tag_cold">Soğuk</string>
 </resources>

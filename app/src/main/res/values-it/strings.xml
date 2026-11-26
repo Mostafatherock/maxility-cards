@@ -183,7 +183,7 @@
     <string name="side_right">Destra (mano destra)</string>
     <string name="speech_needs_network">La dettatura richiede internet o un pacchetto lingua offline su questo telefono.</string>
     <string name="speech_unavailable">Il riconoscimento vocale non è disponibile su questo telefono.</string>
-    <string name="tap_mic">Tocca il microfono per iniziare</string>
+    <string name="tap_mic">Tocca il microfono per registrare una nota vocale</string>
     <string name="unnamed_card">Biglietto senza nome</string>
     <string name="voice_memo">Nota vocale</string>
     <string name="voice_recorded">Nota vocale registrata ✓ (tocca per rifare)</string>
@@ -240,8 +240,8 @@
     <string name="get_started">Inizia</string>
     <string name="onb1_title">Scansiona in un attimo</string>
     <string name="onb1_text">Fotografa il biglietto e restituiscilo subito. Nome, numeri, email, siti e codici QR vengono letti sul telefono, anche offline.</string>
-    <string name="onb2_title">Parla, non scrivere</string>
-    <string name="onb2_text">Dopo ogni scansione, di’ di cosa avete parlato. Diventa una nota o resta come nota vocale.</string>
+    <string name="onb2_title">Tagga e annota</string>
+    <string name="onb2_text">Dopo ogni scansione, tagga il contatto (Caldo, Tiepido, Freddo o i tuoi) e registra una nota vocale o scrivi una nota veloce.</string>
     <string name="onb3_title">Organizza ogni fiera</string>
     <string name="onb3_text">Un progetto per fiera, tagga e segna i contatti, poi esportali in Excel al rientro.</string>
     <string name="crash_title">L’app si è chiusa inaspettatamente</string>
@@ -274,4 +274,11 @@
     <string name="theme_system">Come il telefono</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
+    <string name="keep_tags_next">Mantieni questi tag per la prossima scansione</string>
+    <string name="stage_none">Nessuna fase</string>
+    <string name="tag_more">Altro…</string>
+    <string name="tag_new">Nuovo tag</string>
+    <string name="tag_hot">Caldo</string>
+    <string name="tag_warm">Tiepido</string>
+    <string name="tag_cold">Freddo</string>
 </resources>

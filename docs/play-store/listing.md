@@ -17,8 +17,8 @@ Met someone at an exhibition? Snap their business card and hand it straight back
 • Front and back of the card, one-handed
 • Reads cards in English, German, French, Spanish, Portuguese, Italian and more; Chinese, Japanese, Korean and Hindi optional
 
-🎙️ TALK, DON’T TYPE
-• After each scan, say what you discussed: it’s turned into a note, or kept as a voice memo
+🎙️ NOTES AND TAGS ON THE SPOT
+• After each scan, tag the lead (Hot, Warm, Cold or your own) and record a voice note or type a quick note
 
 🗂️ ORGANISED BY EVENT
 • A project (folder) per exhibition; new scans go straight into it

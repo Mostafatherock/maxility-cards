@@ -182,7 +182,7 @@
     <string name="side_right">Праворуч (права рука)</string>
     <string name="speech_needs_network">Для розпізнавання мовлення потрібен інтернет або офлайн-пакет мови на цьому телефоні.</string>
     <string name="speech_unavailable">Розпізнавання мовлення на цьому телефоні недоступне.</string>
-    <string name="tap_mic">Торкніться мікрофона, щоб почати</string>
+    <string name="tap_mic">Торкніться мікрофона, щоб записати голосову нотатку</string>
     <string name="unnamed_card">Візитка без імені</string>
     <string name="voice_memo">Голосова нотатка</string>
     <string name="voice_recorded">Голосову нотатку записано ✓ (торкніться, щоб перезаписати)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Почати</string>
     <string name="onb1_title">Сканування за секунду</string>
     <string name="onb1_text">Сфотографуйте візитку й одразу поверніть її. Ім’я, телефони, пошта, сайти й QR-коди розпізнаються на телефоні, навіть без інтернету.</string>
-    <string name="onb2_title">Говоріть, а не друкуйте</string>
-    <string name="onb2_text">Після кожного скану розкажіть, про що говорили. Це стане текстовою нотаткою або збережеться як голосова.</string>
+    <string name="onb2_title">Теги й нотатки</string>
+    <string name="onb2_text">Після кожного скану додайте теги (Гарячий, Теплий, Холодний або свої) і запишіть голосову нотатку або коротко напишіть.</string>
     <string name="onb3_title">Порядок на кожному заході</string>
     <string name="onb3_text">Окремий проєкт для кожної виставки, теги й зірочки для лідів, а після повернення експорт в Excel.</string>
     <string name="crash_title">Вибачте, застосунок неочікувано закрився</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Як на телефоні</string>
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
+    <string name="keep_tags_next">Залишити ці теги для наступного скану</string>
+    <string name="stage_none">Без етапу</string>
+    <string name="tag_more">Ще…</string>
+    <string name="tag_new">Новий тег</string>
+    <string name="tag_hot">Гарячий</string>
+    <string name="tag_warm">Теплий</string>
+    <string name="tag_cold">Холодний</string>
 </resources>

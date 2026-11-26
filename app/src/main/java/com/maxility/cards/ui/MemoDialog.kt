@@ -1,19 +1,15 @@
 package com.maxility.cards.ui
 
-import com.maxility.cards.R
-import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,22 +19,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -46,117 +48,107 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
+import com.maxility.cards.R
 import com.maxility.cards.audio.MemoRecorder
-import com.maxility.cards.audio.SpeechTranscriber
 import com.maxility.cards.data.CardEntity
+import com.maxility.cards.data.LeadStage
 import kotlinx.coroutines.delay
 import java.io.File
 
-private enum class MemoMode(@androidx.annotation.StringRes val label: Int) {
-    Text(R.string.memo_mode_text), Audio(R.string.memo_mode_audio)
-}
+/** What the after-scan pop-up hands back. */
+data class MemoResult(
+    val memo: String,
+    val audioPath: String?,
+    val tags: List<String>,
+    val stage: String,
+)
 
-/** Speech-to-text language. null tag = the phone's language. Names are shown in their own language. */
-private enum class MemoLanguage(val nativeName: String?, val tag: String?) {
-    Auto(null, null), English("English", "en-US"), German("Deutsch", "de-DE"), Spanish("Español", "es-ES"),
-    French("Français", "fr-FR"), Portuguese("Português", "pt-PT"), Italian("Italiano", "it-IT"), Arabic("العربية", "ar-AE"),
-}
+/** How many tag chips are shown directly; the rest are under "More…". */
+private const val QUICK_TAGS = 6
 
 /**
- * Pops up right after a scan: shows what was read and lets you dictate a note (converted to
- * text) or keep a voice recording. "OK" saves everything.
+ * Pops up right after a scan (and from a card's page): shows what was read, lets you tag the lead,
+ * record a voice note and/or type a note. Nothing records until Record is pressed.
+ * [tagOptions] are the user's tags, most-used first; when null the tag section is hidden.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MemoDialog(
     card: CardEntity,
     readMillis: Long,
-    onSave: (memoText: String, audioPath: String?) -> Unit,
+    onSave: (MemoResult) -> Unit,
     onRetake: () -> Unit,
     initialMemo: String = "",
     dismissLabel: String? = null,
+    tagOptions: List<String>? = null,
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
 
-    var mode by remember { mutableStateOf(MemoMode.valueOf(prefs.getString("memoMode", MemoMode.Text.name)!!)) }
-    var language by remember {
-        mutableStateOf(MemoLanguage.entries.firstOrNull { it.name == prefs.getString("memoLang", null) } ?: MemoLanguage.Auto)
-    }
     var memo by remember { mutableStateOf(initialMemo) }
-    var partial by remember { mutableStateOf("") }
-    var listening by remember { mutableStateOf(false) }
     var recording by remember { mutableStateOf(false) }
     var audioFile by remember { mutableStateOf<File?>(null) }
     var recordStart by remember { mutableLongStateOf(0L) }
     var elapsed by remember { mutableLongStateOf(0L) }
     var error by remember { mutableStateOf<String?>(null) }
-
-    val transcriber = remember {
-        SpeechTranscriber(
-            context,
-            onText = { committed, p -> memo = committed; partial = p },
-            onListeningChanged = { listening = it },
-            onError = { error = it },
-        )
-    }
     val recorder = remember { MemoRecorder(context) }
 
-    fun startCurrentMode() {
-        error = null
-        when (mode) {
-            MemoMode.Text -> transcriber.start(memo, language.tag)
-            MemoMode.Audio -> runCatching {
-                audioFile?.delete()
-                audioFile = recorder.start(File(context.filesDir, "cards"))
-                recordStart = System.currentTimeMillis()
-                recording = true
-            }.onFailure { error = context.getString(R.string.recording_failed, it.message.orEmpty()) }
+    // Tags: start from the card's own, or the previous scan's when "keep for next scan" is on.
+    var keepTags by remember { mutableStateOf(prefs.getBoolean("keepTags", false)) }
+    val selectedTags = remember {
+        mutableStateListOf<String>().apply {
+            addAll(card.tags)
+            if (tagOptions != null && keepTags && card.tags.isEmpty()) {
+                addAll(prefs.getString("lastTags", "").orEmpty().split('\n').filter { it.isNotBlank() })
+            }
         }
     }
+    var stage by remember {
+        mutableStateOf(card.stage.ifEmpty { if (tagOptions != null && keepTags) prefs.getString("lastStage", "").orEmpty() else "" })
+    }
 
-    fun stopAll() {
-        if (listening) {
-            transcriber.stop()
-            if (partial.isNotBlank()) { memo = (memo + " " + partial).trim(); partial = "" }
-        }
+    fun startRecording() {
+        error = null
+        runCatching {
+            audioFile?.delete()
+            audioFile = recorder.start(File(context.filesDir, "cards"))
+            recordStart = System.currentTimeMillis()
+            recording = true
+        }.onFailure { error = context.getString(R.string.recording_failed, it.message.orEmpty()) }
+    }
+
+    fun stopRecording() {
         if (recording) { audioFile = recorder.stop(); recording = false }
     }
 
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) startCurrentMode() else error = context.getString(R.string.mic_needed_memo)
+        if (granted) startRecording() else error = context.getString(R.string.mic_needed_memo)
     }
 
-    fun toggle() {
-        if (listening || recording) { stopAll(); return }
+    fun toggleRecording() {
+        if (recording) { stopRecording(); return }
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            startCurrentMode()
+            startRecording()
         } else micPermission.launch(Manifest.permission.RECORD_AUDIO)
     }
 
-    // Start listening as soon as the pop-up appears, so you can just talk.
-    LaunchedEffect(Unit) {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            startCurrentMode()
-        }
-    }
     LaunchedEffect(recording) {
         while (recording) { elapsed = System.currentTimeMillis() - recordStart; delay(250) }
     }
-    DisposableEffect(Unit) { onDispose { transcriber.stop(); recorder.stop() } }
-
-    val busy = listening || recording
+    DisposableEffect(Unit) { onDispose { recorder.stop() } }
 
     AlertDialog(
         onDismissRequest = {},
@@ -174,59 +166,41 @@ fun MemoDialog(
                     ExtractedSummary(card, readMillis)
                     Spacer(Modifier.height(16.dp))
                 }
-                Text(stringResource(R.string.add_a_memo), style = MaterialTheme.typography.titleSmall)
-                Spacer(Modifier.height(8.dp))
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    MemoMode.entries.forEachIndexed { i, m ->
-                        SegmentedButton(
-                            selected = mode == m,
-                            onClick = {
-                                if (mode != m) {
-                                    stopAll(); mode = m
-                                    prefs.edit().putString("memoMode", m.name).apply()
-                                }
-                            },
-                            shape = SegmentedButtonDefaults.itemShape(i, MemoMode.entries.size),
-                        ) { Text(stringResource(m.label), style = MaterialTheme.typography.labelMedium) }
-                    }
-                }
-                if (mode == MemoMode.Text) {
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                        MemoLanguage.entries.forEach { l ->
-                            FilterChip(
-                                selected = language == l,
-                                onClick = {
-                                    if (language != l) {
-                                        val wasListening = listening
-                                        stopAll()
-                                        language = l
-                                        prefs.edit().putString("memoLang", l.name).apply()
-                                        if (wasListening) transcriber.start(memo, l.tag)
-                                    }
-                                },
-                                label = { Text(l.nativeName ?: stringResource(R.string.lang_phone_default), style = MaterialTheme.typography.labelSmall) },
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    val pulse = rememberInfiniteTransition(label = "pulse").animateFloat(
-                        1f, 1.15f, infiniteRepeatable(tween(600), RepeatMode.Reverse), label = "scale",
+
+                if (tagOptions != null) {
+                    TagPicker(
+                        options = tagOptions,
+                        selected = selectedTags,
+                        stage = stage,
+                        onStage = { stage = it },
                     )
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = keepTags, onCheckedChange = { keepTags = it; prefs.edit().putBoolean("keepTags", it).apply() })
+                        Text(stringResource(R.string.keep_tags_next), style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+
+                // Voice note: idle until Record is pressed (never records the conversation by surprise).
+                Text(stringResource(R.string.voice_memo), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     FilledIconButton(
-                        onClick = ::toggle,
-                        modifier = Modifier.size(56.dp).scale(if (busy) pulse.value else 1f),
-                        colors = if (busy) IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFFD32F2F))
-                        else IconButtonDefaults.filledIconButtonColors(),
-                    ) { Icon(if (busy) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = stringResource(R.string.record)) }
+                        onClick = ::toggleRecording,
+                        modifier = Modifier.size(52.dp),
+                        colors = if (recording) IconButtonDefaults.filledIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ) else IconButtonDefaults.filledIconButtonColors(),
+                    ) { Icon(if (recording) Icons.Filled.Stop else Icons.Filled.Mic, contentDescription = stringResource(R.string.record)) }
                     Spacer(Modifier.width(12.dp))
                     Text(
                         when {
-                            listening -> stringResource(R.string.listening)
                             recording -> stringResource(R.string.recording_time, "${elapsed / 60000}:${"%02d".format((elapsed / 1000) % 60)}")
-                            mode == MemoMode.Audio && audioFile != null -> stringResource(R.string.voice_recorded)
+                            audioFile != null -> stringResource(R.string.voice_recorded)
                             else -> stringResource(R.string.tap_mic)
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -238,26 +212,119 @@ fun MemoDialog(
                 }
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
-                    value = if (partial.isEmpty()) memo else (memo + " " + partial).trim(),
-                    onValueChange = { if (!listening) memo = it },
+                    value = memo,
+                    onValueChange = { memo = it },
                     label = { Text(stringResource(R.string.note)) },
                     placeholder = { Text(stringResource(R.string.note_hint)) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp),
                 )
             }
         },
         confirmButton = {
             Button(onClick = {
-                stopAll()
-                onSave(memo.trim(), audioFile?.takeIf { it.exists() && it.length() > 0 }?.absolutePath)
+                stopRecording()
+                val tags = selectedTags.toList()
+                if (tagOptions != null) {
+                    prefs.edit().putString("lastTags", tags.joinToString("\n")).putString("lastStage", stage).apply()
+                }
+                onSave(MemoResult(memo.trim(), audioFile?.takeIf { it.exists() && it.length() > 0 }?.absolutePath, tags, stage))
             }) { Text(stringResource(R.string.ok)) }
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = { stopAll(); audioFile?.delete(); onRetake() }) { Text(dismissLabel ?: stringResource(R.string.retake)) }
+            TextButton(onClick = { stopRecording(); audioFile?.delete(); onRetake() }) {
+                Text(dismissLabel ?: stringResource(R.string.retake))
             }
         },
     )
+}
+
+/** Quick tag chips (most used first), "More…" for the rest, "+ New tag", and the lead stage. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TagPicker(
+    options: List<String>,
+    selected: MutableList<String>,
+    stage: String,
+    onStage: (String) -> Unit,
+) {
+    // Tags already on the card but not among the options are shown first.
+    val all = remember(options) { mutableStateListOf<String>().apply { addAll(selected.filter { it !in options }); addAll(options) } }
+    var showStageMenu by remember { mutableStateOf(false) }
+    var showMore by remember { mutableStateOf(false) }
+    var adding by remember { mutableStateOf(false) }
+    var newTag by remember { mutableStateOf("") }
+
+    fun toggle(t: String) { if (t in selected) selected.remove(t) else selected.add(t) }
+    fun addNew() {
+        val t = newTag.trim()
+        if (t.isNotEmpty()) {
+            if (all.none { it.equals(t, ignoreCase = true) }) all.add(0, t)
+            val existing = all.first { it.equals(t, ignoreCase = true) }
+            if (existing !in selected) selected.add(existing)
+        }
+        newTag = ""; adding = false
+    }
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.col_tags), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Box {
+            OutlinedButton(onClick = { showStageMenu = true }) {
+                Text(LeadStage.of(stage)?.let { stringResource(stageLabel(it)) } ?: stringResource(R.string.col_stage))
+                Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp))
+            }
+            DropdownMenu(expanded = showStageMenu, onDismissRequest = { showStageMenu = false }) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.stage_none)) }, onClick = { onStage(""); showStageMenu = false })
+                LeadStage.entries.forEach { st ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(stageLabel(st))) },
+                        trailingIcon = { if (stage == st.name) Icon(Icons.Filled.Check, null) },
+                        onClick = { onStage(st.name); showStageMenu = false },
+                    )
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(4.dp))
+    val quick = all.take(QUICK_TAGS)
+    val rest = all.drop(QUICK_TAGS)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        quick.forEach { t ->
+            FilterChip(selected = t in selected, onClick = { toggle(t) }, label = { Text(t) })
+        }
+        if (rest.isNotEmpty()) Box {
+            AssistChip(
+                onClick = { showMore = true },
+                label = { Text(stringResource(R.string.tag_more)) },
+                trailingIcon = { Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp)) },
+            )
+            DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
+                rest.forEach { t ->
+                    DropdownMenuItem(
+                        text = { Text(t) },
+                        leadingIcon = { Checkbox(checked = t in selected, onCheckedChange = null) },
+                        onClick = { toggle(t) },
+                    )
+                }
+            }
+        }
+        if (!adding) AssistChip(
+            onClick = { adding = true },
+            label = { Text(stringResource(R.string.tag_new)) },
+            leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)) },
+        )
+    }
+    if (adding) {
+        OutlinedTextField(
+            value = newTag,
+            onValueChange = { newTag = it },
+            singleLine = true,
+            placeholder = { Text(stringResource(R.string.add_tag_hint)) },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { addNew() }),
+            trailingIcon = { TextButton(onClick = ::addNew) { Text(stringResource(R.string.ok)) } },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 @Composable
@@ -278,4 +345,11 @@ private fun ExtractedSummary(card: CardEntity, readMillis: Long) {
             modifier = Modifier.padding(top = 4.dp),
         )
     }
+}
+
+/** Tags used on saved cards, most used first; defaults (Hot, Warm, Cold) when there are none yet. */
+fun tagSuggestions(cards: List<CardEntity>, defaults: List<String>): List<String> {
+    val counts = cards.flatMap { it.tags }.groupingBy { it }.eachCount()
+    val used = counts.entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key.lowercase() }).map { it.key }
+    return (used + defaults.filter { d -> used.none { it.equals(d, ignoreCase = true) } })
 }

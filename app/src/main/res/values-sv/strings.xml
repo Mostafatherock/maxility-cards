@@ -182,7 +182,7 @@
     <string name="side_right">Höger sida (höger hand)</string>
     <string name="speech_needs_network">Tal till text kräver internet eller ett offline-språkpaket på telefonen.</string>
     <string name="speech_unavailable">Taligenkänning är inte tillgänglig på den här telefonen.</string>
-    <string name="tap_mic">Tryck på mikrofonen för att börja</string>
+    <string name="tap_mic">Tryck på mikrofonen för att spela in en röstanteckning</string>
     <string name="unnamed_card">Kort utan namn</string>
     <string name="voice_memo">Röstanteckning</string>
     <string name="voice_recorded">Röstanteckning inspelad ✓ (tryck för att göra om)</string>
@@ -239,8 +239,8 @@
     <string name="get_started">Kom igång</string>
     <string name="onb1_title">Skanna på en sekund</string>
     <string name="onb1_text">Fotografera kortet och lämna tillbaka det direkt. Namn, telefoner, e-post, webbplatser och QR-koder läses på telefonen, även offline.</string>
-    <string name="onb2_title">Prata i stället för att skriva</string>
-    <string name="onb2_text">Säg efter varje skanning vad ni pratade om. Det blir en textanteckning eller sparas som röstanteckning.</string>
+    <string name="onb2_title">Tagga och anteckna</string>
+    <string name="onb2_text">Tagga kontakten efter varje skanning (Het, Ljummen, Kall eller egna) och spela in en röstanteckning eller skriv en snabb anteckning.</string>
     <string name="onb3_title">Ordning på varje evenemang</string>
     <string name="onb3_text">Ett projekt per mässa, tagga och stjärnmärk dina leads och exportera dem till Excel när du är tillbaka.</string>
     <string name="crash_title">Tyvärr stängdes appen oväntat</string>
@@ -273,4 +273,11 @@
     <string name="theme_system">Som telefonen</string>
     <string name="theme_light">Ljust</string>
     <string name="theme_dark">Mörkt</string>
+    <string name="keep_tags_next">Behåll taggarna till nästa skanning</string>
+    <string name="stage_none">Ingen fas</string>
+    <string name="tag_more">Fler…</string>
+    <string name="tag_new">Ny tagg</string>
+    <string name="tag_hot">Het</string>
+    <string name="tag_warm">Ljummen</string>
+    <string name="tag_cold">Kall</string>
 </resources>
