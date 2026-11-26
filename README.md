@@ -60,7 +60,8 @@ Payments are checked with Google Play on the phone (no server needed).
 
 ```bash
 ./gradlew :app:assemblePersonalRelease   # app/build/outputs/apk/personal/release/
-./gradlew :app:testDebugUnitTest    # card-parser tests
+./gradlew :app:testPersonalDebugUnitTest    # card-parser tests
+python3 tools/check_translations.py         # every language has every text
 ```
 
 Open the folder in Android Studio to run on a device.
