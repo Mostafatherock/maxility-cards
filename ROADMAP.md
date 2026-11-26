@@ -16,7 +16,9 @@ Buttons next to each detail on the card page (and on long-press in the sheet):
 
 ## Future: three ways to capture a contact
 
-On the camera screen, two extra buttons on the side next to the shutter:
+On the camera screen, a **mode switch just below the card frame** (pill-shaped, like the reference screenshot):
+**Card · QR code · NFC**. The selected mode is highlighted in white; NFC only appears on phones that have NFC.
+A **gallery button** to the left of the shutter imports an existing card photo.
 
 - **Card photo** (current): photograph the card, read the text and any QR code.
 - **QR only:** scan a QR code directly, no card needed (e.g. a digital business card on someone's phone or badge).
