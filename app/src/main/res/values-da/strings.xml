@@ -290,4 +290,6 @@
     <string name="settings_list_picture">Billede i lister</string>
     <string name="list_picture_card">Foto af kortet</string>
     <string name="list_picture_contact">Kontaktfoto eller initialer</string>
+    <string name="add_to_calendar">Føj til kalender</string>
+    <string name="follow_up_title">Følg op: %1$s</string>
 </resources>

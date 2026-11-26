@@ -290,4 +290,6 @@
     <string name="settings_list_picture">목록의 사진</string>
     <string name="list_picture_card">명함 사진</string>
     <string name="list_picture_contact">연락처 사진 또는 이니셜</string>
+    <string name="add_to_calendar">캘린더에 추가</string>
+    <string name="follow_up_title">후속 연락: %1$s</string>
 </resources>

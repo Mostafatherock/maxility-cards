@@ -290,4 +290,6 @@
     <string name="settings_list_picture">Listelerdeki resim</string>
     <string name="list_picture_card">Kart fotoğrafı</string>
     <string name="list_picture_contact">Kişi fotoğrafı veya baş harfler</string>
+    <string name="add_to_calendar">Takvime ekle</string>
+    <string name="follow_up_title">Takip: %1$s</string>
 </resources>

@@ -290,4 +290,6 @@
     <string name="settings_list_picture">Зображення у списках</string>
     <string name="list_picture_card">Фото візитки</string>
     <string name="list_picture_contact">Фото контакту або ініціали</string>
+    <string name="add_to_calendar">Додати до календаря</string>
+    <string name="follow_up_title">Зв’язатися: %1$s</string>
 </resources>

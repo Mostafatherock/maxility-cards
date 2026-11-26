@@ -291,4 +291,6 @@
     <string name="settings_list_picture">Immagine negli elenchi</string>
     <string name="list_picture_card">Foto del biglietto</string>
     <string name="list_picture_contact">Foto del contatto o iniziali</string>
+    <string name="add_to_calendar">Aggiungi al calendario</string>
+    <string name="follow_up_title">Ricontattare: %1$s</string>
 </resources>

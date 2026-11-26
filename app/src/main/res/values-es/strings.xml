@@ -291,4 +291,6 @@
     <string name="settings_list_picture">Imagen en las listas</string>
     <string name="list_picture_card">Foto de la tarjeta</string>
     <string name="list_picture_contact">Foto del contacto o iniciales</string>
+    <string name="add_to_calendar">Añadir al calendario</string>
+    <string name="follow_up_title">Seguimiento: %1$s</string>
 </resources>

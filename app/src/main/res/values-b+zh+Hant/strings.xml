@@ -290,4 +290,6 @@
     <string name="settings_list_picture">清單中的圖片</string>
     <string name="list_picture_card">名片照片</string>
     <string name="list_picture_contact">聯絡人照片或姓名縮寫</string>
+    <string name="add_to_calendar">加入日曆</string>
+    <string name="follow_up_title">追蹤：%1$s</string>
 </resources>

@@ -140,4 +140,35 @@ object ContactActions {
             Toast.makeText(ctx, R.string.no_app_for_action, Toast.LENGTH_SHORT).show()
         }
     }
+
+    /**
+     * Opens the phone's calendar app (Google Calendar, Outlook, Samsung…) with a follow-up already
+     * filled in: "Follow up: Name – Company", tomorrow 10:00–10:30, details in the notes.
+     * The user picks the account (Google / Microsoft) and saves it there; works offline.
+     */
+    fun addFollowUp(ctx: Context, card: com.maxility.cards.data.CardEntity, projectName: String?) {
+        val begin = java.util.Calendar.getInstance().apply {
+            add(java.util.Calendar.DAY_OF_YEAR, 1)
+            set(java.util.Calendar.HOUR_OF_DAY, 10); set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val who = listOf(card.name, card.company).filter { it.isNotBlank() }.joinToString(" – ")
+        val notes = buildString {
+            if (card.title.isNotBlank()) appendLine(card.title)
+            card.phones.filter { it.number.isNotBlank() }.forEach { appendLine("${it.label}: ${it.number}") }
+            card.emails.forEach { appendLine(it) }
+            card.websites.forEach { appendLine(it) }
+            if (!projectName.isNullOrBlank()) appendLine(ctx.getString(com.maxility.cards.R.string.project_label, projectName))
+            if (card.memoText.isNotBlank()) { appendLine(); appendLine(card.memoText) }
+        }.trim()
+        val intent = Intent(Intent.ACTION_INSERT).apply {
+            data = android.provider.CalendarContract.Events.CONTENT_URI
+            putExtra(android.provider.CalendarContract.Events.TITLE, ctx.getString(com.maxility.cards.R.string.follow_up_title, who))
+            putExtra(android.provider.CalendarContract.Events.DESCRIPTION, notes)
+            putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin)
+            putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, begin + 30 * 60 * 1000)
+            if (card.address.isNotBlank()) putExtra(android.provider.CalendarContract.Events.EVENT_LOCATION, card.address)
+        }
+        start(ctx, intent)
+    }
 }

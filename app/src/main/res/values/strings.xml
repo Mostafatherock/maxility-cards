@@ -317,4 +317,6 @@
     <string name="settings_list_picture">Picture in lists</string>
     <string name="list_picture_card">Card photo</string>
     <string name="list_picture_contact">Contact photo or initials</string>
+    <string name="add_to_calendar">Add to calendar</string>
+    <string name="follow_up_title">Follow up: %1$s</string>
 </resources>

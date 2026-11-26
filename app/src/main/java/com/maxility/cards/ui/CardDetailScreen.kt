@@ -98,6 +98,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Event
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.CustomField
@@ -222,6 +223,10 @@ fun CardDetailScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.add_to_contacts)) }, leadingIcon = { Icon(Icons.Filled.PersonAdd, null) },
                                 onClick = { menu = false; Exporters.addToContacts(context, card) },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.add_to_calendar)) }, leadingIcon = { Icon(Icons.Filled.Event, null) },
+                                onClick = { menu = false; ContactActions.addFollowUp(context, card, projectName) },
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.move_to_project)) }, leadingIcon = { Icon(Icons.Filled.Folder, null) },

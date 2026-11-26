@@ -290,4 +290,6 @@
     <string name="settings_list_picture">リストの画像</string>
     <string name="list_picture_card">名刺の写真</string>
     <string name="list_picture_contact">連絡先の写真またはイニシャル</string>
+    <string name="add_to_calendar">カレンダーに追加</string>
+    <string name="follow_up_title">フォローアップ：%1$s</string>
 </resources>

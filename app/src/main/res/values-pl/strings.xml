@@ -290,4 +290,6 @@
     <string name="settings_list_picture">Obraz na listach</string>
     <string name="list_picture_card">Zdjęcie wizytówki</string>
     <string name="list_picture_contact">Zdjęcie kontaktu lub inicjały</string>
+    <string name="add_to_calendar">Dodaj do kalendarza</string>
+    <string name="follow_up_title">Kontakt: %1$s</string>
 </resources>
