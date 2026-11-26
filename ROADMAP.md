@@ -30,6 +30,29 @@ A **gallery button** to the left of the shutter imports an existing card photo.
 
 
 
+## Future: icon recognition (social + phone icons)
+
+Cards often show only a logo next to a handle (Instagram logo + "@maxility"). Today that's saved as a bare
+"@maxility" with no platform; the app only understands links, labels ("IG: @name") and handles.
+
+- **Where to look:** OCR already gives each text line's position; icons sit just left of a handle, link or number,
+  so only that small square is checked (fast, few false hits).
+- **Colour doesn't matter:** the crop is turned black-and-white first, so brand-coloured, grey, gold or
+  white-on-dark logos are all recognised; colour is only an extra hint.
+- **Small offline model** (about 1–3 MB, run with ML Kit): Facebook, Instagram, LinkedIn, X, old Twitter bird (→ X),
+  Snapchat, TikTok, YouTube, Telegram, or "not a logo".
+- **Fills the right field:** Instagram logo + "@maxility" → instagram.com/maxility. One handle next to several logos
+  is saved for each of them.
+- **Phone icons too:** WhatsApp, phone, mobile and fax icons next to numbers set the phone label automatically.
+- **When unsure, change nothing** (keeps today's behaviour rather than guessing wrong).
+- Not possible: a row of logos with no handle next to them ("follow us"), since there's nothing to save.
+- **How it's made (no cost, nothing needed from the account owner):** logo outlines from the open-licence
+  Simple Icons set; thousands of generated variations (colours, sizes, blur, tilt, card backgrounds);
+  trained with TensorFlow and bundled in the app. Google's own logo detector (Cloud Vision) was rejected:
+  online, paid, and sends the photo off the phone.
+- **Testing:** 30–50 photos of real cards with social / WhatsApp icons to measure accuracy before release.
+- Estimate: ~0.5–0.8M tokens, +1–3 MB app size.
+
 ## Future: my own digital business card (QR)
 
 - **"My card"** screen: the user fills in their own details (photo, name, title, company, phones, emails,
