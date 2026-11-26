@@ -28,6 +28,10 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
 | [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | To do | ~0.4–0.7M * |
 | [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
+| [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
+| [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
+| [Export for Pro: CSV, Contacts (.vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
+| [PRO button + plans screen (Free / $1.99 / $9.99 / $25, credits)](#pro-button) | To do | ~0.08–0.15M |
 
 **AI features (online, paid)**
 
@@ -148,6 +152,81 @@ neutral greys with one deep emerald colour for actions. Values are in `design-sy
 3. **Restyle the other screens** with the same rules: home, camera, contact list, Table view, settings,
    My card, paywall, first-run guide. Estimate: ~0.3–0.6M tokens.
 - Checked by installing the APK on the phone (no mockups first).
+
+<a id="settings-sections"></a>
+
+## Settings: grouped sections (Android style) + Information
+
+Today Settings is one long page that doesn't look friendly. New layout like Android's own Settings:
+a section title, then rows with an icon, a name and the current value underneath; tapping a row opens
+its choice (dialog or small page).
+
+- **Display:** Theme (Phone default / Light / Dark) · App language (flag + name) · Picture in lists.
+- **Scanning:** Open the app on (Camera / Home) · "No back" button side · Default country code.
+- **My card:** QR code show / hide and size.
+- **Plan:** current plan, AI credits left, "Upgrade" (opens the Pro screen below).
+- **Information:** About us · Legal notice · Terms of use · Privacy policy.
+  - Each opens a simple page in the app (works offline); Privacy can also link to the website version.
+  - **Needed from the owner:** company name, address and contact for About us / Legal notice
+    (a legal notice / "Impressum" is required in Germany, Austria and Switzerland). Terms of use and
+    Privacy drafted by Claude from the app's real behaviour; to be reviewed before publishing.
+- Estimate: ~0.08–0.15M tokens.
+
+<a id="card-languages-bundled"></a>
+
+## Card languages: Chinese and Japanese built in (no checkboxes)
+
+- Today Chinese, Japanese, Korean and Hindi card reading are optional downloads switched on with checkboxes.
+- **Plan:** bundle **Chinese and Japanese** readers in the app and remove those checkboxes (they are read
+  automatically). Korean and Hindi stay as optional downloads (or are bundled too if the size is fine).
+- **Size:** about **4 MB per language** (Google's figure for a bundled reader, per phone type).
+  Through Google Play each phone downloads only its own type, so Chinese + Japanese add **~8 MB**
+  (the app goes from ~10 MB to ~18 MB on Play; the test APK with both phone types grows by ~16 MB).
+- **Speed:** every scan would also run the Chinese and Japanese readers. They run in parallel, but on slower
+  phones reading may take a few tenths of a second longer. Measure; if needed, run them only when the
+  Latin reader finds Chinese/Japanese-looking text or very little text.
+- Estimate: ~0.03–0.06M tokens.
+
+<a id="pro-export"></a>
+
+## Export for Pro: CSV, Contacts, CRM
+
+Bulk export of selected / all cards (paid plans):
+- **CSV (Excel)**: already there; keep it, plus the ZIP with photos and voice notes.
+- **Contacts:** add many cards to the phone's contacts at once. Easiest: one **.vcf file** with all the
+  selected cards, opened by the phone's Contacts app (Google Contacts imports it in one go, and it can be
+  sent to an iPhone or Outlook too). Option: write them straight into the phone's contacts (needs the
+  Contacts permission).
+- **CRM:** in two steps:
+  1. **CRM-ready CSV files** (no account needed): one tap creates a CSV in exactly the import format of
+     **HubSpot, Salesforce, Zoho CRM, Pipedrive** (their column names, first/last name split, lead source =
+     project / event). The user uploads it with the CRM's "Import contacts". Estimate ~0.08–0.15M tokens.
+  2. **Direct sync** later: sign in to the CRM inside the app and send leads automatically (each CRM needs
+     its own developer setup and login), or via **Zapier / Make** (one webhook, works with thousands of
+     apps). Estimate ~0.3–0.6M tokens for the first CRM, then less for each next one.
+- Estimate for CSV + Contacts + CRM-ready CSVs: ~0.12–0.25M tokens.
+
+<a id="pro-button"></a>
+
+## Pro button and plans screen
+
+- A small **PRO** button (crown / star) in the top bar of Home and the card list. Tapping it opens a
+  plans screen comparing what each plan includes:
+
+| | Free | Event Pass | Pro Yearly | Lifetime |
+|---|---|---|---|---|
+| Price | $0 | **$1.99** (30 days, no renewal) | **$9.99** / year | **$25** once |
+| New cards | 25 first month, then 20 / month | Unlimited | Unlimited | Unlimited |
+| Export (CSV, Contacts, CRM) | No | Yes | Yes | Yes |
+| Full card sharing | Photo + name only | Yes | Yes | Yes |
+| Gallery view | Medium photos, no screenshots | Full | Full | Full |
+| AI credits included | No | 10 | 50 / year | 25 once |
+
+- **AI credits** (any plan, bought as packs): **1 credit = 1 lead research**;
+  **1 credit = transcription of up to 3 minutes of voice note**.
+- On a paid plan the button shows the plan name / days left instead of "PRO".
+- Prices shown come from Google Play in the user's currency; the table above is in US dollars.
+- Estimate: ~0.08–0.15M tokens.
 
 <a id="gallery-view"></a>
 
@@ -288,8 +367,10 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 - The card's details (name, company, services) are sent along so names and products are spelled correctly.
 - Same step can add a short **summary** and suggest **tags, lead stage and a follow-up date** (user confirms).
 - No internet at the event: transcription waits in a queue and runs once online (WorkManager).
-- Cost to us: under 1¢ per minute of audio. Included in Event Pass / Yearly / Lifetime with a monthly
-  allowance (fair use, e.g. 60 minutes/month); beyond that it uses AI credits.
+- **1 credit = transcription of up to 3 minutes of voice note** (summary and suggested tags included).
+  Most memos are under a minute, so in practice 1 credit per memo.
+  Math: a credit sells for ~$0.068 after Google's 15% ($1.99 / 25 credits); transcription costs ~$0.006 per
+  minute + ~$0.001 for the summary, so 3 minutes ≈ $0.02 cost, ~70% margin.
 - Estimate: ~0.2–0.4M tokens.
 
 <a id="research-lead"></a>
@@ -306,7 +387,9 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 
 ### AI credits (Google Play one-time packs)
 
-- Plans (Event Pass, Yearly, Lifetime) unlock all on-phone features; **AI research uses credits**.
+- Plans (Event Pass, Yearly, Lifetime) unlock all on-phone features; **AI features use credits**:
+  - **1 credit = 1 lead research**
+  - **1 credit = transcription of up to 3 minutes of voice note** (see AI transcription for the math)
 - Packs (consumable products), e.g. **25 credits $1.99**, **100 credits $5.99** (prices to decide).
 - Included credits to try it: Event Pass 10, Yearly 50/year, Lifetime 25 once.
 - Store listing must say clearly: "Lifetime covers all offline features. AI features use credits."
@@ -340,7 +423,7 @@ Competitors are cloud-based and cost roughly $30–90/year.
 - **Paid options** (all unlock unlimited cards + export):
   - **Event Pass:** **$1.99**, 30 days, one-time, **does not auto-renew**.
   - **Pro Yearly:** **$9.99/year**, marked "Best value".
-  - **Lifetime:** **$19.99–24.99** (final price to decide).
+  - **Lifetime:** **$25** (decided).
 - Google Play adjusts prices per country; prices can be changed later without an app update.
 - **Payments handled by Google Play Billing, no own server at launch:** the app checks purchases with Google Play
   (works offline). Event Pass = Google "prepaid plan" (expires by itself, no auto-renew); Yearly = subscription;
