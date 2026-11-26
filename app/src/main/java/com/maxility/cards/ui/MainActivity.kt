@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
         val app = application as MaxilityApp
         val repo = app.repository
         setContent {
-            AppTheme {
+            AppTheme(app.settings.themeMode) {
                 if (!app.settings.onboarded) {
                     OnboardingScreen(onDone = app.settings::finishOnboarding)
                     return@AppTheme

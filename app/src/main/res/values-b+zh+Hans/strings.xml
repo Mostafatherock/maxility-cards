@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">我的名片：二维码</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_app_language_help">选择应用语言，或跟随手机语言。</string>
+    <string name="settings_theme">主题</string>
+    <string name="theme_system">跟随手机</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
 </resources>

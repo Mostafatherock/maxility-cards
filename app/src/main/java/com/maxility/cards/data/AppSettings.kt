@@ -8,6 +8,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
+/** App colours: follow the phone, or always light / dark. */
+enum class ThemeMode { System, Light, Dark }
+
 enum class SkipSide(val label: String) { Left("Left"), Right("Right") }
 
 /** Small app-wide settings, remembered across launches. */
@@ -76,6 +79,14 @@ class AppSettings(context: Context) {
     /** First-run guide already seen. */
     var onboarded by mutableStateOf(prefs.getBoolean("onboarded", false))
         private set
+
+    /** Light / dark theme choice (Settings). */
+    var themeMode by mutableStateOf(ThemeMode.entries.firstOrNull { it.name == prefs.getString("themeMode", null) } ?: ThemeMode.System)
+        private set
+
+    fun updateThemeMode(mode: ThemeMode) {
+        themeMode = mode; prefs.edit().putString("themeMode", mode.name).apply()
+    }
 
     fun finishOnboarding() {
         onboarded = true; prefs.edit().putBoolean("onboarded", true).apply()

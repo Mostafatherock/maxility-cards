@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">自分の名刺: QRコード</string>
     <string name="settings_app_language">アプリの言語</string>
     <string name="settings_app_language_help">アプリの言語を選ぶか、端末の言語に合わせます。</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="theme_system">端末の設定</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
 </resources>

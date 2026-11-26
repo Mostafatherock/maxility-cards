@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">Mitt kort: QR-kod</string>
     <string name="settings_app_language">Appens språk</string>
     <string name="settings_app_language_help">Välj appens språk eller följ telefonens språk.</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Som telefonen</string>
+    <string name="theme_light">Ljust</string>
+    <string name="theme_dark">Mörkt</string>
 </resources>

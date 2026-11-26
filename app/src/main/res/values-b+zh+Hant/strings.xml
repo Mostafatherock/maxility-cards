@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">我的名片：QR 碼</string>
     <string name="settings_app_language">應用程式語言</string>
     <string name="settings_app_language_help">選擇應用程式的語言，或依照手機語言。</string>
+    <string name="settings_theme">主題</string>
+    <string name="theme_system">依照手機設定</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
 </resources>

@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">Моя візитка: QR-код</string>
     <string name="settings_app_language">Мова застосунку</string>
     <string name="settings_app_language_help">Виберіть мову застосунку або використовуйте мову телефона.</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Як на телефоні</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
 </resources>

@@ -270,4 +270,8 @@
     <string name="settings_my_card_qr">O meu cartão: código QR</string>
     <string name="settings_app_language">Idioma da aplicação</string>
     <string name="settings_app_language_help">Escolha o idioma da aplicação ou siga o idioma do telemóvel.</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Igual ao telemóvel</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
 </resources>

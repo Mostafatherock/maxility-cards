@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.MyCardStore
 import com.maxility.cards.data.SkipSide
+import com.maxility.cards.data.ThemeMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,6 +75,22 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
             OutlinedButton(onClick = { pickingLanguage = true }, modifier = Modifier.padding(top = 8.dp)) {
                 Text(currentAppLanguage()?.let(::nativeLanguageName) ?: stringResource(R.string.lang_phone_default))
             }
+            Spacer(Modifier.height(24.dp))
+
+            Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
+            listOf(ThemeMode.System to R.string.theme_system, ThemeMode.Light to R.string.theme_light, ThemeMode.Dark to R.string.theme_dark)
+                .forEach { (mode, label) ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .selectable(settings.themeMode == mode, onClick = { settings.updateThemeMode(mode) }, role = Role.RadioButton)
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = settings.themeMode == mode, onClick = null)
+                        Spacer(Modifier.width(10.dp))
+                        Text(stringResource(label))
+                    }
+                }
             Spacer(Modifier.height(24.dp))
 
             // QR code on "My card": show / hide and size (used on the card screen and full screen).

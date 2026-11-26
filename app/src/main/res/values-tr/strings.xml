@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">Kartım: QR kodu</string>
     <string name="settings_app_language">Uygulama dili</string>
     <string name="settings_app_language_help">Uygulamanın dilini seçin veya telefonunuzun dilini kullanın.</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Telefonla aynı</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
 </resources>

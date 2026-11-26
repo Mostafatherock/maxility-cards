@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">Moja wizytówka: kod QR</string>
     <string name="settings_app_language">Język aplikacji</string>
     <string name="settings_app_language_help">Wybierz język aplikacji lub używaj języka telefonu.</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="theme_system">Jak w telefonie</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
 </resources>

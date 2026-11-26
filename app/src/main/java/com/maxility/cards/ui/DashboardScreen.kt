@@ -603,11 +603,11 @@ fun StageBadge(stage: LeadStage) {
 }
 
 fun stageColor(stage: LeadStage) = when (stage) {
-    LeadStage.Lead -> Color(0xFF2457F5)
-    LeadStage.Prospect -> Color(0xFFE65100)
-    LeadStage.Customer -> Color(0xFF00897B)
-    LeadStage.Partner -> Color(0xFF8E24AA)
-    LeadStage.Inactive -> Color(0xFF757575)
+    LeadStage.Lead -> StageColors.Lead
+    LeadStage.Prospect -> StageColors.Prospect
+    LeadStage.Customer -> StageColors.Customer
+    LeadStage.Partner -> StageColors.Partner
+    LeadStage.Inactive -> StageColors.Inactive
 }
 
 fun stageLabel(stage: LeadStage) = when (stage) {

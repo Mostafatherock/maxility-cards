@@ -269,4 +269,8 @@
     <string name="settings_my_card_qr">Mijn kaartje: QR-code</string>
     <string name="settings_app_language">Taal van de app</string>
     <string name="settings_app_language_help">Kies de taal van de app, of volg de taal van je telefoon.</string>
+    <string name="settings_theme">Thema</string>
+    <string name="theme_system">Zoals telefoon</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
 </resources>
