@@ -30,6 +30,29 @@ A **gallery button** to the left of the shutter imports an existing card photo.
 
 
 
+## Future: my own digital business card (QR)
+
+- **"My card"** screen: the user fills in their own details (photo, name, title, company, phones, emails,
+  website, address, social links) or **creates it from a scanned card** of their own.
+- **Design:** a few templates and theme colours, company logo.
+- **QR code to share:** shown full-screen; the other person scans it with any phone camera and gets a
+  "save contact" (vCard), with no app needed on their side. Works offline.
+- **Share** as an image or vCard file via WhatsApp, email, etc.; optional **web link** page (hosting) and
+  **email signature** later.
+- Several cards possible (e.g. personal and company).
+- Estimate: ~0.3–0.5M tokens (QR + vCard + design); web link ~0.2–0.4M extra.
+
+## Future: add to calendar
+
+- "Add to calendar" button on a card (and on follow-up reminders): opens the phone's calendar app
+  (Google Calendar, Outlook, Samsung Calendar…) with an event already filled in, e.g.
+  "Follow up: Jordan Rivers – Northwind Logistics", date/time, and phone, email, project and memo in the notes.
+- Works offline; the calendar app syncs it to the Google or Microsoft account the user chooses.
+- Also: export one or many follow-ups as an .ics file (opens in any calendar).
+- Estimate: ~0.1–0.2M tokens.
+
+## Pricing (Google Play)
+
 Positioning: the fastest, private (on-device) way to capture and follow up on leads at events.
 Competitors are cloud-based and cost roughly $30–90/year.
 
@@ -87,7 +110,7 @@ Competitors are cloud-based and cost roughly $30–90/year.
   first-run guide, dark mode, backup/restore, crash reporting, privacy policy, Play data-safety form.
 - **Differentiators:** lead tags (Hot / Warm / Cold, interests), follow-up reminders, ready-made follow-up
   email / WhatsApp messages, team mode (shared event project, leads per staff member), after-event report.
-- **Later:** own digital business card (QR), badge scanning, email-signature scanning.
+- **Later:** badge scanning, email-signature scanning (own digital card: see its own section above).
 
 ## Cloud sync (Google Drive, then OneDrive)
 
