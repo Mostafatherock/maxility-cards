@@ -10,12 +10,12 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [Memo pop-up: no automatic recording; voice note or typed note](#memo) | To do | ~0.03–0.06M * |
-| [Better card photos: crop to card, sharper, zoom, focus mask](#card-photos) | To do | ~0.15–0.3M |
-| [Card page as a clean "view" + remove "Other info" + map thumbnail](#card-view) | To do | ~0.15–0.3M |
-| [Pick tags right after scanning](#tags-after-scan) | To do | ~0.08–0.15M |
-| [Settings: light / dark theme](#theme) | To do | ~0.03–0.05M |
-| [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | To do | ~0.35–0.65M |
+| [Memo pop-up: no automatic recording; voice note or typed note](#memo) | Done (to test on phone) | ~0.03–0.06M * |
+| [Better card photos: crop to card, sharper, zoom, focus mask](#card-photos) | Done (to test; optional re-crop of old cards not done) | ~0.15–0.3M |
+| [Card page as a clean "view" + remove "Other info" + map thumbnail](#card-view) | Done (to test on phone) | ~0.15–0.3M |
+| [Pick tags right after scanning](#tags-after-scan) | Done (to test on phone) | ~0.08–0.15M |
+| [Settings: light / dark theme](#theme) | Done (to test on phone) | ~0.03–0.05M |
+| [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | Partly done: theme + guide + home; other screens next | ~0.35–0.65M |
 
 **Next features**
 
