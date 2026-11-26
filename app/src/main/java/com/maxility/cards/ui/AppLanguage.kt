@@ -27,10 +27,8 @@ import java.util.Locale
  * and an entry in res/xml/locales_config.xml (Android 13+ per-app language screen).
  */
 val APP_LANGUAGES = listOf(
-    "en", "de", "es", "fr", "it", "pt-PT", "pt-BR", "nl", "ca",
-    "da", "sv", "nb", "fi", "pl", "cs", "sk", "hu", "ro", "bg", "hr", "sl",
-    "lt", "lv", "et", "el", "ru", "uk", "tr",
-    "ja", "ko", "zh-Hans", "zh-Hant", "hi", "bn", "id", "ms", "vi", "th", "fil",
+    "en", "de", "es", "fr", "it", "pt-PT", "pt-BR", "nl", "da", "sv",
+    "pl", "ru", "uk", "tr", "ja", "ko", "zh-Hans", "zh-Hant",
 )
 
 /** The chosen app language tag, or null for "phone default". */

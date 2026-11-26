@@ -10,23 +10,9 @@
     <locale android:name="pt-PT" />
     <locale android:name="pt-BR" />
     <locale android:name="nl" />
-    <locale android:name="ca" />
     <locale android:name="da" />
     <locale android:name="sv" />
-    <locale android:name="nb" />
-    <locale android:name="fi" />
     <locale android:name="pl" />
-    <locale android:name="cs" />
-    <locale android:name="sk" />
-    <locale android:name="hu" />
-    <locale android:name="ro" />
-    <locale android:name="bg" />
-    <locale android:name="hr" />
-    <locale android:name="sl" />
-    <locale android:name="lt" />
-    <locale android:name="lv" />
-    <locale android:name="et" />
-    <locale android:name="el" />
     <locale android:name="ru" />
     <locale android:name="uk" />
     <locale android:name="tr" />
@@ -34,11 +20,4 @@
     <locale android:name="ko" />
     <locale android:name="zh-Hans" />
     <locale android:name="zh-Hant" />
-    <locale android:name="hi" />
-    <locale android:name="bn" />
-    <locale android:name="id" />
-    <locale android:name="ms" />
-    <locale android:name="vi" />
-    <locale android:name="th" />
-    <locale android:name="fil" />
 </locale-config>
