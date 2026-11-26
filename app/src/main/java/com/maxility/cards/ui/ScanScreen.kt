@@ -1,6 +1,12 @@
 package com.maxility.cards.ui
 
 import com.maxility.cards.R
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.pm.PackageManager
@@ -154,10 +160,11 @@ fun ScanScreen(
     val imageCapture = remember {
         ImageCapture.Builder()
             .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-            // ~3 MP is plenty for card text and much faster to process than full resolution.
+            // ~8 MP: only the card area is kept (cropped to the frame), so the saved card is sharp
+            // and text reading works on the card alone.
             .setResolutionSelector(
                 ResolutionSelector.Builder().setResolutionStrategy(
-                    ResolutionStrategy(Size(2048, 1536), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)
+                    ResolutionStrategy(Size(3264, 2448), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)
                 ).build()
             )
             .build()
@@ -209,20 +216,20 @@ fun ScanScreen(
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
-                val (bitmap, rotation) = imageCapture.takeInMemory(context)
+                val (full, rotation) = imageCapture.takeInMemory(context)
+                // Keep only the card inside the frame (upright, full resolution).
+                val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
                 if (current is ScanState.AwaitingBack) {
                     // Back side: read it, then combine with the (already read) front.
                     state = ScanState.Reading
-                    val backPath = async { CardScanner.saveImage(cardsDir, bitmap, rotation, suffix = "_back") }
-                    val back = scanner.read(bitmap, rotation)
+                    val backPath = async { CardScanner.saveImage(cardsDir, bitmap, 0, suffix = "_back") }
+                    val back = scanner.read(bitmap, 0)
                     finish(current, back, backPath.await())
                 } else {
                     // Front side: start reading straight away while the card is flipped.
-                    val front = async { runCatching { scanner.read(bitmap, rotation) } }
-                    val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, rotation) } }
-                    val preview = withContext(Dispatchers.Default) {
-                        CardScanner.framePreview(bitmap, rotation, screenAspect).asImageBitmap()
-                    }
+                    val front = async { runCatching { scanner.read(bitmap, 0) } }
+                    val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
+                    val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     state = ScanState.AwaitingBack(front, frontPath, preview)
                 }
             } catch (e: Exception) {
@@ -437,11 +444,24 @@ internal fun ScanControls(
     shutterEnabled: Boolean,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Card-shaped guide (business cards are ~1.75:1).
+        // Card-shaped guide (business cards are ~1.75:1). Everything outside it is darkened, so it's
+        // clear what will be saved (only the card area is kept).
         val frameHeight = maxWidth * 0.88f / 1.75f
+        Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+            drawRect(Color.Black.copy(alpha = 0.55f))
+            val fw = size.width * 0.88f
+            val fh = fw / 1.75f
+            drawRoundRect(
+                color = Color.Transparent,
+                topLeft = Offset((size.width - fw) / 2f, (size.height - fh) / 2f),
+                size = androidx.compose.ui.geometry.Size(fw, fh),
+                cornerRadius = CornerRadius(10.dp.toPx()),
+                blendMode = BlendMode.Clear,
+            )
+        }
         Box(
             Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f)
-                .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
+                .border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(10.dp))
         )
         Text(
             stringResource(R.string.fit_card), color = Color.White, style = MaterialTheme.typography.bodySmall,

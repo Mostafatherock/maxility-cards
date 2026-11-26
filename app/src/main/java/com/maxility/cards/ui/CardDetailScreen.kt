@@ -395,14 +395,8 @@ fun CardDetailScreen(
     }
 
     showPhoto?.let { path ->
-        Dialog(onDismissRequest = { showPhoto = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(Color.Black).clickable { showPhoto = null }, contentAlignment = Alignment.Center) {
-                AsyncImage(
-                    model = File(path), contentDescription = stringResource(R.string.card_photo),
-                    contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
-                )
-            }
-        }
+        val photos = listOf(card.imagePath, card.backImagePath).filter { it.isNotEmpty() }
+        PhotoViewer(photos, startIndex = photos.indexOf(path).coerceAtLeast(0), onClose = { showPhoto = null })
     }
 
     if (pickingProject) {

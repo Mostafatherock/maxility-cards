@@ -150,19 +150,28 @@ class CardScanner(
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
 
         /**
-         * A small upright crop of roughly what was inside the on-screen card frame, for showing the
-         * photo that was just taken. [screenAspect] is the screen's width / height.
+         * The upright part of the photo inside the on-screen card frame (plus a small margin), at full
+         * resolution. The preview fills the screen and crops the photo's sides; the frame is 88% of the
+         * visible width and card-shaped (1.75:1), centred. [screenAspect] is the screen's width / height.
+         * Only this crop is read and saved, so text around the card is ignored and the photo is sharp.
          */
-        fun framePreview(bitmap: Bitmap, rotationDegrees: Int, screenAspect: Float): Bitmap {
-            val scale = 900f / maxOf(bitmap.width, bitmap.height)
-            val m = Matrix().apply { postScale(scale, scale); postRotate(rotationDegrees.toFloat()) }
-            val upright = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, m, true)
+        fun cropToFrame(bitmap: Bitmap, rotationDegrees: Int, screenAspect: Float): Bitmap {
+            val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
+                bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
+            )
             val w = upright.width; val h = upright.height
-            // The preview fills the screen, cropping the photo's sides; the frame is 88% of the visible width.
             val visibleW = minOf(w.toFloat(), h * screenAspect)
-            val cropW = (visibleW * 0.94f).toInt().coerceIn(1, w)
-            val cropH = (cropW / 1.75f).toInt().coerceIn(1, h)
+            val cropW = (visibleW * 0.96f).toInt().coerceIn(1, w)
+            // A little taller than the frame, for cards held slightly off-centre.
+            val cropH = (visibleW * 0.88f / 1.75f * 1.18f).toInt().coerceIn(1, h)
             return Bitmap.createBitmap(upright, (w - cropW) / 2, (h - cropH) / 2, cropW, cropH)
+        }
+
+        /** A small copy for showing the photo that was just taken. */
+        fun thumbnail(bitmap: Bitmap, maxSide: Int = 900): Bitmap {
+            val scale = maxSide.toFloat() / maxOf(bitmap.width, bitmap.height)
+            if (scale >= 1f) return bitmap
+            return Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1), (bitmap.height * scale).toInt().coerceAtLeast(1), true)
         }
 
         /** Rotates upright and writes a JPEG copy of the card; returns the file path. */
@@ -172,7 +181,7 @@ class CardScanner(
                 bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
             )
             val file = File(dir, "card_${System.currentTimeMillis()}$suffix.jpg")
-            FileOutputStream(file).use { upright.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+            FileOutputStream(file).use { upright.compress(Bitmap.CompressFormat.JPEG, 90, it) }
             file.absolutePath
         }
     }
