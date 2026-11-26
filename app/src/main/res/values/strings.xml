@@ -293,4 +293,5 @@
     <string name="qr_size">QR size</string>
     <string name="smaller">Smaller</string>
     <string name="bigger">Bigger</string>
+    <string name="settings_my_card_qr">My card: QR code</string>
 </resources>

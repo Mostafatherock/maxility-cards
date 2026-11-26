@@ -267,4 +267,5 @@
     <string name="qr_size">Tamanho QR</string>
     <string name="smaller">Mais pequeno</string>
     <string name="bigger">Maior</string>
+    <string name="settings_my_card_qr">O meu cartão: código QR</string>
 </resources>
