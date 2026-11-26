@@ -33,6 +33,43 @@ Users can't check a digit or letter the scan may have missed.
 - **Later:** automatic edge detection that crops exactly to the card's edges and straightens a tilted card.
 - Estimate: ~0.15–0.3M tokens.
 
+## Fix: card page as a clean "view", edit separately
+
+Today the card page opens as an edit form: every field is an input box (empty ones too, e.g. "Phone 4"),
+Call / WhatsApp / SMS buttons under every number, mixed button styles. Competitors show a clean contact
+view like Android Contacts.
+
+**View (default when a card is opened):**
+- Header: contact photo or initials, name, title, company. A **"Business card ›"** chip opens the card photo
+  full screen (zoom, swipe front/back).
+- One row of round actions in one colour: Call, WhatsApp, Email, Website, Map, only those the card has.
+- Grouped sections showing **only filled fields**: phones (label icon + number; tap to call; one small
+  WhatsApp icon at the end of the row), emails, websites, address, social, services; then project,
+  stage and tags as small chips, memo (voice player or text), date scanned.
+- Top bar: back · edit (pencil) · menu (Share, Move to project, Add to contacts, Favourite, Delete).
+
+**Edit (pencil):** today's full form, to add or correct anything; Save returns to the view.
+
+**"Other info" removed:**
+- Stop filling it automatically (unmatched card text ends up there as noise).
+- Remove it from the card page, Table view columns and exports.
+- Existing values are kept in the database, just not shown.
+- Raw text read from the card stays **hidden but searchable**, so searching a word printed on the card
+  still finds it. Anything the scan missed can be checked on the (zoomable) card photo.
+- Deleting a custom field: "Keep them (move to Other info)" becomes "Move them to the memo".
+- Estimate: ~0.15–0.3M tokens.
+
+## After scanning: pick tags before saving
+
+- In the pop-up that appears right after a scan (with the memo), a **Tags** row so the lead is tagged
+  on the spot.
+- **One-tap chips** for the user's most-used tags (e.g. Hot, Warm, Cold, plus their own), faster than a
+  dropdown when standing at a stand; a **"More…"** dropdown lists all tags; **"+ New tag"** to type one.
+- Several tags can be selected; also the **stage** (Lead, Prospect, Customer…) as a small dropdown.
+- Tags chosen are remembered as the most-used for next time; the list can be managed in Settings.
+- Optional: "keep the same tags for the next scan" for when a whole stand gets the same tag.
+- Estimate: ~0.08–0.15M tokens.
+
 ## Future: Gallery view and card pictures in lists
 
 ### Gallery view
