@@ -128,7 +128,7 @@ class MainActivity : ComponentActivity() {
                         MyCardScreen(store = app.myCard, onBack = { if (!nav.popBackStack()) goTab("home") })
                     }
                     composable("settings") {
-                        SettingsScreen(settings = app.settings, onBack = { nav.popBackStack() })
+                        SettingsScreen(settings = app.settings, myCard = app.myCard, onBack = { nav.popBackStack() })
                     }
                     composable("columns") {
                         ColumnsScreen(prefs = app.columns, repo = repo, onBack = { nav.popBackStack() })

@@ -49,11 +49,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.maxility.cards.data.AppSettings
+import com.maxility.cards.data.MyCardStore
 import com.maxility.cards.data.SkipSide
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
+fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Unit) {
     var pickingCountry by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
@@ -64,6 +65,11 @@ fun SettingsScreen(settings: AppSettings, onBack: () -> Unit) {
         },
     ) { padding ->
         Column(Modifier.padding(padding).padding(16.dp)) {
+            // QR code on "My card": show / hide and size (used on the card screen and full screen).
+            Text(stringResource(R.string.settings_my_card_qr), style = MaterialTheme.typography.titleMedium)
+            QrSizeControl(myCard.card, onChange = myCard::save)
+            Spacer(Modifier.height(24.dp))
+
             Text(stringResource(R.string.settings_start_title), style = MaterialTheme.typography.titleMedium)
             listOf(true to R.string.start_camera, false to R.string.start_home).forEach { (cam, label) ->
                 Row(
