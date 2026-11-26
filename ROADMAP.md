@@ -51,6 +51,53 @@ A **gallery button** to the left of the shutter imports an existing card photo.
 - Also: export one or many follow-ups as an .ics file (opens in any calendar).
 - Estimate: ~0.1–0.2M tokens.
 
+## AI features (online, Pro)
+
+Competitors offer AI meeting transcription/summaries and "Research with AI" (see docs/competitor-notes.md).
+Everything else stays on the phone; AI only runs when the user taps it, and only what's needed is sent.
+
+### Memo: voice note or typed text (all plans)
+
+- **Remove live speech-to-text** from the memo pop-up. On-device dictation was tested and is not accurate
+  enough; wrong text makes the app look bad.
+- The memo pop-up offers two choices: **record a voice note** (saved as audio) or **type a note**.
+- Free plan keeps both.
+
+### AI transcription (paid plans)
+
+- On a card's voice note: **"Transcribe"** sends the audio to an online speech-to-text model through our own
+  relay (see below) and saves the text in the memo. Free plan sees the button with a Pro badge.
+- The card's details (name, company, services) are sent along so names and products are spelled correctly.
+- Same step can add a short **summary** and suggest **tags, lead stage and a follow-up date** (user confirms).
+- No internet at the event: transcription waits in a queue and runs once online (WorkManager).
+- Cost to us: under 1¢ per minute of audio. Included in Event Pass / Yearly / Lifetime with a monthly
+  allowance (fair use, e.g. 60 minutes/month); beyond that it uses AI credits.
+- Estimate: ~0.2–0.4M tokens.
+
+### Research this lead (AI credits)
+
+- Button on the card page: sends only **name, company and website** to an AI with web search.
+- Returns company size, industry, the person's role / LinkedIn, recent news and a fit score;
+  "Add to card" saves it into the card's fields or notes.
+- **1 credit per research.** Costs us roughly $0.02–0.05 each, so it can't be unlimited, especially on Lifetime.
+- Estimate: ~0.3–0.5M tokens.
+
+### AI credits (Google Play one-time packs)
+
+- Plans (Event Pass, Yearly, Lifetime) unlock all on-phone features; **AI research uses credits**.
+- Packs (consumable products), e.g. **25 credits $1.99**, **100 credits $5.99** (prices to decide).
+- Included credits to try it: Event Pass 10, Yearly 50/year, Lifetime 25 once.
+- Store listing must say clearly: "Lifetime covers all offline features. AI features use credits."
+- Credit balance is kept **on our server, not on the phone** (can't be tampered with).
+
+### Relay script (needed for all AI features)
+
+- Small PHP script on the existing shared hosting: holds the AI API keys (never inside the app),
+  checks Google Play purchases, keeps each user's credit balance and transcription minutes,
+  and forwards requests to the AI provider.
+- Also usable for the server-side receipt check mentioned under Pricing.
+- Estimate: ~0.3–0.5M tokens.
+
 ## Pricing (Google Play)
 
 Positioning: the fastest, private (on-device) way to capture and follow up on leads at events.
