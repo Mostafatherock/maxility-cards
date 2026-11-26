@@ -15,13 +15,14 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Card page as a clean "view" + remove "Other info" + map thumbnail](#card-view) | To do | ~0.15–0.3M |
 | [Pick tags right after scanning](#tags-after-scan) | To do | ~0.08–0.15M |
 | [Settings: light / dark theme](#theme) | To do | ~0.03–0.05M |
+| [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | To do | ~0.35–0.65M |
 
 **Next features**
 
 | Feature | Status | Estimate |
 |---|---|---|
 | [Gallery view + card pictures in lists (+ screenshot protection)](#gallery-view) | To do | ~0.2–0.35M |
-| [More languages (about 20 more) + translated store listings](#going-global) | Partly done (18 languages) | ~0.2–0.35M * |
+| [More languages (10 for rich trade-show markets) + flags in the picker; store listings later](#going-global) | Partly done (18 languages) | ~0.1–0.15M; listings ~0.05–0.1M |
 | [Three ways to capture: Card · QR code · NFC + gallery import](#capture-modes) | To do | ~0.2–0.35M * |
 | [Add to calendar](#calendar) | To do | ~0.1–0.2M |
 | [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
@@ -44,8 +45,8 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Tap to contact (Call, WhatsApp, SMS, email, social, country code)](#tap-to-contact) | Built | n/a |
 | [My card (own digital card + QR); templates/logo/web link still to do](#my-card) | Built (basics) | web link ~0.2–0.4M |
 | [Pricing: free plan, Event Pass, Yearly, Lifetime](#pricing) | Built | n/a |
-| [Custom fields](#custom-fields) | Built | n/a |
-| [Product features overview (for selling)](#product-features) | Overview | n/a |
+| [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
+| [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
 
 <a id="tap-to-contact"></a>
 
@@ -127,6 +128,26 @@ view like Android Contacts.
 - Tags chosen are remembered as the most-used for next time; the list can be managed in Settings.
 - Optional: "keep the same tags for the next scan" for when a whole stand gets the same tag.
 - Estimate: ~0.08–0.15M tokens.
+
+<a id="design"></a>
+
+## Design: apply the new look + restyle screens
+
+Direction chosen: **"Image-led, quiet frame"**: card photos are the hero; the app steps back on warm
+neutral greys with one deep emerald colour for actions. Values are in `design-system/styles.css`
+(work in progress from the design skill; only the values are reused, the design website is not finished).
+
+1. **Apply the theme first** (so every fix after it is built in the new look):
+   - Colours: emerald `#0B6E4F` + warm greys, light and dark, all checked for readability.
+   - Font: IBM Plex Sans (bundled in the app); squarer corners (4–12px); compact spacing;
+     shadow only under card photos. Estimate: ~0.02–0.05M tokens.
+2. **Short design guide** in `design-system/README.md`: which button for what (one filled button for the
+   main action, outlined for secondary, text buttons in dialogs, Delete only in menus or confirmations),
+   one focus per screen, only filled info, touch areas ≥ 48dp, a layout note per main screen.
+   Estimate: ~0.005–0.01M tokens.
+3. **Restyle the other screens** with the same rules: home, camera, contact list, Table view, settings,
+   My card, paywall, first-run guide. Estimate: ~0.3–0.6M tokens.
+- Checked by installing the APK on the phone (no mockups first).
 
 <a id="gallery-view"></a>
 
@@ -254,6 +275,9 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
   open idle; recording starts only when **Record** is pressed, and stops when pressed again.
   (Small fix, can be done on its own before the rest of this section.)
 - Free plan keeps both.
+- **Update texts that promise live speech-to-text** once it's removed: first-run guide screen 2
+  ("Talk, don't type… it's turned into a note") in all languages, and the store listing
+  ("TALK, DON'T TYPE"). New wording: record a voice note or type a note (AI transcription on paid plans).
 
 <a id="ai-transcription"></a>
 
@@ -334,26 +358,45 @@ Competitors are cloud-based and cost roughly $30–90/year.
 
 ## Going global
 
-- **App interface in several languages:** move all on-screen text to translation files, then add
-  English, German, Spanish, French, Portuguese, Italian; later Japanese, Chinese, Korean.
-  Translate the Play Store listing too.
+**Target markets:** countries with strong currencies and buying power **where people go to trade shows
+and events**. Not targeted for now: Arabic-speaking countries and Israel (Arabic and Hebrew app interface
+not planned), mainland China (no Google Play there; needs Chinese app stores and a local company).
+
+- **Done:** app text in translation files, in-app **language picker** in Settings (also Android 13+'s own
+  per-app language screen), **18 languages:** English, German, Spanish, French, Italian, Portuguese
+  (Portugal + Brazil), Dutch, Danish, Swedish, Polish, Russian, Ukrainian, Turkish, Japanese, Korean,
+  Chinese (Simplified + Traditional). A check in every build makes sure no language is missing a text.
+- **App language:** follows the phone by default; any language can be chosen in Settings.
+  The picker shows each language with a **flag next to its own name** (e.g. 🇩🇪 Deutsch, 🇧🇷 Português (Brasil)).
+  The name stays next to the flag because one language covers several countries (English, Spanish, Portuguese).
+- **Next languages (proposal, picked by buying power + trade-show activity):**
+  - First: Norwegian, Finnish, Czech, Hungarian, Greek, Slovak, Slovenian, Croatian, Romanian, Malay (Singapore / Malaysia).
+  - Maybe later (big trade shows, lower spending): Thai, Indonesian, Vietnamese, Hindi.
+  - Not planned: Hebrew, Arabic interface, other right-to-left languages.
+  - Translations are written by Claude; have a native speaker check the biggest markets (Japanese, German,
+    Brazilian Portuguese…) before launch.
+  - Estimate: ~0.1–0.15M tokens for the first group.
+- **Store listings (later, before publishing to Google Play):** translate the listing into every app
+  language. Google Play shows the listing in the **phone's language** (falls back to English); per-country
+  listings (different screenshots / wording) are possible later. Prices are set per country by Google.
+  Apple's App Store works by country first, then language. Estimate: ~0.05–0.1M tokens.
 - **Reading cards:** Latin-alphabet languages already work. Chinese/Japanese/Korean/Hindi via Google's
   reader models, downloaded on demand. Multi-language keywords for titles, company types, addresses
   (GmbH, SARL, S.L., Geschäftsführer, Directeur…). International phone formatting (libphonenumber).
-- **Voice memos:** language picker lists the user's own languages.
-- **Arabic (postponed):** options when picked up again: A) build Tesseract 5 from source (better accuracy, ~8–9 MB,
-  needs explicit OK to run its build from GitHub), or B) older Tesseract 3 from Maven Central (less accurate, ~11 MB).
-  Original note: offline Arabic reading with Tesseract (about 5–10 MB, slower, less accurate
-  than English), separate "(Arabic)" columns for name, title, company, address.
+- **Voice memos:** AI transcription (paid) understands most languages.
+- **Arabic card reading (postponed, not a priority):** options when picked up again: A) build Tesseract 5 from
+  source (better accuracy, ~8–9 MB, needs explicit OK to run its build from GitHub), or B) older Tesseract 3
+  from Maven Central (less accurate, ~11 MB).
 
 <a id="custom-fields"></a>
 
-## Custom fields and "Other info"
+## Custom fields
 
 - User-created fields (e.g. "Sister company"), working like built-in columns: sheet, card page, export, reorder.
-- **Other info** field: any card text that doesn't fit a field goes there, so nothing is lost.
-- **Label matching** (no AI, no extra size): "Sister company: ABC Trading" fills the matching custom field;
-  unlabeled text goes to Other info.
+- **Label matching** (no AI, no extra size): "Sister company: ABC Trading" fills the matching custom field.
+- **Other info is being removed** (see "Card page as a clean view"): unmatched text is no longer saved there,
+  and Other info leaves the card page, Table view and **exports**. The raw text read from the card stays
+  hidden and is used **only for search**: it is **not exported** (it never was) and not shown.
 - Existing fields and data are not changed.
 - An offline AI model was considered and rejected: the smallest useful ones are hundreds of MB.
 
@@ -361,10 +404,13 @@ Competitors are cloud-based and cost roughly $30–90/year.
 
 ## Product features (for selling)
 
-- **Must-haves:** iOS version, cloud backup, duplicate detection ("merge?"), CRM export (HubSpot, Salesforce, Zoho),
-  first-run guide, dark mode, backup/restore, crash reporting, privacy policy, Play data-safety form.
-- **Differentiators:** lead tags (Hot / Warm / Cold, interests), follow-up reminders, ready-made follow-up
-  email / WhatsApp messages, team mode (shared event project, leads per staff member), after-event report.
+- **Already built:** duplicate detection (merge / keep both), first-run guide, dark mode (follows the phone;
+  Settings switch is a to-do), crash reports (sent only with the user's OK), privacy policy + website,
+  Play data-safety answers (docs/play-store), lead tags and stages, favourites, filter & sort, ZIP export with photos.
+- **Still to do (must-haves):** iOS version, cloud backup, backup/restore (import a ZIP back), CRM export
+  (HubSpot, Salesforce, Zoho).
+- **Still to do (differentiators):** follow-up reminders, ready-made follow-up email / WhatsApp messages,
+  team mode (shared event project, leads per staff member), after-event report.
 - **Later:** badge scanning, email-signature scanning (own digital card: see its own section above).
 
 <a id="cloud-sync"></a>
