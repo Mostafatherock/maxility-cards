@@ -24,11 +24,18 @@ Saved cards dashboard:
 - Card page: edit everything, view the photo full-screen, record or add to the memo, call/email/open links,
   **Add to phone contacts**, share, delete.
 
-Planned features (cloud sync etc.) are in [ROADMAP.md](ROADMAP.md).
+More:
 
-**Languages:** the app is in English, German, Spanish, French, Portuguese and Italian (follows the phone's
-language). Cards in any Latin-alphabet language are read; Chinese, Japanese, Korean and Hindi can be switched on
-in Settings (downloaded on demand). Voice memos can be dictated in the phone's language or a chosen one.
+- **AI (optional, AI Pack):** transcribe voice notes, research a lead, plus a free email & website check. Runs on the
+  Firebase server in `server/` (see its README); hidden when the build has no `app/google-services.json`.
+- **Cloud sync:** automatic backup to the user's own Google Drive (photos, voice notes, a CSV per project).
+- **Exports:** vCard, calendar (.ics), phone contacts, CRM CSVs (HubSpot, Salesforce, Zoho, Pipedrive), full backup / restore.
+- **Icon recognition:** a small on-device model (`tools/icon-model/`) reads the social / phone logo next to a handle or number.
+
+Planned features are in [ROADMAP.md](ROADMAP.md); store texts in `docs/play-store/`.
+
+**Languages:** the app is in 28 languages (follows the phone's language). Cards in any Latin-alphabet language,
+Chinese and Japanese are read built in; Korean and Hindi can be switched on in Settings (downloaded on demand). Voice memos can be dictated in the phone's language or a chosen one.
 
 ## Install
 

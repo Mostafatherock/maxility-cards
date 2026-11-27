@@ -1,37 +1,62 @@
 # Play Console answers: data safety, permissions, content
 
-Draft answers based on how the app works today. Double-check each against Google's current forms
-(they change) and against Google ML Kit's own data disclosure page before submitting.
+Draft answers based on how the app works (updated 27 Nov 2026: AI features, cloud sync, contacts export,
+NFC, icon recognition). Double-check each against Google's current forms (they change) and against the
+data disclosure pages of Google ML Kit and Firebase before submitting.
 
 ## Data safety
-- **Does the app collect or share user data?** The app stores data **on the device only**; the developer receives nothing.
-  Google's definition of "collected" means data sent off the device. Points to consider:
-  - **Google ML Kit** (on-device text/QR reading) may send *diagnostics / app performance* data to Google.
-    Check ML Kit's "data disclosure" page and declare what it lists (usually: Diagnostics, not shared, not linked to user).
-  - **Google Play Billing**: purchase handling is done by Google Play.
-  - **Crash reports**: only sent if the user chooses to, by email. Optional, user-initiated.
-  - **Speech-to-text** uses the phone's speech service (a system app such as Google). The app itself doesn't send audio.
-- **Is data encrypted in transit?** Nothing is sent by the app itself; Google SDK traffic uses HTTPS. Answer accordingly.
-- **Can users request deletion?** Yes: delete cards/projects in the app, or uninstall.
+
+### Collected (sent off the phone to us / our processors)
+Only when the user uses the optional AI features or the email & website check.
+
+| Data type (Play's names) | When | Purpose | Shared? | Optional? |
+|---|---|---|---|---|
+| **Email address** | AI account sign-in | Account management, app functionality | No (Firebase = our processor) | Yes |
+| **User IDs** | AI account | Account management | No | Yes |
+| **Purchase history** | AI Pack / plan receipts checked on the server | App functionality | No | Yes |
+| **Voice or sound recordings** | "Transcribe" on a voice note | App functionality | No (Gemini = our processor, paid tier) | Yes |
+| **Name, other info (company, title, website of the contact)** | "Research this lead", "Transcribe" | App functionality | No | Yes |
+| **Other user-generated content** (email domain, website address) | "Check email & website" | App functionality | No | Yes |
+| **Diagnostics** | Google ML Kit / Firebase SDK metrics | Analytics of performance | Check ML Kit / Firebase pages | — |
+
+- **Processed ephemerally:** voice notes, research inputs and checked addresses are not stored on the server
+  after the answer is returned. Play's form has a "processed ephemerally" option: tick it for these.
+- **Encrypted in transit:** yes (HTTPS).
+- **Deletion:** users can delete their AI account in the app (Settings → AI account → Delete my AI account) and on
+  the web: `https://[YOUR-DOMAIN]/delete-account.html` (Play requires this URL).
+
+### Not collected
+- Cards, photos, notes, voice notes and everything else stay on the phone.
+- **Google Drive sync** uploads to the user's own Drive (app has access only to its own files); we receive
+  nothing, so it isn't "collected" by us. Mention it in the privacy policy (done).
+- **Crash reports:** only sent by the user, by email from their own email app.
 
 ## Permissions declared
 - `CAMERA`: scan business cards.
-- `RECORD_AUDIO`: voice memos / dictation, only when the user taps the mic.
-- `INTERNET` (added by Google libraries): billing, optional language model downloads.
-- No contacts permission is needed: "Add to contacts" opens the system contacts app.
+- `RECORD_AUDIO`: voice notes, only when the user taps Record.
+- `NFC`: read NFC business cards / phones on the NFC capture screen.
+- `READ_CONTACTS` / `WRITE_CONTACTS`: only for "Save to phone contacts" in export (asked when used).
+  Play may ask for a short justification: "Users choose to save scanned business cards as phone contacts,
+  in a label of their choice; the app checks for existing contacts to avoid duplicates."
+- `INTERNET` / `ACCESS_NETWORK_STATE`: purchases, AI features, card check, Drive sync, language model downloads.
 
 ## Other forms
 - **Ads:** No ads.
-- **App access:** All features available without login. In the store edition, the paid features unlock via
-  Google Play purchases; give reviewers license-tester access if asked.
+- **App access:** All offline features work without login. AI features need a free account: give reviewers a
+  test email (sign-in link) and license-tester access for purchases if asked.
 - **Content rating:** Business / productivity; no user-generated public content.
 - **Target audience:** 18+ (business users); not designed for children.
 - **Financial features / health / news:** None.
 - **Government app:** No.
+- **AI-generated content:** the app shows AI summaries and research; there's no public sharing, and users
+  can report problems to the support email.
 
 ## In-app products (Monetization → Products)
 | ID | Type | Setup |
 |---|---|---|
 | `event_pass` | Subscription | one **prepaid** base plan, 30 days, $1.99 |
 | `pro_yearly` | Subscription | auto-renewing base plan, 1 year, $9.99, marked best value in the app |
-| `lifetime` | One-time product | $19.99–24.99 |
+| `lifetime` | One-time product | $25 |
+| `ai_pack_1` … `ai_pack_10` | One-time, **consumable** | 1–10 packs: $4.99, $9.98, … $49.90 |
+
+Also: enrol in the **15% service fee tier** (Play Console → Setup → Service fee).
