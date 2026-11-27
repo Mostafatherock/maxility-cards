@@ -547,6 +547,14 @@ not planned), mainland China (no Google Play there; needs Chinese app stores and
 - **Offline:** changes queue up and upload as soon as the chosen network is available (Android WorkManager).
 - **Privacy:** Google Drive access limited to files the app creates (`drive.file` scope), not the rest of the Drive.
 - **Status in the app:** last synced time, number of cards waiting, "Sync now" button.
+- **Marked "Recommended":** in Settings the "Sync with Google Drive" row shows a small **Recommended** label
+  with one line underneath: "Back up your cards automatically, so they aren't lost if the phone is lost or
+  the app is reinstalled."
+- **Reminder while sync is off** (gentle, never during scanning):
+  - after the first 10 cards, then about once a month: "40 cards aren't backed up. Turn on Google Drive sync?"
+    with **Turn on** / **Not now** / **Don't ask again**;
+  - before uninstall isn't possible to catch on Android, so the reminder is the safeguard (and Backup and
+    restore is the manual alternative).
 
 ### One-time setup needed (by the account owner)
 
