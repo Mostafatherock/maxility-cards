@@ -1,0 +1,34 @@
+# Quick check (about 20 seconds) that the signing secrets open the key, without building the app.
+# Run it from Actions → Check signing key → Run workflow. Prints the key's SHA-256 fingerprint
+# (public, needed later for Firebase); never prints the passwords.
+name: Check signing key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the key with the saved secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret for $v is missing"; exit 1; fi
+          done
+          echo "$KEYSTORE_BASE64" | base64 -d > release.jks || { echo "::error::SIGNING_KEYSTORE_BASE64 is not valid text from the key file"; exit 1; }
+          if ! keytool -list -keystore release.jks -storepass "$STORE_PASSWORD" > /dev/null 2>&1; then
+            echo "::error::SIGNING_STORE_PASSWORD does not open the key file"; exit 1; fi
+          echo "✓ Store password is correct"
+          if ! keytool -list -keystore release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::No key named '$KEY_ALIAS' in the file (check SIGNING_KEY_ALIAS)"; exit 1; fi
+          echo "✓ Alias is correct"
+          if ! keytool -certreq -keystore release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" -keypass "$KEY_PASSWORD" -file /dev/null > /dev/null 2>&1; then
+            echo "::error::SIGNING_KEY_PASSWORD is wrong"; exit 1; fi
+          echo "✓ Key password is correct"
+          keytool -list -v -keystore release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" | grep -E "SHA256:"
+          rm -f release.jks
