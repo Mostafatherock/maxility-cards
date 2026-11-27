@@ -92,7 +92,10 @@ Everything else stays on the phone, works offline and needs no server.
 2. **Checks purchases with Google Play** before adding credits (a hacked app can't fake a purchase).
 3. **Keeps each user's credit balance** on the server: it can't be reset by reinstalling, and follows the user
    to a new phone.
-4. **Sign-in:** Google sign-in (Firebase Authentication), needed only for AI features.
+4. **Sign-in (decided 27 Nov 2026):** email accounts through Firebase Authentication, **passwordless** (the user
+   types their email and taps the link they receive); Google sign-in offered as an option, never required.
+   Only needed for AI features; the rest of the app stays offline with no account. Packs follow the account to a
+   new phone. In-app "Delete my account" + a web deletion page (required by Google Play).
 5. **Usage limits:** per lookup and per day, so one user can't run up the bill or use up the free searches.
 6. **Refunds:** Google Play notifies the server of refunds and cancellations, and the credits are removed.
 
@@ -179,8 +182,9 @@ add to calendar, contacts, sharing, friends-and-family promo codes.
 
 ### Decisions still open
 
-- How users are identified for AI packs: silent anonymous ID (no sign-in) with optional Google sign-in to keep
-  packs on a new phone (suggested), or Google sign-in required.
+- **AI at launch** (decided 27 Nov 2026), built for little upkeep: budget kill-switch that pauses AI if the monthly
+  bill passes a set amount, AI model names in a server setting with an automatic fallback model, automatic expiry,
+  refunds and account deletion.
 - Decided: one-time packs, 12-month expiry, researches + voice notes instead of credits, research profile,
   server location **EU – Belgium (europe-west1)**, Firebase project ID `maxility-cards`, premium trial
   3 researches + 3 voice notes for 30 days, **maximum 10 packs per purchase ($49.90)**.
