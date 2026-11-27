@@ -35,7 +35,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
 | [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
 | [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
-| [PRO button + plans screen (Free / $1.99 / $9.99 / $25, credits)](#pro-button) | To do | ~0.08–0.15M |
+| [PRO button + plans screen (Free / $1.99 / $9.99 / $25, AI Pack $4.99)](#pro-button) | To do | ~0.08–0.15M |
 
 **Launch & housekeeping**
 
@@ -65,8 +65,8 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [Relay script on your hosting (needed first)](#relay-script) | To do | ~0.3–0.5M |
-| [AI credits (Google Play packs)](#ai-credits) | To do | included in relay script |
+| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | To do | ~0.3–0.5M |
+| [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | To do | included in AI server |
 | [AI transcription of voice notes](#ai-transcription) | To do | ~0.2–0.4M |
 | [Research this lead](#research-lead) | To do | ~0.3–0.5M |
 
@@ -311,10 +311,9 @@ Bulk export of selected / all cards (paid plans):
 | Export (CSV, Contacts, CRM) | No | Yes | Yes | Yes |
 | Full card sharing | Photo + name only | Yes | Yes | Yes |
 | Gallery view | Medium photos, no screenshots | Full | Full | Full |
-| AI credits included | No | 10 | 50 / year | 25 once |
+| AI included | No | 3 researches + 3 voice notes (30 days) | 3 + 3 (30 days) | 3 + 3 (30 days) |
 
-- **AI credits** (any plan, bought as packs): **1 credit = 1 lead research**;
-  **1 credit = transcription of up to 3 minutes of voice note**.
+- **AI Pack: $4.99**, a slider splits it between researches and voice notes (no credits).
 - On a paid plan the button shows the plan name / days left instead of "PRO".
 - Prices shown come from Google Play in the user's currency; the table above is in US dollars.
 - Estimate: ~0.08–0.15M tokens.
@@ -453,47 +452,56 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 
 ### AI transcription (paid plans)
 
-- On a card's voice note: **"Transcribe"** sends the audio to an online speech-to-text model through our own
-  relay (see below) and saves the text in the memo. Free plan sees the button with a Pro badge.
+- On a card's voice note: **"Transcribe"** sends the audio to an online speech-to-text model through our
+  Firebase server (see below) and saves the text in the memo. Free plan sees the button with a Pro badge.
 - The card's details (name, company, services) are sent along so names and products are spelled correctly.
 - Same step can add a short **summary** and suggest **tags, lead stage and a follow-up date** (user confirms).
 - No internet at the event: transcription waits in a queue and runs once online (WorkManager).
-- **1 credit = transcription of up to 3 minutes of voice note** (summary and suggested tags included).
-  Most memos are under a minute, so in practice 1 credit per memo.
-  Math: a credit sells for ~$0.068 after Google's 15% ($1.99 / 25 credits); transcription costs ~$0.006 per
-  minute + ~$0.001 for the summary, so 3 minutes ≈ $0.02 cost, ~70% margin.
+- Counts as **1 voice note** from the AI Pack / starter allowance (up to 3 minutes each; summary and
+  suggested tags included). Cost to us: ~$0.006 per minute + ~$0.001 for the summary, ≈ $0.02 per note.
 - Estimate: ~0.2–0.4M tokens.
 
 <a id="research-lead"></a>
 
-### Research this lead (AI credits)
+### Research this lead (AI Pack)
 
 - Button on the card page: sends only **name, company and website** to an AI with web search.
 - Returns company size, industry, the person's role / LinkedIn, recent news and a fit score;
   "Add to card" saves it into the card's fields or notes.
-- **1 credit per research.** Costs us roughly $0.02–0.05 each, so it can't be unlimited, especially on Lifetime.
+- Counts as **1 research** from the AI Pack / starter allowance. Costs us roughly $0.02–0.05 each, so it can't
+  be unlimited, especially on Lifetime.
 - Estimate: ~0.3–0.5M tokens.
 
 <a id="ai-credits"></a>
 
-### AI credits (Google Play one-time packs)
+### AI Pack and starter allowance (decided)
 
-- Plans (Event Pass, Yearly, Lifetime) unlock all on-phone features; **AI features use credits**:
-  - **1 credit = 1 lead research**
-  - **1 credit = transcription of up to 3 minutes of voice note** (see AI transcription for the math)
-- Packs (consumable products), e.g. **25 credits $1.99**, **100 credits $5.99** (prices to decide).
-- Included credits to try it: Event Pass 10, Yearly 50/year, Lifetime 25 once.
-- Store listing must say clearly: "Lifetime covers all offline features. AI features use credits."
-- Credit balance is kept **on our server, not on the phone** (can't be tampered with).
+- **No "credits".** Users buy researches and voice notes directly.
+- **AI Pack: $4.99** (Google Play one-time purchase, can be bought again). A **slider** splits the pack
+  between **researches** and **voice notes** (e.g. all researches, all voice notes, or anything in between).
+  - Pack size to confirm. Proposal from the costs: one pack = **40 researches** or **60 voice notes**
+    (1 research = 1.5 voice notes on the slider). $4.99 is ~$4.24 after Google's 15%; 40 × ~$0.03 ≈ $1.20
+    cost, ~70% margin.
+- **Starter allowance:** every premium purchase (Event Pass, Pro Yearly, Lifetime) includes
+  **3 researches + 3 voice notes**, valid **30 days** from the purchase, once per purchase.
+- Plans unlock all on-phone features; AI uses the pack / allowance. Store listing must say clearly:
+  "Lifetime covers all offline features. AI features use the AI Pack."
+- Balances are kept **on the server, not on the phone** (can't be tampered with).
 
 <a id="relay-script"></a>
 
-### Relay script (needed for all AI features)
+### AI server: Firebase (Belgium) with email sign-in (decided)
 
-- Small PHP script on the existing shared hosting: holds the AI API keys (never inside the app),
-  checks Google Play purchases, keeps each user's credit balance and transcription minutes,
-  and forwards requests to the AI provider.
-- Also usable for the server-side receipt check mentioned under Pricing.
+- **Firebase**, region **europe-west1 (Belgium)**, so data stays in the EU.
+  - **Sign-in by email** (Firebase Authentication): needed only for the AI features and the AI Pack, so
+    the rest of the app keeps working with no account.
+  - **Cloud Functions** hold the AI keys (never inside the app), check Google Play purchases, keep each
+    user's balances (researches, voice notes, starter allowance expiry) in **Firestore**, and forward
+    requests to the AI provider.
+  - Needs the Firebase **Blaze** (pay-as-you-go) plan for Cloud Functions; at this scale the server cost
+    itself is very small, the AI calls are the main cost.
+- Same server can later do the receipt check under Pricing and team / sync features.
+- Details are being worked out in the separate "App Server" chat.
 - Estimate: ~0.3–0.5M tokens.
 
 <a id="pricing"></a>
