@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Το Google Play δείχνει τις τιμές στο νόμισμά σας.</string>
     <string name="ai_pack_title">Πακέτο ΤΝ</string>
     <string name="ai_pack_detail">Έρευνες και φωνητικές σημειώσεις, επιλέγετε εσείς την αναλογία. Ισχύει 12 μήνες.</string>
+    <string name="clear_search">Διαγραφή αναζήτησης</string>
+    <string name="colour_second">Δεύτερο χρώμα</string>
+    <string name="colour_same_as_main">Ίδιο με το κύριο</string>
+    <string name="colours_from_photo">Από τη φωτογραφία / το λογότυπό σας</string>
+    <string name="colours_recent">Πρόσφατα</string>
+    <string name="colour_custom">Προσαρμοσμένο χρώμα</string>
+    <string name="hex_code">Κωδικός hex</string>
 </resources>

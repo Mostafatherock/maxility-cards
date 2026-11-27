@@ -330,4 +330,11 @@
     <string name="plans_prices_note">Google Play mostra i prezzi nella tua valuta.</string>
     <string name="ai_pack_title">Pacchetto IA</string>
     <string name="ai_pack_detail">Ricerche e note vocali, scegli tu il mix. Valido 12 mesi.</string>
+    <string name="clear_search">Cancella ricerca</string>
+    <string name="colour_second">Secondo colore</string>
+    <string name="colour_same_as_main">Come il principale</string>
+    <string name="colours_from_photo">Dalla tua foto / logo</string>
+    <string name="colours_recent">Usati di recente</string>
+    <string name="colour_custom">Colore personalizzato</string>
+    <string name="hex_code">Codice esadecimale</string>
 </resources>

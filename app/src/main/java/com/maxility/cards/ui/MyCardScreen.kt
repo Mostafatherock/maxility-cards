@@ -181,61 +181,57 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
 }
 
 /**
- * The card as shown in the app: tall colour header with soft shapes, name/title/company in white,
- * photo overlapping the header edge, contact lines with round icons, then social profiles.
+ * The card as shown in the app: a colour header that fits its text (name, title, company) with the photo
+ * on the right, vertically centred on the text; then contact lines with round icons and social profiles.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MyCardView(card: MyCard) {
-    val color = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)]
+    val main = card.mainColor()
+    val accent = card.accentColor()
+    val onMain = contentOn(main)
     Card(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
-        Box(Modifier.fillMaxWidth().height(210.dp)) {
-            // Decorative shapes on the coloured header.
-            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-                drawRect(color)
-                drawCircle(Color.White.copy(alpha = 0.10f), radius = size.width * 0.45f, center = androidx.compose.ui.geometry.Offset(size.width * 0.95f, 0f))
-                drawCircle(Color.White.copy(alpha = 0.08f), radius = size.width * 0.30f, center = androidx.compose.ui.geometry.Offset(size.width * 0.05f, size.height))
-                val wave = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(0f, size.height * 0.80f)
-                    cubicTo(size.width * 0.35f, size.height * 0.62f, size.width * 0.65f, size.height * 1.02f, size.width, size.height * 0.78f)
-                    lineTo(size.width, size.height); lineTo(0f, size.height); close()
-                }
-                drawPath(wave, Color.White.copy(alpha = 0.16f))
+        Box(Modifier.fillMaxWidth().background(main)) {
+            // One soft shape in the second colour, kept behind the text.
+            androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+                drawCircle(
+                    (if (card.accent != 0L) accent else onMain).copy(alpha = if (card.accent != 0L) 0.35f else 0.08f),
+                    radius = size.height * 0.9f, center = androidx.compose.ui.geometry.Offset(size.width * 1.02f, size.height * 1.1f),
+                )
             }
-            Column(Modifier.padding(start = 22.dp, top = 28.dp, end = 120.dp)) {
-                Text(card.name, color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
-                if (card.title.isNotBlank()) Text(card.title, color = Color.White.copy(alpha = 0.92f))
-                if (card.company.isNotBlank()) Text(card.company, color = Color.White.copy(alpha = 0.92f), fontWeight = FontWeight.SemiBold)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(card.name, color = onMain, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                    if (card.title.isNotBlank()) Text(card.title, color = onMain.copy(alpha = 0.92f))
+                    if (card.company.isNotBlank()) Text(card.company, color = onMain.copy(alpha = 0.92f), fontWeight = FontWeight.SemiBold)
+                }
+                if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
+                    Spacer(Modifier.width(16.dp))
+                    MyPhoto(card, 76.dp, Modifier.border(3.dp, onMain.copy(alpha = 0.9f), CircleShape))
+                }
             }
         }
-        Box(Modifier.fillMaxWidth()) {
-            MyPhoto(
-                card, 104.dp,
-                Modifier.align(Alignment.TopEnd).offset(x = (-20).dp, y = (-64).dp)
-                    .border(5.dp, MaterialTheme.colorScheme.surface, CircleShape),
-            )
-            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 52.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                InfoLine(Icons.Filled.PhoneAndroid, card.mobile, color)
-                InfoLine(Icons.Filled.Phone, card.phone, color)
-                InfoLine(Icons.Filled.Email, card.email, color)
-                InfoLine(Icons.Filled.Language, card.website, color)
-                InfoLine(Icons.Filled.Work, card.address, color) // "address" field is used for Services
-                val socials = listOf("in" to card.linkedin, "IG" to card.instagram, "X" to card.x, "f" to card.facebook, "TT" to card.tiktok, "YT" to card.youtube)
-                    .filter { it.second.isNotBlank() }
-                if (socials.isNotEmpty()) {
-                    Spacer(Modifier.height(4.dp))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        socials.forEach { (tag, _) ->
-                            Box(
-                                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).border(1.dp, color.copy(alpha = 0.35f), RoundedCornerShape(12.dp)),
-                                contentAlignment = Alignment.Center,
-                            ) { Text(tag, color = color, fontWeight = FontWeight.ExtraBold) }
-                        }
+        Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            InfoLine(Icons.Filled.PhoneAndroid, card.mobile, accent)
+            InfoLine(Icons.Filled.Phone, card.phone, accent)
+            InfoLine(Icons.Filled.Email, card.email, accent)
+            InfoLine(Icons.Filled.Language, card.website, accent)
+            InfoLine(Icons.Filled.Work, card.address, accent) // "address" field is used for Services
+            val socials = listOf("in" to card.linkedin, "IG" to card.instagram, "X" to card.x, "f" to card.facebook, "TT" to card.tiktok, "YT" to card.youtube)
+                .filter { it.second.isNotBlank() }
+            if (socials.isNotEmpty()) {
+                Spacer(Modifier.height(4.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    socials.forEach { (tag, _) ->
+                        Box(
+                            Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(8.dp)),
+                            contentAlignment = Alignment.Center,
+                        ) { Text(tag, color = accent, fontWeight = FontWeight.ExtraBold) }
                     }
                 }
             }
@@ -248,7 +244,7 @@ private fun InfoLine(icon: ImageVector, text: String, tint: Color) {
     if (text.isBlank()) return
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(34.dp).clip(CircleShape).background(tint), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(icon, null, tint = contentOn(tint), modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(12.dp))
         Text(text, style = MaterialTheme.typography.bodyLarge)
@@ -257,12 +253,12 @@ private fun InfoLine(icon: ImageVector, text: String, tint: Color) {
 
 @Composable
 private fun MyPhoto(card: MyCard, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
-    val color = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)]
+    val color = card.mainColor()
     Box(modifier.size(size).clip(CircleShape).background(color.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
         if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
             AsyncImage(File(card.photoPath), null, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
         } else {
-            Text(initials(card.name.ifBlank { card.company }), color = Color.White, style = MaterialTheme.typography.headlineMedium)
+            Text(initials(card.name.ifBlank { card.company }), color = contentOn(color), style = MaterialTheme.typography.headlineMedium)
         }
     }
 }
@@ -366,14 +362,25 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
                 }
             }
         }
-        // Theme colour
-        Text(stringResource(R.string.card_colour), style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MyCardThemes.forEachIndexed { i, color ->
-                Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(color).clickable { c = c.copy(theme = i) },
-                    contentAlignment = Alignment.Center,
-                ) { if (c.theme == i) Icon(Icons.Filled.Check, null, tint = Color.White) }
+        // Brand colours: tap to open the picker (presets, from photo / logo, recent, custom, hex).
+        var picking by remember { mutableStateOf<String?>(null) }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ColourButton(stringResource(R.string.card_colour), c.mainColor(), Modifier.weight(1f)) { picking = "main" }
+            ColourButton(stringResource(R.string.colour_second), if (c.accent != 0L) c.accentColor() else null, Modifier.weight(1f)) { picking = "accent" }
+        }
+        picking?.let { which ->
+            val photo = remember(c.photoPath) { photoColors(c.photoPath) }
+            ColourPickerDialog(
+                title = stringResource(if (which == "main") R.string.card_colour else R.string.colour_second),
+                initial = if (which == "main") c.mainColor() else c.accentColor(),
+                fromPhoto = photo,
+                recent = c.recentColors.map { Color(it.toInt()) },
+                allowNone = which == "accent",
+                onDismiss = { picking = null },
+            ) { picked ->
+                val argb = picked?.toArgb()?.toLong()?.and(0xFFFFFFFFL) ?: 0L
+                val recent = if (argb != 0L) (listOf(argb) + c.recentColors.filter { it != argb }).take(8) else c.recentColors
+                c = if (which == "main") c.copy(color = argb, recentColors = recent) else c.copy(accent = argb, recentColors = recent)
             }
         }
         F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
@@ -400,6 +407,18 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         ) { Text(stringResource(R.string.save_my_card)) }
         onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun ColourButton(label: String, color: Color?, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = modifier) {
+        Box(
+            Modifier.size(20.dp).clip(CircleShape).background(color ?: Color.Transparent)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(label, maxLines = 1)
     }
 }
 
@@ -447,40 +466,54 @@ private fun renderMyCard(context: Context, card: MyCard): Bitmap {
     val w = 1080; val h = 1600
     val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val cv = Canvas(bmp)
-    val theme = MyCardThemes[card.theme.coerceIn(0, MyCardThemes.lastIndex)].toArgb()
+    val theme = card.mainColor().toArgb()
+    val accent = card.accentColor().toArgb()
+    val onTheme = contentOn(card.mainColor()).toArgb()
     cv.drawColor(android.graphics.Color.WHITE)
     val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    p.color = theme; cv.drawRect(0f, 0f, w.toFloat(), 260f, p)
-    // Photo or initials
-    val cx = w / 2f; val cy = 260f; val r = 130f
-    p.color = android.graphics.Color.WHITE; cv.drawCircle(cx, cy, r + 10, p)
+    // Header sized to its text: name, title, company on the left, photo on the right, centred on the text.
+    val pad = 72f
     val photo = card.photoPath.takeIf { it.isNotEmpty() && File(it).exists() }?.let { BitmapFactory.decodeFile(it) }
+    val r = if (photo != null) 110f else 0f
+    val textRight = if (photo != null) w - pad - r * 2 - 40f else w - pad
+    val lines = listOf(
+        Triple(card.name, 68f, true), Triple(card.title, 40f, false), Triple(card.company, 44f, true),
+    ).filter { it.first.isNotBlank() }
+    val textH = lines.sumOf { (it.second * 1.3f).toDouble() }.toFloat()
+    val headerH = maxOf(textH, r * 2) + pad * 2
+    p.color = theme; cv.drawRect(0f, 0f, w.toFloat(), headerH, p)
+    if (card.accent != 0L) {
+        p.color = accent; p.alpha = 90; cv.drawCircle(w * 1.02f, headerH * 1.1f, headerH * 0.9f, p); p.alpha = 255
+    }
+    var ty = (headerH - textH) / 2f
+    p.textAlign = Paint.Align.LEFT
+    for ((text, size, bold) in lines) {
+        p.textSize = size; p.color = onTheme; p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        var t = text
+        while (t.length > 3 && p.measureText(t) > textRight - pad) t = t.dropLast(2) + "…"
+        ty += size
+        cv.drawText(t, pad, ty, p)
+        ty += size * 0.3f
+    }
     if (photo != null) {
+        val cx = w - pad - r; val cy = headerH / 2f
+        p.color = onTheme; cv.drawCircle(cx, cy, r + 6, p)
         val side = minOf(photo.width, photo.height)
         val square = Bitmap.createBitmap(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side)
         val scaled = Bitmap.createScaledBitmap(square, (r * 2).toInt(), (r * 2).toInt(), true)
         val shader = android.graphics.BitmapShader(scaled, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
-        val m = android.graphics.Matrix().apply { setTranslate(cx - r, cy - r) }
-        shader.setLocalMatrix(m)
-        val pp = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
-        cv.drawCircle(cx, cy, r, pp)
-    } else {
-        p.color = theme; cv.drawCircle(cx, cy, r, p)
-        p.color = android.graphics.Color.WHITE; p.textSize = 110f; p.typeface = Typeface.DEFAULT_BOLD; p.textAlign = Paint.Align.CENTER
-        cv.drawText(initials(card.name.ifBlank { card.company }), cx, cy + 40f, p)
+        shader.setLocalMatrix(android.graphics.Matrix().apply { setTranslate(cx - r, cy - r) })
+        cv.drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
     }
-    // Text
+    // Contact lines, centred below the header
+    val cx = w / 2f
     p.textAlign = Paint.Align.CENTER
-    var y = 470f
+    var y = headerH + 110f
     fun line(text: String, size: Float, color: Int, bold: Boolean = false) {
         if (text.isBlank()) return
         p.textSize = size; p.color = color; p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         cv.drawText(text.take(40), cx, y, p); y += size * 1.35f
     }
-    line(card.name, 68f, 0xFF14161C.toInt(), bold = true)
-    line(card.title, 40f, 0xFF5D6472.toInt())
-    line(card.company, 44f, theme, bold = true)
-    y += 10f
     line(card.mobile, 38f, 0xFF14161C.toInt())
     line(card.email, 38f, 0xFF14161C.toInt())
     line(card.website, 38f, 0xFF14161C.toInt())

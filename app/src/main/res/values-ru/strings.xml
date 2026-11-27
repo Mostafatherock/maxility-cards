@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play показывает цены в вашей валюте.</string>
     <string name="ai_pack_title">Пакет ИИ</string>
     <string name="ai_pack_detail">Исследования и голосовые заметки в нужной вам пропорции. Действует 12 месяцев.</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="colour_second">Второй цвет</string>
+    <string name="colour_same_as_main">Как основной</string>
+    <string name="colours_from_photo">Из вашего фото / логотипа</string>
+    <string name="colours_recent">Недавние</string>
+    <string name="colour_custom">Свой цвет</string>
+    <string name="hex_code">HEX-код</string>
 </resources>

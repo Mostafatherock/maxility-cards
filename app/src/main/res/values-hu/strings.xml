@@ -329,4 +329,11 @@
     <string name="plans_prices_note">A Google Play a saját pénznemében mutatja az árakat.</string>
     <string name="ai_pack_title">MI-csomag</string>
     <string name="ai_pack_detail">Keresések és hangjegyzetek, Ön választja az arányt. 12 hónapig érvényes.</string>
+    <string name="clear_search">Keresés törlése</string>
+    <string name="colour_second">Második szín</string>
+    <string name="colour_same_as_main">Mint a fő szín</string>
+    <string name="colours_from_photo">A fotóból / logóból</string>
+    <string name="colours_recent">Legutóbb használt</string>
+    <string name="colour_custom">Egyéni szín</string>
+    <string name="hex_code">Hex kód</string>
 </resources>

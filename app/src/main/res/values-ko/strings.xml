@@ -329,4 +329,11 @@
     <string name="plans_prices_note">가격은 Google Play에서 현지 통화로 표시됩니다.</string>
     <string name="ai_pack_title">AI 팩</string>
     <string name="ai_pack_detail">리서치와 음성 메모 비율을 직접 선택하세요. 12개월 유효.</string>
+    <string name="clear_search">검색 지우기</string>
+    <string name="colour_second">두 번째 색상</string>
+    <string name="colour_same_as_main">기본 색상과 동일</string>
+    <string name="colours_from_photo">사진 / 로고에서</string>
+    <string name="colours_recent">최근 사용</string>
+    <string name="colour_custom">사용자 지정 색상</string>
+    <string name="hex_code">헥스 코드</string>
 </resources>

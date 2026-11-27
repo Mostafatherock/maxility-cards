@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play toont de prijzen in jouw valuta.</string>
     <string name="ai_pack_title">AI-pakket</string>
     <string name="ai_pack_detail">Onderzoeken en spraaknotities, jij kiest de mix. 12 maanden geldig.</string>
+    <string name="clear_search">Zoekopdracht wissen</string>
+    <string name="colour_second">Tweede kleur</string>
+    <string name="colour_same_as_main">Zelfde als hoofdkleur</string>
+    <string name="colours_from_photo">Uit je foto / logo</string>
+    <string name="colours_recent">Recent gebruikt</string>
+    <string name="colour_custom">Eigen kleur</string>
+    <string name="hex_code">Hexcode</string>
 </resources>

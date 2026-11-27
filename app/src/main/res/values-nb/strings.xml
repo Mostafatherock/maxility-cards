@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play viser prisene i din valuta.</string>
     <string name="ai_pack_title">AI-pakke</string>
     <string name="ai_pack_detail">Research og talenotater, du velger fordelingen. Gyldig i 12 måneder.</string>
+    <string name="clear_search">Tøm søk</string>
+    <string name="colour_second">Andre farge</string>
+    <string name="colour_same_as_main">Som hovedfarge</string>
+    <string name="colours_from_photo">Fra bildet / logoen din</string>
+    <string name="colours_recent">Nylig brukt</string>
+    <string name="colour_custom">Egen farge</string>
+    <string name="hex_code">Hex-kode</string>
 </resources>

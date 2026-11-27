@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play fiyatları kendi para biriminizde gösterir.</string>
     <string name="ai_pack_title">Yapay Zekâ Paketi</string>
     <string name="ai_pack_detail">Araştırmalar ve sesli notlar, karışımı siz seçin. 12 ay geçerli.</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="colour_second">İkinci renk</string>
+    <string name="colour_same_as_main">Ana renkle aynı</string>
+    <string name="colours_from_photo">Fotoğrafınızdan / logonuzdan</string>
+    <string name="colours_recent">Son kullanılanlar</string>
+    <string name="colour_custom">Özel renk</string>
+    <string name="hex_code">Hex kodu</string>
 </resources>

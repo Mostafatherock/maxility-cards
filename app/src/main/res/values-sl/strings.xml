@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play prikaže cene v vaši valuti.</string>
     <string name="ai_pack_title">Paket UI</string>
     <string name="ai_pack_detail">Raziskave in glasovni zapiski, razmerje izberete sami. Velja 12 mesecev.</string>
+    <string name="clear_search">Počisti iskanje</string>
+    <string name="colour_second">Druga barva</string>
+    <string name="colour_same_as_main">Kot glavna</string>
+    <string name="colours_from_photo">Iz vaše fotografije / logotipa</string>
+    <string name="colours_recent">Nedavno uporabljene</string>
+    <string name="colour_custom">Barva po meri</string>
+    <string name="hex_code">Šestnajstiška koda</string>
 </resources>

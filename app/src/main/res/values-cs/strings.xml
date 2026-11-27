@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play zobrazuje ceny ve vaší měně.</string>
     <string name="ai_pack_title">Balíček AI</string>
     <string name="ai_pack_detail">Průzkumy a hlasové poznámky v poměru, který si zvolíte. Platí 12 měsíců.</string>
+    <string name="clear_search">Vymazat hledání</string>
+    <string name="colour_second">Druhá barva</string>
+    <string name="colour_same_as_main">Jako hlavní</string>
+    <string name="colours_from_photo">Z vaší fotky / loga</string>
+    <string name="colours_recent">Nedávno použité</string>
+    <string name="colour_custom">Vlastní barva</string>
+    <string name="hex_code">Hex kód</string>
 </resources>

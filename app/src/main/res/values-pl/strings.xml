@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play pokazuje ceny w Twojej walucie.</string>
     <string name="ai_pack_title">Pakiet AI</string>
     <string name="ai_pack_detail">Wyszukiwania i notatki głosowe w wybranych proporcjach. Ważne 12 miesięcy.</string>
+    <string name="clear_search">Wyczyść wyszukiwanie</string>
+    <string name="colour_second">Drugi kolor</string>
+    <string name="colour_same_as_main">Jak główny</string>
+    <string name="colours_from_photo">Z Twojego zdjęcia / logo</string>
+    <string name="colours_recent">Ostatnio używane</string>
+    <string name="colour_custom">Własny kolor</string>
+    <string name="hex_code">Kod hex</string>
 </resources>

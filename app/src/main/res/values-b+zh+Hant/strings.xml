@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play 會以您的貨幣顯示價格。</string>
     <string name="ai_pack_title">AI 套裝</string>
     <string name="ai_pack_detail">調研和語音備註，比例由您選擇。有效期 12 個月。</string>
+    <string name="clear_search">清除搜尋</string>
+    <string name="colour_second">第二種顏色</string>
+    <string name="colour_same_as_main">與主色相同</string>
+    <string name="colours_from_photo">來自您的照片 / 標誌</string>
+    <string name="colours_recent">最近使用</string>
+    <string name="colour_custom">自訂顏色</string>
+    <string name="hex_code">十六進位代碼</string>
 </resources>

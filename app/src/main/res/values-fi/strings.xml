@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play näyttää hinnat omassa valuutassasi.</string>
     <string name="ai_pack_title">Tekoälypaketti</string>
     <string name="ai_pack_detail">Hakuja ja äänimuistiinpanoja, valitset itse suhteen. Voimassa 12 kuukautta.</string>
+    <string name="clear_search">Tyhjennä haku</string>
+    <string name="colour_second">Toinen väri</string>
+    <string name="colour_same_as_main">Sama kuin pääväri</string>
+    <string name="colours_from_photo">Kuvastasi / logostasi</string>
+    <string name="colours_recent">Viimeksi käytetyt</string>
+    <string name="colour_custom">Oma väri</string>
+    <string name="hex_code">Hex-koodi</string>
 </resources>

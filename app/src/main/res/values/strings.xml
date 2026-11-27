@@ -356,4 +356,11 @@
     <string name="plans_prices_note">Prices are shown in your currency by Google Play.</string>
     <string name="ai_pack_title">AI Pack</string>
     <string name="ai_pack_detail">Researches and voice notes, you choose the mix. Valid 12 months.</string>
+    <string name="clear_search">Clear search</string>
+    <string name="colour_second">Second colour</string>
+    <string name="colour_same_as_main">Same as main</string>
+    <string name="colours_from_photo">From your photo / logo</string>
+    <string name="colours_recent">Recently used</string>
+    <string name="colour_custom">Custom colour</string>
+    <string name="hex_code">Hex code</string>
 </resources>

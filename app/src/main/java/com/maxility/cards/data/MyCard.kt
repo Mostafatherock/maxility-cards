@@ -27,6 +27,12 @@ data class MyCard(
     val qrSize: Int = 70,
     val qrVisible: Boolean = true,
     val theme: Int = 0,
+    /** Custom brand colour (ARGB); 0 = use the preset [theme]. */
+    val color: Long = 0,
+    /** Optional second colour for icons and shapes (ARGB); 0 = same as the main colour. */
+    val accent: Long = 0,
+    /** Colours picked recently (ARGB), newest first. */
+    val recentColors: List<Long> = emptyList(),
 ) {
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
 
@@ -83,6 +89,7 @@ class MyCardStore(context: Context) {
             .put("linkedin", c.linkedin).put("instagram", c.instagram)
             .put("x", c.x).put("facebook", c.facebook).put("tiktok", c.tiktok).put("youtube", c.youtube)
             .put("photoPath", c.photoPath).put("qrSize", c.qrSize).put("qrVisible", c.qrVisible).put("theme", c.theme)
+            .put("color", c.color).put("accent", c.accent).put("recentColors", org.json.JSONArray(c.recentColors))
         prefs.edit().putString("card", o.toString()).apply()
     }
 
@@ -96,6 +103,8 @@ class MyCardStore(context: Context) {
             x = o.optString("x"), facebook = o.optString("facebook"), tiktok = o.optString("tiktok"), youtube = o.optString("youtube"),
             photoPath = o.optString("photoPath"),
             qrSize = o.optInt("qrSize", 70), qrVisible = o.optBoolean("qrVisible", true), theme = o.optInt("theme"),
+            color = o.optLong("color"), accent = o.optLong("accent"),
+            recentColors = o.optJSONArray("recentColors")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
         )
     }
 }

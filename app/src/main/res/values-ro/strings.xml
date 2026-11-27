@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play afișează prețurile în moneda ta.</string>
     <string name="ai_pack_title">Pachet AI</string>
     <string name="ai_pack_detail">Cercetări și note vocale, tu alegi combinația. Valabil 12 luni.</string>
+    <string name="clear_search">Șterge căutarea</string>
+    <string name="colour_second">A doua culoare</string>
+    <string name="colour_same_as_main">Ca principala</string>
+    <string name="colours_from_photo">Din fotografia / sigla ta</string>
+    <string name="colours_recent">Folosite recent</string>
+    <string name="colour_custom">Culoare personalizată</string>
+    <string name="hex_code">Cod hex</string>
 </resources>

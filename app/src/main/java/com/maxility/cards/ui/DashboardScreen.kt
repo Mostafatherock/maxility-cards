@@ -42,6 +42,13 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -142,6 +149,8 @@ fun DashboardScreen(
     val listFilter = settings.listFilter
     val cards = remember(allCards, listFilter) { listFilter.apply(allCards) }
     var showFilters by remember { mutableStateOf(false) }
+    var searching by remember { mutableStateOf(false) }
+    var menuOpen by remember { mutableStateOf(false) }
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
     val currentProject = (filter as? ProjectFilter.In)?.let { f -> projects.firstOrNull { it.project.id == f.id }?.project }
@@ -193,6 +202,29 @@ fun DashboardScreen(
                         }
                     },
                 )
+            } else if (searching) {
+                // Search opens as a full-width bar over the title; back arrow closes it and clears the search.
+                val focus = remember { FocusRequester() }
+                TopAppBar(
+                    navigationIcon = { IconButton(onClick = { searching = false; query = "" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
+                    title = {
+                        TextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            placeholder = { Text(stringResource(R.string.search)) },
+                            singleLine = true,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                        )
+                    },
+                    actions = {
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear_search)) }
+                    },
+                )
+                LaunchedEffect(Unit) { focus.requestFocus() }
             } else {
                 TopAppBar(
                     title = {
@@ -204,13 +236,34 @@ fun DashboardScreen(
                         Text("$name (${cards.size})", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
                     actions = {
-                        IconButton(onClick = { selecting = true }) { Icon(Icons.Filled.Checklist, stringResource(R.string.select_cards)) }
-                        IconButton(onClick = onColumns) { Icon(Icons.Filled.ViewColumn, stringResource(R.string.columns_title)) }
-                        IconButton(onClick = { export(cards) }, enabled = cards.isNotEmpty()) {
-                            Icon(Icons.Filled.FileDownload, stringResource(R.string.export_all))
-                        }
+                        IconButton(onClick = { searching = true }) { Icon(Icons.Filled.Search, stringResource(R.string.search)) }
                         if (monetization.storeEdition) ProButton(monetization, onPlans)
-                        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
+                        Box {
+                            IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.more_options)) }
+                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.select_cards)) },
+                                    leadingIcon = { Icon(Icons.Filled.Checklist, null) },
+                                    onClick = { menuOpen = false; selecting = true },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.export_all)) },
+                                    leadingIcon = { Icon(Icons.Filled.FileDownload, null) },
+                                    enabled = cards.isNotEmpty(),
+                                    onClick = { menuOpen = false; export(cards) },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.columns_title)) },
+                                    leadingIcon = { Icon(Icons.Filled.ViewColumn, null) },
+                                    onClick = { menuOpen = false; onColumns() },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.settings)) },
+                                    leadingIcon = { Icon(Icons.Filled.Settings, null) },
+                                    onClick = { menuOpen = false; onSettings() },
+                                )
+                            }
+                        }
                     },
                 )
             }
@@ -221,14 +274,17 @@ fun DashboardScreen(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    leadingIcon = { Icon(Icons.Filled.Search, null) },
-                    placeholder = { Text(stringResource(R.string.search)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
+                if (query.isNotEmpty() && !searching) {
+                    // A search is still applied after the bar was closed: show it so the list isn't mysteriously short.
+                    InputChip(
+                        selected = true, onClick = { searching = true },
+                        label = { Text(query, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingIcon = { Icon(Icons.Filled.Search, null, Modifier.size(18.dp)) },
+                        trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.clear_search), Modifier.size(18.dp).clickable { query = "" }) },
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
                 // Filter & sort; a dot shows when a filter is on.
                 BadgedBox(badge = { if (listFilter.active) Badge() }) {
                     IconButton(onClick = { showFilters = true }) { Icon(Icons.Filled.FilterList, stringResource(R.string.filter_sort)) }

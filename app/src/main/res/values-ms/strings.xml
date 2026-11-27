@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play memaparkan harga dalam mata wang anda.</string>
     <string name="ai_pack_title">Pek AI</string>
     <string name="ai_pack_detail">Penyelidikan dan nota suara, anda pilih gabungannya. Sah selama 12 bulan.</string>
+    <string name="clear_search">Kosongkan carian</string>
+    <string name="colour_second">Warna kedua</string>
+    <string name="colour_same_as_main">Sama seperti utama</string>
+    <string name="colours_from_photo">Daripada foto / logo anda</string>
+    <string name="colours_recent">Digunakan baru-baru ini</string>
+    <string name="colour_custom">Warna tersuai</string>
+    <string name="hex_code">Kod hex</string>
 </resources>

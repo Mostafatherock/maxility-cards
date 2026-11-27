@@ -329,4 +329,11 @@
     <string name="plans_prices_note">価格はGoogle Playがお使いの通貨で表示します。</string>
     <string name="ai_pack_title">AIパック</string>
     <string name="ai_pack_detail">リサーチとボイスメモの配分を自由に選べます。有効期間12か月。</string>
+    <string name="clear_search">検索をクリア</string>
+    <string name="colour_second">2番目の色</string>
+    <string name="colour_same_as_main">メインと同じ</string>
+    <string name="colours_from_photo">写真／ロゴから</string>
+    <string name="colours_recent">最近使用した色</string>
+    <string name="colour_custom">カスタムカラー</string>
+    <string name="hex_code">カラーコード</string>
 </resources>

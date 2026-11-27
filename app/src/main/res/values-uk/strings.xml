@@ -329,4 +329,11 @@
     <string name="plans_prices_note">Google Play показує ціни у вашій валюті.</string>
     <string name="ai_pack_title">Пакет ШІ</string>
     <string name="ai_pack_detail">Дослідження та голосові нотатки у потрібній вам пропорції. Діє 12 місяців.</string>
+    <string name="clear_search">Очистити пошук</string>
+    <string name="colour_second">Другий колір</string>
+    <string name="colour_same_as_main">Як основний</string>
+    <string name="colours_from_photo">З вашого фото / логотипа</string>
+    <string name="colours_recent">Нещодавні</string>
+    <string name="colour_custom">Власний колір</string>
+    <string name="hex_code">HEX-код</string>
 </resources>
