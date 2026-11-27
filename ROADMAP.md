@@ -250,7 +250,7 @@ its choice (dialog or small page).
 - **Display:** Theme (Phone default / Light / Dark) · App language (flag + name) · Picture in lists.
 - **Scanning:** Open the app on (Camera / Home) · "No back" button side · Default country code.
 - **My card:** QR code show / hide and size.
-- **Plan:** current plan, AI credits left, "Upgrade" (opens the Pro screen below).
+- **Plan:** current plan, researches and voice notes left, "Upgrade" (opens the Pro screen below).
 - **Information:** About us · Legal notice · Terms of use · Privacy policy.
   - Each opens a simple page in the app (works offline); Privacy can also link to the website version.
   - **Needed from the owner:** company name, address and contact for About us / Legal notice
