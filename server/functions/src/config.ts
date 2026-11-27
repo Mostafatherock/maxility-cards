@@ -26,8 +26,11 @@ export interface AppConfig {
   aiPaused: boolean;
   /** Budget guard pauses AI when the month's Google Cloud cost reaches this (in the billing currency). */
   monthlyBudget: number;
-  /** Google Play product id of the AI Pack. */
-  aiPackProductId: string;
+  /**
+   * Google Play products for 1–10 packs are named prefix + count ("ai_pack_1" … "ai_pack_10"), each priced
+   * at count × $4.99, so the user pays for exactly the packs chosen with the sliders.
+   */
+  aiPackProductPrefix: string;
   /** Plans that come with the starter allowance. */
   starterProducts: string[];
 }
@@ -47,7 +50,7 @@ export const DEFAULTS: AppConfig = {
   researchModels: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
   aiPaused: false,
   monthlyBudget: 50,
-  aiPackProductId: "ai_pack",
+  aiPackProductPrefix: "ai_pack_",
   starterProducts: ["event_pass", "pro_yearly", "lifetime"],
 };
 

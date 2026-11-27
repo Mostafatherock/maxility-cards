@@ -15,6 +15,7 @@ import { REGION } from "./config";
 import { AppError, Server } from "./handlers";
 import { GooglePlayVerifier } from "./play";
 import { GeminiClient } from "./gemini";
+import { checkCard } from "./cardcheck";
 
 initializeApp();
 setGlobalOptions({ region: REGION, maxInstances: 10 });
@@ -66,6 +67,10 @@ export const transcribe = onCall({ ...callable, timeoutSeconds: 120, memory: "51
 
 export const research = onCall({ ...callable, timeoutSeconds: 120 }, (req) =>
   run("research", () => srv().research(uidOf(req), req.data as Parameters<Server["research"]>[1])));
+
+/** Free for everyone, no account needed (App Check still applies): email domain and website check. */
+export const cardCheck = onCall({ ...light, timeoutSeconds: 20 }, (req) =>
+  run("cardCheck", () => checkCard(req.data as { email?: string; website?: string })));
 
 export const deleteAccount = onCall(light, (req) =>
   run("deleteAccount", async () => {

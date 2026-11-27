@@ -13,6 +13,7 @@ everything else in the app stays on the phone.
 | `claimStarter` | app | 3 researches + 3 voice notes for 30 days, once per Event Pass / Pro Yearly / Lifetime purchase |
 | `transcribe` | app | Voice note → transcript, summary, tags, stage, follow-up date (Gemini). Up to 2 min = 1 voice note |
 | `research` | app | Lead research with Google Search (Gemini): person, company, why they matter, talking points, follow-up message, Hot/Warm/Cold, sources |
+| `cardCheck` | app (free, no account) | Does the card's email domain accept mail, does the website load (catches scanning mistakes) |
 | `deleteAccount` | app | Deletes the user's balances and sign-in account |
 | `playNotifications` | Pub/Sub `play-notifications` | Refunds / chargebacks remove what's left of that purchase |
 | `budgetGuard` | Pub/Sub `budget-alerts` | Pauses AI when the month's cost reaches `monthlyBudget`, resumes next month |
@@ -36,7 +37,7 @@ Any field you leave out uses the default.
 | `voiceModels` / `researchModels` | `["gemini-2.5-flash", "gemini-2.5-flash-lite"]` | Tried in order |
 | `aiPaused` | false | Kill switch: `true` pauses all AI |
 | `monthlyBudget` | 50 | Budget guard limit (billing currency) |
-| `aiPackProductId` | `ai_pack` | Google Play product id |
+| `aiPackProductPrefix` | `ai_pack_` | Google Play products `ai_pack_1` … `ai_pack_10` |
 
 ## One-time setup (owner)
 
@@ -51,7 +52,8 @@ Before the closed test, once the company billing account exists:
    You'll store it with step 3 of "Deploy" below. Never paste it into a chat or the code.
 4. **App Check:** Build → App Check → register the Android app with **Play Integrity** (needs the SHA-256 of the signing key).
 5. **Google Play Console:**
-   - In-app product **`ai_pack`** (one-time, consumable), price $4.99, **multi-quantity on** (max 10).
+   - In-app products **`ai_pack_1` … `ai_pack_10`** (one-time, consumable), priced 1 × to 10 × $4.99
+     ($4.99, $9.98 … $49.90). The app buys the one matching the packs chosen with the sliders.
    - Users and permissions → invite the functions service account
      (`maxility-cards@appspot.gserviceaccount.com`) with *View financial data* and *Manage orders and subscriptions*.
    - Monetization setup → real-time notifications → topic `projects/maxility-cards/topics/play-notifications`.

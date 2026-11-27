@@ -90,8 +90,9 @@ export class Server {
     const cfg = await this.config();
     const split = wrap(() => planPurchase(req, cfg));
     const orderId = randomBytes(12).toString("hex");
-    await this.db.doc(`orders/${orderId}`).set({ uid, ...split, status: "pending", createdAt: FieldValue.serverTimestamp() });
-    return { ...split, orderId, productId: cfg.aiPackProductId };
+    const productId = `${cfg.aiPackProductPrefix}${split.packs}`;
+    await this.db.doc(`orders/${orderId}`).set({ uid, ...split, productId, status: "pending", createdAt: FieldValue.serverTimestamp() });
+    return { ...split, orderId, productId };
   }
 
   /** Step 2: after Google Play says it's paid, the app sends the receipt; we check it with Google and add the pack. */
@@ -103,14 +104,15 @@ export class Server {
 
     const order = await this.db.doc(`orders/${req.orderId}`).get();
     if (!order.exists || order.get("uid") !== uid) throw new AppError("not-found", "Unknown order.");
-    const p = await this.play.getProduct(cfg.aiPackProductId, req.purchaseToken);
+    const productId = order.get("productId") as string;
+    const p = await this.play.getProduct(productId, req.purchaseToken);
     if (p.purchaseState !== 0) throw new AppError("failed-precondition", "The payment isn't complete yet.");
     if (p.obfuscatedExternalProfileId && p.obfuscatedExternalProfileId !== req.orderId) {
       throw new AppError("permission-denied", "This receipt belongs to another order.");
     }
     const split = fitToQuantity(
       { packs: order.get("packs"), researches: order.get("researches"), voiceNotes: order.get("voiceNotes") },
-      p.quantity, cfg,
+      order.get("packs") * Math.max(1, p.quantity), cfg,
     );
     const now = this.now();
     const packRef = this.packsRef(uid).doc();
@@ -123,13 +125,13 @@ export class Server {
         expiresAt: Timestamp.fromMillis(addMonths(now, cfg.expiryMonths)),
         orderId: req.orderId, playOrderId: p.orderId ?? null, createdAt: Timestamp.fromMillis(now),
       });
-      tx.set(purchaseRef, { uid, kind: "pack", packIds: [packRef.id], productId: cfg.aiPackProductId, consumed: false, createdAt: Timestamp.fromMillis(now) });
+      tx.set(purchaseRef, { uid, kind: "pack", packIds: [packRef.id], productId, consumed: false, createdAt: Timestamp.fromMillis(now) });
       tx.update(order.ref, { status: "granted", packId: packRef.id });
     });
     // Consuming lets the same pack be bought again. If it fails now, the purchase stays recorded and
     // the next confirm / notification retries it; the grant itself is already safe.
     try {
-      if (p.consumptionState === 0) await this.play.consume(cfg.aiPackProductId, req.purchaseToken);
+      if (p.consumptionState === 0) await this.play.consume(productId, req.purchaseToken);
       await purchaseRef.update({ consumed: true });
     } catch { /* retried later */ }
     return this.balance(uid);
@@ -276,11 +278,12 @@ function wrap<T>(f: () => T): T {
 }
 
 /**
- * The user may change the quantity in Google Play's own sheet. More packs than chosen → the extra room
+ * [quantity] is the number of packs actually paid (product size × quantity in Google Play's sheet).
+ * More packs than chosen → the extra room
  * becomes voice notes; fewer → researches are kept first, up to what the packs hold.
  */
 export function fitToQuantity(order: Split, quantity: number, cfg: AppConfig): Split {
-  const q = Math.max(1, Math.min(quantity || 1, cfg.maxPacksPerPurchase));
+  const q = Math.max(1, Math.min(quantity || 1, cfg.maxPacksPerPurchase * 10));
   if (q === order.packs) return order;
   const perPack = cfg.researchesPerPack * cfg.voicePerResearch;
   const capacity = q * perPack;

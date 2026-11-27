@@ -54,7 +54,8 @@ async function wipe() {
 
 async function buy(uid: string, researches: number, voiceNotes: number, token: string, quantity?: number) {
   const order = await server.preparePurchase(uid, { researches, voiceNotes });
-  play.products.set(token, { purchaseState: 0, consumptionState: 0, quantity: quantity ?? order.packs, obfuscatedExternalProfileId: order.orderId, orderId: "GPA.1" });
+  expect(order.productId).toBe(`ai_pack_${order.packs}`);
+  play.products.set(token, { purchaseState: 0, consumptionState: 0, quantity: quantity ?? 1, obfuscatedExternalProfileId: order.orderId, orderId: "GPA.1" });
   return server.confirmPurchase(uid, { orderId: order.orderId, purchaseToken: token });
 }
 
