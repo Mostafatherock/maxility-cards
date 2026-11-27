@@ -9,8 +9,8 @@ paid AI features (voice-note transcription, lead research) go online through a F
 
 It is the single source of truth for what to build, in what order, and every decision made. Every chat uses
 this one; never create another roadmap page. Read and update it with the `ArtifactData` tool
-(collections `topics` and `items`; a topic has `title`, `chat`, `status`, `summary`, `estimate`, `order`,
-`dependsOn` (list of topic ids), `next` (position in the "Next up" order, 0 = not queued); an item has `topic`,
+(collections `topics` and `items`; a topic has `title`, `chat`, `status` (idea | planned | in-progress | test | done | postponed), `summary`, `estimate`, `order`,
+`section` (index group, e.g. "Next features"), `dependsOn` (list of topic ids), `next` (position in the "Next up" order, 0 = not queued); an item has `topic`,
 `kind` = setup | task | decision | note, `text`, `done`, `answer`, `order`).
 
 - **Before executing:** read the topic, check that every topic in `dependsOn` is `done`, then set the topic's
@@ -18,6 +18,7 @@ this one; never create another roadmap page. Read and update it with the `Artifa
   belongs to that chat: don't change its area.
 - **While discussing:** write every decision into the roadmap (answer the decision item, or add a note).
   Chats can't see each other's conversations; only what's in the roadmap is shared.
+- **Estimates:** keep `estimate` in the form "~0.1–0.2M" (millions of tokens); the page adds them up per section and for any selection.
 - **After finishing:** tick the items (`done: true`), set `status` to `done` (or back to `planned` with what's
   left), and update `ROADMAP.md`, the text copy in the repo.
 - The owner only starts building when they say **"Go"**. Discussing, proposing and planning are fine before.
