@@ -46,10 +46,8 @@
     <string name="action_map">Kart</string>
     <string name="choose_whatsapp">Åpne med</string>
     <string name="no_app_for_action">Fant ingen app for dette</string>
-    <string name="actions_for">Handlinger</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Standard landskode</string>
-    <string name="settings_country_help">Legges til lokale numre (uten +kode) når WhatsApp åpnes.</string>
     <string name="settings_country_search">Søk etter land</string>
     <string name="card">Kort</string>
     <string name="share">Del</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Skannet med Maxility Cards</string>
     <string name="front">Forside</string>
     <string name="back_side">Bakside</string>
-    <string name="photo_tap_to_enlarge">Bilde av kortet (trykk for å forstørre)</string>
     <string name="card_photo">Bilde av kortet</string>
     <string name="project_label">Prosjekt: %1$s</string>
     <string name="no_project">Uten prosjekt</string>
     <string name="change">Endre</string>
     <string name="add_to_contacts">Legg til i kontakter</string>
     <string name="scan_next">Skann neste</string>
-    <string name="record_memo">Ta opp et notat</string>
     <string name="add_to_memo">Legg til notat / ta opp på nytt</string>
     <string name="phones_header">Telefoner (opptil %1$d)</string>
     <string name="phone_label">Etikett</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-post (én per linje)</string>
     <string name="websites_one_per_line">Nettsteder (ett per linje)</string>
     <string name="social_one_per_line">Sosiale profiler (én per linje)</string>
-    <string name="open_in_maps">Åpne i Kart</string>
-    <string name="qr_codes">QR-koder</string>
-    <string name="show_raw_text">Vis all tekst lest fra kortet</string>
-    <string name="hide_raw_text">Skjul lest tekst</string>
     <string name="save_changes">Lagre endringer</string>
-    <string name="saved">Lagret</string>
     <string name="move_card_to">Flytt kortet til</string>
     <string name="delete_card_title">Slette dette kortet?</string>
     <string name="delete_card_text">Bilder, data og notat fjernes.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Ta med skjulte kolonner også</string>
     <string name="keep_cards">Behold kortene (flytt til Uten prosjekt)</string>
     <string name="lang_phone_default">Telefonens standard</string>
-    <string name="listening">Lytter … snakk som vanlig, trykk på ■ når du er ferdig</string>
-    <string name="memo_mode_audio">Behold lydfil</string>
-    <string name="memo_mode_text">Tale → tekst</string>
     <string name="mic_needed">Mikrofontillatelse kreves.</string>
     <string name="mic_needed_memo">Mikrofontillatelse kreves for talenotater.</string>
     <string name="move_n_cards_to">Flytt %1$d kort til</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Gi prosjektet nytt navn</string>
     <string name="retake">Ta på nytt</string>
     <string name="save_new_cards_into">Lagre nye kort i</string>
-    <string name="saved_cards">Lagrede kort</string>
     <string name="scan">Skann</string>
     <string name="search">Søk …</string>
     <string name="select_all">Velg alle</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Plassering av knappen «Ingen bakside»</string>
     <string name="side_left">Venstre side (venstre hånd)</string>
     <string name="side_right">Høyre side (høyre hånd)</string>
-    <string name="speech_needs_network">Tale til tekst krever internett eller en frakoblet språkpakke på telefonen.</string>
-    <string name="speech_unavailable">Talegjenkjenning er ikke tilgjengelig på denne telefonen.</string>
     <string name="tap_mic">Trykk på mikrofonen for å ta opp et talenotat</string>
     <string name="unnamed_card">Kort uten navn</string>
     <string name="voice_memo">Talenotat</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Større</string>
     <string name="settings_my_card_qr">Mitt kort: QR-kode</string>
     <string name="settings_app_language">Appspråk</string>
-    <string name="settings_app_language_help">Velg språk for appen, eller følg telefonens språk.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Som telefonen</string>
     <string name="theme_light">Lyst</string>

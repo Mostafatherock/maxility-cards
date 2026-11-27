@@ -46,10 +46,8 @@
     <string name="action_map">Térkép</string>
     <string name="choose_whatsapp">Megnyitás ezzel</string>
     <string name="no_app_for_action">Nincs ehhez alkalmazás</string>
-    <string name="actions_for">Műveletek</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Alapértelmezett országkód</string>
-    <string name="settings_country_help">A WhatsApp megnyitásakor a helyi (+ kód nélküli) számokhoz adódik.</string>
     <string name="settings_country_search">Ország keresése</string>
     <string name="card">Névjegy</string>
     <string name="share">Megosztás</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Beolvasva a Maxility Cards alkalmazással</string>
     <string name="front">Előlap</string>
     <string name="back_side">Hátlap</string>
-    <string name="photo_tap_to_enlarge">Névjegy fotója (koppintson a nagyításhoz)</string>
     <string name="card_photo">Névjegy fotója</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Nincs projekt</string>
     <string name="change">Módosítás</string>
     <string name="add_to_contacts">Hozzáadás a névjegyzékhez</string>
     <string name="scan_next">Következő beolvasása</string>
-    <string name="record_memo">Jegyzet felvétele</string>
     <string name="add_to_memo">Hozzáadás a jegyzethez / újrafelvétel</string>
     <string name="phones_header">Telefonok (legfeljebb %1$d)</string>
     <string name="phone_label">Címke</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-mailek (soronként egy)</string>
     <string name="websites_one_per_line">Weboldalak (soronként egy)</string>
     <string name="social_one_per_line">Közösségi profilok (soronként egy)</string>
-    <string name="open_in_maps">Megnyitás a Térképen</string>
-    <string name="qr_codes">QR-kódok</string>
-    <string name="show_raw_text">A névjegyről beolvasott teljes szöveg megjelenítése</string>
-    <string name="hide_raw_text">Beolvasott szöveg elrejtése</string>
     <string name="save_changes">Változások mentése</string>
-    <string name="saved">Mentve</string>
     <string name="move_card_to">Névjegy áthelyezése ide</string>
     <string name="delete_card_title">Törli ezt a névjegyet?</string>
     <string name="delete_card_text">A fotók, adatok és a jegyzet törlődnek.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">A rejtett oszlopok is</string>
     <string name="keep_cards">Névjegyek megtartása (áthelyezés: Nincs projekt)</string>
     <string name="lang_phone_default">A telefon szerint</string>
-    <string name="listening">Figyelek… beszéljen természetesen, a végén koppintson a ■ gombra</string>
-    <string name="memo_mode_audio">Hangfájl megtartása</string>
-    <string name="memo_mode_text">Beszéd → szöveg</string>
     <string name="mic_needed">Mikrofonengedély szükséges.</string>
     <string name="mic_needed_memo">A hangjegyzetekhez mikrofonengedély szükséges.</string>
     <string name="move_n_cards_to">Névjegyek (%1$d) áthelyezése ide</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Projekt átnevezése</string>
     <string name="retake">Újra</string>
     <string name="save_new_cards_into">Új névjegyek mentése ide</string>
-    <string name="saved_cards">Mentett névjegyek</string>
     <string name="scan">Beolvasás</string>
     <string name="search">Keresés…</string>
     <string name="select_all">Összes kijelölése</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">„Nincs hátlap” gomb helye</string>
     <string name="side_left">Bal oldal (bal kéz)</string>
     <string name="side_right">Jobb oldal (jobb kéz)</string>
-    <string name="speech_needs_network">A beszédfelismeréshez internet vagy a telefonon lévő offline nyelvi csomag szükséges.</string>
-    <string name="speech_unavailable">A beszédfelismerés nem érhető el ezen a telefonon.</string>
     <string name="tap_mic">Koppintson a mikrofonra hangjegyzet felvételéhez</string>
     <string name="unnamed_card">Névtelen névjegy</string>
     <string name="voice_memo">Hangjegyzet</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Nagyobb</string>
     <string name="settings_my_card_qr">Saját névjegy: QR-kód</string>
     <string name="settings_app_language">Az alkalmazás nyelve</string>
-    <string name="settings_app_language_help">Válassza ki az alkalmazás nyelvét, vagy használja a telefon nyelvét.</string>
     <string name="settings_theme">Téma</string>
     <string name="theme_system">A telefon szerint</string>
     <string name="theme_light">Világos</string>

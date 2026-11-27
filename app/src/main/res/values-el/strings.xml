@@ -46,10 +46,8 @@
     <string name="action_map">Χάρτης</string>
     <string name="choose_whatsapp">Άνοιγμα με</string>
     <string name="no_app_for_action">Δεν βρέθηκε εφαρμογή</string>
-    <string name="actions_for">Ενέργειες</string>
     <string name="platform_profile">Προφίλ</string>
     <string name="settings_country_title">Προεπιλεγμένος κωδικός χώρας</string>
-    <string name="settings_country_help">Προστίθεται σε τοπικούς αριθμούς (χωρίς κωδικό +) όταν ανοίγει το WhatsApp.</string>
     <string name="settings_country_search">Αναζήτηση χώρας</string>
     <string name="card">Κάρτα</string>
     <string name="share">Κοινοποίηση</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Σαρώθηκε με το Maxility Cards</string>
     <string name="front">Μπροστά</string>
     <string name="back_side">Πίσω πλευρά</string>
-    <string name="photo_tap_to_enlarge">Φωτογραφία κάρτας (πατήστε για μεγέθυνση)</string>
     <string name="card_photo">Φωτογραφία κάρτας</string>
     <string name="project_label">Έργο: %1$s</string>
     <string name="no_project">Χωρίς έργο</string>
     <string name="change">Αλλαγή</string>
     <string name="add_to_contacts">Προσθήκη στις επαφές</string>
     <string name="scan_next">Σάρωση επόμενης</string>
-    <string name="record_memo">Ηχογράφηση σημείωσης</string>
     <string name="add_to_memo">Προσθήκη στη σημείωση / νέα ηχογράφηση</string>
     <string name="phones_header">Τηλέφωνα (έως %1$d)</string>
     <string name="phone_label">Ετικέτα</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">Email (ένα ανά γραμμή)</string>
     <string name="websites_one_per_line">Ιστότοποι (ένας ανά γραμμή)</string>
     <string name="social_one_per_line">Προφίλ κοινωνικών δικτύων (ένα ανά γραμμή)</string>
-    <string name="open_in_maps">Άνοιγμα στους Χάρτες</string>
-    <string name="qr_codes">Κωδικοί QR</string>
-    <string name="show_raw_text">Εμφάνιση όλου του κειμένου που διαβάστηκε</string>
-    <string name="hide_raw_text">Απόκρυψη κειμένου που διαβάστηκε</string>
     <string name="save_changes">Αποθήκευση αλλαγών</string>
-    <string name="saved">Αποθηκεύτηκε</string>
     <string name="move_card_to">Μετακίνηση κάρτας σε</string>
     <string name="delete_card_title">Διαγραφή αυτής της κάρτας;</string>
     <string name="delete_card_text">Οι φωτογραφίες, τα στοιχεία και η σημείωση θα διαγραφούν.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Συμπερίληψη και κρυφών στηλών</string>
     <string name="keep_cards">Διατήρηση καρτών (μετακίνηση σε Χωρίς έργο)</string>
     <string name="lang_phone_default">Όπως στο τηλέφωνο</string>
-    <string name="listening">Ακούω… μιλήστε φυσικά, πατήστε ■ όταν τελειώσετε</string>
-    <string name="memo_mode_audio">Διατήρηση αρχείου ήχου</string>
-    <string name="memo_mode_text">Ομιλία → κείμενο</string>
     <string name="mic_needed">Απαιτείται άδεια μικροφώνου.</string>
     <string name="mic_needed_memo">Οι φωνητικές σημειώσεις απαιτούν άδεια μικροφώνου.</string>
     <string name="move_n_cards_to">Μετακίνηση καρτών (%1$d) σε</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Μετονομασία έργου</string>
     <string name="retake">Ξανά</string>
     <string name="save_new_cards_into">Αποθήκευση νέων καρτών σε</string>
-    <string name="saved_cards">Αποθηκευμένες κάρτες</string>
     <string name="scan">Σάρωση</string>
     <string name="search">Αναζήτηση…</string>
     <string name="select_all">Επιλογή όλων</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Θέση κουμπιού «Χωρίς πίσω πλευρά»</string>
     <string name="side_left">Αριστερά (αριστερό χέρι)</string>
     <string name="side_right">Δεξιά (δεξί χέρι)</string>
-    <string name="speech_needs_network">Η μετατροπή ομιλίας σε κείμενο απαιτεί internet ή πακέτο γλώσσας εκτός σύνδεσης σε αυτό το τηλέφωνο.</string>
-    <string name="speech_unavailable">Η αναγνώριση ομιλίας δεν είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
     <string name="tap_mic">Πατήστε το μικρόφωνο για ηχογράφηση φωνητικής σημείωσης</string>
     <string name="unnamed_card">Κάρτα χωρίς όνομα</string>
     <string name="voice_memo">Φωνητική σημείωση</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Μεγαλύτερο</string>
     <string name="settings_my_card_qr">Η κάρτα μου: κωδικός QR</string>
     <string name="settings_app_language">Γλώσσα εφαρμογής</string>
-    <string name="settings_app_language_help">Επιλέξτε τη γλώσσα της εφαρμογής ή χρησιμοποιήστε τη γλώσσα του τηλεφώνου.</string>
     <string name="settings_theme">Θέμα</string>
     <string name="theme_system">Όπως στο τηλέφωνο</string>
     <string name="theme_light">Ανοιχτό</string>

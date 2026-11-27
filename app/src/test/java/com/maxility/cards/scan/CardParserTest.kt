@@ -186,4 +186,21 @@ class CardParserTest {
         assertEquals("Grupo Ibérica S.L.", es.company)
         assertEquals("Mobile", es.phones[0].label)
     }
+
+    /** What the icon reader turns "logo + text" into must be understood by the parser. */
+    @Test
+    fun iconLabelledLinesBecomeLinksAndPhoneLabels() {
+        val card = CardParser.parse(
+            listOf(
+                OcrLine("Jordan Rivers"), OcrLine("Northwind Logistics"),
+                OcrLine("instagram: maxility"), OcrLine("linkedin: jordanrivers x: jordanrivers"),
+                OcrLine("WhatsApp: +971 50 123 4567"), OcrLine("Fax: +971 4 765 4300"),
+            )
+        )
+        assertTrue(card.social.toString(), card.social.contains("https://instagram.com/maxility"))
+        assertTrue(card.social.toString(), card.social.contains("https://linkedin.com/in/jordanrivers"))
+        assertTrue(card.social.toString(), card.social.contains("https://x.com/jordanrivers"))
+        assertEquals("WhatsApp", card.phones.first { it.number.contains("50 123") }.label)
+        assertEquals("Fax", card.phones.first { it.number.contains("4300") }.label)
+    }
 }

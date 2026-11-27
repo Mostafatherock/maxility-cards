@@ -47,10 +47,8 @@
     <string name="action_map">Mappa</string>
     <string name="choose_whatsapp">Apri con</string>
     <string name="no_app_for_action">Nessuna app trovata</string>
-    <string name="actions_for">Azioni</string>
     <string name="platform_profile">Profilo</string>
     <string name="settings_country_title">Prefisso internazionale predefinito</string>
-    <string name="settings_country_help">Aggiunto ai numeri locali (senza prefisso +) quando si apre WhatsApp.</string>
     <string name="settings_country_search">Cerca paese</string>
     <string name="card">Biglietto</string>
     <string name="share">Condividi</string>
@@ -58,14 +56,12 @@
     <string name="share_footer">Scansionato con Maxility Cards</string>
     <string name="front">Fronte</string>
     <string name="back_side">Retro</string>
-    <string name="photo_tap_to_enlarge">Foto del biglietto (tocca per ingrandire)</string>
     <string name="card_photo">Foto del biglietto</string>
     <string name="project_label">Progetto: %1$s</string>
     <string name="no_project">Nessun progetto</string>
     <string name="change">Cambia</string>
     <string name="add_to_contacts">Aggiungi ai contatti</string>
     <string name="scan_next">Scansiona il prossimo</string>
-    <string name="record_memo">Registra una nota</string>
     <string name="add_to_memo">Aggiungi alla nota / registra di nuovo</string>
     <string name="phones_header">Telefoni (fino a %1$d)</string>
     <string name="phone_label">Etichetta</string>
@@ -74,12 +70,7 @@
     <string name="emails_one_per_line">Email (una per riga)</string>
     <string name="websites_one_per_line">Siti web (uno per riga)</string>
     <string name="social_one_per_line">Profili social (uno per riga)</string>
-    <string name="open_in_maps">Apri in Mappe</string>
-    <string name="qr_codes">Codici QR</string>
-    <string name="show_raw_text">Mostra tutto il testo letto</string>
-    <string name="hide_raw_text">Nascondi il testo letto</string>
     <string name="save_changes">Salva modifiche</string>
-    <string name="saved">Salvato</string>
     <string name="move_card_to">Sposta biglietto in</string>
     <string name="delete_card_title">Eliminare questo biglietto?</string>
     <string name="delete_card_text">Foto, dati e nota verranno eliminati.</string>
@@ -136,9 +127,6 @@
     <string name="include_hidden_columns">Includi anche le colonne nascoste</string>
     <string name="keep_cards">Conserva i biglietti (sposta in Nessun progetto)</string>
     <string name="lang_phone_default">Lingua del telefono</string>
-    <string name="listening">In ascolto… parla normalmente, tocca ■ quando hai finito</string>
-    <string name="memo_mode_audio">Conserva file vocale</string>
-    <string name="memo_mode_text">Parla → testo</string>
     <string name="mic_needed">Serve l’autorizzazione al microfono.</string>
     <string name="mic_needed_memo">Serve il microfono per le note vocali.</string>
     <string name="move_n_cards_to">Sposta %1$d biglietto/i in</string>
@@ -170,7 +158,6 @@
     <string name="rename_project">Rinomina progetto</string>
     <string name="retake">Rifai</string>
     <string name="save_new_cards_into">Salva i nuovi biglietti in</string>
-    <string name="saved_cards">Biglietti salvati</string>
     <string name="scan">Scansiona</string>
     <string name="search">Cerca…</string>
     <string name="select_all">Seleziona tutto</string>
@@ -181,8 +168,6 @@
     <string name="settings_skip_title">Posizione del pulsante «Niente retro»</string>
     <string name="side_left">Sinistra (mano sinistra)</string>
     <string name="side_right">Destra (mano destra)</string>
-    <string name="speech_needs_network">La dettatura richiede internet o un pacchetto lingua offline su questo telefono.</string>
-    <string name="speech_unavailable">Il riconoscimento vocale non è disponibile su questo telefono.</string>
     <string name="tap_mic">Tocca il microfono per registrare una nota vocale</string>
     <string name="unnamed_card">Biglietto senza nome</string>
     <string name="voice_memo">Nota vocale</string>
@@ -269,7 +254,6 @@
     <string name="bigger">Più grande</string>
     <string name="settings_my_card_qr">Il mio biglietto: codice QR</string>
     <string name="settings_app_language">Lingua dell’app</string>
-    <string name="settings_app_language_help">Scegli la lingua dell’app o segui quella del telefono.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Come il telefono</string>
     <string name="theme_light">Chiaro</string>

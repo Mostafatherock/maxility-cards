@@ -46,10 +46,8 @@
     <string name="action_map">Mapa</string>
     <string name="choose_whatsapp">Otwórz za pomocą</string>
     <string name="no_app_for_action">Nie znaleziono aplikacji</string>
-    <string name="actions_for">Działania</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Domyślny kod kraju</string>
-    <string name="settings_country_help">Dodawany do numerów lokalnych (bez kodu +) przy otwieraniu WhatsAppa.</string>
     <string name="settings_country_search">Szukaj kraju</string>
     <string name="card">Wizytówka</string>
     <string name="share">Udostępnij</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Zeskanowano w Maxility Cards</string>
     <string name="front">Przód</string>
     <string name="back_side">Tył</string>
-    <string name="photo_tap_to_enlarge">Zdjęcie wizytówki (dotknij, aby powiększyć)</string>
     <string name="card_photo">Zdjęcie wizytówki</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Bez projektu</string>
     <string name="change">Zmień</string>
     <string name="add_to_contacts">Dodaj do kontaktów</string>
     <string name="scan_next">Skanuj następną</string>
-    <string name="record_memo">Nagraj notatkę</string>
     <string name="add_to_memo">Dodaj do notatki / nagraj ponownie</string>
     <string name="phones_header">Telefony (do %1$d)</string>
     <string name="phone_label">Etykieta</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-maile (jeden w wierszu)</string>
     <string name="websites_one_per_line">Strony WWW (jedna w wierszu)</string>
     <string name="social_one_per_line">Profile społecznościowe (jeden w wierszu)</string>
-    <string name="open_in_maps">Otwórz w Mapach</string>
-    <string name="qr_codes">Kody QR</string>
-    <string name="show_raw_text">Pokaż cały tekst odczytany z wizytówki</string>
-    <string name="hide_raw_text">Ukryj odczytany tekst</string>
     <string name="save_changes">Zapisz zmiany</string>
-    <string name="saved">Zapisano</string>
     <string name="move_card_to">Przenieś wizytówkę do</string>
     <string name="delete_card_title">Usunąć tę wizytówkę?</string>
     <string name="delete_card_text">Zdjęcia, dane i notatka zostaną usunięte.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Uwzględnij też ukryte kolumny</string>
     <string name="keep_cards">Zachowaj wizytówki (przenieś do Bez projektu)</string>
     <string name="lang_phone_default">Domyślny telefonu</string>
-    <string name="listening">Słucham… mów naturalnie, dotknij ■, gdy skończysz</string>
-    <string name="memo_mode_audio">Zachowaj plik głosowy</string>
-    <string name="memo_mode_text">Mowa → tekst</string>
     <string name="mic_needed">Potrzebne jest uprawnienie do mikrofonu.</string>
     <string name="mic_needed_memo">Notatki głosowe wymagają uprawnienia do mikrofonu.</string>
     <string name="move_n_cards_to">Przenieś wizytówki (%1$d) do</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Zmień nazwę projektu</string>
     <string name="retake">Powtórz</string>
     <string name="save_new_cards_into">Zapisuj nowe wizytówki w</string>
-    <string name="saved_cards">Zapisane wizytówki</string>
     <string name="scan">Skanuj</string>
     <string name="search">Szukaj…</string>
     <string name="select_all">Zaznacz wszystko</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Położenie przycisku „Bez tyłu”</string>
     <string name="side_left">Lewa strona (lewa ręka)</string>
     <string name="side_right">Prawa strona (prawa ręka)</string>
-    <string name="speech_needs_network">Zamiana mowy na tekst wymaga internetu lub pakietu językowego offline w tym telefonie.</string>
-    <string name="speech_unavailable">Rozpoznawanie mowy nie jest dostępne w tym telefonie.</string>
     <string name="tap_mic">Dotknij mikrofonu, aby nagrać notatkę głosową</string>
     <string name="unnamed_card">Wizytówka bez nazwy</string>
     <string name="voice_memo">Notatka głosowa</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Większy</string>
     <string name="settings_my_card_qr">Moja wizytówka: kod QR</string>
     <string name="settings_app_language">Język aplikacji</string>
-    <string name="settings_app_language_help">Wybierz język aplikacji lub używaj języka telefonu.</string>
     <string name="settings_theme">Motyw</string>
     <string name="theme_system">Jak w telefonie</string>
     <string name="theme_light">Jasny</string>

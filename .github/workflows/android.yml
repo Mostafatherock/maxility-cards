@@ -33,6 +33,32 @@ jobs:
         run: python3 tools/check_translations.py
       - name: Unit tests
         run: ./gradlew :app:testPersonalDebugUnitTest
+      # Permanent signing key from GitHub Secrets (Settings → Secrets and variables → Actions), so every
+      # APK installs as an update. Without the secrets the build falls back to the temporary debug key.
+      - name: Signing key and Firebase settings from Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p signing
+            echo "$KEYSTORE_BASE64" | base64 -d > signing/release.jks
+            {
+              for p in personal store; do
+                echo "$p.storeFile=release.jks"
+                echo "$p.storePassword=$STORE_PASSWORD"
+                echo "$p.keyAlias=$KEY_ALIAS"
+                echo "$p.keyPassword=$KEY_PASSWORD"
+              done
+            } > signing/keystore.properties
+            echo "Signing with the permanent key"
+          else
+            echo "No signing key in Secrets: using the temporary debug key"
+          fi
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then echo "$GOOGLE_SERVICES_JSON" > app/google-services.json; echo "AI features on"; fi
       - name: Build APK
         run: ./gradlew :app:assemblePersonalRelease :app:assembleStoreRelease
       - uses: actions/upload-artifact@v4

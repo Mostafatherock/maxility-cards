@@ -1,6 +1,7 @@
 package com.maxility.cards.ui
 
 import com.maxility.cards.R
+import com.maxility.cards.scan.IconDetector
 import com.maxility.cards.util.GallerySaver
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.CornerRadius
@@ -178,7 +179,7 @@ fun ScanScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
-    val scanner = remember { CardScanner { settings.cardScripts } }
+    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context)) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }

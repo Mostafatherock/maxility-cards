@@ -57,7 +57,6 @@
     <string name="action_map">Map</string>
     <string name="choose_whatsapp">Open with</string>
     <string name="no_app_for_action">No app found for this</string>
-    <string name="actions_for">Actions</string>
     <string name="platform_instagram" translatable="false">Instagram</string>
     <string name="platform_linkedin" translatable="false">LinkedIn</string>
     <string name="platform_facebook" translatable="false">Facebook</string>
@@ -70,7 +69,6 @@
 
     <!-- Settings: country -->
     <string name="settings_country_title">Default country code</string>
-    <string name="settings_country_help">Added to local numbers (without a + code) when opening WhatsApp.</string>
     <string name="settings_country_search">Search country</string>
 
     <!-- Card page -->
@@ -80,14 +78,12 @@
     <string name="share_footer">Scanned with Maxility Cards</string>
     <string name="front">Front</string>
     <string name="back_side">Back</string>
-    <string name="photo_tap_to_enlarge">Card photo (tap to enlarge)</string>
     <string name="card_photo">Card photo</string>
     <string name="project_label">Project: %1$s</string>
     <string name="no_project">No project</string>
     <string name="change">Change</string>
     <string name="add_to_contacts">Add to contacts</string>
     <string name="scan_next">Scan next</string>
-    <string name="record_memo">Record a memo</string>
     <string name="add_to_memo">Add to memo / re-record</string>
     <string name="phones_header">Phones (up to %1$d)</string>
     <string name="phone_label">Label</string>
@@ -96,12 +92,7 @@
     <string name="emails_one_per_line">Emails (one per line)</string>
     <string name="websites_one_per_line">Websites (one per line)</string>
     <string name="social_one_per_line">Social profiles (one per line)</string>
-    <string name="open_in_maps">Open in Maps</string>
-    <string name="qr_codes">QR codes</string>
-    <string name="show_raw_text">Show all text read from card</string>
-    <string name="hide_raw_text">Hide text read from card</string>
     <string name="save_changes">Save changes</string>
-    <string name="saved">Saved</string>
     <string name="move_card_to">Move card to</string>
     <string name="delete_card_title">Delete this card?</string>
     <string name="delete_card_text">The photos, data and memo will be removed.</string>
@@ -162,9 +153,6 @@
     <string name="include_hidden_columns">Include hidden columns too</string>
     <string name="keep_cards">Keep the cards (move to No project)</string>
     <string name="lang_phone_default">Phone default</string>
-    <string name="listening">Listening… talk naturally, tap ■ when done</string>
-    <string name="memo_mode_audio">Keep voice file</string>
-    <string name="memo_mode_text">Speak → text</string>
     <string name="mic_needed">Microphone permission is needed.</string>
     <string name="mic_needed_memo">Microphone permission is needed for voice memos.</string>
     <string name="move_n_cards_to">Move %1$d card(s) to</string>
@@ -196,7 +184,6 @@
     <string name="rename_project">Rename project</string>
     <string name="retake">Retake</string>
     <string name="save_new_cards_into">Save new cards into</string>
-    <string name="saved_cards">Saved cards</string>
     <string name="scan">Scan</string>
     <string name="search">Search…</string>
     <string name="select_all">Select all</string>
@@ -207,8 +194,6 @@
     <string name="settings_skip_title">“No back” button position</string>
     <string name="side_left">Left side (left hand)</string>
     <string name="side_right">Right side (right hand)</string>
-    <string name="speech_needs_network">Speech-to-text needs internet or an offline language pack on this phone.</string>
-    <string name="speech_unavailable">Speech recognition isn’t available on this phone.</string>
     <string name="tap_mic">Tap the mic to record a voice note</string>
     <string name="unnamed_card">Unnamed card</string>
     <string name="voice_memo">Voice memo</string>
@@ -295,7 +280,6 @@
     <string name="bigger">Bigger</string>
     <string name="settings_my_card_qr">My card: QR code</string>
     <string name="settings_app_language">App language</string>
-    <string name="settings_app_language_help">Choose the app’s language, or follow your phone’s language.</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">Phone default</string>
     <string name="theme_light">Light</string>

@@ -47,10 +47,8 @@
     <string name="action_map">Carte</string>
     <string name="choose_whatsapp">Ouvrir avec</string>
     <string name="no_app_for_action">Aucune application trouvée</string>
-    <string name="actions_for">Actions</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Indicatif pays par défaut</string>
-    <string name="settings_country_help">Ajouté aux numéros locaux (sans indicatif +) lors de l’ouverture de WhatsApp.</string>
     <string name="settings_country_search">Rechercher un pays</string>
     <string name="card">Carte</string>
     <string name="share">Partager</string>
@@ -58,14 +56,12 @@
     <string name="share_footer">Scanné avec Maxility Cards</string>
     <string name="front">Recto</string>
     <string name="back_side">Verso</string>
-    <string name="photo_tap_to_enlarge">Photo de la carte (touchez pour agrandir)</string>
     <string name="card_photo">Photo de la carte</string>
     <string name="project_label">Projet : %1$s</string>
     <string name="no_project">Aucun projet</string>
     <string name="change">Modifier</string>
     <string name="add_to_contacts">Ajouter aux contacts</string>
     <string name="scan_next">Scanner la suivante</string>
-    <string name="record_memo">Enregistrer un mémo</string>
     <string name="add_to_memo">Compléter le mémo / réenregistrer</string>
     <string name="phones_header">Téléphones (jusqu’à %1$d)</string>
     <string name="phone_label">Libellé</string>
@@ -74,12 +70,7 @@
     <string name="emails_one_per_line">E-mails (un par ligne)</string>
     <string name="websites_one_per_line">Sites web (un par ligne)</string>
     <string name="social_one_per_line">Profils sociaux (un par ligne)</string>
-    <string name="open_in_maps">Ouvrir dans Maps</string>
-    <string name="qr_codes">Codes QR</string>
-    <string name="show_raw_text">Afficher tout le texte lu</string>
-    <string name="hide_raw_text">Masquer le texte lu</string>
     <string name="save_changes">Enregistrer les modifications</string>
-    <string name="saved">Enregistré</string>
     <string name="move_card_to">Déplacer la carte vers</string>
     <string name="delete_card_title">Supprimer cette carte ?</string>
     <string name="delete_card_text">Les photos, les données et le mémo seront supprimés.</string>
@@ -136,9 +127,6 @@
     <string name="include_hidden_columns">Inclure aussi les colonnes masquées</string>
     <string name="keep_cards">Garder les cartes (déplacer vers Aucun projet)</string>
     <string name="lang_phone_default">Langue du téléphone</string>
-    <string name="listening">À l’écoute… parlez naturellement, touchez ■ pour terminer</string>
-    <string name="memo_mode_audio">Garder le fichier audio</string>
-    <string name="memo_mode_text">Parler → texte</string>
     <string name="mic_needed">L’autorisation du micro est nécessaire.</string>
     <string name="mic_needed_memo">Le micro est nécessaire pour les mémos vocaux.</string>
     <string name="move_n_cards_to">Déplacer %1$d carte(s) vers</string>
@@ -170,7 +158,6 @@
     <string name="rename_project">Renommer le projet</string>
     <string name="retake">Reprendre</string>
     <string name="save_new_cards_into">Enregistrer les nouvelles cartes dans</string>
-    <string name="saved_cards">Cartes enregistrées</string>
     <string name="scan">Scanner</string>
     <string name="search">Rechercher…</string>
     <string name="select_all">Tout sélectionner</string>
@@ -181,8 +168,6 @@
     <string name="settings_skip_title">Position du bouton « Pas de verso »</string>
     <string name="side_left">À gauche (main gauche)</string>
     <string name="side_right">À droite (main droite)</string>
-    <string name="speech_needs_network">La dictée nécessite Internet ou un pack de langue hors ligne sur ce téléphone.</string>
-    <string name="speech_unavailable">La reconnaissance vocale n’est pas disponible sur ce téléphone.</string>
     <string name="tap_mic">Touchez le micro pour enregistrer un mémo vocal</string>
     <string name="unnamed_card">Carte sans nom</string>
     <string name="voice_memo">Mémo vocal</string>
@@ -269,7 +254,6 @@
     <string name="bigger">Plus grand</string>
     <string name="settings_my_card_qr">Ma carte : code QR</string>
     <string name="settings_app_language">Langue de l’application</string>
-    <string name="settings_app_language_help">Choisissez la langue de l’application ou suivez celle de votre téléphone.</string>
     <string name="settings_theme">Thème</string>
     <string name="theme_system">Comme le téléphone</string>
     <string name="theme_light">Clair</string>

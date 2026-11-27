@@ -46,10 +46,8 @@
     <string name="action_map">Karta</string>
     <string name="choose_whatsapp">Otvori pomoću</string>
     <string name="no_app_for_action">Nije pronađena aplikacija</string>
-    <string name="actions_for">Radnje</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Zadani pozivni broj države</string>
-    <string name="settings_country_help">Dodaje se lokalnim brojevima (bez + koda) pri otvaranju WhatsAppa.</string>
     <string name="settings_country_search">Traži državu</string>
     <string name="card">Posjetnica</string>
     <string name="share">Podijeli</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Skenirano aplikacijom Maxility Cards</string>
     <string name="front">Prednja strana</string>
     <string name="back_side">Stražnja strana</string>
-    <string name="photo_tap_to_enlarge">Fotografija posjetnice (dodirnite za povećanje)</string>
     <string name="card_photo">Fotografija posjetnice</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Bez projekta</string>
     <string name="change">Promijeni</string>
     <string name="add_to_contacts">Dodaj u kontakte</string>
     <string name="scan_next">Skeniraj sljedeću</string>
-    <string name="record_memo">Snimi bilješku</string>
     <string name="add_to_memo">Dodaj bilješci / snimi ponovno</string>
     <string name="phones_header">Telefoni (do %1$d)</string>
     <string name="phone_label">Oznaka</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-pošta (jedna po retku)</string>
     <string name="websites_one_per_line">Web-stranice (jedna po retku)</string>
     <string name="social_one_per_line">Profili na društvenim mrežama (jedan po retku)</string>
-    <string name="open_in_maps">Otvori u Kartama</string>
-    <string name="qr_codes">QR kodovi</string>
-    <string name="show_raw_text">Prikaži sav tekst pročitan s posjetnice</string>
-    <string name="hide_raw_text">Sakrij pročitani tekst</string>
     <string name="save_changes">Spremi promjene</string>
-    <string name="saved">Spremljeno</string>
     <string name="move_card_to">Premjesti posjetnicu u</string>
     <string name="delete_card_title">Izbrisati ovu posjetnicu?</string>
     <string name="delete_card_text">Fotografije, podaci i bilješka bit će uklonjeni.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Uključi i skrivene stupce</string>
     <string name="keep_cards">Zadrži posjetnice (premjesti u Bez projekta)</string>
     <string name="lang_phone_default">Kao na telefonu</string>
-    <string name="listening">Slušam… govorite prirodno, dodirnite ■ kad završite</string>
-    <string name="memo_mode_audio">Zadrži zvučnu datoteku</string>
-    <string name="memo_mode_text">Govor → tekst</string>
     <string name="mic_needed">Potrebno je dopuštenje za mikrofon.</string>
     <string name="mic_needed_memo">Za glasovne bilješke potrebno je dopuštenje za mikrofon.</string>
     <string name="move_n_cards_to">Premjesti posjetnice (%1$d) u</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Preimenuj projekt</string>
     <string name="retake">Ponovi</string>
     <string name="save_new_cards_into">Spremaj nove posjetnice u</string>
-    <string name="saved_cards">Spremljene posjetnice</string>
     <string name="scan">Skeniraj</string>
     <string name="search">Pretraži…</string>
     <string name="select_all">Odaberi sve</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Položaj gumba „Bez stražnje strane”</string>
     <string name="side_left">Lijevo (lijeva ruka)</string>
     <string name="side_right">Desno (desna ruka)</string>
-    <string name="speech_needs_network">Pretvaranje govora u tekst zahtijeva internet ili izvanmrežni jezični paket na ovom telefonu.</string>
-    <string name="speech_unavailable">Prepoznavanje govora nije dostupno na ovom telefonu.</string>
     <string name="tap_mic">Dodirnite mikrofon za snimanje glasovne bilješke</string>
     <string name="unnamed_card">Posjetnica bez imena</string>
     <string name="voice_memo">Glasovna bilješka</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Veće</string>
     <string name="settings_my_card_qr">Moja posjetnica: QR kod</string>
     <string name="settings_app_language">Jezik aplikacije</string>
-    <string name="settings_app_language_help">Odaberite jezik aplikacije ili koristite jezik telefona.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Kao na telefonu</string>
     <string name="theme_light">Svijetla</string>

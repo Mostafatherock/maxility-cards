@@ -56,6 +56,8 @@ data class ScanResult(
 class CardScanner(
     /** Extra writing systems switched on in Settings (Chinese, Japanese, …). */
     private val extraScripts: () -> Set<CardScript> = { emptySet() },
+    /** Optional logo / phone-icon reader (bundled model); null reads cards exactly as before. */
+    private val icons: IconDetector? = null,
 ) {
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     private val extraRecognizers = mutableMapOf<CardScript, TextRecognizer>()
@@ -104,8 +106,16 @@ class CardScanner(
                 }
             )
         }
-        val lines = texts.flatMap { t -> t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) } } }
-            .distinctBy { it.text }
+        var lines = texts.flatMap { t ->
+            t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) } }
+        }.distinctBy { it.text }
+        // Logos next to handles / numbers (Instagram + "@name", WhatsApp + number) become labels the parser understands.
+        icons?.let { d ->
+            val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
+                bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
+            )
+            lines = runCatching { d.label(lines, upright) }.getOrDefault(lines)
+        }
         SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start)
     }
 

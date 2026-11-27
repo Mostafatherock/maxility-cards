@@ -47,10 +47,8 @@
     <string name="action_map">Mapa</string>
     <string name="choose_whatsapp">Abrir con</string>
     <string name="no_app_for_action">No hay ninguna app para esto</string>
-    <string name="actions_for">Acciones</string>
     <string name="platform_profile">Perfil</string>
     <string name="settings_country_title">Prefijo de país predeterminado</string>
-    <string name="settings_country_help">Se añade a los números locales (sin prefijo +) al abrir WhatsApp.</string>
     <string name="settings_country_search">Buscar país</string>
     <string name="card">Tarjeta</string>
     <string name="share">Compartir</string>
@@ -58,14 +56,12 @@
     <string name="share_footer">Escaneado con Maxility Cards</string>
     <string name="front">Anverso</string>
     <string name="back_side">Reverso</string>
-    <string name="photo_tap_to_enlarge">Foto de la tarjeta (toca para ampliar)</string>
     <string name="card_photo">Foto de la tarjeta</string>
     <string name="project_label">Proyecto: %1$s</string>
     <string name="no_project">Sin proyecto</string>
     <string name="change">Cambiar</string>
     <string name="add_to_contacts">Añadir a contactos</string>
     <string name="scan_next">Escanear otra</string>
-    <string name="record_memo">Grabar una nota</string>
     <string name="add_to_memo">Añadir a la nota / volver a grabar</string>
     <string name="phones_header">Teléfonos (hasta %1$d)</string>
     <string name="phone_label">Etiqueta</string>
@@ -74,12 +70,7 @@
     <string name="emails_one_per_line">Emails (uno por línea)</string>
     <string name="websites_one_per_line">Sitios web (uno por línea)</string>
     <string name="social_one_per_line">Perfiles sociales (uno por línea)</string>
-    <string name="open_in_maps">Abrir en Mapas</string>
-    <string name="qr_codes">Códigos QR</string>
-    <string name="show_raw_text">Mostrar todo el texto leído</string>
-    <string name="hide_raw_text">Ocultar el texto leído</string>
     <string name="save_changes">Guardar cambios</string>
-    <string name="saved">Guardado</string>
     <string name="move_card_to">Mover tarjeta a</string>
     <string name="delete_card_title">¿Eliminar esta tarjeta?</string>
     <string name="delete_card_text">Se eliminarán las fotos, los datos y la nota.</string>
@@ -136,9 +127,6 @@
     <string name="include_hidden_columns">Incluir también columnas ocultas</string>
     <string name="keep_cards">Conservar las tarjetas (mover a Sin proyecto)</string>
     <string name="lang_phone_default">Idioma del teléfono</string>
-    <string name="listening">Escuchando… habla con naturalidad, toca ■ al terminar</string>
-    <string name="memo_mode_audio">Guardar archivo de voz</string>
-    <string name="memo_mode_text">Hablar → texto</string>
     <string name="mic_needed">Se necesita permiso de micrófono.</string>
     <string name="mic_needed_memo">Se necesita el micrófono para las notas de voz.</string>
     <string name="move_n_cards_to">Mover %1$d tarjeta(s) a</string>
@@ -170,7 +158,6 @@
     <string name="rename_project">Renombrar proyecto</string>
     <string name="retake">Repetir</string>
     <string name="save_new_cards_into">Guardar nuevas tarjetas en</string>
-    <string name="saved_cards">Tarjetas guardadas</string>
     <string name="scan">Escanear</string>
     <string name="search">Buscar…</string>
     <string name="select_all">Seleccionar todo</string>
@@ -181,8 +168,6 @@
     <string name="settings_skip_title">Posición del botón «Sin reverso»</string>
     <string name="side_left">Izquierda (mano izquierda)</string>
     <string name="side_right">Derecha (mano derecha)</string>
-    <string name="speech_needs_network">La voz a texto necesita internet o un paquete de idioma sin conexión en este teléfono.</string>
-    <string name="speech_unavailable">El reconocimiento de voz no está disponible en este teléfono.</string>
     <string name="tap_mic">Toque el micrófono para grabar una nota de voz</string>
     <string name="unnamed_card">Tarjeta sin nombre</string>
     <string name="voice_memo">Nota de voz</string>
@@ -269,7 +254,6 @@
     <string name="bigger">Más grande</string>
     <string name="settings_my_card_qr">Mi tarjeta: código QR</string>
     <string name="settings_app_language">Idioma de la app</string>
-    <string name="settings_app_language_help">Elija el idioma de la app o use el idioma de su teléfono.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Igual que el teléfono</string>
     <string name="theme_light">Claro</string>

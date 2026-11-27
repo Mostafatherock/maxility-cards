@@ -46,10 +46,8 @@
     <string name="action_map">Zemljevid</string>
     <string name="choose_whatsapp">Odpri z</string>
     <string name="no_app_for_action">Ni ustrezne aplikacije</string>
-    <string name="actions_for">Dejanja</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Privzeta klicna koda države</string>
-    <string name="settings_country_help">Doda se lokalnim številkam (brez kode +) ob odpiranju WhatsAppa.</string>
     <string name="settings_country_search">Iskanje države</string>
     <string name="card">Vizitka</string>
     <string name="share">Deli</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Skenirano z aplikacijo Maxility Cards</string>
     <string name="front">Sprednja stran</string>
     <string name="back_side">Zadnja stran</string>
-    <string name="photo_tap_to_enlarge">Fotografija vizitke (tapnite za povečavo)</string>
     <string name="card_photo">Fotografija vizitke</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Brez projekta</string>
     <string name="change">Spremeni</string>
     <string name="add_to_contacts">Dodaj med stike</string>
     <string name="scan_next">Skeniraj naslednjo</string>
-    <string name="record_memo">Posnemi opombo</string>
     <string name="add_to_memo">Dodaj k opombi / posnemi znova</string>
     <string name="phones_header">Telefoni (do %1$d)</string>
     <string name="phone_label">Oznaka</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-poštni naslovi (eden na vrstico)</string>
     <string name="websites_one_per_line">Spletne strani (ena na vrstico)</string>
     <string name="social_one_per_line">Profili družbenih omrežij (eden na vrstico)</string>
-    <string name="open_in_maps">Odpri v Zemljevidih</string>
-    <string name="qr_codes">Kode QR</string>
-    <string name="show_raw_text">Pokaži vse besedilo, prebrano z vizitke</string>
-    <string name="hide_raw_text">Skrij prebrano besedilo</string>
     <string name="save_changes">Shrani spremembe</string>
-    <string name="saved">Shranjeno</string>
     <string name="move_card_to">Premakni vizitko v</string>
     <string name="delete_card_title">Izbrišem to vizitko?</string>
     <string name="delete_card_text">Fotografije, podatki in opomba bodo odstranjeni.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Vključi tudi skrite stolpce</string>
     <string name="keep_cards">Obdrži vizitke (premakni v Brez projekta)</string>
     <string name="lang_phone_default">Kot v telefonu</string>
-    <string name="listening">Poslušam … govorite naravno, ko končate, tapnite ■</string>
-    <string name="memo_mode_audio">Obdrži zvočno datoteko</string>
-    <string name="memo_mode_text">Govor → besedilo</string>
     <string name="mic_needed">Potrebno je dovoljenje za mikrofon.</string>
     <string name="mic_needed_memo">Za glasovne opombe je potrebno dovoljenje za mikrofon.</string>
     <string name="move_n_cards_to">Premakni vizitke (%1$d) v</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Preimenuj projekt</string>
     <string name="retake">Ponovno</string>
     <string name="save_new_cards_into">Shranjuj nove vizitke v</string>
-    <string name="saved_cards">Shranjene vizitke</string>
     <string name="scan">Skeniraj</string>
     <string name="search">Iskanje …</string>
     <string name="select_all">Izberi vse</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Položaj gumba »Brez zadnje strani«</string>
     <string name="side_left">Levo (leva roka)</string>
     <string name="side_right">Desno (desna roka)</string>
-    <string name="speech_needs_network">Pretvorba govora v besedilo potrebuje internet ali jezikovni paket brez povezave v tem telefonu.</string>
-    <string name="speech_unavailable">Prepoznavanje govora v tem telefonu ni na voljo.</string>
     <string name="tap_mic">Tapnite mikrofon, da posnamete glasovno opombo</string>
     <string name="unnamed_card">Vizitka brez imena</string>
     <string name="voice_memo">Glasovna opomba</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Večje</string>
     <string name="settings_my_card_qr">Moja vizitka: koda QR</string>
     <string name="settings_app_language">Jezik aplikacije</string>
-    <string name="settings_app_language_help">Izberite jezik aplikacije ali uporabite jezik telefona.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Kot v telefonu</string>
     <string name="theme_light">Svetla</string>

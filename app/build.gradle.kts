@@ -78,6 +78,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    // The icon model is memory-mapped, so it must be stored uncompressed.
+    androidResources { noCompress += "tflite" }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -149,6 +151,9 @@ dependencies {
 
     // Cloud sync: background uploads (WorkManager) and Google Drive access limited to the app's own files.
     implementation("androidx.work:work-runtime-ktx:2.10.0")
+
+    // Logo / phone-icon reader next to handles and numbers (model in assets/icons.tflite, tools/icon-model).
+    implementation("org.tensorflow:tensorflow-lite:2.16.1")
     implementation("com.google.android.gms:play-services-auth:21.3.0")
     // International phone numbers (for WhatsApp links and the default country code).
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")

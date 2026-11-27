@@ -4,7 +4,8 @@ import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
 
 /** One line of OCR output. [height] is the text height in pixels (bigger text = likely name/company). */
-data class OcrLine(val text: String, val height: Int = 0)
+/** One line read from the card; [left] / [top] give its position in the upright photo (-1 when unknown). */
+data class OcrLine(val text: String, val height: Int = 0, val left: Int = -1, val top: Int = -1)
 
 data class ParsedCard(
     val name: String = "",

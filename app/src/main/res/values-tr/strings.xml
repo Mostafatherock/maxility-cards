@@ -46,10 +46,8 @@
     <string name="action_map">Harita</string>
     <string name="choose_whatsapp">Şununla aç</string>
     <string name="no_app_for_action">Bunun için uygulama bulunamadı</string>
-    <string name="actions_for">İşlemler</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Varsayılan ülke kodu</string>
-    <string name="settings_country_help">WhatsApp açılırken + kodu olmayan yerel numaralara eklenir.</string>
     <string name="settings_country_search">Ülke ara</string>
     <string name="card">Kart</string>
     <string name="share">Paylaş</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Maxility Cards ile tarandı</string>
     <string name="front">Ön</string>
     <string name="back_side">Arka</string>
-    <string name="photo_tap_to_enlarge">Kart fotoğrafı (büyütmek için dokunun)</string>
     <string name="card_photo">Kart fotoğrafı</string>
     <string name="project_label">Proje: %1$s</string>
     <string name="no_project">Proje yok</string>
     <string name="change">Değiştir</string>
     <string name="add_to_contacts">Kişilere ekle</string>
     <string name="scan_next">Sonrakini tara</string>
-    <string name="record_memo">Not kaydet</string>
     <string name="add_to_memo">Nota ekle / yeniden kaydet</string>
     <string name="phones_header">Telefonlar (en fazla %1$d)</string>
     <string name="phone_label">Etiket</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-postalar (her satıra bir tane)</string>
     <string name="websites_one_per_line">Web siteleri (her satıra bir tane)</string>
     <string name="social_one_per_line">Sosyal profiller (her satıra bir tane)</string>
-    <string name="open_in_maps">Haritalar’da aç</string>
-    <string name="qr_codes">QR kodları</string>
-    <string name="show_raw_text">Karttan okunan tüm metni göster</string>
-    <string name="hide_raw_text">Okunan metni gizle</string>
     <string name="save_changes">Değişiklikleri kaydet</string>
-    <string name="saved">Kaydedildi</string>
     <string name="move_card_to">Kartı şuraya taşı</string>
     <string name="delete_card_title">Bu kart silinsin mi?</string>
     <string name="delete_card_text">Fotoğraflar, veriler ve not silinecek.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Gizli sütunları da dahil et</string>
     <string name="keep_cards">Kartları sakla (Proje yok’a taşı)</string>
     <string name="lang_phone_default">Telefon varsayılanı</string>
-    <string name="listening">Dinleniyor… doğal konuşun, bitince ■ simgesine dokunun</string>
-    <string name="memo_mode_audio">Ses dosyasını sakla</string>
-    <string name="memo_mode_text">Konuş → metin</string>
     <string name="mic_needed">Mikrofon izni gerekiyor.</string>
     <string name="mic_needed_memo">Sesli notlar için mikrofon izni gerekiyor.</string>
     <string name="move_n_cards_to">%1$d kartı şuraya taşı</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Projeyi yeniden adlandır</string>
     <string name="retake">Yeniden çek</string>
     <string name="save_new_cards_into">Yeni kartları şuraya kaydet</string>
-    <string name="saved_cards">Kayıtlı kartlar</string>
     <string name="scan">Tara</string>
     <string name="search">Ara…</string>
     <string name="select_all">Tümünü seç</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">“Arka yok” düğmesinin konumu</string>
     <string name="side_left">Sol taraf (sol el)</string>
     <string name="side_right">Sağ taraf (sağ el)</string>
-    <string name="speech_needs_network">Konuşmayı metne çevirmek için internet veya bu telefonda çevrimdışı dil paketi gerekir.</string>
-    <string name="speech_unavailable">Bu telefonda konuşma tanıma kullanılamıyor.</string>
     <string name="tap_mic">Sesli not kaydetmek için mikrofona dokunun</string>
     <string name="unnamed_card">Adsız kart</string>
     <string name="voice_memo">Sesli not</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Daha büyük</string>
     <string name="settings_my_card_qr">Kartım: QR kodu</string>
     <string name="settings_app_language">Uygulama dili</string>
-    <string name="settings_app_language_help">Uygulamanın dilini seçin veya telefonunuzun dilini kullanın.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Telefonla aynı</string>
     <string name="theme_light">Açık</string>

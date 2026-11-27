@@ -46,10 +46,8 @@
     <string name="action_map">Peta</string>
     <string name="choose_whatsapp">Buka dengan</string>
     <string name="no_app_for_action">Tiada aplikasi ditemui untuk ini</string>
-    <string name="actions_for">Tindakan</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Kod negara lalai</string>
-    <string name="settings_country_help">Ditambah pada nombor tempatan (tanpa kod +) apabila membuka WhatsApp.</string>
     <string name="settings_country_search">Cari negara</string>
     <string name="card">Kad</string>
     <string name="share">Kongsi</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Diimbas dengan Maxility Cards</string>
     <string name="front">Depan</string>
     <string name="back_side">Belakang</string>
-    <string name="photo_tap_to_enlarge">Foto kad (ketik untuk besarkan)</string>
     <string name="card_photo">Foto kad</string>
     <string name="project_label">Projek: %1$s</string>
     <string name="no_project">Tiada projek</string>
     <string name="change">Tukar</string>
     <string name="add_to_contacts">Tambah ke kenalan</string>
     <string name="scan_next">Imbas seterusnya</string>
-    <string name="record_memo">Rakam nota</string>
     <string name="add_to_memo">Tambah ke nota / rakam semula</string>
     <string name="phones_header">Telefon (sehingga %1$d)</string>
     <string name="phone_label">Label</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-mel (satu setiap baris)</string>
     <string name="websites_one_per_line">Laman web (satu setiap baris)</string>
     <string name="social_one_per_line">Profil sosial (satu setiap baris)</string>
-    <string name="open_in_maps">Buka dalam Peta</string>
-    <string name="qr_codes">Kod QR</string>
-    <string name="show_raw_text">Tunjukkan semua teks yang dibaca daripada kad</string>
-    <string name="hide_raw_text">Sembunyikan teks yang dibaca</string>
     <string name="save_changes">Simpan perubahan</string>
-    <string name="saved">Disimpan</string>
     <string name="move_card_to">Alih kad ke</string>
     <string name="delete_card_title">Padam kad ini?</string>
     <string name="delete_card_text">Foto, data dan nota akan dialih keluar.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Sertakan lajur tersembunyi juga</string>
     <string name="keep_cards">Simpan kad (alih ke Tiada projek)</string>
     <string name="lang_phone_default">Ikut telefon</string>
-    <string name="listening">Mendengar… bercakap seperti biasa, ketik ■ apabila selesai</string>
-    <string name="memo_mode_audio">Simpan fail suara</string>
-    <string name="memo_mode_text">Cakap → teks</string>
     <string name="mic_needed">Kebenaran mikrofon diperlukan.</string>
     <string name="mic_needed_memo">Kebenaran mikrofon diperlukan untuk nota suara.</string>
     <string name="move_n_cards_to">Alih %1$d kad ke</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Namakan semula projek</string>
     <string name="retake">Ambil semula</string>
     <string name="save_new_cards_into">Simpan kad baharu ke</string>
-    <string name="saved_cards">Kad disimpan</string>
     <string name="scan">Imbas</string>
     <string name="search">Cari…</string>
     <string name="select_all">Pilih semua</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Kedudukan butang “Tiada belakang”</string>
     <string name="side_left">Sebelah kiri (tangan kiri)</string>
     <string name="side_right">Sebelah kanan (tangan kanan)</string>
-    <string name="speech_needs_network">Pertuturan ke teks memerlukan internet atau pek bahasa luar talian pada telefon ini.</string>
-    <string name="speech_unavailable">Pengecaman pertuturan tidak tersedia pada telefon ini.</string>
     <string name="tap_mic">Ketik mikrofon untuk merakam nota suara</string>
     <string name="unnamed_card">Kad tanpa nama</string>
     <string name="voice_memo">Nota suara</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Lebih besar</string>
     <string name="settings_my_card_qr">Kad saya: kod QR</string>
     <string name="settings_app_language">Bahasa aplikasi</string>
-    <string name="settings_app_language_help">Pilih bahasa aplikasi, atau ikut bahasa telefon anda.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Ikut telefon</string>
     <string name="theme_light">Cerah</string>

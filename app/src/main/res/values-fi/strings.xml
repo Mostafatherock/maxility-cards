@@ -46,10 +46,8 @@
     <string name="action_map">Kartta</string>
     <string name="choose_whatsapp">Avaa sovelluksella</string>
     <string name="no_app_for_action">Sopivaa sovellusta ei löytynyt</string>
-    <string name="actions_for">Toiminnot</string>
     <string name="platform_profile">Profiili</string>
     <string name="settings_country_title">Oletusmaatunnus</string>
-    <string name="settings_country_help">Lisätään paikallisiin numeroihin (ilman +tunnusta), kun WhatsApp avataan.</string>
     <string name="settings_country_search">Hae maata</string>
     <string name="card">Kortti</string>
     <string name="share">Jaa</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Skannattu Maxility Cardsilla</string>
     <string name="front">Etupuoli</string>
     <string name="back_side">Takapuoli</string>
-    <string name="photo_tap_to_enlarge">Kortin kuva (suurenna napauttamalla)</string>
     <string name="card_photo">Kortin kuva</string>
     <string name="project_label">Projekti: %1$s</string>
     <string name="no_project">Ei projektia</string>
     <string name="change">Muuta</string>
     <string name="add_to_contacts">Lisää yhteystietoihin</string>
     <string name="scan_next">Skannaa seuraava</string>
-    <string name="record_memo">Nauhoita muistiinpano</string>
     <string name="add_to_memo">Lisää muistiinpanoon / nauhoita uudelleen</string>
     <string name="phones_header">Puhelimet (enintään %1$d)</string>
     <string name="phone_label">Tunniste</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">Sähköpostit (yksi per rivi)</string>
     <string name="websites_one_per_line">Verkkosivut (yksi per rivi)</string>
     <string name="social_one_per_line">Someprofiilit (yksi per rivi)</string>
-    <string name="open_in_maps">Avaa kartalla</string>
-    <string name="qr_codes">QR-koodit</string>
-    <string name="show_raw_text">Näytä kaikki kortista luettu teksti</string>
-    <string name="hide_raw_text">Piilota luettu teksti</string>
     <string name="save_changes">Tallenna muutokset</string>
-    <string name="saved">Tallennettu</string>
     <string name="move_card_to">Siirrä kortti kohteeseen</string>
     <string name="delete_card_title">Poistetaanko tämä kortti?</string>
     <string name="delete_card_text">Kuvat, tiedot ja muistiinpano poistetaan.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Ota mukaan myös piilotetut sarakkeet</string>
     <string name="keep_cards">Säilytä kortit (siirrä kohtaan Ei projektia)</string>
     <string name="lang_phone_default">Puhelimen oletus</string>
-    <string name="listening">Kuunnellaan… puhu normaalisti, napauta ■ kun olet valmis</string>
-    <string name="memo_mode_audio">Säilytä äänitiedosto</string>
-    <string name="memo_mode_text">Puhe → teksti</string>
     <string name="mic_needed">Mikrofonin käyttöoikeus tarvitaan.</string>
     <string name="mic_needed_memo">Äänimuistiinpanoihin tarvitaan mikrofonin käyttöoikeus.</string>
     <string name="move_n_cards_to">Siirrä %1$d korttia kohteeseen</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Nimeä projekti uudelleen</string>
     <string name="retake">Ota uudelleen</string>
     <string name="save_new_cards_into">Tallenna uudet kortit kohteeseen</string>
-    <string name="saved_cards">Tallennetut kortit</string>
     <string name="scan">Skannaa</string>
     <string name="search">Hae…</string>
     <string name="select_all">Valitse kaikki</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">”Ei takapuolta” -painikkeen paikka</string>
     <string name="side_left">Vasen puoli (vasen käsi)</string>
     <string name="side_right">Oikea puoli (oikea käsi)</string>
-    <string name="speech_needs_network">Puheentunnistus vaatii internetin tai puhelimeen ladatun offline-kielipaketin.</string>
-    <string name="speech_unavailable">Puheentunnistus ei ole käytettävissä tässä puhelimessa.</string>
     <string name="tap_mic">Napauta mikrofonia nauhoittaaksesi äänimuistiinpanon</string>
     <string name="unnamed_card">Nimetön kortti</string>
     <string name="voice_memo">Äänimuistiinpano</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Suurempi</string>
     <string name="settings_my_card_qr">Oma kortti: QR-koodi</string>
     <string name="settings_app_language">Sovelluksen kieli</string>
-    <string name="settings_app_language_help">Valitse sovelluksen kieli tai käytä puhelimen kieltä.</string>
     <string name="settings_theme">Teema</string>
     <string name="theme_system">Kuten puhelimessa</string>
     <string name="theme_light">Vaalea</string>

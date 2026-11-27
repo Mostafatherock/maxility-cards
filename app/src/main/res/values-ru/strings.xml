@@ -46,10 +46,8 @@
     <string name="action_map">Карта</string>
     <string name="choose_whatsapp">Открыть с помощью</string>
     <string name="no_app_for_action">Нет приложения для этого действия</string>
-    <string name="actions_for">Действия</string>
     <string name="platform_profile">Профиль</string>
     <string name="settings_country_title">Код страны по умолчанию</string>
-    <string name="settings_country_help">Добавляется к местным номерам (без кода +) при открытии WhatsApp.</string>
     <string name="settings_country_search">Поиск страны</string>
     <string name="card">Визитка</string>
     <string name="share">Поделиться</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Отсканировано в Maxility Cards</string>
     <string name="front">Лицевая сторона</string>
     <string name="back_side">Оборот</string>
-    <string name="photo_tap_to_enlarge">Фото визитки (нажмите, чтобы увеличить)</string>
     <string name="card_photo">Фото визитки</string>
     <string name="project_label">Проект: %1$s</string>
     <string name="no_project">Без проекта</string>
     <string name="change">Изменить</string>
     <string name="add_to_contacts">Добавить в контакты</string>
     <string name="scan_next">Сканировать следующую</string>
-    <string name="record_memo">Записать заметку</string>
     <string name="add_to_memo">Дополнить заметку / перезаписать</string>
     <string name="phones_header">Телефоны (до %1$d)</string>
     <string name="phone_label">Метка</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">Эл. почта (по одной в строке)</string>
     <string name="websites_one_per_line">Сайты (по одному в строке)</string>
     <string name="social_one_per_line">Профили в соцсетях (по одному в строке)</string>
-    <string name="open_in_maps">Открыть на карте</string>
-    <string name="qr_codes">QR-коды</string>
-    <string name="show_raw_text">Показать весь текст с визитки</string>
-    <string name="hide_raw_text">Скрыть распознанный текст</string>
     <string name="save_changes">Сохранить изменения</string>
-    <string name="saved">Сохранено</string>
     <string name="move_card_to">Переместить визитку в</string>
     <string name="delete_card_title">Удалить эту визитку?</string>
     <string name="delete_card_text">Фото, данные и заметка будут удалены.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Включить скрытые столбцы</string>
     <string name="keep_cards">Оставить визитки (перенести в «Без проекта»)</string>
     <string name="lang_phone_default">Как на телефоне</string>
-    <string name="listening">Слушаю… говорите как обычно, нажмите ■, когда закончите</string>
-    <string name="memo_mode_audio">Сохранить аудиофайл</string>
-    <string name="memo_mode_text">Речь → текст</string>
     <string name="mic_needed">Нужно разрешение на микрофон.</string>
     <string name="mic_needed_memo">Для голосовых заметок нужно разрешение на микрофон.</string>
     <string name="move_n_cards_to">Переместить визитки (%1$d) в</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Переименовать проект</string>
     <string name="retake">Переснять</string>
     <string name="save_new_cards_into">Сохранять новые визитки в</string>
-    <string name="saved_cards">Сохранённые визитки</string>
     <string name="scan">Сканировать</string>
     <string name="search">Поиск…</string>
     <string name="select_all">Выбрать все</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Положение кнопки «Без оборота»</string>
     <string name="side_left">Слева (левая рука)</string>
     <string name="side_right">Справа (правая рука)</string>
-    <string name="speech_needs_network">Для распознавания речи нужен интернет или офлайн-пакет языка на этом телефоне.</string>
-    <string name="speech_unavailable">Распознавание речи на этом телефоне недоступно.</string>
     <string name="tap_mic">Нажмите на микрофон, чтобы записать голосовую заметку</string>
     <string name="unnamed_card">Визитка без имени</string>
     <string name="voice_memo">Голосовая заметка</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Больше</string>
     <string name="settings_my_card_qr">Моя визитка: QR-код</string>
     <string name="settings_app_language">Язык приложения</string>
-    <string name="settings_app_language_help">Выберите язык приложения или используйте язык телефона.</string>
     <string name="settings_theme">Тема</string>
     <string name="theme_system">Как на телефоне</string>
     <string name="theme_light">Светлая</string>

@@ -1,0 +1,10 @@
+{
+  "name": "maxility-icon-model",
+  "private": true,
+  "description": "Renders the logo / phone icons used to train the on-device icon model (see README.md).",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

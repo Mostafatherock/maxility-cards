@@ -46,10 +46,8 @@
     <string name="action_map">Karta</string>
     <string name="choose_whatsapp">Öppna med</string>
     <string name="no_app_for_action">Ingen app hittades för detta</string>
-    <string name="actions_for">Åtgärder</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Standardlandsnummer</string>
-    <string name="settings_country_help">Läggs till lokala nummer (utan +nummer) när WhatsApp öppnas.</string>
     <string name="settings_country_search">Sök land</string>
     <string name="card">Kort</string>
     <string name="share">Dela</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Skannat med Maxility Cards</string>
     <string name="front">Framsida</string>
     <string name="back_side">Baksida</string>
-    <string name="photo_tap_to_enlarge">Foto av kortet (tryck för att förstora)</string>
     <string name="card_photo">Foto av kortet</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Inget projekt</string>
     <string name="change">Ändra</string>
     <string name="add_to_contacts">Lägg till i kontakter</string>
     <string name="scan_next">Skanna nästa</string>
-    <string name="record_memo">Spela in en anteckning</string>
     <string name="add_to_memo">Lägg till / spela in igen</string>
     <string name="phones_header">Telefoner (upp till %1$d)</string>
     <string name="phone_label">Etikett</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-post (en per rad)</string>
     <string name="websites_one_per_line">Webbplatser (en per rad)</string>
     <string name="social_one_per_line">Sociala profiler (en per rad)</string>
-    <string name="open_in_maps">Öppna i Kartor</string>
-    <string name="qr_codes">QR-koder</string>
-    <string name="show_raw_text">Visa all text som lästs från kortet</string>
-    <string name="hide_raw_text">Dölj läst text</string>
     <string name="save_changes">Spara ändringar</string>
-    <string name="saved">Sparat</string>
     <string name="move_card_to">Flytta kortet till</string>
     <string name="delete_card_title">Radera det här kortet?</string>
     <string name="delete_card_text">Foton, uppgifter och anteckning tas bort.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Ta med dolda kolumner också</string>
     <string name="keep_cards">Behåll korten (flytta till Inget projekt)</string>
     <string name="lang_phone_default">Telefonens standard</string>
-    <string name="listening">Lyssnar… prata som vanligt, tryck på ■ när du är klar</string>
-    <string name="memo_mode_audio">Behåll ljudfil</string>
-    <string name="memo_mode_text">Tal → text</string>
     <string name="mic_needed">Mikrofonbehörighet krävs.</string>
     <string name="mic_needed_memo">Mikrofonbehörighet krävs för röstanteckningar.</string>
     <string name="move_n_cards_to">Flytta %1$d kort till</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Byt namn på projekt</string>
     <string name="retake">Ta om</string>
     <string name="save_new_cards_into">Spara nya kort i</string>
-    <string name="saved_cards">Sparade kort</string>
     <string name="scan">Skanna</string>
     <string name="search">Sök…</string>
     <string name="select_all">Markera alla</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Placering av knappen ”Ingen baksida”</string>
     <string name="side_left">Vänster sida (vänster hand)</string>
     <string name="side_right">Höger sida (höger hand)</string>
-    <string name="speech_needs_network">Tal till text kräver internet eller ett offline-språkpaket på telefonen.</string>
-    <string name="speech_unavailable">Taligenkänning är inte tillgänglig på den här telefonen.</string>
     <string name="tap_mic">Tryck på mikrofonen för att spela in en röstanteckning</string>
     <string name="unnamed_card">Kort utan namn</string>
     <string name="voice_memo">Röstanteckning</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Större</string>
     <string name="settings_my_card_qr">Mitt kort: QR-kod</string>
     <string name="settings_app_language">Appens språk</string>
-    <string name="settings_app_language_help">Välj appens språk eller följ telefonens språk.</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Som telefonen</string>
     <string name="theme_light">Ljust</string>

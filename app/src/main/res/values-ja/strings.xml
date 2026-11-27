@@ -46,10 +46,8 @@
     <string name="action_map">地図</string>
     <string name="choose_whatsapp">アプリを選択</string>
     <string name="no_app_for_action">対応するアプリが見つかりません</string>
-    <string name="actions_for">操作</string>
     <string name="platform_profile">プロフィール</string>
     <string name="settings_country_title">既定の国番号</string>
-    <string name="settings_country_help">WhatsAppを開くとき、＋の付かない国内番号に追加されます。</string>
     <string name="settings_country_search">国を検索</string>
     <string name="card">名刺</string>
     <string name="share">共有</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Maxility Cardsでスキャン</string>
     <string name="front">表面</string>
     <string name="back_side">裏面</string>
-    <string name="photo_tap_to_enlarge">名刺の写真（タップで拡大）</string>
     <string name="card_photo">名刺の写真</string>
     <string name="project_label">プロジェクト: %1$s</string>
     <string name="no_project">プロジェクトなし</string>
     <string name="change">変更</string>
     <string name="add_to_contacts">連絡先に追加</string>
     <string name="scan_next">次をスキャン</string>
-    <string name="record_memo">メモを録音</string>
     <string name="add_to_memo">メモに追加 / 録り直し</string>
     <string name="phones_header">電話番号（最大%1$d件）</string>
     <string name="phone_label">ラベル</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">メール（1行に1件）</string>
     <string name="websites_one_per_line">ウェブサイト（1行に1件）</string>
     <string name="social_one_per_line">SNSプロフィール（1行に1件）</string>
-    <string name="open_in_maps">地図で開く</string>
-    <string name="qr_codes">QRコード</string>
-    <string name="show_raw_text">名刺から読み取った全テキストを表示</string>
-    <string name="hide_raw_text">読み取ったテキストを隠す</string>
     <string name="save_changes">変更を保存</string>
-    <string name="saved">保存しました</string>
     <string name="move_card_to">名刺の移動先</string>
     <string name="delete_card_title">この名刺を削除しますか？</string>
     <string name="delete_card_text">写真、データ、メモが削除されます。</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">非表示の列も含める</string>
     <string name="keep_cards">名刺は残す（「プロジェクトなし」へ移動）</string>
     <string name="lang_phone_default">端末の設定</string>
-    <string name="listening">聞き取り中… 普段どおり話し、終わったら■をタップ</string>
-    <string name="memo_mode_audio">音声ファイルを保存</string>
-    <string name="memo_mode_text">音声 → テキスト</string>
     <string name="mic_needed">マイクの許可が必要です。</string>
     <string name="mic_needed_memo">ボイスメモにはマイクの許可が必要です。</string>
     <string name="move_n_cards_to">%1$d枚の名刺の移動先</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">プロジェクト名を変更</string>
     <string name="retake">撮り直す</string>
     <string name="save_new_cards_into">新しい名刺の保存先</string>
-    <string name="saved_cards">保存した名刺</string>
     <string name="scan">スキャン</string>
     <string name="search">検索…</string>
     <string name="select_all">すべて選択</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">「裏面なし」ボタンの位置</string>
     <string name="side_left">左側（左手）</string>
     <string name="side_right">右側（右手）</string>
-    <string name="speech_needs_network">音声入力には、インターネット接続か端末のオフライン言語パックが必要です。</string>
-    <string name="speech_unavailable">この端末では音声認識を利用できません。</string>
     <string name="tap_mic">マイクをタップしてボイスメモを録音</string>
     <string name="unnamed_card">名前のない名刺</string>
     <string name="voice_memo">ボイスメモ</string>
@@ -268,7 +253,6 @@
     <string name="bigger">大きく</string>
     <string name="settings_my_card_qr">自分の名刺: QRコード</string>
     <string name="settings_app_language">アプリの言語</string>
-    <string name="settings_app_language_help">アプリの言語を選ぶか、端末の言語に合わせます。</string>
     <string name="settings_theme">テーマ</string>
     <string name="theme_system">端末の設定</string>
     <string name="theme_light">ライト</string>

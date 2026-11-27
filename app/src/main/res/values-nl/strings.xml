@@ -46,10 +46,8 @@
     <string name="action_map">Kaart</string>
     <string name="choose_whatsapp">Openen met</string>
     <string name="no_app_for_action">Geen app gevonden hiervoor</string>
-    <string name="actions_for">Acties</string>
     <string name="platform_profile">Profiel</string>
     <string name="settings_country_title">Standaard landcode</string>
-    <string name="settings_country_help">Wordt toegevoegd aan lokale nummers (zonder +code) bij het openen van WhatsApp.</string>
     <string name="settings_country_search">Land zoeken</string>
     <string name="card">Kaartje</string>
     <string name="share">Delen</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Gescand met Maxility Cards</string>
     <string name="front">Voorkant</string>
     <string name="back_side">Achterkant</string>
-    <string name="photo_tap_to_enlarge">Foto van kaartje (tik om te vergroten)</string>
     <string name="card_photo">Foto van kaartje</string>
     <string name="project_label">Project: %1$s</string>
     <string name="no_project">Geen project</string>
     <string name="change">Wijzigen</string>
     <string name="add_to_contacts">Toevoegen aan contacten</string>
     <string name="scan_next">Volgende scannen</string>
-    <string name="record_memo">Notitie opnemen</string>
     <string name="add_to_memo">Aan notitie toevoegen / opnieuw opnemen</string>
     <string name="phones_header">Telefoons (max. %1$d)</string>
     <string name="phone_label">Label</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-mails (één per regel)</string>
     <string name="websites_one_per_line">Websites (één per regel)</string>
     <string name="social_one_per_line">Social profielen (één per regel)</string>
-    <string name="open_in_maps">Openen in Maps</string>
-    <string name="qr_codes">QR-codes</string>
-    <string name="show_raw_text">Alle gelezen tekst van het kaartje tonen</string>
-    <string name="hide_raw_text">Gelezen tekst verbergen</string>
     <string name="save_changes">Wijzigingen opslaan</string>
-    <string name="saved">Opgeslagen</string>
     <string name="move_card_to">Kaartje verplaatsen naar</string>
     <string name="delete_card_title">Dit kaartje verwijderen?</string>
     <string name="delete_card_text">De foto’s, gegevens en notitie worden verwijderd.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Ook verborgen kolommen meenemen</string>
     <string name="keep_cards">Kaartjes bewaren (naar Geen project)</string>
     <string name="lang_phone_default">Taal van telefoon</string>
-    <string name="listening">Luisteren… praat gewoon, tik op ■ als je klaar bent</string>
-    <string name="memo_mode_audio">Spraakbestand bewaren</string>
-    <string name="memo_mode_text">Spreken → tekst</string>
     <string name="mic_needed">Microfoontoestemming is nodig.</string>
     <string name="mic_needed_memo">Microfoontoestemming is nodig voor spraaknotities.</string>
     <string name="move_n_cards_to">%1$d kaartje(s) verplaatsen naar</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Projectnaam wijzigen</string>
     <string name="retake">Opnieuw</string>
     <string name="save_new_cards_into">Nieuwe kaartjes opslaan in</string>
-    <string name="saved_cards">Opgeslagen kaartjes</string>
     <string name="scan">Scannen</string>
     <string name="search">Zoeken…</string>
     <string name="select_all">Alles selecteren</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Positie knop “Geen achterkant”</string>
     <string name="side_left">Links (linkerhand)</string>
     <string name="side_right">Rechts (rechterhand)</string>
-    <string name="speech_needs_network">Spraak-naar-tekst heeft internet nodig of een offline taalpakket op deze telefoon.</string>
-    <string name="speech_unavailable">Spraakherkenning is niet beschikbaar op deze telefoon.</string>
     <string name="tap_mic">Tik op de microfoon om een spraaknotitie op te nemen</string>
     <string name="unnamed_card">Kaartje zonder naam</string>
     <string name="voice_memo">Spraaknotitie</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Groter</string>
     <string name="settings_my_card_qr">Mijn kaartje: QR-code</string>
     <string name="settings_app_language">Taal van de app</string>
-    <string name="settings_app_language_help">Kies de taal van de app, of volg de taal van je telefoon.</string>
     <string name="settings_theme">Thema</string>
     <string name="theme_system">Zoals telefoon</string>
     <string name="theme_light">Licht</string>

@@ -46,10 +46,8 @@
     <string name="action_map">Hartă</string>
     <string name="choose_whatsapp">Deschide cu</string>
     <string name="no_app_for_action">Nu s-a găsit nicio aplicație</string>
-    <string name="actions_for">Acțiuni</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Prefix de țară implicit</string>
-    <string name="settings_country_help">Se adaugă la numerele locale (fără prefix +) când se deschide WhatsApp.</string>
     <string name="settings_country_search">Caută țara</string>
     <string name="card">Carte de vizită</string>
     <string name="share">Distribuie</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Scanat cu Maxility Cards</string>
     <string name="front">Față</string>
     <string name="back_side">Verso</string>
-    <string name="photo_tap_to_enlarge">Fotografia cărții de vizită (atingeți pentru mărire)</string>
     <string name="card_photo">Fotografia cărții de vizită</string>
     <string name="project_label">Proiect: %1$s</string>
     <string name="no_project">Fără proiect</string>
     <string name="change">Schimbă</string>
     <string name="add_to_contacts">Adaugă la contacte</string>
     <string name="scan_next">Scanează următoarea</string>
-    <string name="record_memo">Înregistrează o notă</string>
     <string name="add_to_memo">Adaugă la notă / reînregistrează</string>
     <string name="phones_header">Telefoane (până la %1$d)</string>
     <string name="phone_label">Etichetă</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-mailuri (unul pe rând)</string>
     <string name="websites_one_per_line">Site-uri (unul pe rând)</string>
     <string name="social_one_per_line">Profiluri sociale (unul pe rând)</string>
-    <string name="open_in_maps">Deschide în Hărți</string>
-    <string name="qr_codes">Coduri QR</string>
-    <string name="show_raw_text">Arată tot textul citit de pe carte</string>
-    <string name="hide_raw_text">Ascunde textul citit</string>
     <string name="save_changes">Salvează modificările</string>
-    <string name="saved">Salvat</string>
     <string name="move_card_to">Mută cartea de vizită în</string>
     <string name="delete_card_title">Ștergeți această carte de vizită?</string>
     <string name="delete_card_text">Fotografiile, datele și nota vor fi eliminate.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Include și coloanele ascunse</string>
     <string name="keep_cards">Păstrează cărțile (mută la Fără proiect)</string>
     <string name="lang_phone_default">Ca pe telefon</string>
-    <string name="listening">Ascult… vorbiți natural, atingeți ■ când ați terminat</string>
-    <string name="memo_mode_audio">Păstrează fișierul audio</string>
-    <string name="memo_mode_text">Vorbire → text</string>
     <string name="mic_needed">Este necesară permisiunea pentru microfon.</string>
     <string name="mic_needed_memo">Notele vocale necesită permisiunea pentru microfon.</string>
     <string name="move_n_cards_to">Mută cărțile (%1$d) în</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Redenumește proiectul</string>
     <string name="retake">Refă</string>
     <string name="save_new_cards_into">Salvează cărțile noi în</string>
-    <string name="saved_cards">Cărți salvate</string>
     <string name="scan">Scanează</string>
     <string name="search">Caută…</string>
     <string name="select_all">Selectează tot</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Poziția butonului „Fără verso”</string>
     <string name="side_left">Stânga (mâna stângă)</string>
     <string name="side_right">Dreapta (mâna dreaptă)</string>
-    <string name="speech_needs_network">Transcrierea vocii necesită internet sau un pachet de limbă offline pe acest telefon.</string>
-    <string name="speech_unavailable">Recunoașterea vocală nu este disponibilă pe acest telefon.</string>
     <string name="tap_mic">Atingeți microfonul pentru a înregistra o notă vocală</string>
     <string name="unnamed_card">Carte fără nume</string>
     <string name="voice_memo">Notă vocală</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Mai mare</string>
     <string name="settings_my_card_qr">Cartea mea: cod QR</string>
     <string name="settings_app_language">Limba aplicației</string>
-    <string name="settings_app_language_help">Alegeți limba aplicației sau folosiți limba telefonului.</string>
     <string name="settings_theme">Temă</string>
     <string name="theme_system">Ca pe telefon</string>
     <string name="theme_light">Luminoasă</string>

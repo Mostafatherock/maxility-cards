@@ -47,10 +47,8 @@
     <string name="action_map">Karte</string>
     <string name="choose_whatsapp">Öffnen mit</string>
     <string name="no_app_for_action">Keine passende App gefunden</string>
-    <string name="actions_for">Aktionen</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Standard-Ländervorwahl</string>
-    <string name="settings_country_help">Wird lokalen Nummern (ohne +-Vorwahl) beim Öffnen von WhatsApp vorangestellt.</string>
     <string name="settings_country_search">Land suchen</string>
     <string name="card">Karte</string>
     <string name="share">Teilen</string>
@@ -58,14 +56,12 @@
     <string name="share_footer">Gescannt mit Maxility Cards</string>
     <string name="front">Vorderseite</string>
     <string name="back_side">Rückseite</string>
-    <string name="photo_tap_to_enlarge">Kartenfoto (zum Vergrößern tippen)</string>
     <string name="card_photo">Kartenfoto</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Kein Projekt</string>
     <string name="change">Ändern</string>
     <string name="add_to_contacts">Zu Kontakten</string>
     <string name="scan_next">Nächste scannen</string>
-    <string name="record_memo">Notiz aufnehmen</string>
     <string name="add_to_memo">Notiz ergänzen / neu aufnehmen</string>
     <string name="phones_header">Telefonnummern (bis zu %1$d)</string>
     <string name="phone_label">Bezeichnung</string>
@@ -74,12 +70,7 @@
     <string name="emails_one_per_line">E-Mails (eine pro Zeile)</string>
     <string name="websites_one_per_line">Websites (eine pro Zeile)</string>
     <string name="social_one_per_line">Social-Media-Profile (eins pro Zeile)</string>
-    <string name="open_in_maps">In Karten öffnen</string>
-    <string name="qr_codes">QR-Codes</string>
-    <string name="show_raw_text">Gesamten erkannten Text anzeigen</string>
-    <string name="hide_raw_text">Erkannten Text ausblenden</string>
     <string name="save_changes">Änderungen speichern</string>
-    <string name="saved">Gespeichert</string>
     <string name="move_card_to">Karte verschieben nach</string>
     <string name="delete_card_title">Diese Karte löschen?</string>
     <string name="delete_card_text">Fotos, Daten und Notiz werden entfernt.</string>
@@ -136,9 +127,6 @@
     <string name="include_hidden_columns">Auch ausgeblendete Spalten</string>
     <string name="keep_cards">Karten behalten (nach „Kein Projekt“)</string>
     <string name="lang_phone_default">Handy-Sprache</string>
-    <string name="listening">Höre zu … sprich ganz normal, tippe auf ■, wenn du fertig bist</string>
-    <string name="memo_mode_audio">Sprachdatei behalten</string>
-    <string name="memo_mode_text">Sprechen → Text</string>
     <string name="mic_needed">Mikrofonberechtigung erforderlich.</string>
     <string name="mic_needed_memo">Für Sprachnotizen wird das Mikrofon benötigt.</string>
     <string name="move_n_cards_to">%1$d Karte(n) verschieben nach</string>
@@ -170,7 +158,6 @@
     <string name="rename_project">Projekt umbenennen</string>
     <string name="retake">Neu aufnehmen</string>
     <string name="save_new_cards_into">Neue Karten speichern in</string>
-    <string name="saved_cards">Gespeicherte Karten</string>
     <string name="scan">Scannen</string>
     <string name="search">Suchen …</string>
     <string name="select_all">Alle auswählen</string>
@@ -181,8 +168,6 @@
     <string name="settings_skip_title">Position der „Keine Rückseite“-Taste</string>
     <string name="side_left">Links (linke Hand)</string>
     <string name="side_right">Rechts (rechte Hand)</string>
-    <string name="speech_needs_network">Spracherkennung braucht Internet oder ein Offline-Sprachpaket auf diesem Handy.</string>
-    <string name="speech_unavailable">Spracherkennung ist auf diesem Handy nicht verfügbar.</string>
     <string name="tap_mic">Mikrofon antippen, um eine Sprachnotiz aufzunehmen</string>
     <string name="unnamed_card">Karte ohne Namen</string>
     <string name="voice_memo">Sprachnotiz</string>
@@ -269,7 +254,6 @@
     <string name="bigger">Größer</string>
     <string name="settings_my_card_qr">Meine Karte: QR-Code</string>
     <string name="settings_app_language">App-Sprache</string>
-    <string name="settings_app_language_help">Wählen Sie die Sprache der App oder folgen Sie der Sprache Ihres Telefons.</string>
     <string name="settings_theme">Design</string>
     <string name="theme_system">Wie Telefon</string>
     <string name="theme_light">Hell</string>

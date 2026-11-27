@@ -46,10 +46,8 @@
     <string name="action_map">地图</string>
     <string name="choose_whatsapp">打开方式</string>
     <string name="no_app_for_action">未找到可用的应用</string>
-    <string name="actions_for">操作</string>
     <string name="platform_profile">个人资料</string>
     <string name="settings_country_title">默认国家/地区代码</string>
-    <string name="settings_country_help">打开 WhatsApp 时，会添加到没有 + 代码的本地号码前。</string>
     <string name="settings_country_search">搜索国家/地区</string>
     <string name="card">名片</string>
     <string name="share">分享</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">由 Maxility Cards 扫描</string>
     <string name="front">正面</string>
     <string name="back_side">背面</string>
-    <string name="photo_tap_to_enlarge">名片照片（点按放大）</string>
     <string name="card_photo">名片照片</string>
     <string name="project_label">项目：%1$s</string>
     <string name="no_project">无项目</string>
     <string name="change">更改</string>
     <string name="add_to_contacts">添加到通讯录</string>
     <string name="scan_next">扫描下一张</string>
-    <string name="record_memo">录制备注</string>
     <string name="add_to_memo">添加到备注 / 重新录制</string>
     <string name="phones_header">电话（最多 %1$d 个）</string>
     <string name="phone_label">标签</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">邮箱（每行一个）</string>
     <string name="websites_one_per_line">网站（每行一个）</string>
     <string name="social_one_per_line">社交主页（每行一个）</string>
-    <string name="open_in_maps">在地图中打开</string>
-    <string name="qr_codes">二维码</string>
-    <string name="show_raw_text">显示从名片读取的全部文字</string>
-    <string name="hide_raw_text">隐藏读取的文字</string>
     <string name="save_changes">保存更改</string>
-    <string name="saved">已保存</string>
     <string name="move_card_to">将名片移至</string>
     <string name="delete_card_title">删除这张名片？</string>
     <string name="delete_card_text">照片、数据和备注将被删除。</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">包括隐藏的列</string>
     <string name="keep_cards">保留名片（移至无项目）</string>
     <string name="lang_phone_default">跟随手机</string>
-    <string name="listening">正在聆听… 自然地说，完成后点按 ■</string>
-    <string name="memo_mode_audio">保留语音文件</string>
-    <string name="memo_mode_text">语音 → 文字</string>
     <string name="mic_needed">需要麦克风权限。</string>
     <string name="mic_needed_memo">语音备注需要麦克风权限。</string>
     <string name="move_n_cards_to">将 %1$d 张名片移至</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">重命名项目</string>
     <string name="retake">重拍</string>
     <string name="save_new_cards_into">新名片保存到</string>
-    <string name="saved_cards">已保存的名片</string>
     <string name="scan">扫描</string>
     <string name="search">搜索…</string>
     <string name="select_all">全选</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">“无背面”按钮位置</string>
     <string name="side_left">左侧（左手）</string>
     <string name="side_right">右侧（右手）</string>
-    <string name="speech_needs_network">语音转文字需要联网，或此手机上有离线语言包。</string>
-    <string name="speech_unavailable">此手机不支持语音识别。</string>
     <string name="tap_mic">点按麦克风录制语音备注</string>
     <string name="unnamed_card">未命名名片</string>
     <string name="voice_memo">语音备注</string>
@@ -268,7 +253,6 @@
     <string name="bigger">更大</string>
     <string name="settings_my_card_qr">我的名片：二维码</string>
     <string name="settings_app_language">应用语言</string>
-    <string name="settings_app_language_help">选择应用语言，或跟随手机语言。</string>
     <string name="settings_theme">主题</string>
     <string name="theme_system">跟随手机</string>
     <string name="theme_light">浅色</string>

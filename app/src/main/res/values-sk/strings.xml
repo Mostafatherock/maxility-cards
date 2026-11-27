@@ -46,10 +46,8 @@
     <string name="action_map">Mapa</string>
     <string name="choose_whatsapp">Otvoriť v</string>
     <string name="no_app_for_action">Nenašla sa žiadna aplikácia</string>
-    <string name="actions_for">Akcie</string>
     <string name="platform_profile">Profil</string>
     <string name="settings_country_title">Predvolená predvoľba krajiny</string>
-    <string name="settings_country_help">Pridá sa k miestnym číslam (bez predvoľby +) pri otvorení WhatsAppu.</string>
     <string name="settings_country_search">Hľadať krajinu</string>
     <string name="card">Vizitka</string>
     <string name="share">Zdieľať</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Naskenované pomocou Maxility Cards</string>
     <string name="front">Predná strana</string>
     <string name="back_side">Zadná strana</string>
-    <string name="photo_tap_to_enlarge">Fotka vizitky (ťuknutím zväčšíte)</string>
     <string name="card_photo">Fotka vizitky</string>
     <string name="project_label">Projekt: %1$s</string>
     <string name="no_project">Bez projektu</string>
     <string name="change">Zmeniť</string>
     <string name="add_to_contacts">Pridať do kontaktov</string>
     <string name="scan_next">Skenovať ďalšiu</string>
-    <string name="record_memo">Nahrať poznámku</string>
     <string name="add_to_memo">Doplniť poznámku / nahrať znova</string>
     <string name="phones_header">Telefóny (až %1$d)</string>
     <string name="phone_label">Štítok</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">E-maily (jeden na riadok)</string>
     <string name="websites_one_per_line">Weby (jeden na riadok)</string>
     <string name="social_one_per_line">Profily na sociálnych sieťach (jeden na riadok)</string>
-    <string name="open_in_maps">Otvoriť v Mapách</string>
-    <string name="qr_codes">QR kódy</string>
-    <string name="show_raw_text">Zobraziť všetok text prečítaný z vizitky</string>
-    <string name="hide_raw_text">Skryť prečítaný text</string>
     <string name="save_changes">Uložiť zmeny</string>
-    <string name="saved">Uložené</string>
     <string name="move_card_to">Presunúť vizitku do</string>
     <string name="delete_card_title">Odstrániť túto vizitku?</string>
     <string name="delete_card_text">Fotky, údaje aj poznámka sa odstránia.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">Zahrnúť aj skryté stĺpce</string>
     <string name="keep_cards">Ponechať vizitky (presunúť do Bez projektu)</string>
     <string name="lang_phone_default">Podľa telefónu</string>
-    <string name="listening">Počúvam… hovorte prirodzene, po dokončení ťuknite na ■</string>
-    <string name="memo_mode_audio">Ponechať zvukový súbor</string>
-    <string name="memo_mode_text">Reč → text</string>
     <string name="mic_needed">Je potrebné povolenie mikrofónu.</string>
     <string name="mic_needed_memo">Hlasové poznámky vyžadujú povolenie mikrofónu.</string>
     <string name="move_n_cards_to">Presunúť vizitky (%1$d) do</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">Premenovať projekt</string>
     <string name="retake">Odfotiť znova</string>
     <string name="save_new_cards_into">Ukladať nové vizitky do</string>
-    <string name="saved_cards">Uložené vizitky</string>
     <string name="scan">Skenovať</string>
     <string name="search">Hľadať…</string>
     <string name="select_all">Vybrať všetko</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">Umiestnenie tlačidla „Bez zadnej strany“</string>
     <string name="side_left">Vľavo (ľavá ruka)</string>
     <string name="side_right">Vpravo (pravá ruka)</string>
-    <string name="speech_needs_network">Prevod reči na text vyžaduje internet alebo offline jazykový balík v telefóne.</string>
-    <string name="speech_unavailable">Rozpoznávanie reči nie je v tomto telefóne k dispozícii.</string>
     <string name="tap_mic">Ťuknutím na mikrofón nahráte hlasovú poznámku</string>
     <string name="unnamed_card">Vizitka bez mena</string>
     <string name="voice_memo">Hlasová poznámka</string>
@@ -268,7 +253,6 @@
     <string name="bigger">Väčšie</string>
     <string name="settings_my_card_qr">Moja vizitka: QR kód</string>
     <string name="settings_app_language">Jazyk aplikácie</string>
-    <string name="settings_app_language_help">Vyberte jazyk aplikácie alebo použite jazyk telefónu.</string>
     <string name="settings_theme">Motív</string>
     <string name="theme_system">Podľa telefónu</string>
     <string name="theme_light">Svetlý</string>

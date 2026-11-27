@@ -46,10 +46,8 @@
     <string name="action_map">지도</string>
     <string name="choose_whatsapp">열기 앱 선택</string>
     <string name="no_app_for_action">이 작업을 처리할 앱이 없습니다</string>
-    <string name="actions_for">작업</string>
     <string name="platform_profile">프로필</string>
     <string name="settings_country_title">기본 국가 번호</string>
-    <string name="settings_country_help">WhatsApp을 열 때 + 코드가 없는 국내 번호에 추가됩니다.</string>
     <string name="settings_country_search">국가 검색</string>
     <string name="card">명함</string>
     <string name="share">공유</string>
@@ -57,14 +55,12 @@
     <string name="share_footer">Maxility Cards로 스캔함</string>
     <string name="front">앞면</string>
     <string name="back_side">뒷면</string>
-    <string name="photo_tap_to_enlarge">명함 사진(탭하여 확대)</string>
     <string name="card_photo">명함 사진</string>
     <string name="project_label">프로젝트: %1$s</string>
     <string name="no_project">프로젝트 없음</string>
     <string name="change">변경</string>
     <string name="add_to_contacts">연락처에 추가</string>
     <string name="scan_next">다음 스캔</string>
-    <string name="record_memo">메모 녹음</string>
     <string name="add_to_memo">메모에 추가 / 다시 녹음</string>
     <string name="phones_header">전화번호(최대 %1$d개)</string>
     <string name="phone_label">라벨</string>
@@ -73,12 +69,7 @@
     <string name="emails_one_per_line">이메일(한 줄에 하나)</string>
     <string name="websites_one_per_line">웹사이트(한 줄에 하나)</string>
     <string name="social_one_per_line">소셜 프로필(한 줄에 하나)</string>
-    <string name="open_in_maps">지도에서 열기</string>
-    <string name="qr_codes">QR 코드</string>
-    <string name="show_raw_text">명함에서 읽은 전체 텍스트 보기</string>
-    <string name="hide_raw_text">읽은 텍스트 숨기기</string>
     <string name="save_changes">변경사항 저장</string>
-    <string name="saved">저장됨</string>
     <string name="move_card_to">명함 이동 위치</string>
     <string name="delete_card_title">이 명함을 삭제할까요?</string>
     <string name="delete_card_text">사진, 데이터, 메모가 삭제됩니다.</string>
@@ -135,9 +126,6 @@
     <string name="include_hidden_columns">숨긴 열도 포함</string>
     <string name="keep_cards">명함 유지(프로젝트 없음으로 이동)</string>
     <string name="lang_phone_default">휴대폰 기본값</string>
-    <string name="listening">듣는 중… 자연스럽게 말하고, 끝나면 ■을 누르세요</string>
-    <string name="memo_mode_audio">음성 파일 저장</string>
-    <string name="memo_mode_text">음성 → 텍스트</string>
     <string name="mic_needed">마이크 권한이 필요합니다.</string>
     <string name="mic_needed_memo">음성 메모에는 마이크 권한이 필요합니다.</string>
     <string name="move_n_cards_to">명함 %1$d장 이동 위치</string>
@@ -169,7 +157,6 @@
     <string name="rename_project">프로젝트 이름 변경</string>
     <string name="retake">다시 촬영</string>
     <string name="save_new_cards_into">새 명함 저장 위치</string>
-    <string name="saved_cards">저장된 명함</string>
     <string name="scan">스캔</string>
     <string name="search">검색…</string>
     <string name="select_all">모두 선택</string>
@@ -180,8 +167,6 @@
     <string name="settings_skip_title">‘뒷면 없음’ 버튼 위치</string>
     <string name="side_left">왼쪽(왼손)</string>
     <string name="side_right">오른쪽(오른손)</string>
-    <string name="speech_needs_network">음성 입력에는 인터넷 또는 이 휴대폰의 오프라인 언어 팩이 필요합니다.</string>
-    <string name="speech_unavailable">이 휴대폰에서는 음성 인식을 사용할 수 없습니다.</string>
     <string name="tap_mic">마이크를 눌러 음성 메모 녹음</string>
     <string name="unnamed_card">이름 없는 명함</string>
     <string name="voice_memo">음성 메모</string>
@@ -268,7 +253,6 @@
     <string name="bigger">크게</string>
     <string name="settings_my_card_qr">내 명함: QR 코드</string>
     <string name="settings_app_language">앱 언어</string>
-    <string name="settings_app_language_help">앱 언어를 선택하거나 휴대폰 언어를 따르세요.</string>
     <string name="settings_theme">테마</string>
     <string name="theme_system">휴대폰 설정</string>
     <string name="theme_light">라이트</string>
