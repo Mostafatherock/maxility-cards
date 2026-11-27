@@ -1,6 +1,6 @@
 # Future plans
 
-Ideas agreed for later. Sections marked Built in the index are already in the app.
+Ideas agreed for later. Sections marked Done / Built in the index are already in the app (updated 28 Nov 2026).
 
 ## Index
 
@@ -15,34 +15,34 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Card page as a clean "view" + remove "Other info" + map thumbnail](#card-view) | Done (to test on phone) | ~0.15–0.3M |
 | [Pick tags right after scanning](#tags-after-scan) | Done (to test on phone) | ~0.08–0.15M |
 | [Settings: light / dark theme](#theme) | Done (to test on phone) | ~0.03–0.05M |
-| [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | Partly done: theme + guide + home; other screens next | ~0.35–0.65M |
+| [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | Done: all screens restyled (to test on phone) | ~0.35–0.65M |
 
 **Next features**
 
 | Feature | Status | Estimate |
 |---|---|---|
 | [Gallery view + card pictures in lists (+ screenshot protection)](#gallery-view) | Done (to test on phone) | ~0.2–0.35M |
-| [More languages (10 for rich trade-show markets) + flags in the picker; store listings later](#going-global) | 28 languages + flags done; store listings later | ~0.1–0.15M; listings ~0.05–0.1M |
+| [More languages (10 for rich trade-show markets) + flags in the picker; store listings later](#going-global) | Done: 28 languages + flags; store names + short descriptions in docs/play-store/listings | ~0.1–0.15M; listings ~0.05–0.1M |
 | [Three ways to capture: Card · QR code · NFC + gallery import](#capture-modes) | Done (to test on phone) | ~0.2–0.35M * |
-| [Add to calendar](#calendar) | Done: single card; .ics export of many still to do | ~0.1–0.2M |
-| [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
-| [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | To do | ~0.4–0.7M * |
-| [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
-| [Backup and restore: export a ZIP and import it back (also old exports and CSVs)](#backup-restore) | To do | ~0.12–0.2M |
-| [Fix: search as a magnifier icon that opens the search bar](#search-icon) | To do | ~0.02–0.04M |
-| [Fix: My card: compact green header, photo next to the text](#mycard-header) | To do | ~0.02–0.04M |
-| [My card: any brand colour (24 presets, custom hex / picker, colours from logo, accent)](#mycard-colours) | To do | ~0.05–0.1M |
-| [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
-| [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
-| [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
-| [PRO button + plans screen (Free / $1.99 / $9.99 / $25, AI Pack $4.99)](#pro-button) | To do | ~0.08–0.15M |
+| [Add to calendar](#calendar) | Done: single card + .ics export of many | ~0.1–0.2M |
+| [Icon recognition (social + phone icons)](#icon-recognition) | Built (195 KB model); test on real cards | ~0.5–0.8M, +1–3 MB |
+| [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | Google Drive done (to test); OneDrive needs the owner's Microsoft registration | ~0.4–0.7M * |
+| [Other ideas (save photos to the Gallery)](#other-ideas) | Done (Settings → Scanning) | ~0.03M * |
+| [Backup and restore: export a ZIP and import it back (also old exports and CSVs)](#backup-restore) | Done (to test on phone) | ~0.12–0.2M |
+| [Fix: search as a magnifier icon that opens the search bar](#search-icon) | Done | ~0.02–0.04M |
+| [Fix: My card: compact green header, photo next to the text](#mycard-header) | Done | ~0.02–0.04M |
+| [My card: any brand colour (24 presets, custom hex / picker, colours from logo, accent)](#mycard-colours) | Done (to test on phone) | ~0.05–0.1M |
+| [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | Done (to test on phone) | ~0.08–0.15M |
+| [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | Done | ~0.03–0.06M |
+| [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | Done; direct CRM sync later | ~0.12–0.25M (+0.3–0.6M direct CRM) |
+| [PRO button + plans screen (Free / $1.99 / $9.99 / $25, AI Pack $4.99)](#pro-button) | Done | ~0.08–0.15M |
 
 **Launch & housekeeping**
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [Builds signed with the permanent key (GitHub Secrets)](#ci-signing) | To do | ~0.01–0.02M |
-| [Before publishing on Google Play: privacy / Data safety updates, listing, clean-up, Play App Signing](#before-publishing) | To do | ~0.03–0.06M |
+| [Builds signed with the permanent key (GitHub Secrets)](#ci-signing) | Done; owner adds the 4 GitHub Secrets | ~0.01–0.02M |
+| [Before publishing on Google Play: privacy / Data safety updates, listing, clean-up, Play App Signing](#before-publishing) | Done; Play App Signing chosen at first upload | ~0.03–0.06M |
 | [Owner to-do: private repo, signing secrets, company details, translation check…](#owner-todo) | To do | no build cost |
 
 **Later (growth features)**
@@ -65,10 +65,10 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | To do | ~0.8–1.2M (server + app) |
-| [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | To do | included in AI server |
-| [AI transcription of voice notes](#ai-transcription) | To do | ~0.2–0.4M |
-| [Research this lead](#research-lead) | To do | ~0.3–0.5M |
+| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | Built + 45 tests; waiting for owner setup (Blaze, Gemini key, Play products) | ~0.8–1.2M (server + app) |
+| [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | Built (with the AI server) | included in AI server |
+| [AI transcription of voice notes](#ai-transcription) | Built (to test live) | ~0.2–0.4M |
+| [Research this lead](#research-lead) | Built (to test live) | ~0.3–0.5M |
 
 **Already built (kept for reference)**
 
