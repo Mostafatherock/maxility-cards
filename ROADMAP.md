@@ -81,6 +81,90 @@ Competitors are cloud-based and cost roughly $30–90/year.
 - Why this is enough: the free limit is on scanning (20 new cards/month), so workarounds like sharing cards to
   yourself and pasting them into an AI chat can never export more than that.
 
+## App server (AI credits)
+
+**Why:** AI features (voice-memo summaries, lead research) cost money per use, so they need a small server.
+Everything else stays on the phone, works offline and needs no server.
+
+### What the server does
+
+1. **Keeps the AI keys safe:** the app asks the server, the server calls Gemini. Keys never go into the app.
+2. **Checks purchases with Google Play** before adding credits (a hacked app can't fake a purchase).
+3. **Keeps each user's credit balance** on the server: it can't be reset by reinstalling, and follows the user
+   to a new phone.
+4. **Sign-in:** Google sign-in (Firebase Authentication), needed only for AI features.
+5. **Usage limits:** per lookup and per day, so one user can't run up the bill or use up the free searches.
+6. **Refunds:** Google Play notifies the server of refunds and cancellations, and the credits are removed.
+
+**Later, on the same server:** team mode (shared event leads), Google Wallet pass for "My card",
+purchase checks across Google Play and the App Store (iPhone version, or RevenueCat).
+The "My card" web page only needs simple hosting (existing shared host).
+
+**No server needed for:** Drive/OneDrive backup, non-AI Premium features (checked by Google Play on the phone),
+add to calendar, contacts, sharing, friends-and-family promo codes.
+
+### How it's built
+
+- **Firebase:** Cloud Functions (small functions Google runs, no machine to manage), Firestore database for
+  credit balances, Firebase Authentication, App Check (only the real app can call it). Same Google account and
+  bill as Gemini; little or no cost at early size.
+- **AI models:**
+  - Voice memos: **Gemini Flash**, transcript + summary in one call (~$0.003 per minute).
+    Flash-Lite as a cheaper option.
+  - Lead research: **Gemini Flash + Google Search grounding**, ~3 searches per lead (~$0.04 per lead).
+    5,000 free searches/month for the whole app, then $14 per 1,000. Perplexity Sonar (~$0.006–0.015 per lead)
+    if usage grows.
+  - Alternatives tested if accuracy needs it: OpenAI transcription, ElevenLabs Scribe.
+  - Free offline option: Whisper on the phone (less accurate), e.g. as a free-plan fallback.
+- **Before choosing:** test ~10 real memos with the users' accents (noisy event hall, Arabic + English mixed).
+- Prices checked on 27 Nov 2026 (mostly third-party sources); check the official pages before launch.
+
+### Credits (draft)
+
+- **$4.99 = 100 credits** (you receive ~$4.24 after Google Play's 15%).
+- **1 minute of voice memo = 1 credit**, **1 research lead = 3 credits** (1 credit per lead could lose money
+  once the free searches are used up).
+- Margin with 3 credits per lead: about 66% (all research) to 94% (all voice memos).
+- Alternative: charge 1 credit per search actually used, or "quick research" (1 search, 1 credit) vs
+  "deep research" (3 credits).
+- Research limits to keep in mind: LinkedIn profiles can't be read (login wall, no scraping); show sources so the
+  user can spot the wrong person; run research only when the user taps it (EU "profiling" rules); mention it in
+  the privacy policy.
+
+### Payments to Google
+
+- Turn on **billing (Blaze plan)** from day one: on the free tier Google may use the data sent to improve its
+  products, which isn't acceptable for users' contacts. The 5,000 free searches still apply on the paid tier.
+- Google bills the card monthly; new Google Cloud accounts often get a welcome credit (check it covers Gemini).
+- The free allowance can change at any time: prices must stay profitable without it.
+- Set **budget alerts** (e.g. $10 / $25 / $50). Default limit: 1,500 searches per day per project.
+
+### One-time setup (by the account owner)
+
+1. **Firebase project** (or reuse the Drive sync Google Cloud project), upgraded to **Blaze**, budget alerts on.
+2. **Register the Android app** in Firebase: package `com.maxility.cards`, SHA-1 of the signing key and of
+   Google Play's app-signing key → `google-services.json`.
+3. **Switch on:** Google sign-in, Firestore, Cloud Functions, App Check, Gemini API.
+4. **Play Console:** create the credit product (e.g. `credits_100`, $4.99), link a service account for purchase
+   checks, turn on real-time notifications (refunds).
+
+### Decisions still open
+
+- One-time credit pack or monthly subscription? Do unused credits expire?
+- Research: 3 credits (suggested) or 1?
+- A few free credits for new users to try AI?
+- What a research profile contains (role, company summary, recent news, talking points…).
+- Server location: EU (privacy rules) or Middle East (speed for users there).
+
+### Work
+
+- `server/` folder: functions for voice-memo AI, research, credit balance, purchase check, refunds;
+  database rules so users can't edit their own credits; tests on the Firebase emulator.
+- App: Google sign-in for AI, credit balance, buy credits, AI buttons, friendly "out of credits" messages.
+- Update privacy policy, Play data-safety answers, setup guide.
+- Deploy: the owner runs one deploy command on their computer (exact commands provided).
+- Estimate: ~0.6–1M tokens (server + app).
+
 ## Going global
 
 - **App interface in several languages:** move all on-screen text to translation files, then add
