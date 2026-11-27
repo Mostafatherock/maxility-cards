@@ -7,6 +7,10 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Firebase (AI features) is configured by app/google-services.json, downloaded from the Firebase console.
+// It isn't in the repository; without it the app builds and runs normally and the AI features stay hidden.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "com.maxility.cards"
     compileSdk = 35
@@ -132,6 +136,16 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     // Google Play payments (store edition).
     implementation("com.android.billingclient:billing:9.1.0")
+
+    // AI features: sign-in (email link / Google), server calls, App Check (only the real app may call).
+    implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-functions")
+    implementation("com.google.firebase:firebase-appcheck-playintegrity")
+    debugImplementation("com.google.firebase:firebase-appcheck-debug")
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     // International phone numbers (for WhatsApp links and the default country code).
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")
 

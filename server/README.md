@@ -60,6 +60,15 @@ Before the closed test, once the company billing account exists:
      In Google Cloud → Pub/Sub, give `google-play-developer-notifications@system.gserviceaccount.com` the *Publisher* role on that topic.
 6. **Budget guard:** Google Cloud → Billing → Budgets → your budget → *Connect a Pub/Sub topic* → `budget-alerts`.
 
+## App side
+
+- Download **`google-services.json`** (Firebase console → Project settings → Your apps → Android) and put it in
+  `app/`. Without it the app builds and works, but the AI buttons stay hidden.
+- Add the **SHA-1 and SHA-256** of the signing key(s) in Project settings → Your apps (needed for Google sign-in,
+  the email sign-in link opening the app, and App Check).
+- Email-link sign-in opens the app through `https://maxility-cards.firebaseapp.com/__/auth/links`; Firebase
+  Hosting serves the file that lets Android open the app. Test it once on a phone after setting the SHA-256.
+
 ## Deploy (on your computer)
 
 ```bash

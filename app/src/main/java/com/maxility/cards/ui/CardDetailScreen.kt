@@ -1,5 +1,18 @@
 package com.maxility.cards.ui
 
+import android.media.MediaMetadataRetriever
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.FactCheck
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.platform.LocalConfiguration
+import com.maxility.cards.ai.AiException
+import com.maxility.cards.ai.AiService
+import com.maxility.cards.ai.AiSignInDialog
+import com.maxility.cards.ai.CardCheck
+import com.maxility.cards.ai.CardCheckDialog
+import com.maxility.cards.ai.Research
+import com.maxility.cards.ai.ResearchSheet
+import com.maxility.cards.ai.TranscriptDialog
 import android.content.Context
 import android.content.Intent
 import android.media.MediaPlayer
@@ -126,6 +139,9 @@ fun CardDetailScreen(
     fullShare: Boolean,
     onBack: () -> Unit,
     onScanNext: () -> Unit,
+    ai: AiService? = null,
+    userBusiness: String = "",
+    onAiPack: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -173,6 +189,74 @@ fun CardDetailScreen(
     var pickingProject by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
+
+    // ---- AI (research, transcription) and the free email / website check ----
+    var aiBusy by remember { mutableStateOf<String?>(null) }
+    var aiResearch by remember { mutableStateOf<Research?>(null) }
+    var aiTranscript by remember { mutableStateOf<AiService.Transcript?>(null) }
+    var aiCheck by remember { mutableStateOf<CardCheck?>(null) }
+    var aiError by remember { mutableStateOf<AiException?>(null) }
+    var aiSignIn by remember { mutableStateOf(false) }
+    val language = LocalConfiguration.current.locales[0].language
+    fun runAi(kind: String, needsAccount: Boolean, block: suspend (AiService) -> Unit) {
+        val service = ai ?: return
+        if (needsAccount && !service.signedIn) { aiSignIn = true; return }
+        aiBusy = kind
+        scope.launch {
+            try { block(service) }
+            catch (e: AiException) { aiError = e }
+            catch (e: Exception) { aiError = AiException("unknown", e.message ?: "") }
+            finally { aiBusy = null }
+        }
+    }
+    val aiRow: (@Composable () -> Unit)? = if (ai?.available == true) ({
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                onClick = {
+                    runAi("research", needsAccount = true) {
+                        aiResearch = it.research(card.name, card.title, card.company, card.websites.firstOrNull().orEmpty(), userBusiness, language)
+                    }
+                },
+                enabled = aiBusy == null && (card.name.isNotBlank() || card.company.isNotBlank()),
+            ) {
+                if (aiBusy == "research") CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                else Icon(Icons.Filled.AutoAwesome, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.ai_research))
+            }
+            if (card.emails.isNotEmpty() || card.websites.isNotEmpty()) OutlinedButton(
+                onClick = {
+                    runAi("check", needsAccount = false) {
+                        aiCheck = it.cardCheck(card.emails.firstOrNull().orEmpty(), card.websites.firstOrNull().orEmpty())
+                    }
+                },
+                enabled = aiBusy == null,
+            ) {
+                if (aiBusy == "check") CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                else Icon(Icons.Filled.FactCheck, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.ai_check_card), maxLines = 1)
+            }
+        }
+    }) else null
+    val voiceExtra: (@Composable () -> Unit)? = if (ai?.available == true) ({
+        TextButton(
+            onClick = {
+                runAi("transcribe", needsAccount = true) { service ->
+                    val f = File(card.audioPath)
+                    val seconds = runCatching {
+                        MediaMetadataRetriever().use { m -> m.setDataSource(f.path); (m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLong() ?: 0L) / 1000 }
+                    }.getOrDefault(60L).toInt()
+                    aiTranscript = service.transcribe(f, seconds, card.name, card.company, card.services, language)
+                }
+            },
+            enabled = aiBusy == null,
+            modifier = Modifier.padding(start = 32.dp),
+        ) {
+            if (aiBusy == "transcribe") { CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp); Spacer(Modifier.width(6.dp)) }
+            Text(stringResource(if (aiBusy == "transcribe") R.string.ai_working else R.string.ai_transcribe))
+        }
+    }) else null
 
     fun lines(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
     fun current() = card.copy(
@@ -281,6 +365,8 @@ fun CardDetailScreen(
                     onRecordMemo = { recordMemo = true },
                     onPickProject = { pickingProject = true },
                     audioPlayer = { AudioPlayer(it) },
+                    aiRow = aiRow,
+                    voiceExtra = voiceExtra,
                 )
                 return@Column
             }
@@ -380,6 +466,50 @@ fun CardDetailScreen(
             onDismiss = { pickingProject = false },
             onPick = { pickingProject = false; assign(it) },
             onCreate = { n -> pickingProject = false; scope.launch { assign(repo.createProject(n)) } },
+        )
+    }
+
+    val researchHeader = stringResource(R.string.research_note_header)
+    aiResearch?.let { r ->
+        ResearchSheet(r, onDismiss = { aiResearch = null }, onSave = {
+            scope.launch {
+                val tag = r.tag.replaceFirstChar { it.uppercase() }
+                val updated = card.copy(
+                    memoText = listOf(card.memoText, r.asNote(researchHeader)).filter { it.isNotBlank() }.joinToString("\n\n"),
+                    tags = if (tag.isNotBlank() && tag !in card.tags) card.tags + tag else card.tags,
+                )
+                repo.update(updated); original = updated; memo = updated.memoText
+            }
+        })
+    }
+    aiTranscript?.let { t ->
+        val stage = when (t.stage) {
+            "lead" -> LeadStage.Lead; "prospect" -> LeadStage.Prospect; "customer" -> LeadStage.Customer
+            "partner" -> LeadStage.Partner; "inactive" -> LeadStage.Inactive; else -> null
+        }
+        val followUp = if (t.followUpDate.isNotBlank()) stringResource(R.string.transcribe_followup, t.followUpDate) else ""
+        TranscriptDialog(t, stage?.let { stringResource(stageLabel(it)) }, onDismiss = { aiTranscript = null }, onSave = {
+            scope.launch {
+                val text = listOf(card.memoText, t.summary, t.transcript, followUp).filter { it.isNotBlank() }.joinToString("\n\n")
+                val updated = card.copy(
+                    memoText = text,
+                    tags = (card.tags + t.tags.filter { it.isNotBlank() }).distinct(),
+                    stage = stage?.name ?: card.stage,
+                )
+                repo.update(updated); original = updated; memo = updated.memoText
+            }
+        })
+    }
+    aiCheck?.let { CardCheckDialog(it) { aiCheck = null } }
+    if (aiSignIn && ai != null) AiSignInDialog(ai) { aiSignIn = false }
+    aiError?.let { e ->
+        AlertDialog(
+            onDismissRequest = { aiError = null },
+            text = { Text(e.message ?: "") },
+            confirmButton = { TextButton(onClick = { aiError = null }) { Text(stringResource(R.string.ok)) } },
+            dismissButton = if (e.code == "resource_exhausted" && e.message?.contains("Daily") != true) ({
+                TextButton(onClick = { aiError = null; onAiPack() }) { Text(stringResource(R.string.ai_buy)) }
+            }) else null,
         )
     }
 

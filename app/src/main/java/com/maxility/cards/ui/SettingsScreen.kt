@@ -64,6 +64,15 @@ import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.WorkspacePremium
 import com.maxility.cards.BuildConfig
+import com.maxility.cards.ai.AiService
+import com.maxility.cards.ai.AiSignInDialog
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import com.maxility.cards.billing.Monetization
 import com.maxility.cards.billing.Plan
 
@@ -76,6 +85,8 @@ fun SettingsScreen(
     onPlans: () -> Unit,
     onInfo: (InfoPage) -> Unit,
     onBack: () -> Unit,
+    ai: AiService? = null,
+    onAiPack: () -> Unit = {},
 ) {
     var dialog by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
@@ -128,6 +139,38 @@ fun SettingsScreen(
             SectionBox {
                 SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan), stringResource(planLabel(monetization.plan)),
                     onClick = onPlans, trailing = { TextButton(onClick = onPlans) { Text(stringResource(R.string.see_plans)) } })
+                if (ai != null && ai.available) {
+                    LaunchedEffect(ai.signedIn) { ai.refreshBalance() }
+                    val b = ai.balance
+                    SettingsRow(
+                        Icons.Filled.AutoAwesome, stringResource(R.string.ai_balance_title),
+                        if (b != null) stringResource(R.string.ai_balance, b.researches, b.voiceNotes) else null,
+                        divider = true, onClick = onAiPack,
+                        trailing = { TextButton(onClick = onAiPack) { Text(stringResource(R.string.ai_buy)) } },
+                    )
+                }
+            }
+
+            if (ai != null && ai.available) {
+                SectionTitle(stringResource(R.string.ai_account))
+                SectionBox {
+                    val signedIn = ai.signedIn
+                    SettingsRow(
+                        Icons.Filled.AccountCircle, stringResource(R.string.ai_account),
+                        if (signedIn) stringResource(R.string.ai_signed_in_as, ai.email.orEmpty()) else stringResource(R.string.ai_not_signed_in),
+                        onClick = { if (!signedIn) dialog = "signin" },
+                        trailing = if (signedIn) ({ TextButton(onClick = { ai.signOut() }) { Text(stringResource(R.string.ai_sign_out)) } }) else null,
+                    )
+                    SettingsRow(
+                        Icons.Filled.Storefront, stringResource(R.string.ai_your_business),
+                        settings.userBusiness.ifBlank { stringResource(R.string.ai_your_business_hint) },
+                        divider = true, onClick = { dialog = "business" },
+                    )
+                    if (signedIn) SettingsRow(
+                        Icons.Filled.DeleteForever, stringResource(R.string.ai_delete_account), null,
+                        divider = true, onClick = { dialog = "deleteai" },
+                    )
+                }
             }
 
             // Information
@@ -146,7 +189,39 @@ fun SettingsScreen(
         }
     }
 
+    val scope = rememberCoroutineScope()
     when (dialog) {
+        "signin" -> if (ai != null) AiSignInDialog(ai) { dialog = null }
+        "business" -> {
+            var text by remember { mutableStateOf(settings.userBusiness) }
+            AlertDialog(
+                onDismissRequest = { dialog = null },
+                title = { Text(stringResource(R.string.ai_your_business)) },
+                text = {
+                    OutlinedTextField(
+                        value = text, onValueChange = { text = it.take(200) },
+                        placeholder = { Text(stringResource(R.string.ai_your_business_hint)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+                confirmButton = { TextButton(onClick = { settings.updateUserBusiness(text.trim()); dialog = null }) { Text(stringResource(R.string.ok)) } },
+                dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
+            )
+        }
+        "deleteai" -> AlertDialog(
+            onDismissRequest = { dialog = null },
+            title = { Text(stringResource(R.string.ai_delete_account)) },
+            text = { Text(stringResource(R.string.ai_delete_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    dialog = null
+                    scope.launch {
+                        runCatching { ai?.deleteAccount() }.onFailure { Toast.makeText(context, it.message, Toast.LENGTH_LONG).show() }
+                    }
+                }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
+        )
         "language" -> AppLanguageDialog(onDismiss = { dialog = null })
         "country" -> CountryPicker(current = settings.phoneRegion, onDismiss = { dialog = null },
             onPick = { settings.updatePhoneRegion(it); dialog = null })

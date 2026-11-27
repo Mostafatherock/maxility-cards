@@ -1,6 +1,7 @@
 package com.maxility.cards
 
 import android.app.Application
+import com.maxility.cards.ai.AiService
 import com.maxility.cards.billing.Monetization
 import com.maxility.cards.util.CrashReporter
 import com.maxility.cards.data.AppDatabase
@@ -13,6 +14,7 @@ class MaxilityApp : Application() {
     override fun onCreate() {
         super.onCreate()
         CrashReporter.install(this)
+        ai // set up early so Google Play purchases made before a restart are confirmed
     }
 
     val repository: CardRepository by lazy {
@@ -22,4 +24,5 @@ class MaxilityApp : Application() {
     val settings: AppSettings by lazy { AppSettings(this) }
     val monetization: Monetization by lazy { Monetization(this) }
     val myCard: MyCardStore by lazy { MyCardStore(this) }
+    val ai: AiService by lazy { AiService(this, monetization.billing) }
 }

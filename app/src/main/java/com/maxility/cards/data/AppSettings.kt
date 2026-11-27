@@ -39,6 +39,14 @@ class AppSettings(context: Context) {
         phoneRegion = region; prefs.edit().putString("phoneRegion", region).apply()
     }
 
+    /** What the user sells, so lead research can explain why a contact matters ("Packaging machines…"). */
+    var userBusiness by mutableStateOf(prefs.getString("userBusiness", "") ?: "")
+        private set
+
+    fun updateUserBusiness(text: String) {
+        userBusiness = text; prefs.edit().putString("userBusiness", text).apply()
+    }
+
     private fun detectRegion(context: Context): String {
         val tm = context.getSystemService(TelephonyManager::class.java)
         return listOf(tm?.simCountryIso, tm?.networkCountryIso, Locale.getDefault().country)

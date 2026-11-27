@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.maxility.cards.R
+import com.maxility.cards.data.Seniority
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CustomField
 import com.maxility.cards.data.LeadStage
@@ -80,6 +81,10 @@ fun CardViewContent(
     onRecordMemo: () -> Unit,
     onPickProject: () -> Unit,
     audioPlayer: @Composable (String) -> Unit,
+    /** AI and check buttons under the quick actions (null when AI isn't available). */
+    aiRow: (@Composable () -> Unit)? = null,
+    /** Shown next to the voice note, e.g. "Transcribe". */
+    voiceExtra: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -94,6 +99,11 @@ fun CardViewContent(
             val sub = listOf(card.title, card.company).filter { it.isNotEmpty() }
             sub.forEach {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            }
+            // Seniority from the title, worked out on the phone (free).
+            Seniority.of(card.title)?.let { s ->
+                Spacer(Modifier.height(6.dp))
+                SmallChip(stringResource(seniorityLabel(s)), MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (card.imagePath.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
@@ -127,6 +137,10 @@ fun CardViewContent(
                         }
                     }
                 }
+            }
+            if (aiRow != null) {
+                Spacer(Modifier.height(12.dp))
+                aiRow()
             }
         }
 
@@ -201,7 +215,10 @@ fun CardViewContent(
                         Text(stringResource(if (card.audioPath.isEmpty() && card.memoText.isEmpty()) R.string.add_a_memo else R.string.add_to_memo))
                     }
                 }
-                if (card.audioPath.isNotEmpty() && File(card.audioPath).exists()) audioPlayer(card.audioPath)
+                if (card.audioPath.isNotEmpty() && File(card.audioPath).exists()) {
+                    audioPlayer(card.audioPath)
+                    voiceExtra?.invoke()
+                }
                 if (card.memoText.isNotEmpty()) Text(card.memoText, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 40.dp, top = 4.dp))
             }
         }
@@ -220,6 +237,15 @@ fun CardViewContent(
         }
         Spacer(Modifier.height(8.dp))
     }
+}
+
+fun seniorityLabel(s: Seniority) = when (s) {
+    Seniority.CLevel -> R.string.seniority_c
+    Seniority.VicePresident -> R.string.seniority_vp
+    Seniority.Director -> R.string.seniority_director
+    Seniority.Head -> R.string.seniority_head
+    Seniority.Manager -> R.string.seniority_manager
+    Seniority.Senior -> R.string.seniority_senior
 }
 
 /** Mobile / Office / WhatsApp / Fax… → a fitting icon. */

@@ -30,9 +30,9 @@ describe("reading answers", () => {
   it("transcription: keeps known stages and valid dates only", () => {
     const r = readTranscribe({
       model: "m", sources: [],
-      text: JSON.stringify({ transcript: "Met Jordan, wants a demo next week", summary: "Wants a demo.", tags: ["demo", "logistics", "x", "y"], stage: "Interested", followUpDate: "next week" }),
+      text: JSON.stringify({ transcript: "Met Jordan, wants a demo next week", summary: "Wants a demo.", tags: ["demo", "logistics", "x", "y"], stage: "Prospect", followUpDate: "next week" }),
     });
-    expect(r.stage).toBe("interested");
+    expect(r.stage).toBe("prospect");
     expect(r.followUpDate).toBe("");
     expect(r.tags).toHaveLength(3);
   });

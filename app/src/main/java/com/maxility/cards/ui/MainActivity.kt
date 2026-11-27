@@ -1,6 +1,10 @@
 package com.maxility.cards.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import com.maxility.cards.ai.AiCompleteSignIn
+import com.maxility.cards.ai.AiPackScreen
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -46,6 +50,19 @@ import com.maxility.cards.MaxilityApp
 
 // AppCompatActivity (not plain ComponentActivity) so the in-app language choice also works before Android 13.
 class MainActivity : AppCompatActivity() {
+    /** A sign-in link from the email that opened the app (AI account). */
+    private var signInLink by mutableStateOf<Uri?>(null)
+
+    private fun takeLink(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if ((application as MaxilityApp).ai.isSignInLink(uri)) signInLink = uri
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takeLink(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         // Purchases may have changed (bought, expired, refunded) and a new month may have started.
@@ -57,6 +74,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         val app = application as MaxilityApp
         val repo = app.repository
+        takeLink(intent)
         setContent {
             AppTheme(app.settings.themeMode) {
                 if (!app.settings.onboarded) {
@@ -79,6 +97,7 @@ class MainActivity : AppCompatActivity() {
                         },
                     )
                 }
+                signInLink?.let { link -> AiCompleteSignIn(app.ai, link) { signInLink = null } }
                 val nav = rememberNavController()
                 fun goScan() { if (!nav.popBackStack("scan", inclusive = false)) nav.navigate("scan") }
                 fun goTab(route: String) {
@@ -137,10 +156,18 @@ class MainActivity : AppCompatActivity() {
                             onPlans = { nav.navigate("plans") },
                             onInfo = { page -> nav.navigate("info/${page.name}") },
                             onBack = { nav.popBackStack() },
+                            ai = app.ai,
+                            onAiPack = { nav.navigate("aipack") },
                         )
                     }
                     composable("plans") {
-                        PlansScreen(monetization = app.monetization, onBack = { nav.popBackStack() })
+                        PlansScreen(
+                            monetization = app.monetization, onBack = { nav.popBackStack() },
+                            onAiPack = if (app.ai.available) ({ nav.navigate("aipack") }) else null,
+                        )
+                    }
+                    composable("aipack") {
+                        AiPackScreen(ai = app.ai, billing = app.monetization.billing, onBack = { nav.popBackStack() })
                     }
                     composable("info/{page}") {
                         val page = InfoPage.entries.firstOrNull { p -> p.name == it.arguments?.getString("page") } ?: InfoPage.About
@@ -157,6 +184,9 @@ class MainActivity : AppCompatActivity() {
                             fullShare = app.monetization.unlimited,
                             onBack = { if (!nav.popBackStack()) goTab("home") },
                             onScanNext = ::goScan,
+                            ai = app.ai,
+                            userBusiness = app.settings.userBusiness,
+                            onAiPack = { nav.navigate("aipack") },
                         )
                     }
                 }

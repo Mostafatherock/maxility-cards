@@ -105,6 +105,16 @@ class PlayBilling(context: Context) : PurchasesUpdatedListener {
         private set
 
     private val details = mutableMapOf<Product, ProductDetails>()
+
+    /** AI Pack products "ai_pack_1" … "ai_pack_10" (1–10 packs, priced 1–10 × $4.99) and their prices. */
+    private val aiDetails = mutableMapOf<Int, ProductDetails>()
+    var aiPrices by mutableStateOf<Map<Int, String>>(emptyMap())
+        private set
+
+    /** Called with each paid AI Pack purchase until the server has confirmed (and consumed) it. */
+    var onAiPackPurchase: ((Purchase) -> Unit)? = null
+    /** Called with each owned plan purchase (productId, token), for the AI starter allowance. */
+    var onPlanPurchase: ((String, String) -> Unit)? = null
     private val owned = mutableMapOf<String, Set<Plan>>() // per product type
 
     private val client: BillingClient = BillingClient.newBuilder(context)
@@ -147,6 +157,27 @@ class PlayBilling(context: Context) : PurchasesUpdatedListener {
                 prices = details.mapValues { (_, pd) -> priceOf(pd) }.filterValues { it.isNotEmpty() }
             }
         }
+        val aiProducts = (1..AI_MAX_PACKS).map {
+            QueryProductDetailsParams.Product.newBuilder().setProductId(AI_PACK_PREFIX + it).setProductType(ProductType.INAPP).build()
+        }
+        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(aiProducts).build()) { result, list ->
+            if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
+            for (pd in list.productDetailsList) pd.productId.removePrefix(AI_PACK_PREFIX).toIntOrNull()?.let { aiDetails[it] = pd }
+            aiPrices = aiDetails.mapValues { (_, pd) -> priceOf(pd) }.filterValues { it.isNotEmpty() }
+        }
+    }
+
+    /** Opens Google Play's sheet for [packs] AI Packs; [orderId] ties the payment to the slider choice on the server. */
+    fun purchaseAiPack(activity: Activity, packs: Int, orderId: String): Boolean {
+        val pd = aiDetails[packs] ?: run { refresh(); return false }
+        val params = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(pd)
+            .apply { pd.oneTimePurchaseOfferDetailsList?.firstOrNull()?.offerToken?.let { setOfferToken(it) } }
+            .build()
+        client.launchBillingFlow(
+            activity,
+            BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(params)).setObfuscatedProfileId(orderId).build(),
+        )
+        return true
     }
 
     /** Opens Google Play's purchase sheet. */
@@ -174,6 +205,12 @@ class PlayBilling(context: Context) : PurchasesUpdatedListener {
         val plans = mutableSetOf<Plan>()
         for (p in purchases) {
             if (p.purchaseState != Purchase.PurchaseState.PURCHASED) continue
+            if (p.products.any { it.startsWith(AI_PACK_PREFIX) }) {
+                // The server checks, grants and consumes AI Packs; until it has, this is offered again on each refresh.
+                onAiPackPurchase?.invoke(p)
+                continue
+            }
+            p.products.firstOrNull()?.let { id -> if (Product.entries.any { it.id == id }) onPlanPurchase?.invoke(id, p.purchaseToken) }
             if (!p.isAcknowledged) {
                 client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(p.purchaseToken).build()) {}
             }
@@ -186,6 +223,11 @@ class PlayBilling(context: Context) : PurchasesUpdatedListener {
         val all = owned.values.flatten().toSet()
         plan = listOf(Plan.Lifetime, Plan.Yearly, Plan.EventPass).firstOrNull { it in all } ?: Plan.Free
         prefs.edit().putString("plan", plan.name).apply()
+    }
+
+    companion object {
+        const val AI_PACK_PREFIX = "ai_pack_"
+        const val AI_MAX_PACKS = 10
     }
 
     private fun priceOf(pd: ProductDetails): String =

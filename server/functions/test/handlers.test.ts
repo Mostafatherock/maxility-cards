@@ -36,7 +36,7 @@ class FakeAi implements AiClient {
     if (this.fail) throw new Error("model down");
     const text = opts.search
       ? JSON.stringify({ person: { role: "Head of Ops" }, company: { about: "Logistics" }, tag: "warm", confidence: "high", talkingPoints: ["a"] })
-      : JSON.stringify({ transcript: "Met at booth 12, wants pricing.", summary: "Wants pricing.", tags: ["pricing"], stage: "interested", followUpDate: "" });
+      : JSON.stringify({ transcript: "Met at booth 12, wants pricing.", summary: "Wants pricing.", tags: ["pricing"], stage: "prospect", followUpDate: "" });
     return { text, sources: [], model };
   }
 }

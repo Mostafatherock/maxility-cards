@@ -100,7 +100,7 @@ export function transcribePrompt(i: TranscribeInput): string {
     i.language ? `The speaker's main language is probably "${i.language}". Keep every language as spoken (do not translate).` : "Keep every language as spoken (do not translate).",
     "Return only JSON with these fields:",
     '{"transcript": "exact words, with punctuation", "summary": "1-3 short sentences in the language of the note",',
-    '"tags": ["up to 3 short interest tags"], "stage": "one of: new, contacted, interested, proposal, customer, lost, or empty",',
+    '"tags": ["up to 3 short interest tags"], "stage": "one of: lead, prospect, customer, partner, inactive, or empty",',
     '"followUpDate": "YYYY-MM-DD if a date or delay is mentioned, otherwise empty"}',
     `Today is ${new Date().toISOString().slice(0, 10)}.`,
   ].join("\n");
@@ -116,7 +116,7 @@ export function readTranscribe(reply: AiReply): TranscribeResult {
     transcript,
     summary: str(o.summary, 1000),
     tags: strList(o.tags, 3),
-    stage: ["new", "contacted", "interested", "proposal", "customer", "lost"].includes(stage) ? stage : "",
+    stage: ["lead", "prospect", "customer", "partner", "inactive"].includes(stage) ? stage : "",
     followUpDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
     model: reply.model,
   };
