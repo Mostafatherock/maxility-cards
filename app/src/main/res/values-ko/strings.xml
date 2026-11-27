@@ -423,4 +423,18 @@
     <string name="export_ics_help">명함마다 1개, 내일 10:00부터 15분 간격. 어떤 캘린더에서도 열립니다.</string>
     <string name="settings_save_gallery">명함 사진을 갤러리에 저장</string>
     <string name="settings_save_gallery_help">‘Maxility’ 앨범에 사본 저장</string>
+    <string name="sync_section">클라우드 동기화</string>
+    <string name="sync_title">Google 드라이브와 동기화</string>
+    <string name="sync_recommended">추천</string>
+    <string name="sync_help">명함을 자동 백업해 휴대폰 분실이나 앱 재설치 시에도 잃어버리지 않습니다.</string>
+    <string name="sync_network">업로드 네트워크</string>
+    <string name="sync_network_any">Wi-Fi 또는 모바일 데이터</string>
+    <string name="sync_network_wifi">Wi-Fi만</string>
+    <string name="sync_status">마지막 동기화 %1$s · 대기 %2$d개</string>
+    <string name="sync_never">아직 동기화 안 됨 · 대기 %1$d개</string>
+    <string name="sync_now">지금 동기화</string>
+    <string name="sync_error">마지막 동기화 실패: %1$s</string>
+    <string name="sync_reminder">명함 %1$d개가 백업되지 않았습니다. Google 드라이브 동기화를 켤까요?</string>
+    <string name="sync_turn_on">켜기</string>
+    <string name="sync_dont_ask">다시 묻지 않기</string>
 </resources>

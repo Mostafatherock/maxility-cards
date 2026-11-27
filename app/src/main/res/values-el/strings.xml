@@ -423,4 +423,18 @@
     <string name="export_ics_help">Μία υπενθύμιση ανά κάρτα, από αύριο 10:00, ανά 15 λεπτά. Ανοίγει σε κάθε ημερολόγιο.</string>
     <string name="settings_save_gallery">Αποθήκευση φωτογραφιών στη συλλογή</string>
     <string name="settings_save_gallery_help">Αντίγραφο στο άλμπουμ «Maxility»</string>
+    <string name="sync_section">Συγχρονισμός cloud</string>
+    <string name="sync_title">Συγχρονισμός με Google Drive</string>
+    <string name="sync_recommended">Προτείνεται</string>
+    <string name="sync_help">Αυτόματο αντίγραφο των καρτών, ώστε να μη χαθούν αν χαθεί το κινητό ή γίνει επανεγκατάσταση.</string>
+    <string name="sync_network">Αποστολή μέσω</string>
+    <string name="sync_network_any">Wi-Fi ή δεδομένα κινητής</string>
+    <string name="sync_network_wifi">Μόνο Wi-Fi</string>
+    <string name="sync_status">Τελευταίος συγχρονισμός %1$s · %2$d σε αναμονή</string>
+    <string name="sync_never">Δεν έχει συγχρονιστεί · %1$d σε αναμονή</string>
+    <string name="sync_now">Συγχρονισμός τώρα</string>
+    <string name="sync_error">Αποτυχία τελευταίου συγχρονισμού: %1$s</string>
+    <string name="sync_reminder">%1$d κάρτες δεν έχουν αντίγραφο. Ενεργοποίηση συγχρονισμού με Google Drive;</string>
+    <string name="sync_turn_on">Ενεργοποίηση</string>
+    <string name="sync_dont_ask">Να μην ερωτηθώ ξανά</string>
 </resources>

@@ -424,4 +424,18 @@
     <string name="export_ics_help">Une relance par carte, dès demain 10 h, toutes les 15 minutes. S’ouvre dans tout agenda.</string>
     <string name="settings_save_gallery">Enregistrer les photos dans la galerie</string>
     <string name="settings_save_gallery_help">Une copie dans l’album « Maxility »</string>
+    <string name="sync_section">Synchronisation cloud</string>
+    <string name="sync_title">Synchroniser avec Google Drive</string>
+    <string name="sync_recommended">Recommandé</string>
+    <string name="sync_help">Sauvegarde automatiquement vos cartes pour ne pas les perdre si le téléphone est perdu ou l’app réinstallée.</string>
+    <string name="sync_network">Envoyer via</string>
+    <string name="sync_network_any">Wi-Fi ou données mobiles</string>
+    <string name="sync_network_wifi">Wi-Fi uniquement</string>
+    <string name="sync_status">Dernière synchro %1$s · %2$d en attente</string>
+    <string name="sync_never">Pas encore synchronisé · %1$d en attente</string>
+    <string name="sync_now">Synchroniser</string>
+    <string name="sync_error">Échec de la dernière synchro : %1$s</string>
+    <string name="sync_reminder">%1$d cartes ne sont pas sauvegardées. Activer la synchro Google Drive ?</string>
+    <string name="sync_turn_on">Activer</string>
+    <string name="sync_dont_ask">Ne plus demander</string>
 </resources>

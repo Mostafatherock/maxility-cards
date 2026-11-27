@@ -228,6 +228,7 @@ fun ScanScreen(
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
         if (settings.saveToGallery) GallerySaver.save(context, frontPath, backPath)
+        (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
         val saved = card.copy(id = id)
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)

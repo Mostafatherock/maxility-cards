@@ -424,4 +424,18 @@
     <string name="export_ics_help">Um acompanhamento por cartão, a partir de amanhã às 10:00, de 15 em 15 minutos. Abre em qualquer calendário.</string>
     <string name="settings_save_gallery">Guardar fotos dos cartões na galeria</string>
     <string name="settings_save_gallery_help">Uma cópia no álbum «Maxility»</string>
+    <string name="sync_section">Sincronização na nuvem</string>
+    <string name="sync_title">Sincronizar com o Google Drive</string>
+    <string name="sync_recommended">Recomendado</string>
+    <string name="sync_help">Faz cópia automática dos cartões, para não os perder se perder o telemóvel ou reinstalar a app.</string>
+    <string name="sync_network">Enviar por</string>
+    <string name="sync_network_any">Wi-Fi ou dados móveis</string>
+    <string name="sync_network_wifi">Só Wi-Fi</string>
+    <string name="sync_status">Última sincronização %1$s · %2$d pendentes</string>
+    <string name="sync_never">Ainda não sincronizado · %1$d pendentes</string>
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="sync_error">Falha na última sincronização: %1$s</string>
+    <string name="sync_reminder">%1$d cartões sem cópia. Ativar a sincronização com o Google Drive?</string>
+    <string name="sync_turn_on">Ativar</string>
+    <string name="sync_dont_ask">Não perguntar de novo</string>
 </resources>

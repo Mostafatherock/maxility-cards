@@ -423,4 +423,18 @@
     <string name="export_ics_help">Eén opvolging per kaart, vanaf morgen 10:00, om de 15 minuten. Opent in elke agenda.</string>
     <string name="settings_save_gallery">Kaartfoto’s in galerij opslaan</string>
     <string name="settings_save_gallery_help">Een kopie in het album ‘Maxility’</string>
+    <string name="sync_section">Cloudsynchronisatie</string>
+    <string name="sync_title">Synchroniseren met Google Drive</string>
+    <string name="sync_recommended">Aanbevolen</string>
+    <string name="sync_help">Maakt automatisch een back-up van je kaarten, zodat ze niet verloren gaan als je telefoon kwijt is of de app opnieuw wordt geïnstalleerd.</string>
+    <string name="sync_network">Uploaden via</string>
+    <string name="sync_network_any">Wifi of mobiele data</string>
+    <string name="sync_network_wifi">Alleen wifi</string>
+    <string name="sync_status">Laatst gesynchroniseerd %1$s · %2$d wachtend</string>
+    <string name="sync_never">Nog niet gesynchroniseerd · %1$d wachtend</string>
+    <string name="sync_now">Nu synchroniseren</string>
+    <string name="sync_error">Laatste synchronisatie mislukt: %1$s</string>
+    <string name="sync_reminder">%1$d kaarten hebben geen back-up. Google Drive-synchronisatie aanzetten?</string>
+    <string name="sync_turn_on">Aanzetten</string>
+    <string name="sync_dont_ask">Niet meer vragen</string>
 </resources>

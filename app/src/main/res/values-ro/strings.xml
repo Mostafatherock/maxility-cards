@@ -423,4 +423,18 @@
     <string name="export_ics_help">Un follow-up pe carte, de mâine de la 10:00, la 15 minute distanță. Se deschide în orice calendar.</string>
     <string name="settings_save_gallery">Salvează fotografiile în galerie</string>
     <string name="settings_save_gallery_help">O copie în albumul „Maxility”</string>
+    <string name="sync_section">Sincronizare în cloud</string>
+    <string name="sync_title">Sincronizează cu Google Drive</string>
+    <string name="sync_recommended">Recomandat</string>
+    <string name="sync_help">Salvează automat cărțile, ca să nu le pierzi dacă pierzi telefonul sau reinstalezi aplicația.</string>
+    <string name="sync_network">Încarcă prin</string>
+    <string name="sync_network_any">Wi-Fi sau date mobile</string>
+    <string name="sync_network_wifi">Doar Wi-Fi</string>
+    <string name="sync_status">Ultima sincronizare %1$s · %2$d în așteptare</string>
+    <string name="sync_never">Încă nesincronizat · %1$d în așteptare</string>
+    <string name="sync_now">Sincronizează acum</string>
+    <string name="sync_error">Ultima sincronizare a eșuat: %1$s</string>
+    <string name="sync_reminder">%1$d cărți nu au copie. Activezi sincronizarea cu Google Drive?</string>
+    <string name="sync_turn_on">Activează</string>
+    <string name="sync_dont_ask">Nu mai întreba</string>
 </resources>

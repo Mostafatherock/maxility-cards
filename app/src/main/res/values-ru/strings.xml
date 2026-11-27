@@ -423,4 +423,18 @@
     <string name="export_ics_help">По одному на визитку, с завтра 10:00, каждые 15 минут. Открывается в любом календаре.</string>
     <string name="settings_save_gallery">Сохранять фото визиток в галерею</string>
     <string name="settings_save_gallery_help">Копия в альбоме «Maxility»</string>
+    <string name="sync_section">Облачная синхронизация</string>
+    <string name="sync_title">Синхронизация с Google Диском</string>
+    <string name="sync_recommended">Рекомендуется</string>
+    <string name="sync_help">Автоматически сохраняет визитки, чтобы не потерять их при утере телефона или переустановке.</string>
+    <string name="sync_network">Загружать через</string>
+    <string name="sync_network_any">Wi-Fi или мобильный интернет</string>
+    <string name="sync_network_wifi">Только Wi-Fi</string>
+    <string name="sync_status">Последняя синхронизация %1$s · ожидают: %2$d</string>
+    <string name="sync_never">Ещё не синхронизировано · ожидают: %1$d</string>
+    <string name="sync_now">Синхронизировать</string>
+    <string name="sync_error">Ошибка последней синхронизации: %1$s</string>
+    <string name="sync_reminder">%1$d визиток без резервной копии. Включить синхронизацию с Google Диском?</string>
+    <string name="sync_turn_on">Включить</string>
+    <string name="sync_dont_ask">Больше не спрашивать</string>
 </resources>

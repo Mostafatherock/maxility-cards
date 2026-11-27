@@ -450,4 +450,18 @@
     <string name="export_ics_help">One follow-up per card, from tomorrow 10:00, 15 minutes apart. Opens in any calendar.</string>
     <string name="settings_save_gallery">Save card photos to Gallery</string>
     <string name="settings_save_gallery_help">A copy in the “Maxility” album</string>
+    <string name="sync_section">Cloud sync</string>
+    <string name="sync_title">Sync with Google Drive</string>
+    <string name="sync_recommended">Recommended</string>
+    <string name="sync_help">Back up your cards automatically, so they aren’t lost if the phone is lost or the app is reinstalled.</string>
+    <string name="sync_network">Upload on</string>
+    <string name="sync_network_any">Wi-Fi or mobile data</string>
+    <string name="sync_network_wifi">Wi-Fi only</string>
+    <string name="sync_status">Last synced %1$s · %2$d waiting</string>
+    <string name="sync_never">Not synced yet · %1$d waiting</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_error">Last sync failed: %1$s</string>
+    <string name="sync_reminder">%1$d cards aren’t backed up. Turn on Google Drive sync?</string>
+    <string name="sync_turn_on">Turn on</string>
+    <string name="sync_dont_ask">Don’t ask again</string>
 </resources>

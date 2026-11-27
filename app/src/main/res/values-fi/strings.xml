@@ -423,4 +423,18 @@
     <string name="export_ics_help">Yksi seuranta korttia kohden huomisesta klo 10 alkaen 15 minuutin välein. Avautuu kaikissa kalentereissa.</string>
     <string name="settings_save_gallery">Tallenna korttikuvat galleriaan</string>
     <string name="settings_save_gallery_help">Kopio albumiin ”Maxility”</string>
+    <string name="sync_section">Pilvisynkronointi</string>
+    <string name="sync_title">Synkronoi Google Driveen</string>
+    <string name="sync_recommended">Suositeltu</string>
+    <string name="sync_help">Varmuuskopioi kortit automaattisesti, jotta ne eivät katoa, jos puhelin katoaa tai sovellus asennetaan uudelleen.</string>
+    <string name="sync_network">Lähetä verkossa</string>
+    <string name="sync_network_any">Wi-Fi tai mobiilidata</string>
+    <string name="sync_network_wifi">Vain Wi-Fi</string>
+    <string name="sync_status">Viimeksi synkronoitu %1$s · %2$d odottaa</string>
+    <string name="sync_never">Ei vielä synkronoitu · %1$d odottaa</string>
+    <string name="sync_now">Synkronoi nyt</string>
+    <string name="sync_error">Viimeisin synkronointi epäonnistui: %1$s</string>
+    <string name="sync_reminder">%1$d korttia ei ole varmuuskopioitu. Otetaanko Google Drive -synkronointi käyttöön?</string>
+    <string name="sync_turn_on">Ota käyttöön</string>
+    <string name="sync_dont_ask">Älä kysy uudelleen</string>
 </resources>

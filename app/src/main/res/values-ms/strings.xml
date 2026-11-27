@@ -423,4 +423,18 @@
     <string name="export_ics_help">Satu susulan bagi setiap kad, dari esok 10:00, selang 15 minit. Dibuka dalam mana-mana kalendar.</string>
     <string name="settings_save_gallery">Simpan foto kad ke Galeri</string>
     <string name="settings_save_gallery_help">Salinan dalam album “Maxility”</string>
+    <string name="sync_section">Penyegerakan awan</string>
+    <string name="sync_title">Segerak dengan Google Drive</string>
+    <string name="sync_recommended">Disyorkan</string>
+    <string name="sync_help">Sandarkan kad secara automatik supaya tidak hilang jika telefon hilang atau apl dipasang semula.</string>
+    <string name="sync_network">Muat naik melalui</string>
+    <string name="sync_network_any">Wi-Fi atau data mudah alih</string>
+    <string name="sync_network_wifi">Wi-Fi sahaja</string>
+    <string name="sync_status">Disegerak %1$s · %2$d menunggu</string>
+    <string name="sync_never">Belum disegerak · %1$d menunggu</string>
+    <string name="sync_now">Segerak sekarang</string>
+    <string name="sync_error">Penyegerakan terakhir gagal: %1$s</string>
+    <string name="sync_reminder">%1$d kad belum disandarkan. Hidupkan penyegerakan Google Drive?</string>
+    <string name="sync_turn_on">Hidupkan</string>
+    <string name="sync_dont_ask">Jangan tanya lagi</string>
 </resources>

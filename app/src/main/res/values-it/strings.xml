@@ -424,4 +424,18 @@
     <string name="export_ics_help">Un follow-up per biglietto, da domani alle 10:00, ogni 15 minuti. Si apre in qualsiasi calendario.</string>
     <string name="settings_save_gallery">Salva le foto nella galleria</string>
     <string name="settings_save_gallery_help">Una copia nell’album «Maxility»</string>
+    <string name="sync_section">Sincronizzazione cloud</string>
+    <string name="sync_title">Sincronizza con Google Drive</string>
+    <string name="sync_recommended">Consigliato</string>
+    <string name="sync_help">Salva automaticamente i biglietti, così non li perdi se perdi il telefono o reinstalli l’app.</string>
+    <string name="sync_network">Carica con</string>
+    <string name="sync_network_any">Wi-Fi o dati mobili</string>
+    <string name="sync_network_wifi">Solo Wi-Fi</string>
+    <string name="sync_status">Ultima sincronizzazione %1$s · %2$d in attesa</string>
+    <string name="sync_never">Non ancora sincronizzato · %1$d in attesa</string>
+    <string name="sync_now">Sincronizza ora</string>
+    <string name="sync_error">Ultima sincronizzazione non riuscita: %1$s</string>
+    <string name="sync_reminder">%1$d biglietti non hanno un backup. Attivare la sincronizzazione con Google Drive?</string>
+    <string name="sync_turn_on">Attiva</string>
+    <string name="sync_dont_ask">Non chiedere più</string>
 </resources>

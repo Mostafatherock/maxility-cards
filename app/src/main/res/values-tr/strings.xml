@@ -423,4 +423,18 @@
     <string name="export_ics_help">Her kart için bir takip, yarın 10:00’dan itibaren 15 dakika arayla. Her takvimde açılır.</string>
     <string name="settings_save_gallery">Kart fotoğraflarını galeriye kaydet</string>
     <string name="settings_save_gallery_help">“Maxility” albümünde bir kopya</string>
+    <string name="sync_section">Bulut eşitleme</string>
+    <string name="sync_title">Google Drive ile eşitle</string>
+    <string name="sync_recommended">Önerilen</string>
+    <string name="sync_help">Kartlarınızı otomatik yedekler; telefon kaybolursa veya uygulama yeniden yüklenirse kaybolmaz.</string>
+    <string name="sync_network">Yükleme ağı</string>
+    <string name="sync_network_any">Kablosuz veya mobil veri</string>
+    <string name="sync_network_wifi">Yalnızca kablosuz</string>
+    <string name="sync_status">Son eşitleme %1$s · %2$d bekliyor</string>
+    <string name="sync_never">Henüz eşitlenmedi · %1$d bekliyor</string>
+    <string name="sync_now">Şimdi eşitle</string>
+    <string name="sync_error">Son eşitleme başarısız: %1$s</string>
+    <string name="sync_reminder">%1$d kart yedeklenmedi. Google Drive eşitlemesi açılsın mı?</string>
+    <string name="sync_turn_on">Aç</string>
+    <string name="sync_dont_ask">Bir daha sorma</string>
 </resources>

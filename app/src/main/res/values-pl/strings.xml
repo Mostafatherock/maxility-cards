@@ -423,4 +423,18 @@
     <string name="export_ics_help">Jedno przypomnienie na wizytówkę, od jutra 10:00, co 15 minut. Otwiera się w każdym kalendarzu.</string>
     <string name="settings_save_gallery">Zapisuj zdjęcia wizytówek w galerii</string>
     <string name="settings_save_gallery_help">Kopia w albumie „Maxility”</string>
+    <string name="sync_section">Synchronizacja w chmurze</string>
+    <string name="sync_title">Synchronizuj z Dyskiem Google</string>
+    <string name="sync_recommended">Zalecane</string>
+    <string name="sync_help">Automatyczna kopia wizytówek, aby nie zginęły po utracie telefonu lub ponownej instalacji.</string>
+    <string name="sync_network">Przesyłaj przez</string>
+    <string name="sync_network_any">Wi-Fi lub dane komórkowe</string>
+    <string name="sync_network_wifi">Tylko Wi-Fi</string>
+    <string name="sync_status">Ostatnia synchronizacja %1$s · oczekuje: %2$d</string>
+    <string name="sync_never">Jeszcze nie zsynchronizowano · oczekuje: %1$d</string>
+    <string name="sync_now">Synchronizuj teraz</string>
+    <string name="sync_error">Ostatnia synchronizacja nieudana: %1$s</string>
+    <string name="sync_reminder">%1$d wizytówek bez kopii. Włączyć synchronizację z Dyskiem Google?</string>
+    <string name="sync_turn_on">Włącz</string>
+    <string name="sync_dont_ask">Nie pytaj ponownie</string>
 </resources>

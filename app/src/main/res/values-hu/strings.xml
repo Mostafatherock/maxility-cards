@@ -423,4 +423,18 @@
     <string name="export_ics_help">Kártyánként egy követés holnap 10:00-tól, 15 perces közökkel. Bármely naptárban megnyílik.</string>
     <string name="settings_save_gallery">Kártyafotók mentése a galériába</string>
     <string name="settings_save_gallery_help">Másolat a „Maxility” albumban</string>
+    <string name="sync_section">Felhőszinkronizálás</string>
+    <string name="sync_title">Szinkronizálás a Google Drive-val</string>
+    <string name="sync_recommended">Ajánlott</string>
+    <string name="sync_help">Automatikusan menti a kártyákat, így nem vesznek el, ha a telefon elveszik vagy újratelepíti az appot.</string>
+    <string name="sync_network">Feltöltés ezen</string>
+    <string name="sync_network_any">Wi-Fi vagy mobiladat</string>
+    <string name="sync_network_wifi">Csak Wi-Fi</string>
+    <string name="sync_status">Utolsó szinkron: %1$s · %2$d várakozik</string>
+    <string name="sync_never">Még nincs szinkronizálva · %1$d várakozik</string>
+    <string name="sync_now">Szinkronizálás most</string>
+    <string name="sync_error">A legutóbbi szinkronizálás sikertelen: %1$s</string>
+    <string name="sync_reminder">%1$d kártyáról nincs mentés. Bekapcsolja a Google Drive-szinkronizálást?</string>
+    <string name="sync_turn_on">Bekapcsolás</string>
+    <string name="sync_dont_ask">Ne kérdezze újra</string>
 </resources>

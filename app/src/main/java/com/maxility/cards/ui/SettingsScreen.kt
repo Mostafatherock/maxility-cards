@@ -69,6 +69,12 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.Wifi
+import androidx.activity.result.IntentSenderRequest
+import android.text.format.DateUtils
+import com.maxility.cards.sync.CloudSync
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Restore
@@ -102,11 +108,16 @@ fun SettingsScreen(
     onAiPack: () -> Unit = {},
     repo: CardRepository? = null,
     columns: ColumnPrefs? = null,
+    cloudSync: CloudSync? = null,
 ) {
     var dialog by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var importUri by remember { mutableStateOf<Uri?>(null) }
+    val consent = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        val activity = context.findActivity() ?: return@rememberLauncherForActivityResult
+        if (CloudSync.handleConsent(activity, result.data)?.accessToken != null) cloudSync?.enableAfterConsent()
+    }
     val pickImport = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importUri = uri }
     Scaffold(
         topBar = {
@@ -191,6 +202,44 @@ fun SettingsScreen(
                         Icons.Filled.DeleteForever, stringResource(R.string.ai_delete_account), null,
                         divider = true, onClick = { dialog = "deleteai" },
                     )
+                }
+            }
+
+            // Cloud sync (Google Drive): one-way live backup, marked "Recommended".
+            if (cloudSync != null && repo != null) {
+                LaunchedEffect(cloudSync.enabled) { cloudSync.refreshWaiting(repo.getAll()) }
+                SectionTitle(stringResource(R.string.sync_section))
+                SectionBox {
+                    fun turnOn() {
+                        scope.launch {
+                            runCatching { cloudSync.authorize() }
+                                .onSuccess { pending -> pending?.let { consent.launch(IntentSenderRequest.Builder(it.intentSender).build()) } }
+                                .onFailure { Toast.makeText(context, it.message ?: "Google Drive", Toast.LENGTH_LONG).show() }
+                        }
+                    }
+                    DetailRow(
+                        Icons.Filled.CloudUpload, stringResource(R.string.sync_title), stringResource(R.string.sync_help),
+                        onClick = { if (cloudSync.enabled) cloudSync.disable() else turnOn() }, maxLines = 3, labelOnTop = false,
+                        trailing = {
+                            Column(horizontalAlignment = Alignment.End) {
+                                if (!cloudSync.enabled) SmallChip(stringResource(R.string.sync_recommended), MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+                                Switch(checked = cloudSync.enabled, onCheckedChange = { if (it) turnOn() else cloudSync.disable() })
+                            }
+                        },
+                    )
+                    if (cloudSync.enabled) {
+                        SettingsRow(Icons.Filled.Wifi, stringResource(R.string.sync_network),
+                            stringResource(if (cloudSync.wifiOnly) R.string.sync_network_wifi else R.string.sync_network_any),
+                            divider = true, onClick = { dialog = "network" })
+                        val status = if (cloudSync.lastSync > 0) stringResource(
+                            R.string.sync_status,
+                            DateUtils.getRelativeTimeSpanString(cloudSync.lastSync, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
+                            cloudSync.waiting,
+                        ) else stringResource(R.string.sync_never, cloudSync.waiting)
+                        SettingsRow(Icons.Filled.Sync, status, cloudSync.lastError?.let { stringResource(R.string.sync_error, it) },
+                            divider = true, onClick = { cloudSync.syncNow() },
+                            trailing = { TextButton(onClick = { cloudSync.syncNow() }) { Text(stringResource(R.string.sync_now)) } })
+                    }
                 }
             }
 
@@ -282,6 +331,11 @@ fun SettingsScreen(
             },
             dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
         )
+        "network" -> if (cloudSync != null) ChoiceDialog(
+            stringResource(R.string.sync_network), null,
+            listOf(false to stringResource(R.string.sync_network_any), true to stringResource(R.string.sync_network_wifi)),
+            cloudSync.wifiOnly, onDismiss = { dialog = null },
+        ) { cloudSync.updateWifiOnly(it) }
         "language" -> AppLanguageDialog(onDismiss = { dialog = null })
         "country" -> CountryPicker(current = settings.phoneRegion, onDismiss = { dialog = null },
             onPick = { settings.updatePhoneRegion(it); dialog = null })

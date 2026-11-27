@@ -424,4 +424,18 @@
     <string name="export_ics_help">Un seguimiento por tarjeta, desde mañana a las 10:00, cada 15 minutos. Se abre en cualquier calendario.</string>
     <string name="settings_save_gallery">Guardar fotos de tarjetas en la galería</string>
     <string name="settings_save_gallery_help">Una copia en el álbum «Maxility»</string>
+    <string name="sync_section">Sincronización en la nube</string>
+    <string name="sync_title">Sincronizar con Google Drive</string>
+    <string name="sync_recommended">Recomendado</string>
+    <string name="sync_help">Guarda tus tarjetas automáticamente para no perderlas si pierdes el móvil o reinstalas la app.</string>
+    <string name="sync_network">Subir con</string>
+    <string name="sync_network_any">Wi-Fi o datos móviles</string>
+    <string name="sync_network_wifi">Solo Wi-Fi</string>
+    <string name="sync_status">Última sincronización %1$s · %2$d pendientes</string>
+    <string name="sync_never">Aún sin sincronizar · %1$d pendientes</string>
+    <string name="sync_now">Sincronizar ahora</string>
+    <string name="sync_error">Falló la última sincronización: %1$s</string>
+    <string name="sync_reminder">%1$d tarjetas sin copia. ¿Activar la sincronización con Google Drive?</string>
+    <string name="sync_turn_on">Activar</string>
+    <string name="sync_dont_ask">No volver a preguntar</string>
 </resources>

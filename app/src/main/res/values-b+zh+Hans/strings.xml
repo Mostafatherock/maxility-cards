@@ -423,4 +423,18 @@
     <string name="export_ics_help">每张名片一个跟进，从明天 10:00 开始，每隔 15 分钟。可在任何日历中打开。</string>
     <string name="settings_save_gallery">将名片照片保存到相册</string>
     <string name="settings_save_gallery_help">在“Maxility”相册中保存副本</string>
+    <string name="sync_section">云同步</string>
+    <string name="sync_title">与 Google 云端硬盘同步</string>
+    <string name="sync_recommended">推荐</string>
+    <string name="sync_help">自动备份名片，手机丢失或重装应用也不会丢。</string>
+    <string name="sync_network">上传网络</string>
+    <string name="sync_network_any">Wi-Fi 或移动数据</string>
+    <string name="sync_network_wifi">仅限 Wi-Fi</string>
+    <string name="sync_status">上次同步 %1$s · 等待 %2$d 张</string>
+    <string name="sync_never">尚未同步 · 等待 %1$d 张</string>
+    <string name="sync_now">立即同步</string>
+    <string name="sync_error">上次同步失败：%1$s</string>
+    <string name="sync_reminder">有 %1$d 张名片尚未备份。要开启 Google 云端硬盘同步吗？</string>
+    <string name="sync_turn_on">开启</string>
+    <string name="sync_dont_ask">不再询问</string>
 </resources>

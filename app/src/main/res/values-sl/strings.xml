@@ -423,4 +423,18 @@
     <string name="export_ics_help">Eno nadaljevanje na vizitko, od jutri ob 10:00, na 15 minut. Odpre se v vsakem koledarju.</string>
     <string name="settings_save_gallery">Shrani fotografije vizitk v galerijo</string>
     <string name="settings_save_gallery_help">Kopija v albumu »Maxility«</string>
+    <string name="sync_section">Sinhronizacija v oblak</string>
+    <string name="sync_title">Sinhroniziraj z Google Drive</string>
+    <string name="sync_recommended">Priporočeno</string>
+    <string name="sync_help">Samodejno varnostno kopira vizitke, da se ne izgubijo ob izgubi telefona ali ponovni namestitvi.</string>
+    <string name="sync_network">Nalaganje prek</string>
+    <string name="sync_network_any">Wi-Fi ali mobilni podatki</string>
+    <string name="sync_network_wifi">Samo Wi-Fi</string>
+    <string name="sync_status">Zadnja sinhronizacija %1$s · čaka: %2$d</string>
+    <string name="sync_never">Še ni sinhronizirano · čaka: %1$d</string>
+    <string name="sync_now">Sinhroniziraj zdaj</string>
+    <string name="sync_error">Zadnja sinhronizacija ni uspela: %1$s</string>
+    <string name="sync_reminder">%1$d vizitk ni varnostno kopiranih. Vklopim sinhronizacijo z Google Drive?</string>
+    <string name="sync_turn_on">Vklopi</string>
+    <string name="sync_dont_ask">Ne sprašuj več</string>
 </resources>

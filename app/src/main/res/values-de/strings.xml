@@ -424,4 +424,18 @@
     <string name="export_ics_help">Ein Termin pro Karte, ab morgen 10:00, im 15-Minuten-Abstand. Öffnet in jedem Kalender.</string>
     <string name="settings_save_gallery">Kartenfotos in der Galerie speichern</string>
     <string name="settings_save_gallery_help">Eine Kopie im Album „Maxility“</string>
+    <string name="sync_section">Cloud-Synchronisierung</string>
+    <string name="sync_title">Mit Google Drive synchronisieren</string>
+    <string name="sync_recommended">Empfohlen</string>
+    <string name="sync_help">Sichert Ihre Karten automatisch, damit sie bei Handyverlust oder Neuinstallation nicht verloren gehen.</string>
+    <string name="sync_network">Hochladen über</string>
+    <string name="sync_network_any">WLAN oder mobile Daten</string>
+    <string name="sync_network_wifi">Nur WLAN</string>
+    <string name="sync_status">Zuletzt synchronisiert %1$s · %2$d ausstehend</string>
+    <string name="sync_never">Noch nicht synchronisiert · %1$d ausstehend</string>
+    <string name="sync_now">Jetzt synchronisieren</string>
+    <string name="sync_error">Letzte Synchronisierung fehlgeschlagen: %1$s</string>
+    <string name="sync_reminder">%1$d Karten sind nicht gesichert. Google-Drive-Synchronisierung einschalten?</string>
+    <string name="sync_turn_on">Einschalten</string>
+    <string name="sync_dont_ask">Nicht mehr fragen</string>
 </resources>

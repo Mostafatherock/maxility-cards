@@ -423,4 +423,18 @@
     <string name="export_ics_help">Jedno praćenje po posjetnici, od sutra u 10:00, svakih 15 minuta. Otvara se u svakom kalendaru.</string>
     <string name="settings_save_gallery">Spremi fotografije posjetnica u galeriju</string>
     <string name="settings_save_gallery_help">Kopija u albumu „Maxility”</string>
+    <string name="sync_section">Sinkronizacija u oblak</string>
+    <string name="sync_title">Sinkroniziraj s Google diskom</string>
+    <string name="sync_recommended">Preporučeno</string>
+    <string name="sync_help">Automatski sprema posjetnice da se ne izgube ako izgubite telefon ili ponovno instalirate aplikaciju.</string>
+    <string name="sync_network">Prijenos putem</string>
+    <string name="sync_network_any">Wi-Fi ili mobilni podaci</string>
+    <string name="sync_network_wifi">Samo Wi-Fi</string>
+    <string name="sync_status">Zadnja sinkronizacija %1$s · čeka: %2$d</string>
+    <string name="sync_never">Još nije sinkronizirano · čeka: %1$d</string>
+    <string name="sync_now">Sinkroniziraj sada</string>
+    <string name="sync_error">Zadnja sinkronizacija nije uspjela: %1$s</string>
+    <string name="sync_reminder">%1$d posjetnica nije sigurnosno kopirano. Uključiti sinkronizaciju s Google diskom?</string>
+    <string name="sync_turn_on">Uključi</string>
+    <string name="sync_dont_ask">Ne pitaj ponovno</string>
 </resources>

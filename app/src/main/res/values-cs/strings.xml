@@ -423,4 +423,18 @@
     <string name="export_ics_help">Jedno navázání na vizitku, od zítřka 10:00, po 15 minutách. Otevře se v každém kalendáři.</string>
     <string name="settings_save_gallery">Ukládat fotky vizitek do galerie</string>
     <string name="settings_save_gallery_help">Kopie v albu „Maxility“</string>
+    <string name="sync_section">Synchronizace s cloudem</string>
+    <string name="sync_title">Synchronizovat s Diskem Google</string>
+    <string name="sync_recommended">Doporučeno</string>
+    <string name="sync_help">Automaticky zálohuje vizitky, aby se neztratily při ztrátě telefonu nebo přeinstalaci.</string>
+    <string name="sync_network">Nahrávat přes</string>
+    <string name="sync_network_any">Wi-Fi nebo mobilní data</string>
+    <string name="sync_network_wifi">Pouze Wi-Fi</string>
+    <string name="sync_status">Naposledy synchronizováno %1$s · čeká: %2$d</string>
+    <string name="sync_never">Zatím nesynchronizováno · čeká: %1$d</string>
+    <string name="sync_now">Synchronizovat</string>
+    <string name="sync_error">Poslední synchronizace selhala: %1$s</string>
+    <string name="sync_reminder">%1$d vizitek není zálohováno. Zapnout synchronizaci s Diskem Google?</string>
+    <string name="sync_turn_on">Zapnout</string>
+    <string name="sync_dont_ask">Už se neptat</string>
 </resources>

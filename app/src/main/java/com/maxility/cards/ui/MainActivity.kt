@@ -4,6 +4,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import com.maxility.cards.ai.AiCompleteSignIn
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.LaunchedEffect
 import com.maxility.cards.ai.AiPackScreen
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
@@ -67,6 +69,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         // Purchases may have changed (bought, expired, refunded) and a new month may have started.
         (application as MaxilityApp).monetization.apply { billing?.refresh(); quota.refresh() }
+        (application as MaxilityApp).cloudSync.syncNow() // uploads anything changed (only when sync is on)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -106,6 +109,20 @@ class MainActivity : AppCompatActivity() {
                 // Opens on the camera by default: the fastest path when someone is handing you a card.
                 NavHost(navController = nav, startDestination = if (app.settings.startOnCamera) "scan" else "home") {
                     composable("home") {
+                        // Gentle reminder while cloud sync is off: after 10 cards, then about monthly.
+                        var remind by remember { mutableStateOf(0) }
+                        LaunchedEffect(Unit) { val n = repo.getAll().size; if (app.cloudSync.shouldRemind(n)) remind = n }
+                        if (remind > 0) AlertDialog(
+                            onDismissRequest = { app.cloudSync.reminded(false); remind = 0 },
+                            text = { Text(stringResource(R.string.sync_reminder, remind)) },
+                            confirmButton = { TextButton(onClick = { app.cloudSync.reminded(false); remind = 0; nav.navigate("settings") }) { Text(stringResource(R.string.sync_turn_on)) } },
+                            dismissButton = {
+                                Row {
+                                    TextButton(onClick = { app.cloudSync.reminded(true); remind = 0 }) { Text(stringResource(R.string.sync_dont_ask)) }
+                                    TextButton(onClick = { app.cloudSync.reminded(false); remind = 0 }) { Text(stringResource(R.string.not_now)) }
+                                }
+                            },
+                        )
                         WithBottomBar("home", onHome = { goTab("home") }, onScan = ::goScan, onCards = { goTab("list") }) { pad ->
                             HomeScreen(
                                 repo = repo, settings = app.settings, monetization = app.monetization,
@@ -160,6 +177,7 @@ class MainActivity : AppCompatActivity() {
                             onAiPack = { nav.navigate("aipack") },
                             repo = repo,
                             columns = app.columns,
+                            cloudSync = app.cloudSync,
                         )
                     }
                     composable("plans") {
