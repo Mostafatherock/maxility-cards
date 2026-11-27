@@ -221,13 +221,15 @@ its choice (dialog or small page).
 
 Bulk export of selected / all cards (paid plans):
 - **CSV (Excel)**: already there; keep it, plus the ZIP with photos and voice notes.
-- **Contacts:** every selected card becomes its **own separate contact** in the phone (name, title, company,
-  phones, emails, websites, address, card photo as contact picture, memo in the notes).
-  - Main way: **"Save to phone contacts"** writes them straight into the phone's contacts, one contact per
-    card, into the account the user picks (Google / phone / Outlook). Needs the Contacts permission once.
-  - Also: a **.vcf file** with all selected cards (still one contact per card when imported), handy for
-    an iPhone, Outlook or another phone.
-  - Duplicates: if a contact with the same phone or email already exists, ask: skip / update / add anyway.
+- **Contacts:** the user chooses how:
+  - **One .vcf file with all selected cards** (default): nothing is mixed into the phone's contacts until
+    the user decides. The file can be kept, emailed, opened in Google Contacts / Outlook / iPhone, and
+    importing it still creates one contact per card.
+  - **Save to phone contacts:** each card becomes its own contact (name, title, company, phones, emails,
+    websites, address, card photo as picture, memo in the notes), in the account the user picks.
+    So they don't get lost among other contacts, they're also put in a **contact label / group**:
+    "Maxility Cards" or the project's name (e.g. "Gitex 2026"), easy to filter in the Contacts app.
+    Needs the Contacts permission once. Duplicates (same phone or email): skip / update / add anyway.
 - **CRM:** in two steps:
   1. **CRM-ready CSV files** (no account needed): one tap creates a CSV in exactly the import format of
      **HubSpot, Salesforce, Zoho CRM, Pipedrive** (their column names, first/last name split, lead source =
