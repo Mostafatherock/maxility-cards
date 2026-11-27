@@ -31,6 +31,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Backup and restore: export a ZIP and import it back (also old exports and CSVs)](#backup-restore) | To do | ~0.12–0.2M |
 | [Fix: search as a magnifier icon that opens the search bar](#search-icon) | To do | ~0.02–0.04M |
 | [Fix: My card: compact green header, photo next to the text](#mycard-header) | To do | ~0.02–0.04M |
+| [My card: any brand colour (24 presets, custom hex / picker, colours from logo, accent)](#mycard-colours) | To do | ~0.05–0.1M |
 | [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
 | [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
 | [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
@@ -194,6 +195,23 @@ neutral greys with one deep emerald colour for actions. Values are in `design-sy
 - Long names / titles wrap without pushing the photo off; same layout in the full-screen view and the
   shared image.
 - Estimate: ~0.02–0.04M tokens.
+
+<a id="mycard-colours"></a>
+
+## My card: any brand colour
+
+Today My card offers only a handful of colours. Users should be able to match their own brand:
+- **More ready-made colours:** about 24 curated swatches (deep and light tones across the colour wheel,
+  plus black, charcoal and navy for corporate brands).
+- **Custom colour:** a colour picker (hue / shade square) and a **hex code** field (e.g. `#E4002B`), so a
+  brand's exact colour can be typed in.
+- **From your logo:** after uploading a logo or photo, the app suggests its main colours (computed on the
+  phone, offline); tap one to use it.
+- **Second colour (optional):** an accent for the icons and wave shapes, picked the same way.
+- **Readability is automatic:** text and icons switch between white and dark depending on how light the
+  chosen colour is, so any colour stays readable.
+- Recently used colours are remembered; the shared image and QR screen use the same colours.
+- Estimate: ~0.05–0.1M tokens.
 
 <a id="settings-sections"></a>
 
