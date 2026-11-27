@@ -138,8 +138,8 @@ add to calendar, contacts, sharing, friends-and-family promo codes.
   setting only the owner can change; a change applies to new purchases only. Expiry shown before purchase
   and in the app.
 - **Free trial:** no free AI for free-plan users. **Premium users (Event Pass, Yearly, Lifetime) get a small
-  one-time trial** (2–3 researches + a few voice notes), once per Google account. It mostly fits inside Google's
-  5,000 free searches a month (~1,600 researches for the whole app).
+  one-time trial: 3 researches + 3 voice notes, valid 30 days**, once per premium purchase. It mostly fits inside
+  Google's 5,000 free searches a month (~1,600 researches across all users, on the owner's Google project).
 
 ### Research profile (decided 27 Nov 2026)
 
@@ -179,10 +179,14 @@ add to calendar, contacts, sharing, friends-and-family promo codes.
 
 ### Decisions still open
 
-- Exact trial size for premium users (e.g. 3 researches + 5 voice notes) and how long it lasts.
-- Maximum packs per purchase (e.g. 10).
+- How users are identified for AI packs: silent anonymous ID (no sign-in) with optional Google sign-in to keep
+  packs on a new phone (suggested), or Google sign-in required.
 - Decided: one-time packs, 12-month expiry, researches + voice notes instead of credits, research profile,
-  server location **EU – Belgium (europe-west1)**, Firebase project ID `maxility-cards`.
+  server location **EU – Belgium (europe-west1)**, Firebase project ID `maxility-cards`, premium trial
+  3 researches + 3 voice notes for 30 days, **maximum 10 packs per purchase ($49.90)**.
+- **Payments:** Google Play handles the payment, card fraud checks, chargebacks and sales tax/VAT in most
+  countries. No Stripe or other gateway needed. Enrol in Google Play's **15% service fee tier** in Play Console
+  (otherwise one-time purchases pay 30%).
 
 ### Work
 
