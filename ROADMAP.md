@@ -65,7 +65,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | To do | ~0.3–0.5M |
+| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | To do | ~0.8–1.2M (server + app) |
 | [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | To do | included in AI server |
 | [AI transcription of voice notes](#ai-transcription) | To do | ~0.2–0.4M |
 | [Research this lead](#research-lead) | To do | ~0.3–0.5M |
@@ -450,59 +450,94 @@ Everything else stays on the phone; AI only runs when the user taps it, and only
 
 <a id="ai-transcription"></a>
 
-### AI transcription (paid plans)
+### AI transcription of voice notes (AI Pack)
 
-- On a card's voice note: **"Transcribe"** sends the audio to an online speech-to-text model through our
-  Firebase server (see below) and saves the text in the memo. Free plan sees the button with a Pro badge.
+- On a card's voice note: **"Transcribe"** sends the audio to the AI through our Firebase server (see
+  [AI server](#relay-script)) and saves the text in the memo. Free plan sees the button with a Pro badge.
 - The card's details (name, company, services) are sent along so names and products are spelled correctly.
-- Same step can add a short **summary** and suggest **tags, lead stage and a follow-up date** (user confirms).
+- Same call adds a short **summary** and suggests **tags, lead stage and a follow-up date** (user confirms).
 - No internet at the event: transcription waits in a queue and runs once online (WorkManager).
-- Counts as **1 voice note** from the AI Pack / starter allowance (up to 3 minutes each; summary and
-  suggested tags included). Cost to us: ~$0.006 per minute + ~$0.001 for the summary, ≈ $0.02 per note.
+- Counts as **1 voice note** (up to 2 minutes; a longer note counts as 2).
+- Model: **Gemini Flash** (transcript + summary in one call, ~$0.005 per note). Test ~10 real memos with the
+  users' accents (noisy hall, Arabic + English mixed) before launch; OpenAI or ElevenLabs Scribe if accuracy
+  needs it.
 - Estimate: ~0.2–0.4M tokens.
 
 <a id="research-lead"></a>
 
 ### Research this lead (AI Pack)
 
-- Button on the card page: sends only **name, company and website** to an AI with web search.
-- Returns company size, industry, the person's role / LinkedIn, recent news and a fit score;
-  "Add to card" saves it into the card's fields or notes.
-- Counts as **1 research** from the AI Pack / starter allowance. Costs us roughly $0.02–0.05 each, so it can't
-  be unlimited, especially on Lifetime.
+- Button on the card page: sends only **name, title, company and website** to Gemini with Google Search.
+  Runs only when the user taps it (EU "profiling" rules). Counts as **1 research** (~$0.04–0.07 cost).
+- **Research profile (decided):**
+  1. **Person:** role, seniority, location, short public bio.
+  2. **Company:** what they do, industry, size, headquarters, founded, website; funding or revenue only if
+     public, marked "estimate"; recent news (last 12 months).
+  3. **Why they matter to you:** based on what the user sells (written once in Settings).
+  4. **3 talking points** and a **ready follow-up message** (email / WhatsApp), editable.
+  5. **Suggested tag** Hot / Warm / Cold, with the reason.
+  6. **Sources**, and a warning when the AI isn't sure it found the right person. LinkedIn **search** link
+     (LinkedIn profiles can't be read: login wall, no scraping).
+  7. **Save to card** (adds the profile to the card's notes).
+- **Free for everyone (no AI):** card check (does the email's domain accept mail, does the website load:
+  catches scanning mistakes) and seniority worked out from the title.
+- **Not doing:** emails / phones / profile pictures from data suppliers (cost, EU privacy risk, goes against
+  "private"). Maybe later as a paid "Find missing email" for badge scans.
 - Estimate: ~0.3–0.5M tokens.
 
 <a id="ai-credits"></a>
 
 ### AI Pack and starter allowance (decided)
 
-- **No "credits".** Users buy researches and voice notes directly.
-- **AI Pack: $4.99** (Google Play one-time purchase, can be bought again). A **slider** splits the pack
-  between **researches** and **voice notes** (e.g. all researches, all voice notes, or anything in between).
-  - Pack size to confirm. Proposal from the costs: one pack = **40 researches** or **60 voice notes**
-    (1 research = 1.5 voice notes on the slider). $4.99 is ~$4.24 after Google's 15%; 40 × ~$0.03 ≈ $1.20
-    cost, ~70% margin.
-- **Starter allowance:** every premium purchase (Event Pass, Pro Yearly, Lifetime) includes
-  **3 researches + 3 voice notes**, valid **30 days** from the purchase, once per purchase.
-- Plans unlock all on-phone features; AI uses the pack / allowance. Store listing must say clearly:
-  "Lifetime covers all offline features. AI features use the AI Pack."
-- Balances are kept **on the server, not on the phone** (can't be tampered with).
+- **No "credits".** Users buy **researches** and **voice notes**.
+- **One Google Play product: AI Pack, $4.99**, one-time, buy as many as you like, **max 10 per purchase
+  ($49.90)**. You receive ~$4.24 per pack after Google Play's 15%.
+- **Default pack: 20 researches + 50 voice notes.**
+- **Build your own:** sliders for researches (0–100) and voice notes (0–100). Rule **1 research = 5 voice
+  notes**, so one pack = 30 researches, or 150 voice notes, or any mix. The price goes up in $4.99 steps;
+  room left in the last pack is offered as extra voice notes.
+  - One pack, any split: margin ~50% (all research, expensive lookups) to ~82% (all voice notes).
+  - 100 researches + 100 voice notes = 4 packs ($19.96), AI cost ~$4.80–7.50, margin ~56–72%.
+- The app tells the server the chosen split before payment; the server grants it once Google confirms the
+  purchase, and removes it on a refund.
+- **Expiry:** each pack expires **12 months** after purchase, oldest used first. The period is a server
+  setting only the owner can change (new purchases only). Expiry shown before purchase and in the app.
+- **Starter allowance:** no free AI on the free plan. Every premium purchase (Event Pass, Pro Yearly,
+  Lifetime) includes **3 researches + 3 voice notes**, valid **30 days**, once per purchase (tied to the
+  Google Play receipt).
+- Store listing must say clearly: "Lifetime covers all offline features. AI features use the AI Pack."
 
 <a id="relay-script"></a>
 
 ### AI server: Firebase (Belgium) with email sign-in (decided)
 
-- **Firebase**, region **europe-west1 (Belgium)**, so data stays in the EU.
-  - **Sign-in by email** (Firebase Authentication): needed only for the AI features and the AI Pack, so
-    the rest of the app keeps working with no account.
-  - **Cloud Functions** hold the AI keys (never inside the app), check Google Play purchases, keep each
-    user's balances (researches, voice notes, starter allowance expiry) in **Firestore**, and forward
-    requests to the AI provider.
-  - Needs the Firebase **Blaze** (pay-as-you-go) plan for Cloud Functions; at this scale the server cost
-    itself is very small, the AI calls are the main cost.
-- Same server can later do the receipt check under Pricing and team / sync features.
-- Details are being worked out in the separate "App Server" chat.
-- Estimate: ~0.3–0.5M tokens.
+Owned by the **App server** chat. Everything else stays on the phone, works offline and needs no server.
+
+- **Firebase project `maxility-cards`**, Firestore in **europe-west1 (Belgium)**.
+- **Sign-in:** email accounts through Firebase Authentication, **passwordless** (type your email, tap the
+  link). Google sign-in optional, never required. Only for AI; the rest of the app needs no account.
+  Packs follow the account to a new phone. In-app **Delete my account** + a web deletion page (Google Play
+  requires it).
+- **Cloud Functions:** hold the AI keys (never in the app), check Google Play purchases, keep balances
+  (researches, voice notes, expiry, starter allowance) in Firestore, call Gemini, handle refunds
+  (real-time notifications), per-user daily limits.
+- **Low upkeep:** budget kill-switch that pauses AI if the month's bill passes a set amount; AI model names in a
+  server setting with an automatic fallback model; automatic expiry, refunds and deletion; error alerts by
+  email. Still needed now and then: yearly Android target update, a redeploy every 2–3 years.
+- **Costs:** Gemini + Google Search: 5,000 free searches/month for the whole project (~1,600 researches),
+  then $14 per 1,000. Prices checked 27 Nov 2026, mostly third-party sources.
+- **Payments:** Google Play handles payment, card fraud checks, chargebacks and sales tax/VAT. No Stripe.
+  Enrol in Google Play's **15% service fee tier** (otherwise one-time purchases pay 30%).
+- **Owner setup:**
+  - Done 27 Nov 2026 (free Spark plan): project created, Android app added, Google sign-in on, Firestore.
+  - Before the closed test (once the company billing exists): Blaze plan + budget alerts, Cloud Functions,
+    Gemini on the paid tier (the free tier may use the data), App Check, signing-key SHA-1 / SHA-256.
+  - Play Console: `ai_pack` product ($4.99, multi-quantity), service account for purchase checks, real-time
+    notifications (Pub/Sub), 15% fee tier.
+- **Work:** `server/` (functions, Firestore rules, emulator tests); app: email sign-in, buy screen with
+  sliders, balances, AI buttons, research profile, card check, Delete my account; privacy policy, data
+  safety, deletion page, setup guide. Built and tested on the Firebase emulator first (no billing needed).
+- Estimate: ~0.8–1.2M tokens (server + app).
 
 <a id="pricing"></a>
 
@@ -524,11 +559,11 @@ Competitors are cloud-based and cost roughly $30–90/year.
   - **Pro Yearly:** **$9.99/year**, marked "Best value".
   - **Lifetime:** **$25** (decided).
 - Google Play adjusts prices per country; prices can be changed later without an app update.
-- **Payments handled by Google Play Billing, no own server at launch:** the app checks purchases with Google Play
+- **Payments handled by Google Play Billing:** the app checks plan purchases with Google Play on the phone
   (works offline). Event Pass = Google "prepaid plan" (expires by itself, no auto-renew); Yearly = subscription;
-  Lifetime = one-time purchase.
-- Later, if needed: server-side receipt check (small PHP script on the existing shared hosting) or RevenueCat
-  (best when the iPhone version is added).
+  Lifetime = one-time purchase. AI Pack purchases are checked by the [AI server](#relay-script).
+- Later, if needed: plan receipts checked on the same Firebase server, or RevenueCat (best when the iPhone
+  version is added).
 - **"Add to contacts":** free.
 - **Sharing a single card:** free plan shares the **card photo + name only**; sharing the full details as text
   (phones, emails, address, memo…) is paid. Shared cards end with a small "Scanned with Maxility Cards" line,

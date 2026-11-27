@@ -1,7 +1,7 @@
 name: Build APK
 
 on:
-  # Changes that only touch documents (roadmap, notes, design guide, website) don't build the app,
+  # Changes that only touch documents (roadmap, notes, design guide, website) or the AI server don't build the app,
   # to save build minutes.
   push:
     paths-ignore:
@@ -9,12 +9,14 @@ on:
       - 'docs/**'
       - 'design-system/**'
       - 'website/**'
+      - 'server/**'
   pull_request:
     paths-ignore:
       - '**.md'
       - 'docs/**'
       - 'design-system/**'
       - 'website/**'
+      - 'server/**'
   workflow_dispatch:
 
 jobs:
