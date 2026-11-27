@@ -37,6 +37,30 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
 | [PRO button + plans screen (Free / $1.99 / $9.99 / $25, credits)](#pro-button) | To do | ~0.08–0.15M |
 
+**Launch & housekeeping**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Builds signed with the permanent key (GitHub Secrets)](#ci-signing) | To do | ~0.01–0.02M |
+| [Before publishing on Google Play: privacy / Data safety updates, listing, clean-up, Play App Signing](#before-publishing) | To do | ~0.03–0.06M |
+| [Owner to-do: private repo, signing secrets, company details, translation check…](#owner-todo) | To do | no build cost |
+
+**Later (growth features)**
+
+| Feature | Status | Estimate |
+|---|---|---|
+| [Batch scanning: shoot many cards, review, save selected](#batch-scan) | To do | ~0.3–0.5M |
+| [Follow-up reminders (notifications)](#reminders) | To do | ~0.1–0.2M |
+| [Ready-made follow-up email / WhatsApp messages](#follow-up-messages) | To do | ~0.1–0.15M |
+| [After-event report per project](#event-report) | To do | ~0.1–0.2M |
+| [Activity history on each card](#activity-history) | To do | ~0.3–0.5M |
+| [Custom field types (dropdown, yes / no, multi-select)](#field-types) | To do | ~0.2–0.35M |
+| [Email signature from My card](#email-signature) | To do | ~0.15–0.3M |
+| [Badge scanning at events](#badge-scan) | To do | ~0.15–0.3M |
+| [Google Wallet pass for My card](#wallet-pass) | To do | ~0.3–0.5M |
+| [Team mode (shared event projects)](#team-mode) | To do | ~1–2M |
+| [iPhone version](#ios-version) | To do | ~3–5M |
+
 **AI features (online, paid)**
 
 | Feature | Status | Estimate |
@@ -153,7 +177,9 @@ neutral greys with one deep emerald colour for actions. Values are in `design-sy
    main action, outlined for secondary, text buttons in dialogs, Delete only in menus or confirmations),
    one focus per screen, only filled info, touch areas ≥ 48dp, a layout note per main screen.
    Estimate: ~0.005–0.01M tokens.
-3. **Restyle the other screens** with the same rules: home, camera, contact list, Table view, settings,
+3. **Shared building blocks first** (so every screen looks the same): section box, detail row (icon, label,
+   value), round action buttons, top bar with edit / menu, settings row, status / tag chip.
+4. **Restyle the other screens in one batch** with the same rules: home, camera, contact list, Table view, settings,
    My card, paywall, first-run guide. Estimate: ~0.3–0.6M tokens.
 - Checked by installing the APK on the phone (no mockups first).
 
@@ -599,6 +625,130 @@ not planned), mainland China (no Google Play there; needs Chinese app stores and
 Updates only install over the existing app if they're signed with the same key, and Google/Microsoft
 sign-in is tied to that key too. Create a permanent release key, keep it safe (outside the repository),
 and sign every build with it.
+
+<a id="ci-signing"></a>
+
+## Builds signed with the permanent key (GitHub Secrets)
+
+- Today GitHub builds are signed with a random temporary key, so every new APK conflicts with the one
+  installed before ("App not installed"), and updating means uninstalling (losing the cards).
+- Put the permanent signing key in GitHub's encrypted **Secrets** (the owner adds 4 secrets; never pasted
+  in chat), and the build signs both editions with it. From then on every APK installs as an update.
+- Keep two offline backups of the key (encrypted USB + password manager); never on the web host.
+- Estimate: ~0.01–0.02M tokens.
+
+<a id="before-publishing"></a>
+
+## Before publishing on Google Play
+
+- Update the **privacy policy** and **Data safety** answers for what was added since: NFC, Contacts
+  (export to phone contacts), gallery import, and later the AI features (what is sent, to whom).
+- Update the store listing texts (already reworded for voice / typed notes) and take new screenshots.
+- Small clean-up: remove texts and code left from the old live speech-to-text.
+- Turn on **Play App Signing** (Google keeps the app's signing key; a lost upload key can be replaced).
+- Estimate: ~0.03–0.06M tokens.
+
+<a id="owner-todo"></a>
+
+## Owner to-do (no build cost)
+
+- Make the GitHub repository **private** and rename it (e.g. `maxility-cards`).
+- Add the signing key to GitHub Secrets (steps given when "Builds signed with the permanent key" is done).
+- Company name, address and contact for About us / Legal notice.
+- Native-speaker check of the main translations (Japanese, German, Brazilian Portuguese…).
+- Google Cloud project for Drive sync (walked through when cloud sync starts).
+- 30–50 photos of real cards with social / WhatsApp icons (for icon recognition testing).
+
+<a id="more-features"></a>
+
+## More product features (from the competitor review)
+
+<a id="batch-scan"></a>
+
+### Batch scanning
+
+- Keep shooting card after card ("3 photos captured · Continue"), then review all of them on one screen
+  (name, company, email, phone), untick wrong ones and **Save selected**. Faster at a busy stand.
+- Estimate: ~0.3–0.5M tokens.
+
+<a id="reminders"></a>
+
+### Follow-up reminders
+
+- "Remind me" on a card (tomorrow, in 3 days, next week, pick a date): a phone notification at that time
+  that opens the card. A "Follow-ups" list on Home. Works offline.
+- Estimate: ~0.1–0.2M tokens.
+
+<a id="follow-up-messages"></a>
+
+### Ready-made follow-up messages
+
+- One tap on a card: a prefilled email or WhatsApp message ("Nice to meet you at Gitex 2026…") using the
+  person's name, company and the event; a few editable templates in the user's language.
+- Estimate: ~0.1–0.15M tokens.
+
+<a id="event-report"></a>
+
+### After-event report
+
+- For a project (event): number of leads, by stage and tag, hot leads first, notes; shared as a PDF / image
+  or exported with the cards.
+- Estimate: ~0.1–0.2M tokens.
+
+<a id="activity-history"></a>
+
+### Activity history
+
+- A dated log on each card: notes, calls, meetings, deals ("Called on 3 Dec: send price list"), with
+  voice notes and the follow-up reminders in the same timeline.
+- Estimate: ~0.3–0.5M tokens.
+
+<a id="field-types"></a>
+
+### Custom field types
+
+- Custom fields today are text only. Add dropdown (choose from a list), yes / no switch, multi-select and
+  long text, usable in filters and exports.
+- Estimate: ~0.2–0.35M tokens.
+
+<a id="email-signature"></a>
+
+### Email signature from My card
+
+- Generate an email signature (name, title, company, phones, links, small QR) from My card, to paste into
+  Gmail / Outlook.
+- Estimate: ~0.15–0.3M tokens.
+
+<a id="badge-scan"></a>
+
+### Badge scanning
+
+- Scan event badges (QR / barcode on the visitor badge) into a card, like the QR mode, with the badge's
+  name and company when the code holds them.
+- Estimate: ~0.15–0.3M tokens.
+
+<a id="wallet-pass"></a>
+
+### Google Wallet pass for My card
+
+- Add My card to Google Wallet so the QR is one tap away. Needs a small server part (Google signs passes).
+- Estimate: ~0.3–0.5M tokens.
+
+<a id="team-mode"></a>
+
+### Team mode
+
+- A shared event project for a team: each staff member scans on their own phone, the leads come together,
+  with who met whom. Needs a server (or cloud sync as the shared place).
+- Estimate: ~1–2M tokens.
+
+<a id="ios-version"></a>
+
+### iPhone version
+
+- The same app for iPhone (App Store). A separate app build: either rewritten in Swift or the Android code
+  moved to a shared multi-platform setup. Needs a Mac and an Apple developer account ($99 / year).
+- Estimate: ~3–5M tokens (rough; the biggest item by far).
 
 <a id="other-ideas"></a>
 
