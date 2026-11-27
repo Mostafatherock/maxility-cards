@@ -402,8 +402,6 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
             onClick = { onSave(c.copy(name = c.name.trim())) },
             enabled = c.name.isNotBlank(),
             modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(26.dp),
-            colors = ButtonDefaults.buttonColors(),
         ) { Text(stringResource(R.string.save_my_card)) }
         onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         Spacer(Modifier.height(24.dp))

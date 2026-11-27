@@ -52,9 +52,9 @@ fun OnboardingScreen(onDone: () -> Unit) {
     )
     val pager = rememberPagerState { pages.size }
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().background(Brand.HeaderGradient).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
-            TextButton(onClick = onDone) { Text(stringResource(R.string.skip), color = Color.White) }
+            TextButton(onClick = onDone) { Text(stringResource(R.string.skip)) }
         }
         HorizontalPager(pager, Modifier.weight(1f)) { i ->
             val p = pages[i]
@@ -63,20 +63,20 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Box(Modifier.size(132.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
-                    Icon(p.icon, null, tint = Color.White, modifier = Modifier.size(64.dp))
+                Box(Modifier.size(132.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                    Icon(p.icon, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(64.dp))
                 }
                 Spacer(Modifier.height(32.dp))
-                Text(stringResource(p.title), style = MaterialTheme.typography.headlineMedium, color = Color.White, textAlign = TextAlign.Center)
+                Text(stringResource(p.title), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(12.dp))
-                Text(stringResource(p.text), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f), textAlign = TextAlign.Center)
+                Text(stringResource(p.text), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
         }
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.Center) {
             repeat(pages.size) { i ->
                 Box(
                     Modifier.padding(4.dp).size(if (pager.currentPage == i) 22.dp else 8.dp, 8.dp)
-                        .clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = if (pager.currentPage == i) 1f else 0.45f)),
+                        .clip(RoundedCornerShape(4.dp)).background(if (pager.currentPage == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
                 )
             }
         }
@@ -84,8 +84,6 @@ fun OnboardingScreen(onDone: () -> Unit) {
         Button(
             onClick = { if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp).height(56.dp),
-            shape = RoundedCornerShape(28.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Brand.Primary),
         ) { Text(stringResource(if (last) R.string.get_started else R.string.next), style = MaterialTheme.typography.titleMedium) }
     }
 }

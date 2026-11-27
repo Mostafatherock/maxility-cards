@@ -132,7 +132,6 @@ fun HomeScreen(
                 OutlinedButton(
                     onClick = onMyCard,
                     modifier = Modifier.fillMaxWidth().height(52.dp),
-                    shape = RoundedCornerShape(26.dp),
                 ) {
                     Icon(Icons.Filled.QrCode2, null); Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.my_card_show_qr))
@@ -154,8 +153,8 @@ fun HomeScreen(
                                 settings.updateDashboardFilter(ProjectFilter.In(p.project.id))
                                 onOpenCards(false)
                             },
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         ) {
                             Column(Modifier.padding(14.dp).width(130.dp)) {
                                 Icon(Icons.Filled.Folder, null, tint = MaterialTheme.colorScheme.primary)

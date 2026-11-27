@@ -612,9 +612,9 @@ private fun CardRow(
     Card(
         Modifier.fillMaxWidth().clip(CardDefaults.shape).combinedClickable(onClick = onClick, onLongClick = onLongClick),
         colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (selecting) Checkbox(checked = isSelected, onCheckedChange = { onClick() })
@@ -660,22 +660,12 @@ private fun CardRow(
 }
 
 @Composable
-fun SmallChip(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelSmall,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-    )
-}
-
-@Composable
 fun StageBadge(stage: LeadStage) {
     val color = stageColor(stage)
     Text(
         stringResource(stageLabel(stage)),
         style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = color,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.14f))
+        modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(color.copy(alpha = 0.14f))
             .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
