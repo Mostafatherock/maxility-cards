@@ -398,4 +398,25 @@
     <string name="seniority_manager">Yönetici</string>
     <string name="seniority_senior">Kıdemli uzman</string>
     <string name="copied">Kopyalandı</string>
+    <string name="export_vcf">Kişi dosyası (.vcf)</string>
+    <string name="export_vcf_help">Tüm kartlar tek dosyada: Google Kişiler, Outlook veya iPhone’da açın.</string>
+    <string name="export_phone_contacts">Telefon kişilerine kaydet</string>
+    <string name="export_phone_help">Her kart, “%1$s” etiketiyle bir kişi olur.</string>
+    <string name="export_crm">CRM için CSV</string>
+    <string name="export_crm_help">CRM’in içe aktarma biçiminde; “Kişileri içe aktar” ile yükleyin.</string>
+    <string name="export_account">Hesaba kaydet</string>
+    <string name="export_add_duplicates">Kişilerde zaten olanları da ekle</string>
+    <string name="export_saved_contacts">%1$d kişilere kaydedildi, %2$d zaten vardı</string>
+    <string name="backup_section">Yedek</string>
+    <string name="backup_export">Tüm kartları yedekle</string>
+    <string name="backup_export_help">Tüm alanlar, fotoğraflar ve sesli notlarla ZIP</string>
+    <string name="backup_import">Yedek veya CSV içe aktar</string>
+    <string name="backup_import_help">Maxility ZIP, eski dışa aktarmalar veya Excel CSV’si</string>
+    <string name="import_duplicates_title">Zaten kayıtlı kartlar</string>
+    <string name="import_skip">Atla</string>
+    <string name="import_merge">Yeni bilgileri birleştir</string>
+    <string name="import_keep">İkisini de tut</string>
+    <string name="import_result">İçe aktarıldı: %1$d yeni, %2$d birleştirildi, %3$d atlandı</string>
+    <string name="import_failed">Bu dosya içe aktarılamadı.</string>
+    <string name="contacts_permission_needed">Kartları kaydetmek için kişilere erişime izin verin.</string>
 </resources>

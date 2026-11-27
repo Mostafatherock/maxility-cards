@@ -398,4 +398,25 @@
     <string name="seniority_manager">マネージャー</string>
     <string name="seniority_senior">シニアスペシャリスト</string>
     <string name="copied">コピーしました</string>
+    <string name="export_vcf">連絡先ファイル（.vcf）</string>
+    <string name="export_vcf_help">全名刺を1つのファイルに：Googleコンタクト、Outlook、iPhoneで開けます。</string>
+    <string name="export_phone_contacts">スマホの連絡先に保存</string>
+    <string name="export_phone_help">各名刺がラベル「%1$s」付きの連絡先になります。</string>
+    <string name="export_crm">CRM用CSV</string>
+    <string name="export_crm_help">CRMの取り込み形式。「連絡先をインポート」でアップロードします。</string>
+    <string name="export_account">保存先アカウント</string>
+    <string name="export_add_duplicates">連絡先に既にある名刺も追加</string>
+    <string name="export_saved_contacts">連絡先に%1$d件保存、%2$d件は既存</string>
+    <string name="backup_section">バックアップ</string>
+    <string name="backup_export">全名刺をバックアップ</string>
+    <string name="backup_export_help">全項目・写真・ボイスメモ入りのZIP</string>
+    <string name="backup_import">バックアップかCSVを取り込む</string>
+    <string name="backup_import_help">MaxilityのZIP、以前の書き出し、ExcelのCSV</string>
+    <string name="import_duplicates_title">保存済みの名刺</string>
+    <string name="import_skip">スキップ</string>
+    <string name="import_merge">新しい情報を統合</string>
+    <string name="import_keep">両方残す</string>
+    <string name="import_result">取り込み：新規%1$d件、統合%2$d件、スキップ%3$d件</string>
+    <string name="import_failed">そのファイルは取り込めませんでした。</string>
+    <string name="contacts_permission_needed">名刺を保存するには連絡先へのアクセスを許可してください。</string>
 </resources>

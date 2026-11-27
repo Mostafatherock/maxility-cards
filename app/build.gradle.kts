@@ -150,4 +150,5 @@ dependencies {
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303") // real org.json for unit tests (Android's is a stub)
 }

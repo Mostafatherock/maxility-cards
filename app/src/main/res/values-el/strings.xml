@@ -398,4 +398,25 @@
     <string name="seniority_manager">Διευθυντής ομάδας</string>
     <string name="seniority_senior">Ανώτερος ειδικός</string>
     <string name="copied">Αντιγράφηκε</string>
+    <string name="export_vcf">Αρχείο επαφών (.vcf)</string>
+    <string name="export_vcf_help">Ένα αρχείο με όλες τις κάρτες: ανοίξτε το στις Επαφές Google, στο Outlook ή στο iPhone.</string>
+    <string name="export_phone_contacts">Αποθήκευση στις επαφές του κινητού</string>
+    <string name="export_phone_help">Κάθε κάρτα γίνεται επαφή με την ετικέτα «%1$s».</string>
+    <string name="export_crm">CSV για CRM</string>
+    <string name="export_crm_help">Σε μορφή εισαγωγής του CRM· ανεβάστε το με «Εισαγωγή επαφών».</string>
+    <string name="export_account">Αποθήκευση στον λογαριασμό</string>
+    <string name="export_add_duplicates">Προσθήκη και όσων υπάρχουν ήδη στις επαφές</string>
+    <string name="export_saved_contacts">%1$d αποθηκεύτηκαν στις επαφές, %2$d υπήρχαν ήδη</string>
+    <string name="backup_section">Αντίγραφο ασφαλείας</string>
+    <string name="backup_export">Αντίγραφο όλων των καρτών</string>
+    <string name="backup_export_help">ZIP με όλα τα πεδία, φωτογραφίες και φωνητικές σημειώσεις</string>
+    <string name="backup_import">Εισαγωγή αντιγράφου ή CSV</string>
+    <string name="backup_import_help">ZIP Maxility, παλαιότερες εξαγωγές ή CSV από Excel</string>
+    <string name="import_duplicates_title">Κάρτες που έχουν ήδη αποθηκευτεί</string>
+    <string name="import_skip">Παράλειψη</string>
+    <string name="import_merge">Συγχώνευση νέων στοιχείων</string>
+    <string name="import_keep">Διατήρηση και των δύο</string>
+    <string name="import_result">Εισαγωγή: %1$d νέες, %2$d συγχωνεύτηκαν, %3$d παραλείφθηκαν</string>
+    <string name="import_failed">Δεν ήταν δυνατή η εισαγωγή του αρχείου.</string>
+    <string name="contacts_permission_needed">Επιτρέψτε την πρόσβαση στις επαφές για να αποθηκευτούν εκεί οι κάρτες.</string>
 </resources>

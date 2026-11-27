@@ -398,4 +398,25 @@
     <string name="seniority_manager">Manager</string>
     <string name="seniority_senior">Specialist senior</string>
     <string name="copied">Copiat</string>
+    <string name="export_vcf">Fișier de contacte (.vcf)</string>
+    <string name="export_vcf_help">Un fișier cu toate cărțile: deschide-l în Google Contacts, Outlook sau iPhone.</string>
+    <string name="export_phone_contacts">Salvează în contactele telefonului</string>
+    <string name="export_phone_help">Fiecare carte devine un contact, cu eticheta „%1$s”.</string>
+    <string name="export_crm">CSV pentru un CRM</string>
+    <string name="export_crm_help">În formatul de import al CRM-ului; încarcă-l cu „Importă contacte”.</string>
+    <string name="export_account">Salvează în cont</string>
+    <string name="export_add_duplicates">Adaugă și cărțile deja în contacte</string>
+    <string name="export_saved_contacts">%1$d salvate în contacte, %2$d existau deja</string>
+    <string name="backup_section">Copie de rezervă</string>
+    <string name="backup_export">Copie de rezervă a tuturor cărților</string>
+    <string name="backup_export_help">ZIP cu toate câmpurile, fotografiile și notele vocale</string>
+    <string name="backup_import">Importă o copie sau un CSV</string>
+    <string name="backup_import_help">ZIP Maxility, exporturi vechi sau un CSV din Excel</string>
+    <string name="import_duplicates_title">Cărți deja salvate</string>
+    <string name="import_skip">Omite-le</string>
+    <string name="import_merge">Îmbină datele noi</string>
+    <string name="import_keep">Păstrează ambele</string>
+    <string name="import_result">Importate: %1$d noi, %2$d îmbinate, %3$d omise</string>
+    <string name="import_failed">Fișierul nu a putut fi importat.</string>
+    <string name="contacts_permission_needed">Permite accesul la contacte pentru a salva cărțile acolo.</string>
 </resources>

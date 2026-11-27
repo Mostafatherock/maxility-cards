@@ -398,4 +398,25 @@
     <string name="seniority_manager">Менеджер</string>
     <string name="seniority_senior">Старший спеціаліст</string>
     <string name="copied">Скопійовано</string>
+    <string name="export_vcf">Файл контактів (.vcf)</string>
+    <string name="export_vcf_help">Один файл з усіма візитками: відкрийте в Google Контактах, Outlook або на iPhone.</string>
+    <string name="export_phone_contacts">Зберегти в контакти телефона</string>
+    <string name="export_phone_help">Кожна візитка стане контактом із міткою «%1$s».</string>
+    <string name="export_crm">CSV для CRM</string>
+    <string name="export_crm_help">У форматі імпорту CRM; завантажте через «Імпорт контактів».</string>
+    <string name="export_account">Зберегти в акаунті</string>
+    <string name="export_add_duplicates">Додавати й тих, хто вже в контактах</string>
+    <string name="export_saved_contacts">Збережено в контакти: %1$d, вже були: %2$d</string>
+    <string name="backup_section">Резервна копія</string>
+    <string name="backup_export">Резервна копія всіх візиток</string>
+    <string name="backup_export_help">ZIP з усіма полями, фото й нотатками</string>
+    <string name="backup_import">Імпорт копії або CSV</string>
+    <string name="backup_import_help">ZIP Maxility, старі експорти або CSV з Excel</string>
+    <string name="import_duplicates_title">Уже збережені візитки</string>
+    <string name="import_skip">Пропустити</string>
+    <string name="import_merge">Доповнити новими даними</string>
+    <string name="import_keep">Залишити обидві</string>
+    <string name="import_result">Імпорт: нових %1$d, об’єднано %2$d, пропущено %3$d</string>
+    <string name="import_failed">Не вдалося імпортувати файл.</string>
+    <string name="contacts_permission_needed">Дозвольте доступ до контактів, щоб зберегти візитки.</string>
 </resources>

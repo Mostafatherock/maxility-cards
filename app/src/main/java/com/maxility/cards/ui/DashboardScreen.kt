@@ -1,5 +1,13 @@
 package com.maxility.cards.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.maxility.cards.util.ContactsSaver
+import com.maxility.cards.util.ExportFormats
 import com.maxility.cards.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
@@ -163,6 +171,8 @@ fun DashboardScreen(
     var selected by remember { mutableStateOf(setOf<Long>()) }
     var selecting by remember { mutableStateOf(false) }
     var exportCards by remember { mutableStateOf<List<CardEntity>?>(null) }
+    var contactsFor by remember { mutableStateOf<List<CardEntity>?>(null) }
+    var contactAccounts by remember { mutableStateOf<List<ContactsSaver.Account>?>(null) }
     // Export is a paid feature; free users see the upgrade offer instead.
     fun export(list: List<CardEntity>) {
         if (monetization.unlimited) exportCards = list else paywall = PaywallReason.Export
@@ -406,21 +416,54 @@ fun DashboardScreen(
         )
     }
 
+    val groupName = currentProject?.name ?: "Maxility Cards"
+    val contactsPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted.values.all { it }) contactAccounts = ContactsSaver.accounts(context)
+        else { contactsFor = null; Toast.makeText(context, R.string.contacts_permission_needed, Toast.LENGTH_LONG).show() }
+    }
     exportCards?.let { list ->
         ExportDialog(
             count = list.size,
+            groupName = groupName,
             onDismiss = { exportCards = null },
-            onExport = { withFiles, allColumns ->
+            onExport = { choice ->
                 exportCards = null
                 scope.launch {
-                    val cols = if (allColumns) columns.ordered(customFields) else columns.visible(customFields)
                     // Re-read so the export has the latest edits.
                     val fresh = withContext(Dispatchers.IO) { repo.getByIds(list.map { it.id }) }
                     val names = projects.associate { it.project.id to it.project.name }
-                    withContext(Dispatchers.IO) {
-                        Exporters.share(context, fresh, cols, withFiles, names, currentProject?.name)
+                    when (choice) {
+                        is ExportChoice.Table -> {
+                            val cols = if (choice.allColumns) columns.ordered(customFields) else columns.visible(customFields)
+                            val customNames = customFields.associate { it.id to it.name }
+                            withContext(Dispatchers.IO) { Exporters.share(context, fresh, cols, choice.withFiles, names, currentProject?.name, customNames) }
+                        }
+                        ExportChoice.Vcf -> withContext(Dispatchers.IO) { Exporters.shareVcf(context, fresh, groupName) }
+                        is ExportChoice.Crm -> withContext(Dispatchers.IO) { Exporters.shareCrm(context, choice.crm, fresh, names) }
+                        ExportChoice.PhoneContacts -> {
+                            contactsFor = fresh
+                            val perms = arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)
+                            if (perms.all { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }) {
+                                contactAccounts = ContactsSaver.accounts(context)
+                            } else contactsPermission.launch(perms)
+                        }
                     }
                     clearSelection()
+                }
+            },
+        )
+    }
+    val toSave = contactsFor
+    val accounts = contactAccounts
+    if (toSave != null && accounts != null) {
+        ContactsAccountDialog(
+            accounts = accounts, groupName = groupName,
+            onDismiss = { contactsFor = null; contactAccounts = null },
+            onSave = { account, addDuplicates ->
+                contactsFor = null; contactAccounts = null
+                scope.launch {
+                    val r = ContactsSaver.save(context, toSave, account, groupName, addDuplicates)
+                    Toast.makeText(context, context.getString(R.string.export_saved_contacts, r.added, r.skipped), Toast.LENGTH_LONG).show()
                 }
             },
         )
@@ -559,29 +602,90 @@ private fun ProjectTabs(
     }
 }
 
+/** What to export: a table (CSV / ZIP backup), contacts (.vcf or phone contacts) or a CRM-ready CSV. */
+sealed interface ExportChoice {
+    data class Table(val withFiles: Boolean, val allColumns: Boolean) : ExportChoice
+    data object Vcf : ExportChoice
+    data object PhoneContacts : ExportChoice
+    data class Crm(val crm: ExportFormats.Crm) : ExportChoice
+}
+
 @Composable
-private fun ExportDialog(count: Int, onDismiss: () -> Unit, onExport: (withFiles: Boolean, allColumns: Boolean) -> Unit) {
-    var withFiles by remember { mutableStateOf(false) }
+private fun ExportDialog(count: Int, groupName: String, onDismiss: () -> Unit, onExport: (ExportChoice) -> Unit) {
+    var kind by remember { mutableStateOf("csv") }
     var allColumns by remember { mutableStateOf(false) }
+    var crm by remember { mutableStateOf(ExportFormats.Crm.HubSpot) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.export_n_cards, count)) },
         text = {
-            Column {
-                Choice(stringResource(R.string.export_csv), !withFiles) { withFiles = false }
-                Choice(stringResource(R.string.export_zip), withFiles) { withFiles = true }
-                Spacer(Modifier.size(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = allColumns, onCheckedChange = { allColumns = it })
-                    Text(stringResource(R.string.include_hidden_columns))
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Choice(stringResource(R.string.export_csv), kind == "csv") { kind = "csv" }
+                Choice(stringResource(R.string.export_zip), kind == "zip") { kind = "zip" }
+                if (kind == "csv" || kind == "zip") {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 24.dp)) {
+                        Checkbox(checked = allColumns, onCheckedChange = { allColumns = it })
+                        Text(stringResource(R.string.include_hidden_columns), style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
-                Text(
+                Choice(stringResource(R.string.export_vcf), kind == "vcf") { kind = "vcf" }
+                if (kind == "vcf") Hint(stringResource(R.string.export_vcf_help))
+                Choice(stringResource(R.string.export_phone_contacts), kind == "phone") { kind = "phone" }
+                if (kind == "phone") Hint(stringResource(R.string.export_phone_help, groupName))
+                Choice(stringResource(R.string.export_crm), kind == "crm") { kind = "crm" }
+                if (kind == "crm") {
+                    Hint(stringResource(R.string.export_crm_help))
+                    ExportFormats.Crm.entries.forEach { c ->
+                        Row(Modifier.padding(start = 24.dp)) { Choice(c.label, crm == c) { crm = c } }
+                    }
+                }
+                if (kind == "csv" || kind == "zip") Text(
                     stringResource(R.string.export_order_note),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onExport(withFiles, allColumns) }) { Text(stringResource(R.string.export)) } },
+        confirmButton = {
+            TextButton(onClick = {
+                onExport(
+                    when (kind) {
+                        "zip" -> ExportChoice.Table(withFiles = true, allColumns = allColumns)
+                        "vcf" -> ExportChoice.Vcf
+                        "phone" -> ExportChoice.PhoneContacts
+                        "crm" -> ExportChoice.Crm(crm)
+                        else -> ExportChoice.Table(withFiles = false, allColumns = allColumns)
+                    }
+                )
+            }) { Text(stringResource(R.string.export)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun Hint(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 40.dp, bottom = 4.dp))
+}
+
+@Composable
+private fun ContactsAccountDialog(accounts: List<ContactsSaver.Account>, groupName: String, onDismiss: () -> Unit, onSave: (ContactsSaver.Account, Boolean) -> Unit) {
+    var account by remember { mutableStateOf(accounts.first()) }
+    var addDuplicates by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.export_account)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.export_phone_help, groupName), style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                accounts.forEach { a -> Choice(a.label, a == account) { account = a } }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = addDuplicates, onCheckedChange = { addDuplicates = it })
+                    Text(stringResource(R.string.export_add_duplicates), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(account, addDuplicates) }) { Text(stringResource(R.string.export_phone_contacts)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

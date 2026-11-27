@@ -398,4 +398,25 @@
     <string name="seniority_manager">Manager</string>
     <string name="seniority_senior">Senior specialist</string>
     <string name="copied">Gekopieerd</string>
+    <string name="export_vcf">Contactenbestand (.vcf)</string>
+    <string name="export_vcf_help">Eén bestand met alle kaarten: open het in Google Contacten, Outlook of iPhone.</string>
+    <string name="export_phone_contacts">Opslaan in telefooncontacten</string>
+    <string name="export_phone_help">Elke kaart wordt een contact, met het label ‘%1$s’.</string>
+    <string name="export_crm">CSV voor een CRM</string>
+    <string name="export_crm_help">In het importformaat van het CRM; upload via ‘Contacten importeren’.</string>
+    <string name="export_account">Opslaan in account</string>
+    <string name="export_add_duplicates">Ook kaarten toevoegen die al in contacten staan</string>
+    <string name="export_saved_contacts">%1$d opgeslagen in contacten, %2$d stonden er al</string>
+    <string name="backup_section">Back-up</string>
+    <string name="backup_export">Alle kaarten back-uppen</string>
+    <string name="backup_export_help">ZIP met alle velden, foto’s en spraaknotities</string>
+    <string name="backup_import">Back-up of CSV importeren</string>
+    <string name="backup_import_help">Maxility-ZIP, oudere exports of een CSV uit Excel</string>
+    <string name="import_duplicates_title">Kaarten die al opgeslagen zijn</string>
+    <string name="import_skip">Overslaan</string>
+    <string name="import_merge">Nieuwe gegevens samenvoegen</string>
+    <string name="import_keep">Beide behouden</string>
+    <string name="import_result">Geïmporteerd: %1$d nieuw, %2$d samengevoegd, %3$d overgeslagen</string>
+    <string name="import_failed">Dat bestand kon niet worden geïmporteerd.</string>
+    <string name="contacts_permission_needed">Geef toegang tot contacten om kaarten daar op te slaan.</string>
 </resources>

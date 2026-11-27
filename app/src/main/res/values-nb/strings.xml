@@ -398,4 +398,25 @@
     <string name="seniority_manager">Leder</string>
     <string name="seniority_senior">Seniorspesialist</string>
     <string name="copied">Kopiert</string>
+    <string name="export_vcf">Kontaktfil (.vcf)</string>
+    <string name="export_vcf_help">Én fil med alle kortene: åpne den i Google Kontakter, Outlook eller iPhone.</string>
+    <string name="export_phone_contacts">Lagre i telefonkontakter</string>
+    <string name="export_phone_help">Hvert kort blir en kontakt med etiketten «%1$s».</string>
+    <string name="export_crm">CSV for et CRM</string>
+    <string name="export_crm_help">I CRM-ens importformat; last opp med «Importer kontakter».</string>
+    <string name="export_account">Lagre i konto</string>
+    <string name="export_add_duplicates">Legg også til kort som allerede finnes i kontakter</string>
+    <string name="export_saved_contacts">%1$d lagret i kontakter, %2$d fantes allerede</string>
+    <string name="backup_section">Sikkerhetskopi</string>
+    <string name="backup_export">Sikkerhetskopier alle kort</string>
+    <string name="backup_export_help">ZIP med alle felt, bilder og talenotater</string>
+    <string name="backup_import">Importer sikkerhetskopi eller CSV</string>
+    <string name="backup_import_help">Maxility-ZIP, eldre eksporter eller en CSV fra Excel</string>
+    <string name="import_duplicates_title">Kort som allerede er lagret</string>
+    <string name="import_skip">Hopp over</string>
+    <string name="import_merge">Slå sammen nye opplysninger</string>
+    <string name="import_keep">Behold begge</string>
+    <string name="import_result">Importert: %1$d nye, %2$d slått sammen, %3$d hoppet over</string>
+    <string name="import_failed">Filen kunne ikke importeres.</string>
+    <string name="contacts_permission_needed">Gi tilgang til kontakter for å lagre kort der.</string>
 </resources>

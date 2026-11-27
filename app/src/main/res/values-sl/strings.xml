@@ -398,4 +398,25 @@
     <string name="seniority_manager">Vodja</string>
     <string name="seniority_senior">Višji strokovnjak</string>
     <string name="copied">Kopirano</string>
+    <string name="export_vcf">Datoteka stikov (.vcf)</string>
+    <string name="export_vcf_help">Ena datoteka z vsemi vizitkami: odprite jo v Google Stikih, Outlooku ali iPhonu.</string>
+    <string name="export_phone_contacts">Shrani v stike telefona</string>
+    <string name="export_phone_help">Vsaka vizitka postane stik z oznako »%1$s«.</string>
+    <string name="export_crm">CSV za CRM</string>
+    <string name="export_crm_help">V formatu uvoza CRM; naložite z »Uvozi stike«.</string>
+    <string name="export_account">Shrani v račun</string>
+    <string name="export_add_duplicates">Dodaj tudi vizitke, ki so že v stikih</string>
+    <string name="export_saved_contacts">Shranjeno v stike: %1$d, že obstaja: %2$d</string>
+    <string name="backup_section">Varnostna kopija</string>
+    <string name="backup_export">Varnostno kopiraj vse vizitke</string>
+    <string name="backup_export_help">ZIP z vsemi polji, fotografijami in glasovnimi zapiski</string>
+    <string name="backup_import">Uvozi varnostno kopijo ali CSV</string>
+    <string name="backup_import_help">ZIP Maxility, starejši izvozi ali CSV iz Excela</string>
+    <string name="import_duplicates_title">Že shranjene vizitke</string>
+    <string name="import_skip">Preskoči</string>
+    <string name="import_merge">Združi nove podatke</string>
+    <string name="import_keep">Obdrži obe</string>
+    <string name="import_result">Uvoženo: novih %1$d, združenih %2$d, preskočenih %3$d</string>
+    <string name="import_failed">Datoteke ni bilo mogoče uvoziti.</string>
+    <string name="contacts_permission_needed">Dovolite dostop do stikov, da tja shranite vizitke.</string>
 </resources>

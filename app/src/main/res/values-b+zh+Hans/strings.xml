@@ -398,4 +398,25 @@
     <string name="seniority_manager">经理</string>
     <string name="seniority_senior">高级专员</string>
     <string name="copied">已复制</string>
+    <string name="export_vcf">联系人文件（.vcf）</string>
+    <string name="export_vcf_help">所有名片一个文件：可在 Google 通讯录、Outlook 或 iPhone 中打开。</string>
+    <string name="export_phone_contacts">保存到手机通讯录</string>
+    <string name="export_phone_help">每张名片会成为联系人，并加上标签“%1$s”。</string>
+    <string name="export_crm">CRM 用 CSV</string>
+    <string name="export_crm_help">采用 CRM 的导入格式；通过“导入联系人”上传。</string>
+    <string name="export_account">保存到账户</string>
+    <string name="export_add_duplicates">也添加通讯录中已有的名片</string>
+    <string name="export_saved_contacts">已保存 %1$d 个联系人，%2$d 个已存在</string>
+    <string name="backup_section">备份</string>
+    <string name="backup_export">备份所有名片</string>
+    <string name="backup_export_help">包含所有字段、照片和语音备注的 ZIP</string>
+    <string name="backup_import">导入备份或 CSV</string>
+    <string name="backup_import_help">Maxility ZIP、旧导出文件或 Excel CSV</string>
+    <string name="import_duplicates_title">已保存的名片</string>
+    <string name="import_skip">跳过</string>
+    <string name="import_merge">合并新信息</string>
+    <string name="import_keep">两者都保留</string>
+    <string name="import_result">已导入：新增 %1$d，合并 %2$d，跳过 %3$d</string>
+    <string name="import_failed">无法导入该文件。</string>
+    <string name="contacts_permission_needed">请允许访问通讯录以保存名片。</string>
 </resources>

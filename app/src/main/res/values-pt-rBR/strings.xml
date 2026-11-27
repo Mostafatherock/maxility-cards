@@ -398,4 +398,25 @@
     <string name="seniority_manager">Gerente</string>
     <string name="seniority_senior">Especialista sênior</string>
     <string name="copied">Copiado</string>
+    <string name="export_vcf">Arquivo de contatos (.vcf)</string>
+    <string name="export_vcf_help">Um arquivo com todos os cartões: abra no Google Contatos, Outlook ou iPhone.</string>
+    <string name="export_phone_contacts">Salvar nos contatos do celular</string>
+    <string name="export_phone_help">Cada cartão vira um contato, com o marcador “%1$s”.</string>
+    <string name="export_crm">CSV para um CRM</string>
+    <string name="export_crm_help">No formato de importação do CRM; envie com “Importar contatos”.</string>
+    <string name="export_account">Salvar na conta</string>
+    <string name="export_add_duplicates">Adicionar também os que já estão nos contatos</string>
+    <string name="export_saved_contacts">%1$d salvos nos contatos, %2$d já existiam</string>
+    <string name="backup_section">Backup</string>
+    <string name="backup_export">Fazer backup de todos os cartões</string>
+    <string name="backup_export_help">ZIP com todos os campos, fotos e notas de voz</string>
+    <string name="backup_import">Importar backup ou CSV</string>
+    <string name="backup_import_help">ZIP Maxility, exportações antigas ou um CSV do Excel</string>
+    <string name="import_duplicates_title">Cartões já salvos</string>
+    <string name="import_skip">Ignorar</string>
+    <string name="import_merge">Mesclar os novos dados</string>
+    <string name="import_keep">Manter ambos</string>
+    <string name="import_result">Importados: %1$d novos, %2$d mesclados, %3$d ignorados</string>
+    <string name="import_failed">Não foi possível importar esse arquivo.</string>
+    <string name="contacts_permission_needed">Permita o acesso aos contatos para salvar cartões lá.</string>
 </resources>

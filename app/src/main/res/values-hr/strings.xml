@@ -398,4 +398,25 @@
     <string name="seniority_manager">Voditelj</string>
     <string name="seniority_senior">Viši stručnjak</string>
     <string name="copied">Kopirano</string>
+    <string name="export_vcf">Datoteka kontakata (.vcf)</string>
+    <string name="export_vcf_help">Jedna datoteka sa svim posjetnicama: otvorite je u Google kontaktima, Outlooku ili iPhoneu.</string>
+    <string name="export_phone_contacts">Spremi u kontakte telefona</string>
+    <string name="export_phone_help">Svaka posjetnica postaje kontakt s oznakom „%1$s”.</string>
+    <string name="export_crm">CSV za CRM</string>
+    <string name="export_crm_help">U formatu uvoza CRM-a; učitajte s „Uvezi kontakte”.</string>
+    <string name="export_account">Spremi u račun</string>
+    <string name="export_add_duplicates">Dodaj i posjetnice koje su već u kontaktima</string>
+    <string name="export_saved_contacts">Spremljeno u kontakte: %1$d, već postoji: %2$d</string>
+    <string name="backup_section">Sigurnosna kopija</string>
+    <string name="backup_export">Sigurnosno kopiraj sve posjetnice</string>
+    <string name="backup_export_help">ZIP sa svim poljima, fotografijama i glasovnim bilješkama</string>
+    <string name="backup_import">Uvezi sigurnosnu kopiju ili CSV</string>
+    <string name="backup_import_help">ZIP Maxility, stariji izvozi ili CSV iz Excela</string>
+    <string name="import_duplicates_title">Već spremljene posjetnice</string>
+    <string name="import_skip">Preskoči</string>
+    <string name="import_merge">Spoji nove podatke</string>
+    <string name="import_keep">Zadrži obje</string>
+    <string name="import_result">Uvezeno: novih %1$d, spojenih %2$d, preskočenih %3$d</string>
+    <string name="import_failed">Datoteku nije moguće uvesti.</string>
+    <string name="contacts_permission_needed">Dopustite pristup kontaktima kako biste tamo spremili posjetnice.</string>
 </resources>

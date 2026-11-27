@@ -398,4 +398,25 @@
     <string name="seniority_manager">Pengurus</string>
     <string name="seniority_senior">Pakar kanan</string>
     <string name="copied">Disalin</string>
+    <string name="export_vcf">Fail kenalan (.vcf)</string>
+    <string name="export_vcf_help">Satu fail dengan semua kad: buka dalam Kenalan Google, Outlook atau iPhone.</string>
+    <string name="export_phone_contacts">Simpan ke kenalan telefon</string>
+    <string name="export_phone_help">Setiap kad menjadi kenalan, dengan label “%1$s”.</string>
+    <string name="export_crm">CSV untuk CRM</string>
+    <string name="export_crm_help">Dalam format import CRM; muat naik dengan “Import kenalan”.</string>
+    <string name="export_account">Simpan dalam akaun</string>
+    <string name="export_add_duplicates">Tambah juga kad yang sudah ada dalam kenalan</string>
+    <string name="export_saved_contacts">%1$d disimpan ke kenalan, %2$d sudah ada</string>
+    <string name="backup_section">Sandaran</string>
+    <string name="backup_export">Sandarkan semua kad</string>
+    <string name="backup_export_help">ZIP dengan semua medan, foto dan nota suara</string>
+    <string name="backup_import">Import sandaran atau CSV</string>
+    <string name="backup_import_help">ZIP Maxility, eksport lama atau CSV daripada Excel</string>
+    <string name="import_duplicates_title">Kad yang sudah disimpan</string>
+    <string name="import_skip">Langkau</string>
+    <string name="import_merge">Gabungkan butiran baharu</string>
+    <string name="import_keep">Simpan kedua-duanya</string>
+    <string name="import_result">Diimport: %1$d baharu, %2$d digabung, %3$d dilangkau</string>
+    <string name="import_failed">Fail itu tidak dapat diimport.</string>
+    <string name="contacts_permission_needed">Benarkan akses kepada kenalan untuk menyimpan kad di sana.</string>
 </resources>

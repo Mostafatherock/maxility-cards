@@ -425,4 +425,25 @@
     <string name="seniority_manager">Manager</string>
     <string name="seniority_senior">Senior specialist</string>
     <string name="copied">Copied</string>
+    <string name="export_vcf">Contacts file (.vcf)</string>
+    <string name="export_vcf_help">One file with all cards: open it in Google Contacts, Outlook or iPhone.</string>
+    <string name="export_phone_contacts">Save to phone contacts</string>
+    <string name="export_phone_help">Each card becomes a contact, in the label “%1$s”.</string>
+    <string name="export_crm">CSV for a CRM</string>
+    <string name="export_crm_help">In the CRM’s own import format; upload it with “Import contacts”.</string>
+    <string name="export_account">Save in account</string>
+    <string name="export_add_duplicates">Also add cards already in contacts</string>
+    <string name="export_saved_contacts">%1$d saved to contacts, %2$d already there</string>
+    <string name="backup_section">Backup</string>
+    <string name="backup_export">Back up all cards</string>
+    <string name="backup_export_help">ZIP with every field, photos and voice notes</string>
+    <string name="backup_import">Import a backup or CSV</string>
+    <string name="backup_import_help">Maxility ZIP, older exports, or a CSV from Excel</string>
+    <string name="import_duplicates_title">Cards that are already saved</string>
+    <string name="import_skip">Skip them</string>
+    <string name="import_merge">Merge new details into them</string>
+    <string name="import_keep">Keep both</string>
+    <string name="import_result">Imported: %1$d new, %2$d merged, %3$d skipped</string>
+    <string name="import_failed">That file couldn’t be imported.</string>
+    <string name="contacts_permission_needed">Allow access to contacts to save cards there.</string>
 </resources>

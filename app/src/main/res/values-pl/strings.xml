@@ -398,4 +398,25 @@
     <string name="seniority_manager">Menedżer</string>
     <string name="seniority_senior">Starszy specjalista</string>
     <string name="copied">Skopiowano</string>
+    <string name="export_vcf">Plik kontaktów (.vcf)</string>
+    <string name="export_vcf_help">Jeden plik ze wszystkimi wizytówkami: otwórz w Kontaktach Google, Outlooku lub iPhonie.</string>
+    <string name="export_phone_contacts">Zapisz w kontaktach telefonu</string>
+    <string name="export_phone_help">Każda wizytówka staje się kontaktem z etykietą „%1$s”.</string>
+    <string name="export_crm">CSV do CRM</string>
+    <string name="export_crm_help">W formacie importu CRM; prześlij przez „Importuj kontakty”.</string>
+    <string name="export_account">Zapisz na koncie</string>
+    <string name="export_add_duplicates">Dodaj też te, które są już w kontaktach</string>
+    <string name="export_saved_contacts">Zapisano %1$d w kontaktach, %2$d już było</string>
+    <string name="backup_section">Kopia zapasowa</string>
+    <string name="backup_export">Kopia wszystkich wizytówek</string>
+    <string name="backup_export_help">ZIP ze wszystkimi polami, zdjęciami i notatkami głosowymi</string>
+    <string name="backup_import">Importuj kopię lub CSV</string>
+    <string name="backup_import_help">ZIP Maxility, starsze eksporty lub CSV z Excela</string>
+    <string name="import_duplicates_title">Wizytówki już zapisane</string>
+    <string name="import_skip">Pomiń</string>
+    <string name="import_merge">Scal nowe dane</string>
+    <string name="import_keep">Zachowaj obie</string>
+    <string name="import_result">Zaimportowano: nowe %1$d, scalone %2$d, pominięte %3$d</string>
+    <string name="import_failed">Nie udało się zaimportować pliku.</string>
+    <string name="contacts_permission_needed">Zezwól na dostęp do kontaktów, aby zapisać tam wizytówki.</string>
 </resources>

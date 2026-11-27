@@ -398,4 +398,25 @@
     <string name="seniority_manager">Esihenkilö</string>
     <string name="seniority_senior">Vanhempi asiantuntija</string>
     <string name="copied">Kopioitu</string>
+    <string name="export_vcf">Yhteystietotiedosto (.vcf)</string>
+    <string name="export_vcf_help">Yksi tiedosto kaikista korteista: avaa Google-yhteystiedoissa, Outlookissa tai iPhonessa.</string>
+    <string name="export_phone_contacts">Tallenna puhelimen yhteystietoihin</string>
+    <string name="export_phone_help">Jokaisesta kortista tulee yhteystieto tunnisteella ”%1$s”.</string>
+    <string name="export_crm">CSV CRM-järjestelmään</string>
+    <string name="export_crm_help">CRM:n omassa tuontimuodossa; lataa ”Tuo yhteystiedot” -toiminnolla.</string>
+    <string name="export_account">Tallenna tiliin</string>
+    <string name="export_add_duplicates">Lisää myös jo yhteystiedoissa olevat</string>
+    <string name="export_saved_contacts">%1$d tallennettu yhteystietoihin, %2$d oli jo</string>
+    <string name="backup_section">Varmuuskopio</string>
+    <string name="backup_export">Varmuuskopioi kaikki kortit</string>
+    <string name="backup_export_help">ZIP kaikilla kentillä, kuvilla ja äänimuistiinpanoilla</string>
+    <string name="backup_import">Tuo varmuuskopio tai CSV</string>
+    <string name="backup_import_help">Maxility-ZIP, vanhat viennit tai Excelin CSV</string>
+    <string name="import_duplicates_title">Jo tallennetut kortit</string>
+    <string name="import_skip">Ohita</string>
+    <string name="import_merge">Yhdistä uudet tiedot</string>
+    <string name="import_keep">Säilytä molemmat</string>
+    <string name="import_result">Tuotu: %1$d uutta, %2$d yhdistetty, %3$d ohitettu</string>
+    <string name="import_failed">Tiedostoa ei voitu tuoda.</string>
+    <string name="contacts_permission_needed">Salli yhteystietojen käyttö korttien tallentamiseksi.</string>
 </resources>

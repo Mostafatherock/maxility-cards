@@ -14,6 +14,10 @@
         <package android:name="com.whatsapp.w4b" />
     </queries>
 
+    <!-- Only for "Save to phone contacts" (export); asked when used. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
     <application
         android:name=".MaxilityApp"
         android:allowBackup="true"

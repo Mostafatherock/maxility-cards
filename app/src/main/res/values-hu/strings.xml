@@ -398,4 +398,25 @@
     <string name="seniority_manager">Menedzser</string>
     <string name="seniority_senior">Senior szakértő</string>
     <string name="copied">Másolva</string>
+    <string name="export_vcf">Névjegyfájl (.vcf)</string>
+    <string name="export_vcf_help">Egy fájl az összes kártyával: nyissa meg a Google Névjegyekben, Outlookban vagy iPhone-on.</string>
+    <string name="export_phone_contacts">Mentés a telefon névjegyei közé</string>
+    <string name="export_phone_help">Minden kártya névjegy lesz „%1$s” címkével.</string>
+    <string name="export_crm">CSV CRM-hez</string>
+    <string name="export_crm_help">A CRM saját importformátumában; töltse fel a „Névjegyek importálása” funkcióval.</string>
+    <string name="export_account">Mentés fiókba</string>
+    <string name="export_add_duplicates">A névjegyekben már meglévőket is hozzáadja</string>
+    <string name="export_saved_contacts">%1$d mentve a névjegyekbe, %2$d már megvolt</string>
+    <string name="backup_section">Biztonsági mentés</string>
+    <string name="backup_export">Minden kártya mentése</string>
+    <string name="backup_export_help">ZIP minden mezővel, fotóval és hangjegyzettel</string>
+    <string name="backup_import">Mentés vagy CSV importálása</string>
+    <string name="backup_import_help">Maxility ZIP, korábbi exportok vagy Excel CSV</string>
+    <string name="import_duplicates_title">Már mentett kártyák</string>
+    <string name="import_skip">Kihagyás</string>
+    <string name="import_merge">Új adatok egyesítése</string>
+    <string name="import_keep">Mindkettő megtartása</string>
+    <string name="import_result">Importálva: %1$d új, %2$d egyesítve, %3$d kihagyva</string>
+    <string name="import_failed">A fájlt nem sikerült importálni.</string>
+    <string name="contacts_permission_needed">Engedélyezze a névjegyekhez való hozzáférést a mentéshez.</string>
 </resources>

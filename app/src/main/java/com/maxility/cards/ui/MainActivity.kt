@@ -158,6 +158,8 @@ class MainActivity : AppCompatActivity() {
                             onBack = { nav.popBackStack() },
                             ai = app.ai,
                             onAiPack = { nav.navigate("aipack") },
+                            repo = repo,
+                            columns = app.columns,
                         )
                     }
                     composable("plans") {

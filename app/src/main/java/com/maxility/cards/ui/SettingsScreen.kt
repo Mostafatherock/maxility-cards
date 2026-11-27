@@ -65,6 +65,17 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.WorkspacePremium
 import com.maxility.cards.BuildConfig
 import com.maxility.cards.ai.AiService
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Restore
+import com.maxility.cards.data.CardRepository
+import com.maxility.cards.data.ColumnPrefs
+import com.maxility.cards.util.Exporters
+import com.maxility.cards.util.Importer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.maxility.cards.ai.AiSignInDialog
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -87,9 +98,14 @@ fun SettingsScreen(
     onBack: () -> Unit,
     ai: AiService? = null,
     onAiPack: () -> Unit = {},
+    repo: CardRepository? = null,
+    columns: ColumnPrefs? = null,
 ) {
     var dialog by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var importUri by remember { mutableStateOf<Uri?>(null) }
+    val pickImport = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importUri = uri }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -173,6 +189,26 @@ fun SettingsScreen(
                 }
             }
 
+            // Backup: export everything as a ZIP (paid, like all exports) and import it back (free).
+            if (repo != null && columns != null) {
+                SectionTitle(stringResource(R.string.backup_section))
+                SectionBox {
+                    SettingsRow(Icons.Filled.Backup, stringResource(R.string.backup_export), stringResource(R.string.backup_export_help), onClick = {
+                        if (!monetization.unlimited) { onPlans(); return@SettingsRow }
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                val cards = repo.getAll()
+                                val fields = repo.allCustomFields()
+                                val projects = repo.allProjects().associate { it.id to it.name }
+                                Exporters.share(context, cards, columns.ordered(fields), true, projects, null, fields.associate { it.id to it.name })
+                            }
+                        }
+                    })
+                    SettingsRow(Icons.Filled.Restore, stringResource(R.string.backup_import), stringResource(R.string.backup_import_help),
+                        divider = true, onClick = { pickImport.launch(arrayOf("application/zip", "text/csv", "text/comma-separated-values", "text/plain", "application/octet-stream")) })
+                }
+            }
+
             // Information
             SectionTitle(stringResource(R.string.settings_section_info))
             SectionBox {
@@ -189,7 +225,26 @@ fun SettingsScreen(
         }
     }
 
-    val scope = rememberCoroutineScope()
+    importUri?.let { uri ->
+        ChoiceDialog(
+            stringResource(R.string.import_duplicates_title), null,
+            listOf(
+                Importer.DupMode.Skip to stringResource(R.string.import_skip),
+                Importer.DupMode.Merge to stringResource(R.string.import_merge),
+                Importer.DupMode.KeepBoth to stringResource(R.string.import_keep),
+            ),
+            Importer.DupMode.Skip,
+            onDismiss = { importUri = null },
+        ) { mode ->
+            val r = repo ?: return@ChoiceDialog
+            scope.launch {
+                val msg = runCatching { Importer.run(context, uri, r, mode) }
+                    .map { context.getString(R.string.import_result, it.added, it.merged, it.skipped) }
+                    .getOrElse { context.getString(R.string.import_failed) }
+                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     when (dialog) {
         "signin" -> if (ai != null) AiSignInDialog(ai) { dialog = null }
         "business" -> {

@@ -399,4 +399,25 @@
     <string name="seniority_manager">Manager</string>
     <string name="seniority_senior">Senior-Fachkraft</string>
     <string name="copied">Kopiert</string>
+    <string name="export_vcf">Kontaktdatei (.vcf)</string>
+    <string name="export_vcf_help">Eine Datei mit allen Karten: in Google Kontakte, Outlook oder iPhone öffnen.</string>
+    <string name="export_phone_contacts">In Handy-Kontakten speichern</string>
+    <string name="export_phone_help">Jede Karte wird ein Kontakt, mit dem Label „%1$s“.</string>
+    <string name="export_crm">CSV für ein CRM</string>
+    <string name="export_crm_help">Im Importformat des CRM; mit „Kontakte importieren“ hochladen.</string>
+    <string name="export_account">In Konto speichern</string>
+    <string name="export_add_duplicates">Auch Karten hinzufügen, die schon in den Kontakten sind</string>
+    <string name="export_saved_contacts">%1$d in Kontakten gespeichert, %2$d waren schon da</string>
+    <string name="backup_section">Sicherung</string>
+    <string name="backup_export">Alle Karten sichern</string>
+    <string name="backup_export_help">ZIP mit allen Feldern, Fotos und Sprachnotizen</string>
+    <string name="backup_import">Sicherung oder CSV importieren</string>
+    <string name="backup_import_help">Maxility-ZIP, ältere Exporte oder eine CSV aus Excel</string>
+    <string name="import_duplicates_title">Bereits gespeicherte Karten</string>
+    <string name="import_skip">Überspringen</string>
+    <string name="import_merge">Neue Angaben ergänzen</string>
+    <string name="import_keep">Beide behalten</string>
+    <string name="import_result">Importiert: %1$d neu, %2$d ergänzt, %3$d übersprungen</string>
+    <string name="import_failed">Diese Datei konnte nicht importiert werden.</string>
+    <string name="contacts_permission_needed">Erlauben Sie den Zugriff auf Kontakte, um Karten dort zu speichern.</string>
 </resources>

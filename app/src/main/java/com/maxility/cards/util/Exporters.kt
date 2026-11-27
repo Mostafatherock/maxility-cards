@@ -32,6 +32,7 @@ object Exporters {
         withFiles: Boolean,
         projectNames: Map<Long, String> = emptyMap(),
         projectName: String? = null,
+        customNames: Map<Long, String> = emptyMap(),
     ) {
         val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
         val stamp = (projectName?.let { safeName(it) + "_" }.orEmpty()) +
@@ -62,10 +63,25 @@ object Exporters {
             out = File(dir, "business_cards_$stamp.zip")
             ZipOutputStream(out.outputStream().buffered()).use { zip ->
                 zip.putNextEntry(ZipEntry("business_cards.csv")); zip.write(csvText.toByteArray()); zip.closeEntry()
+                fun rel(path: String, name: String) = if (path.isNotEmpty() && File(path).exists()) name else ""
+                val items = cards.map { c ->
+                    val base = fileNames[c.id]
+                    BackupFormat.Item(
+                        c, c.projectId?.let { projectNames[it] },
+                        c.customValues.mapNotNull { (id, v) -> customNames[id]?.let { it to v } }.toMap(),
+                        BackupFormat.Files(
+                            rel(c.imagePath, "photos/$base.jpg"), rel(c.backImagePath, "photos/${base}_back.jpg"),
+                            rel(c.audioPath, "voice/$base.m4a"), rel(c.photoPath, "photos/${base}_contact.jpg"),
+                        ),
+                    )
+                }
+                // Exact data for "Import backup" (any app language, any column order).
+                zip.putNextEntry(ZipEntry(BackupFormat.FILE_NAME)); zip.write(BackupFormat.write(items).toByteArray()); zip.closeEntry()
                 for (c in cards) {
                     addFile(zip, c.imagePath, "photos/${fileNames[c.id]}.jpg")
                     addFile(zip, c.backImagePath, "photos/${fileNames[c.id]}_back.jpg")
                     addFile(zip, c.audioPath, "voice/${fileNames[c.id]}.m4a")
+                    addFile(zip, c.photoPath, "photos/${fileNames[c.id]}_contact.jpg")
                 }
             }
             mime = "application/zip"
@@ -79,6 +95,32 @@ object Exporters {
         context.startActivity(
             Intent.createChooser(send, context.getString(R.string.export_n_cards, cards.size)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
+    }
+
+    /** One .vcf file with all [cards] (one contact each when imported). */
+    fun shareVcf(context: Context, cards: List<CardEntity>, groupName: String?) {
+        val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
+        val out = File(dir, "contacts_${groupName?.let { safeName(it) + "_" }.orEmpty()}${cards.size}.vcf")
+        out.writeText(ExportFormats.vcf(cards, groupName))
+        sendFile(context, out, "text/x-vcard", cards.size)
+    }
+
+    /** A CSV in [crm]'s import format. */
+    fun shareCrm(context: Context, crm: ExportFormats.Crm, cards: List<CardEntity>, projectNames: Map<Long, String>) {
+        val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
+        val out = File(dir, "${safeName(crm.label).lowercase()}_import_${cards.size}.csv")
+        out.writeText(ExportFormats.crmCsv(crm, cards) { c -> c.projectId?.let { projectNames[it] }.orEmpty() })
+        sendFile(context, out, "text/csv", cards.size)
+    }
+
+    private fun sendFile(context: Context, out: File, mime: String, count: Int) {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = mime
+            putExtra(Intent.EXTRA_STREAM, fileUri(context, out))
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.export_subject, count))
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.export_n_cards, count)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun addFile(zip: ZipOutputStream, path: String, name: String) {

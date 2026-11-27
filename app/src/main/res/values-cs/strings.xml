@@ -398,4 +398,25 @@
     <string name="seniority_manager">Manažer</string>
     <string name="seniority_senior">Senior specialista</string>
     <string name="copied">Zkopírováno</string>
+    <string name="export_vcf">Soubor kontaktů (.vcf)</string>
+    <string name="export_vcf_help">Jeden soubor se všemi vizitkami: otevřete v Kontaktech Google, Outlooku nebo iPhonu.</string>
+    <string name="export_phone_contacts">Uložit do kontaktů telefonu</string>
+    <string name="export_phone_help">Každá vizitka bude kontakt se štítkem „%1$s“.</string>
+    <string name="export_crm">CSV pro CRM</string>
+    <string name="export_crm_help">Ve formátu importu CRM; nahrajte přes „Importovat kontakty“.</string>
+    <string name="export_account">Uložit do účtu</string>
+    <string name="export_add_duplicates">Přidat i vizitky, které už v kontaktech jsou</string>
+    <string name="export_saved_contacts">Uloženo do kontaktů: %1$d, už existovalo: %2$d</string>
+    <string name="backup_section">Záloha</string>
+    <string name="backup_export">Zálohovat všechny vizitky</string>
+    <string name="backup_export_help">ZIP se všemi poli, fotkami a hlasovými poznámkami</string>
+    <string name="backup_import">Importovat zálohu nebo CSV</string>
+    <string name="backup_import_help">ZIP Maxility, starší exporty nebo CSV z Excelu</string>
+    <string name="import_duplicates_title">Už uložené vizitky</string>
+    <string name="import_skip">Přeskočit</string>
+    <string name="import_merge">Sloučit nové údaje</string>
+    <string name="import_keep">Ponechat obě</string>
+    <string name="import_result">Importováno: nové %1$d, sloučené %2$d, přeskočené %3$d</string>
+    <string name="import_failed">Soubor nelze importovat.</string>
+    <string name="contacts_permission_needed">Povolte přístup ke kontaktům, abyste tam mohli uložit vizitky.</string>
 </resources>
