@@ -30,6 +30,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
 | [Backup and restore: export a ZIP and import it back (also old exports and CSVs)](#backup-restore) | To do | ~0.12–0.2M |
 | [Fix: search as a magnifier icon that opens the search bar](#search-icon) | To do | ~0.02–0.04M |
+| [Fix: My card: compact green header, photo next to the text](#mycard-header) | To do | ~0.02–0.04M |
 | [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
 | [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
 | [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
@@ -179,6 +180,19 @@ neutral greys with one deep emerald colour for actions. Values are in `design-sy
 
 - The search field squeezes the top bar. Show only a **magnifier icon**; tapping it opens a full-width
   search bar (with a back arrow / ✕ to close it), and the view buttons stay readable.
+- Estimate: ~0.02–0.04M tokens.
+
+<a id="mycard-header"></a>
+
+## Fix: My card: compact green header
+
+- On the My card screen (and the shared card image) the green header is much taller than its text:
+  there's a large empty band under the last line (name / title / company).
+- Make the header **fit its text**: its height ends a little below the last line.
+- Put the **photo next to the text** (right side, vertically centred on the text block) instead of below it,
+  overlapping the header edge. Cards with no photo keep the text full width.
+- Long names / titles wrap without pushing the photo off; same layout in the full-screen view and the
+  shared image.
 - Estimate: ~0.02–0.04M tokens.
 
 <a id="settings-sections"></a>
