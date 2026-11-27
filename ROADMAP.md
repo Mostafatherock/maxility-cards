@@ -119,17 +119,46 @@ add to calendar, contacts, sharing, friends-and-family promo codes.
 - **Before choosing:** test ~10 real memos with the users' accents (noisy event hall, Arabic + English mixed).
 - Prices checked on 27 Nov 2026 (mostly third-party sources); check the official pages before launch.
 
-### Credits (draft)
+### AI packs (decided 27 Nov 2026)
 
-- **$4.99 = 100 credits** (you receive ~$4.24 after Google Play's 15%).
-- **1 minute of voice memo = 1 credit**, **1 research lead = 3 credits** (1 credit per lead could lose money
-  once the free searches are used up).
-- Margin with 3 credits per lead: about 66% (all research) to 94% (all voice memos).
-- Alternative: charge 1 credit per search actually used, or "quick research" (1 search, 1 credit) vs
-  "deep research" (3 credits).
-- Research limits to keep in mind: LinkedIn profiles can't be read (login wall, no scraping); show sources so the
-  user can spot the wrong person; run research only when the user taps it (EU "profiling" rules); mention it in
-  the privacy policy.
+- Sold as **researches** and **voice notes**, never as "credits" (users find credits confusing).
+  A voice note is up to 2 minutes; a longer one counts as 2.
+- **One Google Play product: AI Pack, $4.99, one-time, buy as many as you like** (you receive ~$4.24 after
+  Google Play's 15%).
+- **Default pack: 20 researches + 50 voice notes.**
+- **Build your own:** sliders for researches (0–100) and voice notes (0–100). Exchange rule
+  **1 research = 5 voice notes**, so one pack = 30 researches, or 150 voice notes, or any mix.
+  The price goes up in $4.99 steps (number of packs); room left in the last pack is offered as extra
+  voice notes, so nothing is wasted.
+  - Example: 100 researches + 100 voice notes = 4 packs ($19.96), AI cost ~$4.80–7.50, margin ~56–72%.
+  - One pack, any split: margin ~50% (all research, expensive lookups) to ~82% (all voice notes).
+- The app tells the server the chosen split before payment; the server grants it once Google confirms the
+  purchase, and removes it on a refund.
+- **Expiry:** each pack expires **12 months** after purchase; oldest used first. The period is a server-side
+  setting only the owner can change; a change applies to new purchases only. Expiry shown before purchase
+  and in the app.
+- **Free trial:** no free AI for free-plan users. **Premium users (Event Pass, Yearly, Lifetime) get a small
+  one-time trial** (2–3 researches + a few voice notes), once per Google account. It mostly fits inside Google's
+  5,000 free searches a month (~1,600 researches for the whole app).
+
+### Research profile (decided 27 Nov 2026)
+
+1. **Person:** role, seniority, location, short public bio.
+2. **Company:** what they do, industry, size, headquarters, founded, website; funding or revenue only if public,
+   marked "estimate"; recent news (last 12 months).
+3. **Why they matter to you:** based on what the user sells (written once in Settings).
+4. **3 talking points** and a **ready follow-up message** (email / WhatsApp), editable.
+5. **Suggested tag** Hot / Warm / Cold, with the reason.
+6. **Sources**, and a warning when the AI isn't sure it found the right person. LinkedIn **search** link
+   (no scraping).
+7. **Save to card** (adds the profile to the card's notes).
+
+- **Free for everyone, outside research:** card check (does the email's domain accept mail, does the website
+  load: catches scanning mistakes) and seniority worked out from the title.
+- **Not doing:** finding emails / phones / profile pictures through data suppliers (cost, EU privacy risk,
+  goes against "private"). Maybe later as a paid "Find missing email" for badge scans.
+- Research limits: LinkedIn profiles can't be read (login wall); run research only when the user taps it
+  (EU "profiling" rules); mention it in the privacy policy.
 
 ### Payments to Google
 
@@ -150,11 +179,10 @@ add to calendar, contacts, sharing, friends-and-family promo codes.
 
 ### Decisions still open
 
-- One-time credit pack or monthly subscription? Do unused credits expire?
-- Research: 3 credits (suggested) or 1?
-- A few free credits for new users to try AI?
-- What a research profile contains (role, company summary, recent news, talking points…).
-- Server location: EU (privacy rules) or Middle East (speed for users there).
+- Exact trial size for premium users (e.g. 3 researches + 5 voice notes) and how long it lasts.
+- Maximum packs per purchase (e.g. 10).
+- Decided: one-time packs, 12-month expiry, researches + voice notes instead of credits, research profile,
+  server location **EU – Belgium (europe-west1)**, Firebase project ID `maxility-cards`.
 
 ### Work
 
