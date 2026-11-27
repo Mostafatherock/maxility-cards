@@ -28,9 +28,11 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Icon recognition (social + phone icons)](#icon-recognition) | To do | ~0.5–0.8M, +1–3 MB |
 | [Cloud sync (Google Drive, then OneDrive)](#cloud-sync) | To do | ~0.4–0.7M * |
 | [Other ideas (save photos to the Gallery)](#other-ideas) | To do | ~0.03M * |
+| [Backup and restore: export a ZIP and import it back (also old exports and CSVs)](#backup-restore) | To do | ~0.12–0.2M |
+| [Fix: search as a magnifier icon that opens the search bar](#search-icon) | To do | ~0.02–0.04M |
 | [Settings in sections (Android style) + Information (About, Legal, Terms, Privacy)](#settings-sections) | To do | ~0.08–0.15M |
 | [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | To do | ~0.03–0.06M |
-| [Export for Pro: CSV, Contacts (.vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
+| [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | To do | ~0.12–0.25M (+0.3–0.6M direct CRM) |
 | [PRO button + plans screen (Free / $1.99 / $9.99 / $25, credits)](#pro-button) | To do | ~0.08–0.15M |
 
 **AI features (online, paid)**
@@ -153,6 +155,32 @@ neutral greys with one deep emerald colour for actions. Values are in `design-sy
    My card, paywall, first-run guide. Estimate: ~0.3–0.6M tokens.
 - Checked by installing the APK on the phone (no mockups first).
 
+<a id="backup-restore"></a>
+
+## Backup and restore (export, then import back)
+
+- **Export a backup** (all cards or selected): a ZIP with every field, tags, stage, project, custom fields,
+  memo text, card photos (front / back), contact photos and voice notes.
+  - Inside, besides the readable CSV, a small **data file (JSON)** with everything exactly, so nothing is
+    lost or mixed up on import, whatever the app language or column order.
+- **Import** (Settings → Backup, or the camera / list menu): pick a Maxility ZIP or a CSV.
+  - Projects are recreated by name; photos and voice notes are restored.
+  - Duplicates (same phone / email / name + company) are detected: skip, merge or keep both.
+  - **Older exports** (ZIP / CSV made before this feature, like the one already saved from the old app)
+    are imported from their CSV: columns are matched by their names in any of the app's languages.
+- Use cases: moving to a new phone, merging cards from colleagues, keeping a lead database, or
+  importing a CSV made in Excel.
+- Free plan: import is allowed (restoring your own data); export stays a paid feature.
+- Estimate: ~0.12–0.2M tokens.
+
+<a id="search-icon"></a>
+
+## Fix: search as an icon (list screen)
+
+- The search field squeezes the top bar. Show only a **magnifier icon**; tapping it opens a full-width
+  search bar (with a back arrow / ✕ to close it), and the view buttons stay readable.
+- Estimate: ~0.02–0.04M tokens.
+
 <a id="settings-sections"></a>
 
 ## Settings: grouped sections (Android style) + Information
@@ -193,10 +221,13 @@ its choice (dialog or small page).
 
 Bulk export of selected / all cards (paid plans):
 - **CSV (Excel)**: already there; keep it, plus the ZIP with photos and voice notes.
-- **Contacts:** add many cards to the phone's contacts at once. Easiest: one **.vcf file** with all the
-  selected cards, opened by the phone's Contacts app (Google Contacts imports it in one go, and it can be
-  sent to an iPhone or Outlook too). Option: write them straight into the phone's contacts (needs the
-  Contacts permission).
+- **Contacts:** every selected card becomes its **own separate contact** in the phone (name, title, company,
+  phones, emails, websites, address, card photo as contact picture, memo in the notes).
+  - Main way: **"Save to phone contacts"** writes them straight into the phone's contacts, one contact per
+    card, into the account the user picks (Google / phone / Outlook). Needs the Contacts permission once.
+  - Also: a **.vcf file** with all selected cards (still one contact per card when imported), handy for
+    an iPhone, Outlook or another phone.
+  - Duplicates: if a contact with the same phone or email already exists, ask: skip / update / add anyway.
 - **CRM:** in two steps:
   1. **CRM-ready CSV files** (no account needed): one tap creates a CSV in exactly the import format of
      **HubSpot, Salesforce, Zoho CRM, Pipedrive** (their column names, first/last name split, lead source =
