@@ -39,9 +39,12 @@ android {
             if (!hasKey(prefix)) continue
             create(prefix) {
                 storeFile = rootProject.file("signing/" + keys.getProperty("$prefix.storeFile"))
-                storePassword = keys.getProperty("$prefix.storePassword")
-                keyAlias = keys.getProperty("$prefix.keyAlias")
-                keyPassword = keys.getProperty("$prefix.keyPassword")
+                // CI passes the passwords as environment variables (taken as typed: a properties file would
+                // treat a backslash and some other characters in a password as special).
+                fun secret(env: String, key: String) = System.getenv(env)?.trimEnd('\r', '\n')?.takeIf { it.isNotEmpty() } ?: keys.getProperty("$prefix.$key")
+                storePassword = secret("SIGNING_STORE_PASSWORD", "storePassword")
+                keyAlias = secret("SIGNING_KEY_ALIAS", "keyAlias")?.trim()
+                keyPassword = secret("SIGNING_KEY_PASSWORD", "keyPassword")
             }
         }
     }
