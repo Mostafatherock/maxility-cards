@@ -19,6 +19,9 @@ android {
         versionName = "0.1.0"
         // Shown in the privacy policy / crash reports. Replace with your real support address.
         buildConfigField("String", "SUPPORT_EMAIL", "\"support@maxility.com\"")
+        // Shown on the About us / Legal notice pages. Replace with the company's real name and address.
+        buildConfigField("String", "COMPANY_NAME", "\"[Company name]\"")
+        buildConfigField("String", "COMPANY_ADDRESS", "\"[Street, postcode, city, country]\"")
     }
 
     // Signing keys live in /signing (not in git). Without them, builds fall back to the debug key.
@@ -108,8 +111,9 @@ dependencies {
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
     // Extra card languages, downloaded by Google Play services only when switched on in Settings.
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.2")
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.2")
+    // Chinese and Japanese readers are bundled (~4 MB each per phone type), so they work offline from the first scan.
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
     implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.2")
     implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.2")
     implementation("com.google.android.gms:play-services-base:18.11.1")

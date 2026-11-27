@@ -7,6 +7,7 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
@@ -23,9 +24,12 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
-/** Writing systems that need their own reader (downloaded on demand by Google Play services). */
-enum class CardScript {
-    Chinese, Japanese, Korean, Devanagari;
+/**
+ * Writing systems that need their own reader. Chinese and Japanese are bundled in the app and always
+ * read; Korean and Hindi are downloaded on demand by Google Play services when switched on in Settings.
+ */
+enum class CardScript(val bundled: Boolean) {
+    Chinese(true), Japanese(true), Korean(false), Devanagari(false);
 
     fun client(): TextRecognizer = when (this) {
         Chinese -> TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
@@ -77,12 +81,29 @@ class CardScanner(
         val start = System.currentTimeMillis()
         val image = InputImage.fromBitmap(bitmap, rotationDegrees)
         val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
-        // Chinese/Japanese/Korean/Hindi readers also read Latin text, so when one is on it replaces the Latin reader.
-        val scripts = extraScripts()
-        val results = if (scripts.isEmpty()) listOf(async { textRecognizer.process(image).await() })
-        else scripts.map { script -> async { runCatching { recognizerFor(script).process(image).await() }.getOrNull() } }
-        var texts = results.mapNotNull { it.await() }
-        if (texts.isEmpty()) texts = listOf(textRecognizer.process(image).await()) // model not downloaded yet
+        // Korean / Hindi readers (switched on in Settings) also read Latin text, so they replace the Latin reader.
+        val scripts = extraScripts().filterNot { it.bundled }
+        var texts: List<Text>
+        if (scripts.isNotEmpty()) {
+            val results = scripts.map { script -> async { runCatching { recognizerFor(script).process(image).await() }.getOrNull() } }
+            texts = results.mapNotNull { it.await() }
+            if (texts.isEmpty()) texts = listOf(textRecognizer.process(image).await()) // model not downloaded yet
+        } else {
+            // Latin, Chinese and Japanese readers run side by side; the Latin result is kept unless the card
+            // actually has Chinese or Japanese writing (kana -> Japanese, Han characters only -> Chinese).
+            val latin = async { textRecognizer.process(image).await() }
+            val zh = async { runCatching { recognizerFor(CardScript.Chinese).process(image).await() }.getOrNull() }
+            val ja = async { runCatching { recognizerFor(CardScript.Japanese).process(image).await() }.getOrNull() }
+            val jaText = ja.await(); val zhText = zh.await()
+            texts = listOf(
+                when {
+                    jaText != null && KANA.containsMatchIn(jaText.text) -> jaText
+                    zhText != null && HAN.containsMatchIn(zhText.text) -> zhText
+                    jaText != null && HAN.containsMatchIn(jaText.text) -> jaText
+                    else -> latin.await()
+                }
+            )
+        }
         val lines = texts.flatMap { t -> t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0) } } }
             .distinctBy { it.text }
         SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start)
@@ -147,6 +168,8 @@ class CardScanner(
     private fun recognizerFor(script: CardScript): TextRecognizer = extraRecognizers.getOrPut(script) { script.client() }
 
     companion object {
+        private val KANA = Regex("[\\u3040-\\u30FF]")
+        private val HAN = Regex("[\\u4E00-\\u9FFF\\u3400-\\u4DBF]")
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
 
         /**

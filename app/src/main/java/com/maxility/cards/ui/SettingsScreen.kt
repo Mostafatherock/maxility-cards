@@ -22,7 +22,6 @@ import com.maxility.cards.R
 import com.maxility.cards.scan.CardScript
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Checkbox
 import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.common.moduleinstall.ModuleInstall
@@ -54,12 +53,32 @@ import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.MyCardStore
 import com.maxility.cards.data.SkipSide
 import com.maxility.cards.data.ThemeMode
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PanTool
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.QrCode
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.WorkspacePremium
+import com.maxility.cards.BuildConfig
+import com.maxility.cards.billing.Monetization
+import com.maxility.cards.billing.Plan
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Unit) {
-    var pickingCountry by remember { mutableStateOf(false) }
-    var pickingLanguage by remember { mutableStateOf(false) }
+fun SettingsScreen(
+    settings: AppSettings,
+    myCard: MyCardStore,
+    monetization: Monetization,
+    onPlans: () -> Unit,
+    onInfo: (InfoPage) -> Unit,
+    onBack: () -> Unit,
+) {
+    var dialog by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -68,125 +87,166 @@ fun SettingsScreen(settings: AppSettings, myCard: MyCardStore, onBack: () -> Uni
             )
         },
     ) { padding ->
-        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            Text(stringResource(R.string.settings_app_language), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.settings_app_language_help), style = MaterialTheme.typography.bodyMedium)
-            OutlinedButton(onClick = { pickingLanguage = true }, modifier = Modifier.padding(top = 8.dp)) {
-                Text(currentAppLanguage()?.let { "${languageFlag(it)}  ${nativeLanguageName(it)}" } ?: stringResource(R.string.lang_phone_default))
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+            // Display
+            SectionTitle(stringResource(R.string.settings_section_display))
+            SectionBox {
+                SettingsRow(Icons.Filled.Palette, stringResource(R.string.settings_theme), stringResource(themeLabel(settings.themeMode)), onClick = { dialog = "theme" })
+                SettingsRow(Icons.Filled.Translate, stringResource(R.string.settings_app_language),
+                    currentAppLanguage()?.let { "${languageFlag(it)}  ${nativeLanguageName(it)}" } ?: stringResource(R.string.lang_phone_default),
+                    divider = true, onClick = { dialog = "language" })
+                SettingsRow(Icons.Filled.Image, stringResource(R.string.settings_list_picture),
+                    stringResource(if (settings.listCardPhoto) R.string.list_picture_card else R.string.list_picture_contact),
+                    divider = true, onClick = { dialog = "picture" })
             }
-            Spacer(Modifier.height(24.dp))
 
-            Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
-            listOf(ThemeMode.System to R.string.theme_system, ThemeMode.Light to R.string.theme_light, ThemeMode.Dark to R.string.theme_dark)
-                .forEach { (mode, label) ->
-                    Row(
-                        Modifier.fillMaxWidth()
-                            .selectable(settings.themeMode == mode, onClick = { settings.updateThemeMode(mode) }, role = Role.RadioButton)
-                            .padding(vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = settings.themeMode == mode, onClick = null)
-                        Spacer(Modifier.width(10.dp))
-                        Text(stringResource(label))
-                    }
-                }
-            Spacer(Modifier.height(24.dp))
-
-            Text(stringResource(R.string.settings_list_picture), style = MaterialTheme.typography.titleMedium)
-            listOf(true to R.string.list_picture_card, false to R.string.list_picture_contact).forEach { (on, label) ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .selectable(settings.listCardPhoto == on, onClick = { settings.updateListCardPhoto(on) }, role = Role.RadioButton)
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = settings.listCardPhoto == on, onClick = null)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(label))
-                }
+            // Scanning
+            SectionTitle(stringResource(R.string.settings_section_scanning))
+            SectionBox {
+                SettingsRow(Icons.Filled.PhotoCamera, stringResource(R.string.settings_start_title),
+                    stringResource(if (settings.startOnCamera) R.string.start_camera else R.string.start_home), onClick = { dialog = "start" })
+                SettingsRow(Icons.Filled.PanTool, stringResource(R.string.settings_skip_title),
+                    stringResource(if (settings.skipSide == SkipSide.Right) R.string.side_right else R.string.side_left),
+                    divider = true, onClick = { dialog = "skip" })
+                SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title), countryLabel(settings.phoneRegion),
+                    divider = true, onClick = { dialog = "country" })
+                SettingsRow(Icons.Filled.Language, stringResource(R.string.settings_languages_title),
+                    cardLanguagesLabel(settings.cardScripts), divider = true, onClick = { dialog = "scripts" })
             }
-            Spacer(Modifier.height(24.dp))
 
-            // QR code on "My card": show / hide and size (used on the card screen and full screen).
-            Text(stringResource(R.string.settings_my_card_qr), style = MaterialTheme.typography.titleMedium)
-            QrSizeControl(myCard.card, onChange = myCard::save)
-            Spacer(Modifier.height(24.dp))
+            // My card
+            SectionTitle(stringResource(R.string.settings_section_my_card))
+            SectionBox {
+                val card = myCard.card
+                SettingsRow(Icons.Filled.QrCode, stringResource(R.string.settings_my_card_qr),
+                    if (card.qrVisible) stringResource(R.string.settings_qr_shown, card.qrSize.coerceIn(25, 100)) else stringResource(R.string.settings_qr_hidden),
+                    onClick = { dialog = "qr" })
+            }
 
-            Text(stringResource(R.string.settings_start_title), style = MaterialTheme.typography.titleMedium)
-            listOf(true to R.string.start_camera, false to R.string.start_home).forEach { (cam, label) ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .selectable(settings.startOnCamera == cam, onClick = { settings.updateStartOnCamera(cam) }, role = Role.RadioButton)
-                        .padding(vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = settings.startOnCamera == cam, onClick = null)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(label))
+            // Plan
+            SectionTitle(stringResource(R.string.settings_section_plan))
+            SectionBox {
+                SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan), stringResource(planLabel(monetization.plan)),
+                    onClick = onPlans, trailing = { TextButton(onClick = onPlans) { Text(stringResource(R.string.see_plans)) } })
+            }
+
+            // Information
+            SectionTitle(stringResource(R.string.settings_section_info))
+            SectionBox {
+                InfoPage.entries.forEachIndexed { i, page ->
+                    SettingsRow(page.icon, stringResource(page.title), divider = i > 0, onClick = { onInfo(page) },
+                        trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
             }
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.settings_skip_title), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
             Text(
-                stringResource(R.string.settings_skip_help),
-                style = MaterialTheme.typography.bodyMedium,
+                stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp),
             )
-            Spacer(Modifier.height(8.dp))
-            SkipSide.entries.forEach { side ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .selectable(settings.skipSide == side, onClick = { settings.updateSkipSide(side) }, role = Role.RadioButton)
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = settings.skipSide == side, onClick = null)
-                    Spacer(Modifier.width(10.dp))
-                    Text(stringResource(if (side == SkipSide.Right) R.string.side_right else R.string.side_left))
-                }
-            }
-
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.settings_languages_title), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.settings_languages_help), style = MaterialTheme.typography.bodyMedium)
-            val context = LocalContext.current
-            CardScript.entries.forEach { script ->
-                val on = script in settings.cardScripts
-                Row(
-                    Modifier.fillMaxWidth().clickable {
-                        settings.setCardScript(script, !on)
-                        if (!on) requestDownload(context, script)
-                    }.padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = on, onCheckedChange = null)
-                    Spacer(Modifier.width(10.dp))
-                    Text(scriptName(script))
-                }
-            }
-
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.settings_country_title), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.settings_country_help), style = MaterialTheme.typography.bodyMedium)
-            OutlinedButton(onClick = { pickingCountry = true }, modifier = Modifier.padding(top = 8.dp)) {
-                Text(countryLabel(settings.phoneRegion))
-            }
         }
     }
 
-    if (pickingLanguage) AppLanguageDialog(onDismiss = { pickingLanguage = false })
-
-    if (pickingCountry) {
-        CountryPicker(
-            current = settings.phoneRegion,
-            onDismiss = { pickingCountry = false },
-            onPick = { settings.updatePhoneRegion(it); pickingCountry = false },
+    when (dialog) {
+        "language" -> AppLanguageDialog(onDismiss = { dialog = null })
+        "country" -> CountryPicker(current = settings.phoneRegion, onDismiss = { dialog = null },
+            onPick = { settings.updatePhoneRegion(it); dialog = null })
+        "theme" -> ChoiceDialog(
+            stringResource(R.string.settings_theme), null,
+            listOf(ThemeMode.System, ThemeMode.Light, ThemeMode.Dark).map { it to stringResource(themeLabel(it)) },
+            settings.themeMode, onDismiss = { dialog = null }) { settings.updateThemeMode(it) }
+        "picture" -> ChoiceDialog(
+            stringResource(R.string.settings_list_picture), null,
+            listOf(true to stringResource(R.string.list_picture_card), false to stringResource(R.string.list_picture_contact)),
+            settings.listCardPhoto, onDismiss = { dialog = null }) { settings.updateListCardPhoto(it) }
+        "start" -> ChoiceDialog(
+            stringResource(R.string.settings_start_title), null,
+            listOf(true to stringResource(R.string.start_camera), false to stringResource(R.string.start_home)),
+            settings.startOnCamera, onDismiss = { dialog = null }) { settings.updateStartOnCamera(it) }
+        "skip" -> ChoiceDialog(
+            stringResource(R.string.settings_skip_title), stringResource(R.string.settings_skip_help),
+            SkipSide.entries.map { it to stringResource(if (it == SkipSide.Right) R.string.side_right else R.string.side_left) },
+            settings.skipSide, onDismiss = { dialog = null }) { settings.updateSkipSide(it) }
+        "scripts" -> AlertDialog(
+            onDismissRequest = { dialog = null },
+            title = { Text(stringResource(R.string.settings_languages_title)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.settings_languages_help), style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                    CardScript.entries.filterNot { it.bundled }.forEach { script ->
+                        val on = script in settings.cardScripts
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
+                                settings.setCardScript(script, !on)
+                                if (!on) requestDownload(context, script)
+                            },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = on, onCheckedChange = null)
+                            Spacer(Modifier.width(10.dp))
+                            Text(scriptName(script))
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
+        )
+        "qr" -> AlertDialog(
+            onDismissRequest = { dialog = null },
+            title = { Text(stringResource(R.string.settings_my_card_qr)) },
+            text = { QrSizeControl(myCard.card, onChange = myCard::save) },
+            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
         )
     }
 }
+
+/** A list of choices with radio buttons; picking one saves it and closes the dialog. */
+@Composable
+fun <T> ChoiceDialog(title: String, help: String?, options: List<Pair<T, String>>, selected: T, onDismiss: () -> Unit, onPick: (T) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column {
+                if (help != null) {
+                    Text(help, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                }
+                options.forEach { (value, label) ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            .selectable(value == selected, onClick = { onPick(value); onDismiss() }, role = Role.RadioButton),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = value == selected, onClick = null)
+                        Spacer(Modifier.width(12.dp))
+                        Text(label)
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+private fun themeLabel(mode: ThemeMode) = when (mode) {
+    ThemeMode.System -> R.string.theme_system
+    ThemeMode.Light -> R.string.theme_light
+    ThemeMode.Dark -> R.string.theme_dark
+}
+
+fun planLabel(plan: Plan) = when (plan) {
+    Plan.Free -> R.string.plan_free
+    Plan.EventPass -> R.string.plan_event_pass
+    Plan.Yearly -> R.string.plan_yearly
+    Plan.Lifetime -> R.string.plan_lifetime
+}
+
+/** "Latin, 中文, 日本語" plus any downloaded extras. */
+private fun cardLanguagesLabel(extra: Set<CardScript>): String =
+    (listOf("Latin (English, Deutsch, Español…)", "中文", "日本語") + extra.filterNot { it.bundled }.map { scriptName(it).substringBefore(" (") })
+        .joinToString(", ")
 
 /** Names shown in their own script, so they're recognisable whatever the app language. */
 private fun scriptName(script: CardScript) = when (script) {

@@ -34,7 +34,7 @@ enum class Plan { Free, EventPass, Yearly, Lifetime }
 enum class Product(val id: String, val type: String, val plan: Plan, val fallbackPrice: String) {
     EVENT_PASS("event_pass", ProductType.SUBS, Plan.EventPass, "$1.99"),
     YEARLY("pro_yearly", ProductType.SUBS, Plan.Yearly, "$9.99"),
-    LIFETIME("lifetime", ProductType.INAPP, Plan.Lifetime, "$19.99"),
+    LIFETIME("lifetime", ProductType.INAPP, Plan.Lifetime, "$25"),
 }
 
 /** Free plan: 25 new cards in the first month, then 20 per month. */

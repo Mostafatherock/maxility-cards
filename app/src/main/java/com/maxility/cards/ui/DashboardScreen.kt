@@ -129,6 +129,7 @@ fun DashboardScreen(
     onOpen: (Long) -> Unit,
     onColumns: () -> Unit,
     onSettings: () -> Unit,
+    onPlans: () -> Unit = {},
     bottomPadding: PaddingValues = PaddingValues(),
 ) {
     val context = LocalContext.current
@@ -208,6 +209,7 @@ fun DashboardScreen(
                         IconButton(onClick = { export(cards) }, enabled = cards.isNotEmpty()) {
                             Icon(Icons.Filled.FileDownload, stringResource(R.string.export_all))
                         }
+                        if (monetization.storeEdition) ProButton(monetization, onPlans)
                         IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                     },
                 )

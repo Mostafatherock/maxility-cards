@@ -68,6 +68,7 @@ fun HomeScreen(
     onOpen: (Long) -> Unit,
     onOpenCards: (favoritesOnly: Boolean) -> Unit,
     onSettings: () -> Unit,
+    onPlans: () -> Unit = {},
     onMyCard: () -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -93,6 +94,7 @@ fun HomeScreen(
                             Text(stringResource(R.string.home_tagline), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         IconButton(onClick = onMyCard) { Icon(Icons.Filled.QrCode2, stringResource(R.string.my_card)) }
+                        if (monetization.storeEdition) ProButton(monetization, onPlans)
                         IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
                     }
                 }

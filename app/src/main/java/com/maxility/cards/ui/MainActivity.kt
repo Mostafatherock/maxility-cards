@@ -97,6 +97,7 @@ class MainActivity : AppCompatActivity() {
                                     goTab("list")
                                 },
                                 onSettings = { nav.navigate("settings") },
+                                onPlans = { nav.navigate("plans") },
                                 onMyCard = { nav.navigate("mycard") },
                                 contentPadding = pad,
                             )
@@ -119,6 +120,7 @@ class MainActivity : AppCompatActivity() {
                                 settings = app.settings,
                                 monetization = app.monetization,
                                 onSettings = { nav.navigate("settings") },
+                                onPlans = { nav.navigate("plans") },
                                 onScan = ::goScan,
                                 onOpen = { id -> nav.navigate("card/$id") },
                                 onColumns = { nav.navigate("columns") },
@@ -130,7 +132,19 @@ class MainActivity : AppCompatActivity() {
                         MyCardScreen(store = app.myCard, onBack = { if (!nav.popBackStack()) goTab("home") })
                     }
                     composable("settings") {
-                        SettingsScreen(settings = app.settings, myCard = app.myCard, onBack = { nav.popBackStack() })
+                        SettingsScreen(
+                            settings = app.settings, myCard = app.myCard, monetization = app.monetization,
+                            onPlans = { nav.navigate("plans") },
+                            onInfo = { page -> nav.navigate("info/${page.name}") },
+                            onBack = { nav.popBackStack() },
+                        )
+                    }
+                    composable("plans") {
+                        PlansScreen(monetization = app.monetization, onBack = { nav.popBackStack() })
+                    }
+                    composable("info/{page}") {
+                        val page = InfoPage.entries.firstOrNull { p -> p.name == it.arguments?.getString("page") } ?: InfoPage.About
+                        InfoScreen(page = page, onBack = { nav.popBackStack() })
                     }
                     composable("columns") {
                         ColumnsScreen(prefs = app.columns, repo = repo, onBack = { nav.popBackStack() })

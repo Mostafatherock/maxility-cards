@@ -134,12 +134,12 @@ fun CardViewContent(
         val phones = card.phones.filter { it.number.isNotBlank() }
         val hasContact = phones.isNotEmpty() || card.emails.isNotEmpty() || card.websites.isNotEmpty() ||
             card.social.isNotEmpty() || card.address.isNotBlank()
-        if (hasContact) Section {
+        if (hasContact) SectionBox {
             var first = true
             fun divider(): Boolean { val d = !first; first = false; return d }
             phones.forEach { p ->
                 val acts = ContactActions.forPhone(p.number, phoneRegion)
-                InfoRow(
+                DetailRow(
                     icon = phoneIcon(p.label), label = p.label, value = p.number, divider = divider(),
                     onClick = { acts.firstOrNull()?.run(context) },
                     trailing = {
@@ -152,21 +152,21 @@ fun CardViewContent(
                 )
             }
             card.emails.forEach { e ->
-                InfoRow(Icons.Filled.Email, stringResource(R.string.col_email1), e, divider(), onClick = { ContactActions.forEmail(e).first().run(context) })
+                DetailRow(Icons.Filled.Email, stringResource(R.string.col_email1), e, divider(), onClick = { ContactActions.forEmail(e).first().run(context) })
             }
             card.websites.forEach { w ->
-                InfoRow(Icons.Filled.Language, stringResource(R.string.website), w, divider(), onClick = { ContactActions.forWeb(w).first().run(context) })
+                DetailRow(Icons.Filled.Language, stringResource(R.string.website), w, divider(), onClick = { ContactActions.forWeb(w).first().run(context) })
             }
             card.social.forEach { s ->
                 val acts = ContactActions.forSocial(s)
-                InfoRow(
+                DetailRow(
                     Icons.Filled.Link, stringResource(ContactActions.platformName(s)), s.substringAfter("://").removePrefix("www."),
                     divider(), onClick = { acts.firstOrNull()?.run(context) },
                 )
             }
             if (card.address.isNotBlank()) {
                 val open = { ContactActions.forAddress(card.address).first().run(context) }
-                InfoRow(
+                DetailRow(
                     Icons.Filled.Place, stringResource(R.string.col_address), card.address, divider(), onClick = open,
                     trailing = { MapThumbnail(Modifier.padding(start = 8.dp).clickable(onClick = open)) },
                     maxLines = 3,
@@ -176,14 +176,14 @@ fun CardViewContent(
 
         // ---- Work details ----
         val customs = customFields.mapNotNull { f -> card.customValues[f.id]?.takeIf { it.isNotBlank() }?.let { f.name to it } }
-        if (card.services.isNotBlank() || customs.isNotEmpty() || card.qrCodes.isNotEmpty()) Section {
+        if (card.services.isNotBlank() || customs.isNotEmpty() || card.qrCodes.isNotEmpty()) SectionBox {
             var first = true
             fun divider(): Boolean { val d = !first; first = false; return d }
-            if (card.services.isNotBlank()) InfoRow(Icons.Filled.Work, stringResource(R.string.col_services), card.services, divider(), maxLines = 6)
-            customs.forEach { (n, v) -> InfoRow(Icons.Filled.Business, n, v, divider(), maxLines = 6) }
+            if (card.services.isNotBlank()) DetailRow(Icons.Filled.Work, stringResource(R.string.col_services), card.services, divider(), maxLines = 6)
+            customs.forEach { (n, v) -> DetailRow(Icons.Filled.Business, n, v, divider(), maxLines = 6) }
             card.qrCodes.forEach { q ->
                 val isLink = q.startsWith("http", true) || q.startsWith("www.", true)
-                InfoRow(
+                DetailRow(
                     Icons.Filled.QrCode, stringResource(R.string.col_qr_link), q, divider(),
                     onClick = if (isLink) ({ ContactActions.forWeb(q).first().run(context) }) else null,
                 )
@@ -191,7 +191,7 @@ fun CardViewContent(
         }
 
         // ---- Memo ----
-        Section {
+        SectionBox {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.Notes, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -207,57 +207,18 @@ fun CardViewContent(
         }
 
         // ---- Event / project and scan date ----
-        Section {
-            InfoRow(
+        SectionBox {
+            DetailRow(
                 Icons.Filled.Folder, stringResource(R.string.col_project), projectName ?: stringResource(R.string.no_project),
                 divider = false, onClick = onPickProject,
             )
-            InfoRow(
+            DetailRow(
                 Icons.Filled.Schedule, stringResource(R.string.col_scanned),
                 DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(card.createdAt)),
                 divider = true,
             )
         }
         Spacer(Modifier.height(8.dp))
-    }
-}
-
-@Composable
-private fun Section(content: @Composable () -> Unit) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        modifier = Modifier.fillMaxWidth(),
-    ) { Column { content() } }
-}
-
-/** One detail line: icon, small label, value; optional tap action and trailing widget. */
-@Composable
-private fun InfoRow(
-    icon: ImageVector,
-    label: String,
-    value: String,
-    divider: Boolean,
-    onClick: (() -> Unit)? = null,
-    maxLines: Int = 2,
-    trailing: (@Composable () -> Unit)? = null,
-) {
-    Column {
-        if (divider) HorizontalDivider(Modifier.padding(start = 56.dp), color = MaterialTheme.colorScheme.outlineVariant)
-        Row(
-            Modifier.fillMaxWidth()
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(value, style = MaterialTheme.typography.bodyLarge, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
-            }
-            trailing?.invoke()
-        }
     }
 }
 
