@@ -419,4 +419,8 @@
     <string name="import_result">Εισαγωγή: %1$d νέες, %2$d συγχωνεύτηκαν, %3$d παραλείφθηκαν</string>
     <string name="import_failed">Δεν ήταν δυνατή η εισαγωγή του αρχείου.</string>
     <string name="contacts_permission_needed">Επιτρέψτε την πρόσβαση στις επαφές για να αποθηκευτούν εκεί οι κάρτες.</string>
+    <string name="export_ics">Υπενθυμίσεις για ημερολόγιο (.ics)</string>
+    <string name="export_ics_help">Μία υπενθύμιση ανά κάρτα, από αύριο 10:00, ανά 15 λεπτά. Ανοίγει σε κάθε ημερολόγιο.</string>
+    <string name="settings_save_gallery">Αποθήκευση φωτογραφιών στη συλλογή</string>
+    <string name="settings_save_gallery_help">Αντίγραφο στο άλμπουμ «Maxility»</string>
 </resources>

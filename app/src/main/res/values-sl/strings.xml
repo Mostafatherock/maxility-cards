@@ -419,4 +419,8 @@
     <string name="import_result">Uvoženo: novih %1$d, združenih %2$d, preskočenih %3$d</string>
     <string name="import_failed">Datoteke ni bilo mogoče uvoziti.</string>
     <string name="contacts_permission_needed">Dovolite dostop do stikov, da tja shranite vizitke.</string>
+    <string name="export_ics">Nadaljevanja za koledar (.ics)</string>
+    <string name="export_ics_help">Eno nadaljevanje na vizitko, od jutri ob 10:00, na 15 minut. Odpre se v vsakem koledarju.</string>
+    <string name="settings_save_gallery">Shrani fotografije vizitk v galerijo</string>
+    <string name="settings_save_gallery_help">Kopija v albumu »Maxility«</string>
 </resources>

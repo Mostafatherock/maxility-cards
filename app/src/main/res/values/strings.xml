@@ -446,4 +446,8 @@
     <string name="import_result">Imported: %1$d new, %2$d merged, %3$d skipped</string>
     <string name="import_failed">That file couldn’t be imported.</string>
     <string name="contacts_permission_needed">Allow access to contacts to save cards there.</string>
+    <string name="export_ics">Follow-ups for a calendar (.ics)</string>
+    <string name="export_ics_help">One follow-up per card, from tomorrow 10:00, 15 minutes apart. Opens in any calendar.</string>
+    <string name="settings_save_gallery">Save card photos to Gallery</string>
+    <string name="settings_save_gallery_help">A copy in the “Maxility” album</string>
 </resources>

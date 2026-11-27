@@ -420,4 +420,8 @@
     <string name="import_result">Importiert: %1$d neu, %2$d ergänzt, %3$d übersprungen</string>
     <string name="import_failed">Diese Datei konnte nicht importiert werden.</string>
     <string name="contacts_permission_needed">Erlauben Sie den Zugriff auf Kontakte, um Karten dort zu speichern.</string>
+    <string name="export_ics">Nachfass-Termine für den Kalender (.ics)</string>
+    <string name="export_ics_help">Ein Termin pro Karte, ab morgen 10:00, im 15-Minuten-Abstand. Öffnet in jedem Kalender.</string>
+    <string name="settings_save_gallery">Kartenfotos in der Galerie speichern</string>
+    <string name="settings_save_gallery_help">Eine Kopie im Album „Maxility“</string>
 </resources>

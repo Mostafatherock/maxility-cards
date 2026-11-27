@@ -419,4 +419,8 @@
     <string name="import_result">已匯入：新增 %1$d，合併 %2$d，略過 %3$d</string>
     <string name="import_failed">無法匯入該檔案。</string>
     <string name="contacts_permission_needed">請允許存取聯絡人以儲存名片。</string>
+    <string name="export_ics">行事曆跟進事項（.ics）</string>
+    <string name="export_ics_help">每張名片一個跟進，從明天 10:00 開始，每隔 15 分鐘。可在任何行事曆中開啟。</string>
+    <string name="settings_save_gallery">將名片照片儲存到相簿</string>
+    <string name="settings_save_gallery_help">在「Maxility」相簿中儲存副本</string>
 </resources>

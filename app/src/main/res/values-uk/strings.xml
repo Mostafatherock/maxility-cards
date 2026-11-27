@@ -419,4 +419,8 @@
     <string name="import_result">Імпорт: нових %1$d, об’єднано %2$d, пропущено %3$d</string>
     <string name="import_failed">Не вдалося імпортувати файл.</string>
     <string name="contacts_permission_needed">Дозвольте доступ до контактів, щоб зберегти візитки.</string>
+    <string name="export_ics">Нагадування для календаря (.ics)</string>
+    <string name="export_ics_help">По одному на візитку, з завтра 10:00, кожні 15 хвилин. Відкривається в будь-якому календарі.</string>
+    <string name="settings_save_gallery">Зберігати фото візиток у галерею</string>
+    <string name="settings_save_gallery_help">Копія в альбомі «Maxility»</string>
 </resources>

@@ -419,4 +419,8 @@
     <string name="import_result">Tuotu: %1$d uutta, %2$d yhdistetty, %3$d ohitettu</string>
     <string name="import_failed">Tiedostoa ei voitu tuoda.</string>
     <string name="contacts_permission_needed">Salli yhteystietojen käyttö korttien tallentamiseksi.</string>
+    <string name="export_ics">Seurannat kalenteriin (.ics)</string>
+    <string name="export_ics_help">Yksi seuranta korttia kohden huomisesta klo 10 alkaen 15 minuutin välein. Avautuu kaikissa kalentereissa.</string>
+    <string name="settings_save_gallery">Tallenna korttikuvat galleriaan</string>
+    <string name="settings_save_gallery_help">Kopio albumiin ”Maxility”</string>
 </resources>

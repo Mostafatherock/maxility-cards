@@ -69,6 +69,8 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Restore
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.ColumnPrefs
@@ -139,6 +141,9 @@ fun SettingsScreen(
                     divider = true, onClick = { dialog = "country" })
                 SettingsRow(Icons.Filled.Language, stringResource(R.string.settings_languages_title),
                     cardLanguagesLabel(settings.cardScripts), divider = true, onClick = { dialog = "scripts" })
+                SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.settings_save_gallery), stringResource(R.string.settings_save_gallery_help),
+                    divider = true, onClick = { settings.updateSaveToGallery(!settings.saveToGallery) },
+                    trailing = { Switch(checked = settings.saveToGallery, onCheckedChange = { settings.updateSaveToGallery(it) }) })
             }
 
             // My card

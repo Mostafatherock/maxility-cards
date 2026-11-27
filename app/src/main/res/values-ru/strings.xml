@@ -419,4 +419,8 @@
     <string name="import_result">Импорт: новых %1$d, объединено %2$d, пропущено %3$d</string>
     <string name="import_failed">Не удалось импортировать файл.</string>
     <string name="contacts_permission_needed">Разрешите доступ к контактам, чтобы сохранить визитки.</string>
+    <string name="export_ics">Напоминания для календаря (.ics)</string>
+    <string name="export_ics_help">По одному на визитку, с завтра 10:00, каждые 15 минут. Открывается в любом календаре.</string>
+    <string name="settings_save_gallery">Сохранять фото визиток в галерею</string>
+    <string name="settings_save_gallery_help">Копия в альбоме «Maxility»</string>
 </resources>

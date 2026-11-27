@@ -39,6 +39,14 @@ class AppSettings(context: Context) {
         phoneRegion = region; prefs.edit().putString("phoneRegion", region).apply()
     }
 
+    /** Also save a copy of each card photo to the phone's Gallery ("Maxility" album). */
+    var saveToGallery by mutableStateOf(prefs.getBoolean("saveToGallery", false))
+        private set
+
+    fun updateSaveToGallery(on: Boolean) {
+        saveToGallery = on; prefs.edit().putBoolean("saveToGallery", on).apply()
+    }
+
     /** What the user sells, so lead research can explain why a contact matters ("Packaging machines…"). */
     var userBusiness by mutableStateOf(prefs.getString("userBusiness", "") ?: "")
         private set

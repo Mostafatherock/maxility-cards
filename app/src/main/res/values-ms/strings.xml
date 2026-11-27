@@ -419,4 +419,8 @@
     <string name="import_result">Diimport: %1$d baharu, %2$d digabung, %3$d dilangkau</string>
     <string name="import_failed">Fail itu tidak dapat diimport.</string>
     <string name="contacts_permission_needed">Benarkan akses kepada kenalan untuk menyimpan kad di sana.</string>
+    <string name="export_ics">Susulan untuk kalendar (.ics)</string>
+    <string name="export_ics_help">Satu susulan bagi setiap kad, dari esok 10:00, selang 15 minit. Dibuka dalam mana-mana kalendar.</string>
+    <string name="settings_save_gallery">Simpan foto kad ke Galeri</string>
+    <string name="settings_save_gallery_help">Salinan dalam album “Maxility”</string>
 </resources>

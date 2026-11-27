@@ -419,4 +419,8 @@
     <string name="import_result">Importados: %1$d novos, %2$d mesclados, %3$d ignorados</string>
     <string name="import_failed">Não foi possível importar esse arquivo.</string>
     <string name="contacts_permission_needed">Permita o acesso aos contatos para salvar cartões lá.</string>
+    <string name="export_ics">Acompanhamentos para a agenda (.ics)</string>
+    <string name="export_ics_help">Um acompanhamento por cartão, a partir de amanhã às 10:00, a cada 15 minutos. Abre em qualquer agenda.</string>
+    <string name="settings_save_gallery">Salvar fotos dos cartões na galeria</string>
+    <string name="settings_save_gallery_help">Uma cópia no álbum “Maxility”</string>
 </resources>

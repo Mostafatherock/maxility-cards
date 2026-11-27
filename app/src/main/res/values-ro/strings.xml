@@ -419,4 +419,8 @@
     <string name="import_result">Importate: %1$d noi, %2$d îmbinate, %3$d omise</string>
     <string name="import_failed">Fișierul nu a putut fi importat.</string>
     <string name="contacts_permission_needed">Permite accesul la contacte pentru a salva cărțile acolo.</string>
+    <string name="export_ics">Follow-up-uri pentru calendar (.ics)</string>
+    <string name="export_ics_help">Un follow-up pe carte, de mâine de la 10:00, la 15 minute distanță. Se deschide în orice calendar.</string>
+    <string name="settings_save_gallery">Salvează fotografiile în galerie</string>
+    <string name="settings_save_gallery_help">O copie în albumul „Maxility”</string>
 </resources>

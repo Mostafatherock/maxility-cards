@@ -439,6 +439,7 @@ fun DashboardScreen(
                             withContext(Dispatchers.IO) { Exporters.share(context, fresh, cols, choice.withFiles, names, currentProject?.name, customNames) }
                         }
                         ExportChoice.Vcf -> withContext(Dispatchers.IO) { Exporters.shareVcf(context, fresh, groupName) }
+                        ExportChoice.Ics -> withContext(Dispatchers.IO) { Exporters.shareIcs(context, fresh, names) }
                         is ExportChoice.Crm -> withContext(Dispatchers.IO) { Exporters.shareCrm(context, choice.crm, fresh, names) }
                         ExportChoice.PhoneContacts -> {
                             contactsFor = fresh
@@ -606,6 +607,7 @@ private fun ProjectTabs(
 sealed interface ExportChoice {
     data class Table(val withFiles: Boolean, val allColumns: Boolean) : ExportChoice
     data object Vcf : ExportChoice
+    data object Ics : ExportChoice
     data object PhoneContacts : ExportChoice
     data class Crm(val crm: ExportFormats.Crm) : ExportChoice
 }
@@ -632,6 +634,8 @@ private fun ExportDialog(count: Int, groupName: String, onDismiss: () -> Unit, o
                 if (kind == "vcf") Hint(stringResource(R.string.export_vcf_help))
                 Choice(stringResource(R.string.export_phone_contacts), kind == "phone") { kind = "phone" }
                 if (kind == "phone") Hint(stringResource(R.string.export_phone_help, groupName))
+                Choice(stringResource(R.string.export_ics), kind == "ics") { kind = "ics" }
+                if (kind == "ics") Hint(stringResource(R.string.export_ics_help))
                 Choice(stringResource(R.string.export_crm), kind == "crm") { kind = "crm" }
                 if (kind == "crm") {
                     Hint(stringResource(R.string.export_crm_help))
@@ -651,6 +655,7 @@ private fun ExportDialog(count: Int, groupName: String, onDismiss: () -> Unit, o
                     when (kind) {
                         "zip" -> ExportChoice.Table(withFiles = true, allColumns = allColumns)
                         "vcf" -> ExportChoice.Vcf
+                        "ics" -> ExportChoice.Ics
                         "phone" -> ExportChoice.PhoneContacts
                         "crm" -> ExportChoice.Crm(crm)
                         else -> ExportChoice.Table(withFiles = false, allColumns = allColumns)

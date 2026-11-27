@@ -419,4 +419,8 @@
     <string name="import_result">取り込み：新規%1$d件、統合%2$d件、スキップ%3$d件</string>
     <string name="import_failed">そのファイルは取り込めませんでした。</string>
     <string name="contacts_permission_needed">名刺を保存するには連絡先へのアクセスを許可してください。</string>
+    <string name="export_ics">カレンダー用フォローアップ（.ics）</string>
+    <string name="export_ics_help">名刺ごとに1件、明日10:00から15分間隔。どのカレンダーでも開けます。</string>
+    <string name="settings_save_gallery">名刺の写真をギャラリーに保存</string>
+    <string name="settings_save_gallery_help">「Maxility」アルバムにコピー</string>
 </resources>

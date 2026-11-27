@@ -419,4 +419,8 @@
     <string name="import_result">Uvezeno: novih %1$d, spojenih %2$d, preskočenih %3$d</string>
     <string name="import_failed">Datoteku nije moguće uvesti.</string>
     <string name="contacts_permission_needed">Dopustite pristup kontaktima kako biste tamo spremili posjetnice.</string>
+    <string name="export_ics">Praćenja za kalendar (.ics)</string>
+    <string name="export_ics_help">Jedno praćenje po posjetnici, od sutra u 10:00, svakih 15 minuta. Otvara se u svakom kalendaru.</string>
+    <string name="settings_save_gallery">Spremi fotografije posjetnica u galeriju</string>
+    <string name="settings_save_gallery_help">Kopija u albumu „Maxility”</string>
 </resources>

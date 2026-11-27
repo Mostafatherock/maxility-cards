@@ -420,4 +420,8 @@
     <string name="import_result">Importati: %1$d nuovi, %2$d uniti, %3$d saltati</string>
     <string name="import_failed">Impossibile importare il file.</string>
     <string name="contacts_permission_needed">Consenti l’accesso ai contatti per salvarvi i biglietti.</string>
+    <string name="export_ics">Follow-up per il calendario (.ics)</string>
+    <string name="export_ics_help">Un follow-up per biglietto, da domani alle 10:00, ogni 15 minuti. Si apre in qualsiasi calendario.</string>
+    <string name="settings_save_gallery">Salva le foto nella galleria</string>
+    <string name="settings_save_gallery_help">Una copia nell’album «Maxility»</string>
 </resources>

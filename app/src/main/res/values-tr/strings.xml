@@ -419,4 +419,8 @@
     <string name="import_result">İçe aktarıldı: %1$d yeni, %2$d birleştirildi, %3$d atlandı</string>
     <string name="import_failed">Bu dosya içe aktarılamadı.</string>
     <string name="contacts_permission_needed">Kartları kaydetmek için kişilere erişime izin verin.</string>
+    <string name="export_ics">Takvim için takipler (.ics)</string>
+    <string name="export_ics_help">Her kart için bir takip, yarın 10:00’dan itibaren 15 dakika arayla. Her takvimde açılır.</string>
+    <string name="settings_save_gallery">Kart fotoğraflarını galeriye kaydet</string>
+    <string name="settings_save_gallery_help">“Maxility” albümünde bir kopya</string>
 </resources>

@@ -419,4 +419,8 @@
     <string name="import_result">가져옴: 새 명함 %1$d개, 병합 %2$d개, 건너뜀 %3$d개</string>
     <string name="import_failed">해당 파일을 가져올 수 없습니다.</string>
     <string name="contacts_permission_needed">명함을 저장하려면 연락처 접근을 허용하세요.</string>
+    <string name="export_ics">캘린더용 후속 일정(.ics)</string>
+    <string name="export_ics_help">명함마다 1개, 내일 10:00부터 15분 간격. 어떤 캘린더에서도 열립니다.</string>
+    <string name="settings_save_gallery">명함 사진을 갤러리에 저장</string>
+    <string name="settings_save_gallery_help">‘Maxility’ 앨범에 사본 저장</string>
 </resources>

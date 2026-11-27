@@ -72,4 +72,14 @@ class BackupTest {
         assertEquals("Lead Source", sf[0][9])
         assertEquals("Gitex 2026", sf[1][9])
     }
+
+    @Test
+    fun icsHasOneEventPerCardFifteenMinutesApart() {
+        val start = 1_767_261_600_000L // 2026-01-01 10:00 UTC
+        val ics = ExportFormats.ics(listOf(card, card.copy(id = 2, name = "Sam, Lee")), start, { "Follow up: $it" }) { "Gitex" }
+        assertEquals(2, Regex("BEGIN:VEVENT").findAll(ics).count())
+        assertTrue(ics.contains("DTSTART:20260101T100000Z"))
+        assertTrue(ics.contains("DTSTART:20260101T101500Z"))
+        assertTrue(ics.contains("SUMMARY:Follow up: Sam\\, Lee – Northwind Logistics"))
+    }
 }

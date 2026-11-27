@@ -419,4 +419,8 @@
     <string name="import_result">Importované: nové %1$d, zlúčené %2$d, preskočené %3$d</string>
     <string name="import_failed">Súbor sa nedá importovať.</string>
     <string name="contacts_permission_needed">Povoľte prístup ku kontaktom, aby ste tam mohli uložiť vizitky.</string>
+    <string name="export_ics">Nadviazania do kalendára (.ics)</string>
+    <string name="export_ics_help">Jedno nadviazanie na vizitku, od zajtra 10:00, po 15 minútach. Otvorí sa v každom kalendári.</string>
+    <string name="settings_save_gallery">Ukladať fotky vizitiek do galérie</string>
+    <string name="settings_save_gallery_help">Kópia v albume „Maxility“</string>
 </resources>

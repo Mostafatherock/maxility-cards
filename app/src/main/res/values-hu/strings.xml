@@ -419,4 +419,8 @@
     <string name="import_result">Importálva: %1$d új, %2$d egyesítve, %3$d kihagyva</string>
     <string name="import_failed">A fájlt nem sikerült importálni.</string>
     <string name="contacts_permission_needed">Engedélyezze a névjegyekhez való hozzáférést a mentéshez.</string>
+    <string name="export_ics">Követések naptárba (.ics)</string>
+    <string name="export_ics_help">Kártyánként egy követés holnap 10:00-tól, 15 perces közökkel. Bármely naptárban megnyílik.</string>
+    <string name="settings_save_gallery">Kártyafotók mentése a galériába</string>
+    <string name="settings_save_gallery_help">Másolat a „Maxility” albumban</string>
 </resources>

@@ -32,6 +32,39 @@ object ExportFormats {
         }
     }
 
+    /**
+     * Follow-ups for any calendar: one event per card, from [startMillis] (e.g. tomorrow 10:00), 15 minutes
+     * apart, with the contact details and memo in the description. [title] turns a name into "Follow up: …".
+     */
+    fun ics(cards: List<CardEntity>, startMillis: Long, title: (String) -> String, projectOf: (CardEntity) -> String): String = buildString {
+        fun esc(s: String) = s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+        val fmt = java.text.SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+        val stamp = fmt.format(java.util.Date())
+        append("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Maxility//Maxility Cards//EN\r\nCALSCALE:GREGORIAN\r\n")
+        cards.forEachIndexed { i, c ->
+            val begin = startMillis + i * 15 * 60_000L
+            val who = listOf(c.name, c.company).filter { it.isNotBlank() }.joinToString(" – ")
+            val desc = buildString {
+                if (c.title.isNotBlank()) appendLine(c.title)
+                c.phones.filter { it.number.isNotBlank() }.forEach { appendLine("${it.label}: ${it.number}") }
+                c.emails.forEach { appendLine(it) }
+                c.websites.forEach { appendLine(it) }
+                projectOf(c).takeIf { it.isNotBlank() }?.let { appendLine(it) }
+                if (c.memoText.isNotBlank()) { appendLine(); appendLine(c.memoText) }
+            }.trim()
+            append("BEGIN:VEVENT\r\n")
+            append("UID:maxility-${c.id}-$begin@maxility.cards\r\n")
+            append("DTSTAMP:$stamp\r\n")
+            append("DTSTART:${fmt.format(java.util.Date(begin))}\r\n")
+            append("DTEND:${fmt.format(java.util.Date(begin + 15 * 60_000L))}\r\n")
+            append("SUMMARY:${esc(title(who))}\r\n")
+            if (desc.isNotBlank()) append("DESCRIPTION:${esc(desc)}\r\n")
+            if (c.address.isNotBlank()) append("LOCATION:${esc(c.address)}\r\n")
+            append("END:VEVENT\r\n")
+        }
+        append("END:VCALENDAR\r\n")
+    }
+
     enum class Crm(val label: String) { HubSpot("HubSpot"), Salesforce("Salesforce"), Zoho("Zoho CRM"), Pipedrive("Pipedrive") }
 
     /** A CSV in the CRM's own import format (its column names; lead source = the project / event). */

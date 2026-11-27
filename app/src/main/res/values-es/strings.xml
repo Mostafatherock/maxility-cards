@@ -420,4 +420,8 @@
     <string name="import_result">Importadas: %1$d nuevas, %2$d combinadas, %3$d omitidas</string>
     <string name="import_failed">No se pudo importar ese archivo.</string>
     <string name="contacts_permission_needed">Permite el acceso a los contactos para guardar tarjetas allí.</string>
+    <string name="export_ics">Seguimientos para el calendario (.ics)</string>
+    <string name="export_ics_help">Un seguimiento por tarjeta, desde mañana a las 10:00, cada 15 minutos. Se abre en cualquier calendario.</string>
+    <string name="settings_save_gallery">Guardar fotos de tarjetas en la galería</string>
+    <string name="settings_save_gallery_help">Una copia en el álbum «Maxility»</string>
 </resources>

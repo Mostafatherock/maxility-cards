@@ -419,4 +419,8 @@
     <string name="import_result">Importert: %1$d nye, %2$d slått sammen, %3$d hoppet over</string>
     <string name="import_failed">Filen kunne ikke importeres.</string>
     <string name="contacts_permission_needed">Gi tilgang til kontakter for å lagre kort der.</string>
+    <string name="export_ics">Oppfølginger for kalenderen (.ics)</string>
+    <string name="export_ics_help">Én oppfølging per kort, fra i morgen kl. 10, med 15 minutters mellomrom. Åpnes i alle kalendere.</string>
+    <string name="settings_save_gallery">Lagre kortbilder i galleriet</string>
+    <string name="settings_save_gallery_help">En kopi i albumet «Maxility»</string>
 </resources>

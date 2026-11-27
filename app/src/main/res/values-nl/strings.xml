@@ -419,4 +419,8 @@
     <string name="import_result">Geïmporteerd: %1$d nieuw, %2$d samengevoegd, %3$d overgeslagen</string>
     <string name="import_failed">Dat bestand kon niet worden geïmporteerd.</string>
     <string name="contacts_permission_needed">Geef toegang tot contacten om kaarten daar op te slaan.</string>
+    <string name="export_ics">Opvolgingen voor een agenda (.ics)</string>
+    <string name="export_ics_help">Eén opvolging per kaart, vanaf morgen 10:00, om de 15 minuten. Opent in elke agenda.</string>
+    <string name="settings_save_gallery">Kaartfoto’s in galerij opslaan</string>
+    <string name="settings_save_gallery_help">Een kopie in het album ‘Maxility’</string>
 </resources>

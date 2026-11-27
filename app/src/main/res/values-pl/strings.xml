@@ -419,4 +419,8 @@
     <string name="import_result">Zaimportowano: nowe %1$d, scalone %2$d, pominięte %3$d</string>
     <string name="import_failed">Nie udało się zaimportować pliku.</string>
     <string name="contacts_permission_needed">Zezwól na dostęp do kontaktów, aby zapisać tam wizytówki.</string>
+    <string name="export_ics">Kontakty do kalendarza (.ics)</string>
+    <string name="export_ics_help">Jedno przypomnienie na wizytówkę, od jutra 10:00, co 15 minut. Otwiera się w każdym kalendarzu.</string>
+    <string name="settings_save_gallery">Zapisuj zdjęcia wizytówek w galerii</string>
+    <string name="settings_save_gallery_help">Kopia w albumie „Maxility”</string>
 </resources>

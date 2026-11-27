@@ -1,6 +1,7 @@
 package com.maxility.cards.ui
 
 import com.maxility.cards.R
+import com.maxility.cards.util.GallerySaver
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -226,6 +227,7 @@ fun ScanScreen(
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
+        if (settings.saveToGallery) GallerySaver.save(context, frontPath, backPath)
         val saved = card.copy(id = id)
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)

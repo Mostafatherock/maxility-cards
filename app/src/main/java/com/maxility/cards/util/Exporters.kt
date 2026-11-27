@@ -113,6 +113,18 @@ object Exporters {
         sendFile(context, out, "text/csv", cards.size)
     }
 
+    /** Follow-ups for [cards] as one .ics file, from tomorrow 10:00, 15 minutes apart. */
+    fun shareIcs(context: Context, cards: List<CardEntity>, projectNames: Map<Long, String>) {
+        val dir = File(context.cacheDir, "exports").apply { deleteRecursively(); mkdirs() }
+        val start = java.util.Calendar.getInstance().apply {
+            add(java.util.Calendar.DAY_OF_YEAR, 1); set(java.util.Calendar.HOUR_OF_DAY, 10)
+            set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val out = File(dir, "follow_ups_${cards.size}.ics")
+        out.writeText(ExportFormats.ics(cards, start, { who -> context.getString(R.string.follow_up_title, who) }) { c -> c.projectId?.let { projectNames[it] }.orEmpty() })
+        sendFile(context, out, "text/calendar", cards.size)
+    }
+
     private fun sendFile(context: Context, out: File, mime: String, count: Int) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = mime
