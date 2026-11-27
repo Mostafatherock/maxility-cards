@@ -1,0 +1,101 @@
+/**
+ * Maxility Cards AI server (Firebase Cloud Functions, region europe-west1).
+ * Every function needs a signed-in user (email link or Google) and, when deployed, App Check
+ * (only the real app can call). See server/README.md for setup and deployment.
+ */
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore } from "firebase-admin/firestore";
+import { setGlobalOptions } from "firebase-functions/v2/options";
+import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
+import { onMessagePublished } from "firebase-functions/v2/pubsub";
+import { defineSecret } from "firebase-functions/params";
+import { logger } from "firebase-functions/v2";
+import { REGION } from "./config";
+import { AppError, Server } from "./handlers";
+import { GooglePlayVerifier } from "./play";
+import { GeminiClient } from "./gemini";
+
+initializeApp();
+setGlobalOptions({ region: REGION, maxInstances: 10 });
+
+const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
+/** In production only the real app (App Check) may call; the local emulator skips the check. */
+const ENFORCE_APP_CHECK = process.env.FUNCTIONS_EMULATOR !== "true";
+
+let server: Server | null = null;
+function srv(): Server {
+  if (!server) server = new Server(getFirestore(), new GooglePlayVerifier(), () => new GeminiClient(GEMINI_API_KEY.value()));
+  return server;
+}
+
+function uidOf(req: CallableRequest<unknown>): string {
+  const uid = req.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "Please sign in to use AI features.");
+  return uid;
+}
+
+/** Turns our errors into the error codes the app understands; hides everything else. */
+async function run<T>(name: string, f: () => Promise<T>): Promise<T> {
+  try {
+    return await f();
+  } catch (e) {
+    if (e instanceof HttpsError) throw e;
+    if (e instanceof AppError) throw new HttpsError(e.code, e.message);
+    logger.error(`${name} failed`, e);
+    throw new HttpsError("internal", "Something went wrong. Please try again.");
+  }
+}
+
+const callable = { enforceAppCheck: ENFORCE_APP_CHECK, secrets: [GEMINI_API_KEY] };
+const light = { enforceAppCheck: ENFORCE_APP_CHECK };
+
+export const getBalance = onCall(light, (req) => run("getBalance", () => srv().balance(uidOf(req))));
+
+export const preparePurchase = onCall(light, (req) =>
+  run("preparePurchase", () => srv().preparePurchase(uidOf(req), req.data as { researches: number; voiceNotes: number; packs?: number })));
+
+export const confirmPurchase = onCall(light, (req) =>
+  run("confirmPurchase", () => srv().confirmPurchase(uidOf(req), req.data as { orderId: string; purchaseToken: string })));
+
+export const claimStarter = onCall(light, (req) =>
+  run("claimStarter", () => srv().claimStarter(uidOf(req), req.data as { productId: string; purchaseToken: string })));
+
+export const transcribe = onCall({ ...callable, timeoutSeconds: 120, memory: "512MiB" }, (req) =>
+  run("transcribe", () => srv().transcribe(uidOf(req), req.data as Parameters<Server["transcribe"]>[1])));
+
+export const research = onCall({ ...callable, timeoutSeconds: 120 }, (req) =>
+  run("research", () => srv().research(uidOf(req), req.data as Parameters<Server["research"]>[1])));
+
+export const deleteAccount = onCall(light, (req) =>
+  run("deleteAccount", async () => {
+    const uid = uidOf(req);
+    await srv().deleteUserData(uid);
+    await getAuth().deleteUser(uid);
+    return { deleted: true };
+  }));
+
+/**
+ * Google Play real-time developer notifications (Pub/Sub topic "play-notifications"):
+ * refunds and chargebacks remove what's left of that purchase.
+ */
+export const playNotifications = onMessagePublished("play-notifications", async (event) => {
+  const msg = event.data.message.json as { voidedPurchaseNotification?: { purchaseToken?: string } } | undefined;
+  const token = msg?.voidedPurchaseNotification?.purchaseToken;
+  if (token) {
+    const done = await srv().voided(token);
+    logger.info("voided purchase", { handled: done });
+  }
+});
+
+/**
+ * Budget alerts from Google Cloud Billing (Pub/Sub topic "budget-alerts"): pauses AI when the month's
+ * cost reaches config/app.monthlyBudget, and resumes when a new month starts below it.
+ */
+export const budgetGuard = onMessagePublished("budget-alerts", async (event) => {
+  const msg = event.data.message.json as { costAmount?: number; budgetAmount?: number; costIntervalStart?: string } | undefined;
+  if (msg) {
+    const paused = await srv().budgetAlert(msg);
+    if (paused) logger.warn("AI paused by the budget guard", msg);
+  }
+});

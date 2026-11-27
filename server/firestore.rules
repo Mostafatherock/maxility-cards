@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Only the server (Cloud Functions, admin access) writes. A signed-in user may read their own
+// balances so the app can show "18 researches · 74 voice notes left"; nobody can change them from the app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+      match /packs/{packId} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow write: if false;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
