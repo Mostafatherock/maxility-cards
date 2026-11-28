@@ -452,4 +452,5 @@
     <string name="location_remove">Ta bort plats</string>
     <string name="location_phones">Nummer, ett per rad (t.ex. Fax +46 8 123 456 78)</string>
     <string name="col_other_locations">Andra platser</string>
+    <string name="col_phone_more">Fler telefonnummer</string>
 </resources>

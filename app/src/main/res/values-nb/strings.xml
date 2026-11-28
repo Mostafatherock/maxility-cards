@@ -452,4 +452,5 @@
     <string name="location_remove">Fjern lokasjon</string>
     <string name="location_phones">Numre, ett per linje (f.eks. Fax +47 22 12 34 56)</string>
     <string name="col_other_locations">Andre lokasjoner</string>
+    <string name="col_phone_more">Flere telefonnumre</string>
 </resources>

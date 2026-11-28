@@ -452,4 +452,5 @@
     <string name="location_remove">Видалити майданчик</string>
     <string name="location_phones">Номери, по одному в рядку (напр. Fax +380 44 123 4567)</string>
     <string name="col_other_locations">Інші майданчики</string>
+    <string name="col_phone_more">Інші телефони</string>
 </resources>

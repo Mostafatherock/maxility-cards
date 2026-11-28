@@ -37,6 +37,8 @@ enum class Column(
     PHONE3(R.string.col_phone3, 150),
     PHONE4(R.string.col_phone4, 150),
     PHONE5(R.string.col_phone5, 150),
+    /** Numbers 6–8, separated by "; ". */
+    PHONE_MORE(R.string.col_phone_more, 200),
     EMAIL1(R.string.col_email1, 210),
     EMAIL2(R.string.col_email2, 210),
     ADDRESS(R.string.col_address, 230, multiline = true),
@@ -56,13 +58,14 @@ enum class Column(
     override val key: String get() = name
     override fun label(context: Context): String = context.getString(labelRes)
 
-    val isPhone get() = this in setOf(PHONE1, PHONE2, PHONE3, PHONE4, PHONE5)
+    val isPhone get() = this in setOf(PHONE1, PHONE2, PHONE3, PHONE4, PHONE5, PHONE_MORE)
 
     override fun get(c: CardEntity): String = when (this) {
         NAME -> c.name
         TITLE -> c.title
         COMPANY -> c.company
         PHONE1, PHONE2, PHONE3, PHONE4, PHONE5 -> c.phones.getOrNull(phoneIndex)?.number.orEmpty()
+        PHONE_MORE -> c.phones.drop(5).map { it.number }.filter { it.isNotBlank() }.joinToString("; ")
         EMAIL1 -> c.emails.getOrNull(0).orEmpty()
         // "Email 2" also carries any further emails so nothing is lost.
         EMAIL2 -> c.emails.drop(1).joinToString("; ")
@@ -95,6 +98,13 @@ enum class Column(
                 list[phoneIndex] = list[phoneIndex].copy(number = v)
                 c.copy(phones = list.trimTrailingBlanks())
             }
+            PHONE_MORE -> {
+                val first = c.phones.take(5).toMutableList()
+                while (first.size < 5 && split(v).isNotEmpty()) first += Phone("Phone", "")
+                val old = c.phones.drop(5)
+                val more = split(v).mapIndexed { i, n -> Phone(old.getOrNull(i)?.label ?: "Phone", n) }
+                c.copy(phones = (first + more).take(CardEntity.MAX_PHONES).trimTrailingBlanks())
+            }
             EMAIL1 -> c.copy(emails = (listOf(v) + c.emails.drop(1)).filter { it.isNotEmpty() })
             EMAIL2 -> c.copy(emails = (c.emails.take(1) + split(v)).filter { it.isNotEmpty() })
             ADDRESS -> c.copy(address = v)
@@ -124,9 +134,9 @@ enum class Column(
 
         val DEFAULT_ORDER = listOf(
             NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, LOCATIONS, WEBSITES, SOCIAL, SERVICES,
-            QR_LINK, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, SCANNED,
+            QR_LINK, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, PHONE_MORE, SCANNED,
         )
-        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED, FAVORITE)
+        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, PHONE_MORE, SCANNED, FAVORITE)
     }
 }
 

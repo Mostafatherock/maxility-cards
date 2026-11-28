@@ -452,4 +452,5 @@
     <string name="location_remove">Удалить площадку</string>
     <string name="location_phones">Номера, по одному в строке (напр. Fax +7 495 123 45 67)</string>
     <string name="col_other_locations">Другие площадки</string>
+    <string name="col_phone_more">Другие телефоны</string>
 </resources>

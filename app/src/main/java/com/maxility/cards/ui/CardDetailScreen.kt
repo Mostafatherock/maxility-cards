@@ -163,7 +163,8 @@ fun CardDetailScreen(
     val phones = remember(card, editKey) {
         mutableStateListOf<Phone>().apply {
             addAll(card.phones)
-            while (size < CardEntity.MAX_PHONES) add(Phone(defaultLabel, ""))
+            // 5 boxes, or one free box after the last number (up to the maximum).
+            while (size < maxOf(5, card.phones.size + 1).coerceAtMost(CardEntity.MAX_PHONES)) add(Phone(defaultLabel, ""))
         }
     }
     var emails by remember(card, editKey) { mutableStateOf(card.emails.joinToString("\n")) }

@@ -452,4 +452,5 @@
     <string name="location_remove">Remover unidade</string>
     <string name="location_phones">Números, um por linha (ex. Fax +55 11 3000 0000)</string>
     <string name="col_other_locations">Outras unidades</string>
+    <string name="col_phone_more">Mais telefones</string>
 </resources>

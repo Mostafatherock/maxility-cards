@@ -452,4 +452,5 @@
     <string name="location_remove">Telephely eltávolítása</string>
     <string name="location_phones">Számok, soronként egy (pl. Fax +36 1 234 5678)</string>
     <string name="col_other_locations">További telephelyek</string>
+    <string name="col_phone_more">További telefonszámok</string>
 </resources>

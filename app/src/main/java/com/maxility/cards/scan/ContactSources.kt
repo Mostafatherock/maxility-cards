@@ -4,6 +4,7 @@ import android.nfc.NdefRecord
 import android.nfc.Tag
 import android.nfc.tech.Ndef
 import com.maxility.cards.data.Phone
+import com.maxility.cards.data.keepImportant
 
 /** What an NFC tag / card / phone handed over. */
 sealed interface NfcContent {
@@ -66,7 +67,7 @@ object VCard {
         }
         return ParsedCard(
             name = fn.ifBlank { n }, title = title, company = org,
-            phones = phones.distinctBy { it.number }.take(5), emails = emails.distinct(), websites = urls.distinct(), address = adr,
+            phones = phones.distinctBy { it.number }.keepImportant(), emails = emails.distinct(), websites = urls.distinct(), address = adr,
         )
     }
 

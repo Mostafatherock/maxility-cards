@@ -187,7 +187,7 @@ fun SheetView(
             initial = col.get(card),
             multiline = col.multiline,
             keyboard = when (col) {
-                BuiltIn.PHONE1, BuiltIn.PHONE2, BuiltIn.PHONE3, BuiltIn.PHONE4, BuiltIn.PHONE5 -> KeyboardType.Phone
+                BuiltIn.PHONE1, BuiltIn.PHONE2, BuiltIn.PHONE3, BuiltIn.PHONE4, BuiltIn.PHONE5, BuiltIn.PHONE_MORE -> KeyboardType.Phone
                 BuiltIn.EMAIL1, BuiltIn.EMAIL2 -> KeyboardType.Email
                 BuiltIn.WEBSITES, BuiltIn.QR_LINK, BuiltIn.SOCIAL -> KeyboardType.Uri
                 else -> KeyboardType.Text

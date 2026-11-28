@@ -452,4 +452,5 @@
     <string name="location_remove">Odstrániť pobočku</string>
     <string name="location_phones">Čísla, jedno na riadok (napr. Fax +421 2 1234 5678)</string>
     <string name="col_other_locations">Ďalšie pobočky</string>
+    <string name="col_phone_more">Ďalšie telefóny</string>
 </resources>

@@ -452,4 +452,5 @@
     <string name="location_remove">Konumu kaldır</string>
     <string name="location_phones">Numaralar, her satıra bir (örn. Fax +90 212 123 45 67)</string>
     <string name="col_other_locations">Diğer konumlar</string>
+    <string name="col_phone_more">Diğer telefonlar</string>
 </resources>

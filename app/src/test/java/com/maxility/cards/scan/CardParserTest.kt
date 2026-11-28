@@ -51,7 +51,7 @@ class CardParserTest {
     }
 
     @Test
-    fun keepsAtMostFivePhonesAndHandles00Prefix() {
+    fun keepsAllSixPhonesAndHandles00Prefix() {
         val card = CardParser.parse(
             """
             Omar Khalid
@@ -63,7 +63,7 @@ class CardParserTest {
             Home 011 222 6666
             """.trimIndent()
         )
-        assertEquals(5, card.phones.size)
+        assertEquals(6, card.phones.size) // up to 8 are kept now
         assertEquals("+966 55 111 2222", card.phones[0].number)
         assertEquals("WhatsApp", card.phones[2].label)
     }
@@ -254,5 +254,33 @@ class CardParserTest {
         )
         assertTrue(card.locations.isEmpty())
         assertEquals(1, card.phones.size)
+    }
+
+    /** Cards with many numbers: up to 8 are kept, and the mobile is never the one dropped. */
+    @Test
+    fun manyNumbersKeepTheMobile() {
+        val card = CardParser.parse(
+            """
+            Omar Nasser
+            Purchasing Manager
+            T: +971 4 100 0001
+            T: +971 4 100 0002
+            F: +971 4 100 0003
+            F: +971 4 100 0004
+            T: +971 4 100 0005
+            T: +971 4 100 0006
+            Direct: +971 4 100 0007
+            F: +971 4 100 0008
+            T: +971 4 100 0009
+            M: +971 50 999 8888
+            WhatsApp: +971 55 777 6666
+            """.trimIndent()
+        )
+        assertEquals(8, card.phones.size)
+        assertTrue(card.phones.any { it.number == "+971 50 999 8888" && it.label == "Mobile" })
+        assertTrue(card.phones.any { it.label == "WhatsApp" })
+        assertTrue(card.phones.any { it.label == "Direct" })
+        assertTrue(card.phones.none { it.label == "Fax" }) // faxes go first
+        assertEquals("+971 4 100 0001", card.phones.first().number) // order kept
     }
 }

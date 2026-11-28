@@ -453,4 +453,5 @@
     <string name="location_remove">Supprimer le site</string>
     <string name="location_phones">Numéros, un par ligne (ex. Fax +33 1 23 45 67 89)</string>
     <string name="col_other_locations">Autres sites</string>
+    <string name="col_phone_more">Autres téléphones</string>
 </resources>

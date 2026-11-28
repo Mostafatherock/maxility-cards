@@ -452,4 +452,5 @@
     <string name="location_remove">사업장 삭제</string>
     <string name="location_phones">번호를 한 줄에 하나씩 (예: Fax +82 2 1234 5678)</string>
     <string name="col_other_locations">기타 사업장</string>
+    <string name="col_phone_more">추가 전화번호</string>
 </resources>

@@ -452,4 +452,5 @@
     <string name="location_remove">Elimină locația</string>
     <string name="location_phones">Numere, unul pe rând (ex. Fax +40 21 123 4567)</string>
     <string name="col_other_locations">Alte locații</string>
+    <string name="col_phone_more">Alte telefoane</string>
 </resources>

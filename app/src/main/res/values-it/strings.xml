@@ -453,4 +453,5 @@
     <string name="location_remove">Rimuovi sede</string>
     <string name="location_phones">Numeri, uno per riga (es. Fax +39 02 1234 5678)</string>
     <string name="col_other_locations">Altre sedi</string>
+    <string name="col_phone_more">Altri telefoni</string>
 </resources>

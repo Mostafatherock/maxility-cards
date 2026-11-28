@@ -479,4 +479,5 @@
     <string name="location_remove">Remove location</string>
     <string name="location_phones">Numbers, one per line (e.g. Fax +971 4 880 1001)</string>
     <string name="col_other_locations">Other locations</string>
+    <string name="col_phone_more">More phones</string>
 </resources>

@@ -452,4 +452,5 @@
     <string name="location_remove">Αφαίρεση τοποθεσίας</string>
     <string name="location_phones">Αριθμοί, ένας ανά γραμμή (π.χ. Fax +30 21 0123 4567)</string>
     <string name="col_other_locations">Άλλες τοποθεσίες</string>
+    <string name="col_phone_more">Περισσότερα τηλέφωνα</string>
 </resources>

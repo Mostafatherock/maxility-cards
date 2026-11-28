@@ -3,6 +3,7 @@ package com.maxility.cards.scan
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Location
 import com.maxility.cards.data.Phone
+import com.maxility.cards.data.keepImportant
 
 /** One line of OCR output. [height] is the text height in pixels (bigger text = likely name/company). */
 /** One line read from the card; [left] / [top] give its position in the upright photo (-1 when unknown). */
@@ -205,7 +206,7 @@ object CardParser {
                 if (digits !in 7..15) continue
                 if (looksLikeDateOrPostal(m.value)) continue
                 val number = normalizePhone(m.value)
-                if (phones.none { digitsOnly(it.number) == digitsOnly(number) } && phones.size < CardEntity.MAX_PHONES) {
+                if (phones.none { digitsOnly(it.number) == digitsOnly(number) }) {
                     phones += Phone(labelFor(text, m.range.first), number)
                 }
                 digitsInLine += digits
@@ -253,7 +254,7 @@ object CardParser {
             name = nameIdx?.let { toNiceCase(clean[it].text) } ?: "",
             title = titleIdx?.let { clean[it].text } ?: "",
             company = company,
-            phones = phones,
+            phones = phones.keepImportant(),
             emails = emails.toList(),
             websites = websites.toList(),
             address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },

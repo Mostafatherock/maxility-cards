@@ -452,4 +452,5 @@
     <string name="location_remove">Odstrani lokacijo</string>
     <string name="location_phones">Številke, ena v vrstici (npr. Fax +386 1 234 5678)</string>
     <string name="col_other_locations">Druge lokacije</string>
+    <string name="col_phone_more">Več telefonov</string>
 </resources>

@@ -71,13 +71,24 @@ data class CardEntity(
             ?: qrCodes.firstOrNull().orEmpty()
 
     companion object {
-        const val MAX_PHONES = 5
+        const val MAX_PHONES = 8
     }
 }
 
 /** Where a contact is in the sales pipeline. */
 enum class LeadStage { Lead, Prospect, Customer, Partner, Inactive;
     companion object { fun of(s: String) = entries.firstOrNull { it.name == s } }
+}
+
+/**
+ * When a card has more numbers than fit, drops the least important ones (fax first, then plain phone
+ * numbers from the end), so the mobile and WhatsApp numbers are always kept. Order is kept.
+ */
+fun List<Phone>.keepImportant(max: Int = CardEntity.MAX_PHONES): List<Phone> {
+    if (size <= max) return this
+    fun rank(p: Phone) = when (p.label) { "Fax" -> 0; "Phone", "" -> 1; "Office", "Direct", "Home" -> 2; else -> 3 } // Mobile, WhatsApp
+    val drop = withIndex().sortedWith(compareBy({ rank(it.value) }, { -it.index })).take(size - max).map { it.index }.toSet()
+    return filterIndexed { i, _ -> i !in drop }
 }
 
 /** Drops empty entries at the end but keeps positions (so "Phone 3" stays Phone 3). */

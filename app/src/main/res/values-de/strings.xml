@@ -453,4 +453,5 @@
     <string name="location_remove">Standort entfernen</string>
     <string name="location_phones">Nummern, eine pro Zeile (z. B. Fax +49 89 123 456)</string>
     <string name="col_other_locations">Weitere Standorte</string>
+    <string name="col_phone_more">Weitere Telefonnummern</string>
 </resources>

@@ -453,4 +453,5 @@
     <string name="location_remove">Quitar ubicación</string>
     <string name="location_phones">Números, uno por línea (p. ej. Fax +34 91 555 0101)</string>
     <string name="col_other_locations">Otras ubicaciones</string>
+    <string name="col_phone_more">Más teléfonos</string>
 </resources>

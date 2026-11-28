@@ -452,4 +452,5 @@
     <string name="location_remove">Fjern lokation</string>
     <string name="location_phones">Numre, ét pr. linje (fx Fax +45 33 12 34 56)</string>
     <string name="col_other_locations">Andre lokationer</string>
+    <string name="col_phone_more">Flere telefonnumre</string>
 </resources>

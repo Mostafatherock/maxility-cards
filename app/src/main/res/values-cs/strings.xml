@@ -452,4 +452,5 @@
     <string name="location_remove">Odebrat pobočku</string>
     <string name="location_phones">Čísla, jedno na řádek (např. Fax +420 222 123 456)</string>
     <string name="col_other_locations">Další pobočky</string>
+    <string name="col_phone_more">Další telefony</string>
 </resources>

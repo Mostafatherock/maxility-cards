@@ -452,4 +452,5 @@
     <string name="location_remove">Locatie verwijderen</string>
     <string name="location_phones">Nummers, één per regel (bijv. Fax +31 20 123 4567)</string>
     <string name="col_other_locations">Andere locaties</string>
+    <string name="col_phone_more">Meer telefoonnummers</string>
 </resources>

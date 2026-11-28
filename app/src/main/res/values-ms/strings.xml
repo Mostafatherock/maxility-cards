@@ -452,4 +452,5 @@
     <string name="location_remove">Buang lokasi</string>
     <string name="location_phones">Nombor, satu setiap baris (cth. Fax +60 3 1234 5678)</string>
     <string name="col_other_locations">Lokasi lain</string>
+    <string name="col_phone_more">Telefon lain</string>
 </resources>

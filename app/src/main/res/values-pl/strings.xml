@@ -452,4 +452,5 @@
     <string name="location_remove">Usuń lokalizację</string>
     <string name="location_phones">Numery, jeden w wierszu (np. Fax +48 22 123 45 67)</string>
     <string name="col_other_locations">Inne lokalizacje</string>
+    <string name="col_phone_more">Więcej telefonów</string>
 </resources>

@@ -452,4 +452,5 @@
     <string name="location_remove">拠点を削除</string>
     <string name="location_phones">番号を1行に1つ（例：Fax +81 3 1234 5678）</string>
     <string name="col_other_locations">その他の拠点</string>
+    <string name="col_phone_more">その他の電話番号</string>
 </resources>
