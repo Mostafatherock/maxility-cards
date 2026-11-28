@@ -1,6 +1,7 @@
 package com.maxility.cards.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -52,18 +53,25 @@ fun initials(name: String): String {
 }
 
 /**
- * Picture for list rows: a small card-shaped photo of the business card when [cardPhoto] is on and the
- * card has one; otherwise the contact photo or initials ([Avatar]).
+ * Picture for list rows: a card-shaped photo of the business card (cropped to the card) when [cardPhoto] is on;
+ * cards without a photo show the contact photo or initials in the same card-shaped space, so rows line up.
+ * [large] (paid plans): a big picture, readable at a glance; otherwise a smaller one.
  */
 @Composable
-fun ListPicture(card: CardEntity, cardPhoto: Boolean, size: Dp = 48.dp) {
-    if (cardPhoto && card.imagePath.isNotEmpty() && File(card.imagePath).exists()) {
+fun ListPicture(card: CardEntity, cardPhoto: Boolean, large: Boolean = false) {
+    val w = if (large) 132.dp else 88.dp
+    val h = w / 1.6f
+    if (!cardPhoto) { Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) { Avatar(card, 46.dp) }; return }
+    val shape = RoundedCornerShape(6.dp)
+    if (card.imagePath.isNotEmpty() && File(card.imagePath).exists()) {
         AsyncImage(
             model = File(card.imagePath), contentDescription = null, contentScale = ContentScale.Crop,
-            modifier = Modifier.width(size * 1.6f).height(size * 1.6f / 1.75f)
-                .shadow(2.dp, RoundedCornerShape(4.dp)).clip(RoundedCornerShape(4.dp)),
+            modifier = Modifier.width(w).height(h).shadow(2.dp, shape).clip(shape),
         )
     } else {
-        Box(Modifier.width(if (cardPhoto) size * 1.6f else size), contentAlignment = Alignment.Center) { Avatar(card, size) }
+        Box(
+            Modifier.width(w).height(h).clip(shape).background(MaterialTheme.colorScheme.surfaceVariant),
+            contentAlignment = Alignment.Center,
+        ) { Avatar(card, (h * 0.72f).coerceAtMost(56.dp)) }
     }
 }

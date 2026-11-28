@@ -189,7 +189,7 @@ fun HomeScreen(
         items(cards.take(3), key = { it.id }) { card ->
             ContactRow(card, onClick = { onOpen(card.id) }, onToggleFavorite = {
                 scope.launch { repo.setFavorite(card.id, !card.favorite) }
-            }, cardPhoto = settings.listCardPhoto)
+            }, cardPhoto = settings.listCardPhoto, large = monetization.unlimited)
         }
         // Only the 3 latest here; the full list is one tap away.
         if (cards.size > 3) item {
@@ -224,21 +224,25 @@ private fun SectionTitle(text: String) {
 
 /** A contact line used on Home: avatar, name, company · title, star. */
 @Composable
-fun ContactRow(card: CardEntity, onClick: () -> Unit, onToggleFavorite: () -> Unit, cardPhoto: Boolean = true) {
+fun ContactRow(card: CardEntity, onClick: () -> Unit, onToggleFavorite: () -> Unit, cardPhoto: Boolean = true, large: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ListPicture(card, cardPhoto, 46.dp)
+        ListPicture(card, cardPhoto, large)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 card.name.ifEmpty { card.company.ifEmpty { stringResource(R.string.unnamed_card) } },
                 fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            val sub = listOf(card.company, card.title).filter { it.isNotEmpty() && it != card.name }.joinToString(" · ")
-            if (sub.isNotEmpty()) {
-                Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (card.title.isNotEmpty()) Text(card.title, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (card.company.isNotEmpty() && card.company != card.name) {
+                Text(card.company, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            // A third line with the email or first phone when there's room.
+            (card.emails.firstOrNull() ?: card.phones.firstOrNull { it.number.isNotBlank() }?.number)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         IconButton(onClick = onToggleFavorite) {

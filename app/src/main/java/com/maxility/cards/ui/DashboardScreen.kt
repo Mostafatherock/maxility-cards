@@ -353,6 +353,7 @@ fun DashboardScreen(
                                 onLongClick = { toggle(card.id) },
                                 onToggleFavorite = { scope.launch { repo.setFavorite(card.id, !card.favorite) } },
                                 cardPhoto = settings.listCardPhoto,
+                                large = monetization.unlimited,
                             )
                         }
                     }
@@ -692,6 +693,7 @@ private fun CardRow(
     onLongClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     cardPhoto: Boolean = true,
+    large: Boolean = false,
 ) {
     Card(
         Modifier.fillMaxWidth().clip(CardDefaults.shape).combinedClickable(onClick = onClick, onLongClick = onLongClick),
@@ -702,18 +704,21 @@ private fun CardRow(
     ) {
         Row(Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (selecting) Checkbox(checked = isSelected, onCheckedChange = { onClick() })
-            ListPicture(card, cardPhoto, 48.dp)
+            ListPicture(card, cardPhoto, large)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     card.name.ifEmpty { card.company.ifEmpty { stringResource(R.string.unnamed_card) } },
                     fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                if (card.company.isNotEmpty() && card.company != card.name) {
-                    Text(card.company, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
                 if (card.title.isNotEmpty()) {
-                    Text(card.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(card.title, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (card.company.isNotEmpty() && card.company != card.name) {
+                    Text(card.company, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                (card.emails.firstOrNull() ?: card.phones.firstOrNull { it.number.isNotBlank() }?.number)?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 val stage = LeadStage.of(card.stage)
                 if (stage != null || card.tags.isNotEmpty()) {
