@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Nová šablóna</string>
     <string name="tpl_add">Pridať šablónu</string>
     <string name="tpl_reset">Obnoviť predvolené šablóny</string>
+    <string name="event_report">Správa z podujatia</string>
+    <string name="event_report_share">Zdieľať ako PDF</string>
+    <string name="event_report_leads">Kontakty: %1$d</string>
+    <string name="event_report_list">Kontakty (horúce najprv)</string>
 </resources>

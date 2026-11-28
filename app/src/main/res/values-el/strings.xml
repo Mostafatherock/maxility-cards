@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Νέο πρότυπο</string>
     <string name="tpl_add">Προσθήκη προτύπου</string>
     <string name="tpl_reset">Επαναφορά έτοιμων προτύπων</string>
+    <string name="event_report">Αναφορά εκδήλωσης</string>
+    <string name="event_report_share">Κοινοποίηση ως PDF</string>
+    <string name="event_report_leads">%1$d επαφές</string>
+    <string name="event_report_list">Επαφές (θερμές πρώτα)</string>
 </resources>

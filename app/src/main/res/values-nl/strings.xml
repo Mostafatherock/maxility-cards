@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Nieuw sjabloon</string>
     <string name="tpl_add">Sjabloon toevoegen</string>
     <string name="tpl_reset">Terug naar de standaardsjablonen</string>
+    <string name="event_report">Evenementrapport</string>
+    <string name="event_report_share">Delen als pdf</string>
+    <string name="event_report_leads">%1$d leads</string>
+    <string name="event_report_list">Leads (hete eerst)</string>
 </resources>

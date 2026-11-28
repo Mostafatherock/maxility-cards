@@ -516,4 +516,8 @@
     <string name="tpl_new_title">新範本</string>
     <string name="tpl_add">新增範本</string>
     <string name="tpl_reset">恢復預設範本</string>
+    <string name="event_report">活動報告</string>
+    <string name="event_report_share">以 PDF 分享</string>
+    <string name="event_report_leads">%1$d 位潛在客戶</string>
+    <string name="event_report_list">潛在客戶（熱門優先）</string>
 </resources>

@@ -516,4 +516,8 @@
     <string name="tpl_new_title">新模板</string>
     <string name="tpl_add">添加模板</string>
     <string name="tpl_reset">恢复默认模板</string>
+    <string name="event_report">活动报告</string>
+    <string name="event_report_share">以 PDF 分享</string>
+    <string name="event_report_leads">%1$d 位潜在客户</string>
+    <string name="event_report_list">潜在客户（热门优先）</string>
 </resources>

@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Șablon nou</string>
     <string name="tpl_add">Adaugă șablon</string>
     <string name="tpl_reset">Revino la șabloanele inițiale</string>
+    <string name="event_report">Raport eveniment</string>
+    <string name="event_report_share">Trimite ca PDF</string>
+    <string name="event_report_leads">%1$d contacte</string>
+    <string name="event_report_list">Contacte (cele fierbinți întâi)</string>
 </resources>

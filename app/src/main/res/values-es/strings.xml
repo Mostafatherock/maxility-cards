@@ -517,4 +517,8 @@
     <string name="tpl_new_title">Nueva plantilla</string>
     <string name="tpl_add">Añadir plantilla</string>
     <string name="tpl_reset">Volver a las plantillas originales</string>
+    <string name="event_report">Informe del evento</string>
+    <string name="event_report_share">Compartir en PDF</string>
+    <string name="event_report_leads">%1$d contactos</string>
+    <string name="event_report_list">Contactos (calientes primero)</string>
 </resources>

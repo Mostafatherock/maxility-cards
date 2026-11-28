@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Yeni şablon</string>
     <string name="tpl_add">Şablon ekle</string>
     <string name="tpl_reset">Hazır şablonlara dön</string>
+    <string name="event_report">Etkinlik raporu</string>
+    <string name="event_report_share">PDF olarak paylaş</string>
+    <string name="event_report_leads">%1$d kişi</string>
+    <string name="event_report_list">Kişiler (sıcaklar önce)</string>
 </resources>

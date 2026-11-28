@@ -543,4 +543,8 @@
     <string name="tpl_new_title">New template</string>
     <string name="tpl_add">Add template</string>
     <string name="tpl_reset">Back to the ready-made templates</string>
+    <string name="event_report">Event report</string>
+    <string name="event_report_share">Share as PDF</string>
+    <string name="event_report_leads">%1$d leads</string>
+    <string name="event_report_list">Leads (hot first)</string>
 </resources>

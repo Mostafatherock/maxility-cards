@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Ny mal</string>
     <string name="tpl_add">Legg til mal</string>
     <string name="tpl_reset">Tilbake til ferdige maler</string>
+    <string name="event_report">Arrangementsrapport</string>
+    <string name="event_report_share">Del som PDF</string>
+    <string name="event_report_leads">%1$d leads</string>
+    <string name="event_report_list">Leads (varme først)</string>
 </resources>

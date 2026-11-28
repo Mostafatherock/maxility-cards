@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Uusi pohja</string>
     <string name="tpl_add">Lisää pohja</string>
     <string name="tpl_reset">Palauta valmiit pohjat</string>
+    <string name="event_report">Tapahtumaraportti</string>
+    <string name="event_report_share">Jaa PDF-tiedostona</string>
+    <string name="event_report_leads">%1$d liidiä</string>
+    <string name="event_report_list">Liidit (kuumat ensin)</string>
 </resources>

@@ -517,4 +517,8 @@
     <string name="tpl_new_title">Nouveau modèle</string>
     <string name="tpl_add">Ajouter un modèle</string>
     <string name="tpl_reset">Revenir aux modèles prêts</string>
+    <string name="event_report">Rapport d’événement</string>
+    <string name="event_report_share">Partager en PDF</string>
+    <string name="event_report_leads">%1$d contacts</string>
+    <string name="event_report_list">Contacts (chauds d’abord)</string>
 </resources>

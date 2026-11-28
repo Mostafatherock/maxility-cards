@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Nová šablona</string>
     <string name="tpl_add">Přidat šablonu</string>
     <string name="tpl_reset">Obnovit výchozí šablony</string>
+    <string name="event_report">Zpráva z akce</string>
+    <string name="event_report_share">Sdílet jako PDF</string>
+    <string name="event_report_leads">Kontakty: %1$d</string>
+    <string name="event_report_list">Kontakty (horké nejdřív)</string>
 </resources>

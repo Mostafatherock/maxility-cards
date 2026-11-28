@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Ny skabelon</string>
     <string name="tpl_add">Tilføj skabelon</string>
     <string name="tpl_reset">Tilbage til standardskabeloner</string>
+    <string name="event_report">Eventrapport</string>
+    <string name="event_report_share">Del som PDF</string>
+    <string name="event_report_leads">%1$d leads</string>
+    <string name="event_report_list">Leads (varme først)</string>
 </resources>

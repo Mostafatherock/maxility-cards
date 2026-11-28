@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Ny mall</string>
     <string name="tpl_add">Lägg till mall</string>
     <string name="tpl_reset">Tillbaka till färdiga mallar</string>
+    <string name="event_report">Eventrapport</string>
+    <string name="event_report_share">Dela som PDF</string>
+    <string name="event_report_leads">%1$d leads</string>
+    <string name="event_report_list">Leads (heta först)</string>
 </resources>

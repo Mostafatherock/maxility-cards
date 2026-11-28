@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Nowy szablon</string>
     <string name="tpl_add">Dodaj szablon</string>
     <string name="tpl_reset">Przywróć gotowe szablony</string>
+    <string name="event_report">Raport z wydarzenia</string>
+    <string name="event_report_share">Udostępnij jako PDF</string>
+    <string name="event_report_leads">Kontakty: %1$d</string>
+    <string name="event_report_list">Kontakty (gorące najpierw)</string>
 </resources>

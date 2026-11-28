@@ -516,4 +516,8 @@
     <string name="tpl_new_title">새 템플릿</string>
     <string name="tpl_add">템플릿 추가</string>
     <string name="tpl_reset">기본 템플릿으로 되돌리기</string>
+    <string name="event_report">행사 보고서</string>
+    <string name="event_report_share">PDF로 공유</string>
+    <string name="event_report_leads">리드 %1$d건</string>
+    <string name="event_report_list">리드(핫 리드 먼저)</string>
 </resources>

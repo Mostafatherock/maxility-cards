@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Templat baharu</string>
     <string name="tpl_add">Tambah templat</string>
     <string name="tpl_reset">Kembali ke templat asal</string>
+    <string name="event_report">Laporan acara</string>
+    <string name="event_report_share">Kongsi sebagai PDF</string>
+    <string name="event_report_leads">%1$d prospek</string>
+    <string name="event_report_list">Prospek (panas dahulu)</string>
 </resources>

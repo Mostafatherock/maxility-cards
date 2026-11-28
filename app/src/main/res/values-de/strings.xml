@@ -517,4 +517,8 @@
     <string name="tpl_new_title">Neue Vorlage</string>
     <string name="tpl_add">Vorlage hinzufügen</string>
     <string name="tpl_reset">Zurück zu den fertigen Vorlagen</string>
+    <string name="event_report">Messebericht</string>
+    <string name="event_report_share">Als PDF teilen</string>
+    <string name="event_report_leads">%1$d Kontakte</string>
+    <string name="event_report_list">Kontakte (heiße zuerst)</string>
 </resources>

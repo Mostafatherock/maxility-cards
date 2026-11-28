@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Новий шаблон</string>
     <string name="tpl_add">Додати шаблон</string>
     <string name="tpl_reset">Повернути готові шаблони</string>
+    <string name="event_report">Звіт про захід</string>
+    <string name="event_report_share">Надіслати PDF</string>
+    <string name="event_report_leads">Контактів: %1$d</string>
+    <string name="event_report_list">Контакти (гарячі спершу)</string>
 </resources>

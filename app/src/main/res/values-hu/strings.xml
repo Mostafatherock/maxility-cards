@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Új sablon</string>
     <string name="tpl_add">Sablon hozzáadása</string>
     <string name="tpl_reset">Vissza a kész sablonokhoz</string>
+    <string name="event_report">Rendezvényjelentés</string>
+    <string name="event_report_share">Megosztás PDF-ként</string>
+    <string name="event_report_leads">%1$d kapcsolat</string>
+    <string name="event_report_list">Kapcsolatok (forrók elöl)</string>
 </resources>

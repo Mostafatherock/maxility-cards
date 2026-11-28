@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Badge
@@ -177,6 +178,7 @@ fun DashboardScreen(
         if (monetization.unlimited) exportCards = list else paywall = PaywallReason.Export
     }
     var confirmDelete by remember { mutableStateOf(false) }
+    var reporting by remember { mutableStateOf(false) }
 
     // Drop selections that no longer exist (deleted / filtered out).
     val visibleIds = cards.map { it.id }.toSet()
@@ -188,6 +190,15 @@ fun DashboardScreen(
     }
 
     fun clearSelection() { selected = emptySet(); selecting = false }
+
+    if (reporting) EventReportScreen(
+        title = when (filter) {
+            ProjectFilter.All -> stringResource(R.string.all_cards)
+            ProjectFilter.None -> stringResource(R.string.no_project)
+            is ProjectFilter.In -> currentProject?.name ?: stringResource(R.string.col_project)
+        },
+        cards = cards,
+    ) { reporting = false }
 
     Scaffold(
         topBar = {
@@ -236,6 +247,12 @@ fun DashboardScreen(
                                     leadingIcon = { Icon(Icons.Filled.FileDownload, null) },
                                     enabled = cards.isNotEmpty(),
                                     onClick = { menuOpen = false; export(cards) },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.event_report)) },
+                                    leadingIcon = { Icon(Icons.Filled.Assessment, null) },
+                                    enabled = cards.isNotEmpty(),
+                                    onClick = { menuOpen = false; reporting = true },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.columns_title)) },

@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Nova predloga</string>
     <string name="tpl_add">Dodaj predlogo</string>
     <string name="tpl_reset">Nazaj na privzete predloge</string>
+    <string name="event_report">Poročilo dogodka</string>
+    <string name="event_report_share">Deli kot PDF</string>
+    <string name="event_report_leads">Stiki: %1$d</string>
+    <string name="event_report_list">Stiki (vroči najprej)</string>
 </resources>

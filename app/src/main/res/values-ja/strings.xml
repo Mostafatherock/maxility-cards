@@ -516,4 +516,8 @@
     <string name="tpl_new_title">新しいテンプレート</string>
     <string name="tpl_add">テンプレートを追加</string>
     <string name="tpl_reset">既定のテンプレートに戻す</string>
+    <string name="event_report">イベントレポート</string>
+    <string name="event_report_share">PDFで共有</string>
+    <string name="event_report_leads">リード %1$d件</string>
+    <string name="event_report_list">リード（ホットから順に）</string>
 </resources>

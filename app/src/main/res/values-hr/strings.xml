@@ -516,4 +516,8 @@
     <string name="tpl_new_title">Novi predložak</string>
     <string name="tpl_add">Dodaj predložak</string>
     <string name="tpl_reset">Vrati zadane predloške</string>
+    <string name="event_report">Izvještaj s događaja</string>
+    <string name="event_report_share">Podijeli kao PDF</string>
+    <string name="event_report_leads">Kontakti: %1$d</string>
+    <string name="event_report_list">Kontakti (vrući prvi)</string>
 </resources>
