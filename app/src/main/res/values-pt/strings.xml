@@ -118,7 +118,6 @@
     <string name="export_zip">ZIP: CSV + fotos dos cartões + notas de voz</string>
     <string name="fit_card">Enquadre o cartão na moldura</string>
     <string name="flash">Flash</string>
-    <string name="flip_card">Vire o cartão e fotografe o verso</string>
     <string name="front_of_card">Frente do cartão</string>
     <string name="front_saved">Frente guardada</string>
     <string name="has_memo">Tem nota</string>
@@ -422,4 +421,7 @@
     <string name="sync_reminder">%1$d cartões sem cópia. Ativar a sincronização com o Google Drive?</string>
     <string name="sync_turn_on">Ativar</string>
     <string name="sync_dont_ask">Não perguntar de novo</string>
+    <string name="scan_back_now">Agora digitalize o verso, se existir</string>
+    <string name="scan_back_or_skip">Vire o cartão e tire uma foto, ou toque em «Sem verso»</string>
+    <string name="nfc_waiting">À espera de um toque…</string>
 </resources>

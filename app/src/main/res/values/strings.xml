@@ -144,7 +144,6 @@
     <string name="export_zip">ZIP: CSV + card photos + voice memos</string>
     <string name="fit_card">Fit the card in the frame</string>
     <string name="flash">Flash</string>
-    <string name="flip_card">Flip the card and shoot the back</string>
     <string name="front_of_card">Front of the card</string>
     <string name="front_saved">Front saved</string>
     <string name="has_memo">Has memo</string>
@@ -448,4 +447,7 @@
     <string name="sync_reminder">%1$d cards aren’t backed up. Turn on Google Drive sync?</string>
     <string name="sync_turn_on">Turn on</string>
     <string name="sync_dont_ask">Don’t ask again</string>
+    <string name="scan_back_now">Now scan the back, if there is one</string>
+    <string name="scan_back_or_skip">Flip the card and take a photo, or tap “No back”</string>
+    <string name="nfc_waiting">Waiting for a tap…</string>
 </resources>

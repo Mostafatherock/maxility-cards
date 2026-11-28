@@ -118,7 +118,6 @@
     <string name="export_zip">ZIP : CSV + photos des cartes + mémos vocaux</string>
     <string name="fit_card">Placez la carte dans le cadre</string>
     <string name="flash">Flash</string>
-    <string name="flip_card">Retournez la carte et photographiez le verso</string>
     <string name="front_of_card">Recto de la carte</string>
     <string name="front_saved">Recto enregistré</string>
     <string name="has_memo">Avec mémo</string>
@@ -422,4 +421,7 @@
     <string name="sync_reminder">%1$d cartes ne sont pas sauvegardées. Activer la synchro Google Drive ?</string>
     <string name="sync_turn_on">Activer</string>
     <string name="sync_dont_ask">Ne plus demander</string>
+    <string name="scan_back_now">Scannez maintenant le verso, s’il y en a un</string>
+    <string name="scan_back_or_skip">Retournez la carte et prenez une photo, ou touchez « Pas de verso »</string>
+    <string name="nfc_waiting">En attente d’un contact…</string>
 </resources>

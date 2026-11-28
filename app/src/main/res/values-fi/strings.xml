@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + korttien kuvat + äänimuistiinpanot</string>
     <string name="fit_card">Sovita kortti kehykseen</string>
     <string name="flash">Salama</string>
-    <string name="flip_card">Käännä kortti ja kuvaa takapuoli</string>
     <string name="front_of_card">Kortin etupuoli</string>
     <string name="front_saved">Etupuoli tallennettu</string>
     <string name="has_memo">Muistiinpano</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d korttia ei ole varmuuskopioitu. Otetaanko Google Drive -synkronointi käyttöön?</string>
     <string name="sync_turn_on">Ota käyttöön</string>
     <string name="sync_dont_ask">Älä kysy uudelleen</string>
+    <string name="scan_back_now">Skannaa nyt kääntöpuoli, jos sellainen on</string>
+    <string name="scan_back_or_skip">Käännä kortti ja ota kuva tai napauta ”Ei takapuolta”</string>
+    <string name="nfc_waiting">Odotetaan kosketusta…</string>
 </resources>

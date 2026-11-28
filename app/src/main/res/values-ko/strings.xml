@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + 명함 사진 + 음성 메모</string>
     <string name="fit_card">명함을 프레임에 맞추세요</string>
     <string name="flash">플래시</string>
-    <string name="flip_card">명함을 뒤집어 뒷면을 촬영하세요</string>
     <string name="front_of_card">명함 앞면</string>
     <string name="front_saved">앞면 저장됨</string>
     <string name="has_memo">메모 있음</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">명함 %1$d개가 백업되지 않았습니다. Google 드라이브 동기화를 켤까요?</string>
     <string name="sync_turn_on">켜기</string>
     <string name="sync_dont_ask">다시 묻지 않기</string>
+    <string name="scan_back_now">뒷면이 있으면 이어서 스캔하세요</string>
+    <string name="scan_back_or_skip">명함을 뒤집어 촬영하거나 ‘뒷면 없음’을 누르세요</string>
+    <string name="nfc_waiting">태그를 기다리는 중…</string>
 </resources>

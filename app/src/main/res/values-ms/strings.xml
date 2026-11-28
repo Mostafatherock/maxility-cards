@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + foto kad + nota suara</string>
     <string name="fit_card">Letakkan kad dalam bingkai</string>
     <string name="flash">Denyar</string>
-    <string name="flip_card">Terbalikkan kad dan ambil foto bahagian belakang</string>
     <string name="front_of_card">Bahagian depan kad</string>
     <string name="front_saved">Bahagian depan disimpan</string>
     <string name="has_memo">Ada nota</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d kad belum disandarkan. Hidupkan penyegerakan Google Drive?</string>
     <string name="sync_turn_on">Hidupkan</string>
     <string name="sync_dont_ask">Jangan tanya lagi</string>
+    <string name="scan_back_now">Sekarang imbas bahagian belakang, jika ada</string>
+    <string name="scan_back_or_skip">Terbalikkan kad dan ambil gambar, atau ketik “Tiada belakang”</string>
+    <string name="nfc_waiting">Menunggu sentuhan…</string>
 </resources>

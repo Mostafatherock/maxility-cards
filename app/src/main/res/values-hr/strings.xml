@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + fotografije posjetnica + glasovne bilješke</string>
     <string name="fit_card">Smjestite posjetnicu u okvir</string>
     <string name="flash">Bljeskalica</string>
-    <string name="flip_card">Okrenite posjetnicu i fotografirajte stražnju stranu</string>
     <string name="front_of_card">Prednja strana posjetnice</string>
     <string name="front_saved">Prednja strana spremljena</string>
     <string name="has_memo">Ima bilješku</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d posjetnica nije sigurnosno kopirano. Uključiti sinkronizaciju s Google diskom?</string>
     <string name="sync_turn_on">Uključi</string>
     <string name="sync_dont_ask">Ne pitaj ponovno</string>
+    <string name="scan_back_now">Sada skenirajte stražnju stranu, ako postoji</string>
+    <string name="scan_back_or_skip">Okrenite posjetnicu i fotografirajte je ili dodirnite „Bez stražnje strane”</string>
+    <string name="nfc_waiting">Čekam dodir…</string>
 </resources>

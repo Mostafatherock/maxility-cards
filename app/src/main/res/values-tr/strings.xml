@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + kart fotoğrafları + sesli notlar</string>
     <string name="fit_card">Kartı çerçeveye sığdırın</string>
     <string name="flash">Flaş</string>
-    <string name="flip_card">Kartı çevirip arkasını çekin</string>
     <string name="front_of_card">Kartın önü</string>
     <string name="front_saved">Ön yüz kaydedildi</string>
     <string name="has_memo">Not var</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d kart yedeklenmedi. Google Drive eşitlemesi açılsın mı?</string>
     <string name="sync_turn_on">Aç</string>
     <string name="sync_dont_ask">Bir daha sorma</string>
+    <string name="scan_back_now">Şimdi varsa arka yüzü tarayın</string>
+    <string name="scan_back_or_skip">Kartı çevirip fotoğrafını çekin veya “Arka yok”a dokunun</string>
+    <string name="nfc_waiting">Dokunma bekleniyor…</string>
 </resources>

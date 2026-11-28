@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + фото візиток + голосові нотатки</string>
     <string name="fit_card">Розмістіть візитку в рамці</string>
     <string name="flash">Спалах</string>
-    <string name="flip_card">Переверніть візитку й зніміть зворот</string>
     <string name="front_of_card">Лицьовий бік візитки</string>
     <string name="front_saved">Лицьовий бік збережено</string>
     <string name="has_memo">З нотаткою</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d візиток без резервної копії. Увімкнути синхронізацію з Google Диском?</string>
     <string name="sync_turn_on">Увімкнути</string>
     <string name="sync_dont_ask">Більше не питати</string>
+    <string name="scan_back_now">Тепер відскануйте зворотний бік, якщо він є</string>
+    <string name="scan_back_or_skip">Переверніть візитку й сфотографуйте або натисніть «Без звороту»</string>
+    <string name="nfc_waiting">Очікування дотику…</string>
 </resources>

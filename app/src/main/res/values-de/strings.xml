@@ -118,7 +118,6 @@
     <string name="export_zip">ZIP: CSV + Kartenfotos + Sprachnotizen</string>
     <string name="fit_card">Karte in den Rahmen bringen</string>
     <string name="flash">Blitz</string>
-    <string name="flip_card">Karte umdrehen und Rückseite fotografieren</string>
     <string name="front_of_card">Vorderseite der Karte</string>
     <string name="front_saved">Vorderseite gespeichert</string>
     <string name="has_memo">Hat Notiz</string>
@@ -422,4 +421,7 @@
     <string name="sync_reminder">%1$d Karten sind nicht gesichert. Google-Drive-Synchronisierung einschalten?</string>
     <string name="sync_turn_on">Einschalten</string>
     <string name="sync_dont_ask">Nicht mehr fragen</string>
+    <string name="scan_back_now">Jetzt die Rückseite scannen, falls vorhanden</string>
+    <string name="scan_back_or_skip">Karte umdrehen und fotografieren oder „Keine Rückseite“ tippen</string>
+    <string name="nfc_waiting">Warte auf Berührung…</string>
 </resources>

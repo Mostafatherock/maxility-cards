@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + fotografii + note vocale</string>
     <string name="fit_card">Încadrați cartea în chenar</string>
     <string name="flash">Bliț</string>
-    <string name="flip_card">Întoarceți cartea și fotografiați versoul</string>
     <string name="front_of_card">Fața cărții de vizită</string>
     <string name="front_saved">Fața salvată</string>
     <string name="has_memo">Are notă</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d cărți nu au copie. Activezi sincronizarea cu Google Drive?</string>
     <string name="sync_turn_on">Activează</string>
     <string name="sync_dont_ask">Nu mai întreba</string>
+    <string name="scan_back_now">Acum scanează spatele, dacă există</string>
+    <string name="scan_back_or_skip">Întoarce cartea și fă o poză sau atinge „Fără verso”</string>
+    <string name="nfc_waiting">Se așteaptă o atingere…</string>
 </resources>

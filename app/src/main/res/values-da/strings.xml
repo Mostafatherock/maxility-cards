@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + fotos af kort + talenoter</string>
     <string name="fit_card">Placer kortet i rammen</string>
     <string name="flash">Blitz</string>
-    <string name="flip_card">Vend kortet, og fotografer bagsiden</string>
     <string name="front_of_card">Kortets forside</string>
     <string name="front_saved">Forsiden er gemt</string>
     <string name="has_memo">Har note</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d kort er ikke sikkerhedskopieret. Slå synkronisering med Google Drev til?</string>
     <string name="sync_turn_on">Slå til</string>
     <string name="sync_dont_ask">Spørg ikke igen</string>
+    <string name="scan_back_now">Scan nu bagsiden, hvis der er en</string>
+    <string name="scan_back_or_skip">Vend kortet og tag et billede, eller tryk på ”Ingen bagside”</string>
+    <string name="nfc_waiting">Venter på berøring…</string>
 </resources>

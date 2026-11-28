@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + foto’s + spraaknotities</string>
     <string name="fit_card">Houd het kaartje binnen het kader</string>
     <string name="flash">Flitser</string>
-    <string name="flip_card">Draai het kaartje om en fotografeer de achterkant</string>
     <string name="front_of_card">Voorkant van het kaartje</string>
     <string name="front_saved">Voorkant opgeslagen</string>
     <string name="has_memo">Met notitie</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d kaarten hebben geen back-up. Google Drive-synchronisatie aanzetten?</string>
     <string name="sync_turn_on">Aanzetten</string>
     <string name="sync_dont_ask">Niet meer vragen</string>
+    <string name="scan_back_now">Scan nu de achterkant, als die er is</string>
+    <string name="scan_back_or_skip">Draai de kaart om en maak een foto, of tik op ‘Geen achterkant’</string>
+    <string name="nfc_waiting">Wachten op een tik…</string>
 </resources>

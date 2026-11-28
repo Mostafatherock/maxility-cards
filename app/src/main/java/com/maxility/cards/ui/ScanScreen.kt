@@ -28,6 +28,13 @@ import android.nfc.NfcAdapter
 import android.os.Build
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.filled.Flip
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.offset
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
@@ -376,6 +383,8 @@ fun ScanScreen(
                     val provider = providerFuture.get()
                     val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }
                     provider.unbindAll()
+                    // NFC needs no camera: keep it off (saves battery, no preview behind the NFC screen).
+                    if (mode == CaptureMode.Nfc) { camera = null; return@addListener }
                     camera = runCatching {
                         if (mode == CaptureMode.Qr) provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
                         else provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
@@ -515,7 +524,7 @@ private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> U
             Image(
                 preview, contentDescription = stringResource(R.string.front_of_card),
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth(0.62f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp))
+                modifier = Modifier.fillMaxWidth(0.5f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp))
                     .border(2.dp, Color(0xFF4CD964), RoundedCornerShape(10.dp)),
             )
             Spacer(Modifier.height(8.dp))
@@ -524,9 +533,19 @@ private fun BackSidePrompt(preview: ImageBitmap, side: SkipSide, onSkip: () -> U
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.front_saved), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
+            // Clear instruction: shoot the back now, or tap "No back".
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Flip, null, tint = Color.White, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(R.string.scan_back_now), color = Color.White,
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                )
+            }
             Text(
-                stringResource(R.string.flip_card),
-                color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall,
+                stringResource(R.string.scan_back_or_skip), color = Color.White.copy(alpha = 0.85f),
+                style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
             )
         }
 
@@ -569,7 +588,10 @@ internal fun ScanControls(
         // Card-shaped guide (business cards are ~1.75:1). Everything outside it is darkened, so it's
         // clear what will be saved (only the card area is kept).
         val frameHeight = maxWidth * 0.88f / 1.75f
-        Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+        if (mode == CaptureMode.Nfc) {
+            Box(Modifier.fillMaxSize().background(Color(0xFF121212)))
+            NfcWaiting(nfcOff, Modifier.align(Alignment.Center).offset(y = (-60).dp))
+        } else Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
             drawRect(Color.Black.copy(alpha = 0.55f))
             val fw = size.width * (if (mode == CaptureMode.Qr) 0.62f else 0.88f)
             val fh = if (mode == CaptureMode.Qr) fw else fw / 1.75f
@@ -581,14 +603,14 @@ internal fun ScanControls(
                 blendMode = BlendMode.Clear,
             )
         }
-        Box(
+        if (mode != CaptureMode.Nfc) Box(
             Modifier.align(Alignment.Center).fillMaxWidth(if (mode == CaptureMode.Qr) 0.62f else 0.88f)
                 .aspectRatio(if (mode == CaptureMode.Qr) 1f else 1.75f)
                 .border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(10.dp))
         )
         // Mode switch just below the frame: Card · QR code · NFC (NFC only on phones that have it).
         val modes = CaptureMode.entries.filter { it != CaptureMode.Nfc || showNfc }
-        val frameH = if (mode == CaptureMode.Qr) maxWidth * 0.62f else frameHeight
+        val frameH = when (mode) { CaptureMode.Qr -> maxWidth * 0.62f; CaptureMode.Nfc -> 240.dp; else -> frameHeight }
         Column(
             Modifier.align(Alignment.Center).offset(y = frameH / 2 + 64.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -607,10 +629,10 @@ internal fun ScanControls(
                     )
                 }
             }
-            if (mode != CaptureMode.Card) {
+            if (mode == CaptureMode.Qr) {
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    stringResource(if (mode == CaptureMode.Qr) R.string.qr_hint else if (nfcOff) R.string.nfc_off else R.string.nfc_hint),
+                    stringResource(R.string.qr_hint),
                     color = Color.White, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 32.dp),
                 )
@@ -772,3 +794,32 @@ private fun decodePhoto(context: android.content.Context, uri: Uri): Bitmap? = r
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
     }
 }.getOrNull()
+
+/** NFC mode: no camera. A large NFC symbol with rings pulsing out from it while waiting for a tap. */
+@Composable
+private fun NfcWaiting(nfcOff: Boolean, modifier: Modifier = Modifier) {
+    val pulse = rememberInfiniteTransition(label = "nfc")
+    val t by pulse.animateFloat(0f, 1f, infiniteRepeatable(tween(1600), RepeatMode.Restart), label = "ring")
+    Column(modifier.padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(200.dp), contentAlignment = Alignment.Center) {
+            if (!nfcOff) Canvas(Modifier.fillMaxSize()) {
+                for (i in 0..1) {
+                    val p = (t + i * 0.5f) % 1f
+                    drawCircle(Color.White.copy(alpha = (1f - p) * 0.5f), radius = size.minDimension / 2f * (0.45f + 0.55f * p), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()))
+                }
+            }
+            Box(Modifier.size(96.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Nfc, null, tint = if (nfcOff) Color(0xFFFFB4AB) else Color.White, modifier = Modifier.size(56.dp))
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(
+            stringResource(if (nfcOff) R.string.nfc_off else R.string.nfc_hint), color = Color.White,
+            style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+        )
+        if (!nfcOff) Text(
+            stringResource(R.string.nfc_waiting), color = Color.White.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}

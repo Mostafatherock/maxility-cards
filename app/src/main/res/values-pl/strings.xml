@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + zdjęcia wizytówek + notatki głosowe</string>
     <string name="fit_card">Umieść wizytówkę w ramce</string>
     <string name="flash">Lampa</string>
-    <string name="flip_card">Odwróć wizytówkę i zrób zdjęcie tyłu</string>
     <string name="front_of_card">Przód wizytówki</string>
     <string name="front_saved">Przód zapisany</string>
     <string name="has_memo">Z notatką</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d wizytówek bez kopii. Włączyć synchronizację z Dyskiem Google?</string>
     <string name="sync_turn_on">Włącz</string>
     <string name="sync_dont_ask">Nie pytaj ponownie</string>
+    <string name="scan_back_now">Teraz zeskanuj tył, jeśli jest</string>
+    <string name="scan_back_or_skip">Odwróć wizytówkę i zrób zdjęcie albo dotknij „Bez tyłu”</string>
+    <string name="nfc_waiting">Czekam na zbliżenie…</string>
 </resources>

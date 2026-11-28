@@ -118,7 +118,6 @@
     <string name="export_zip">ZIP: CSV + foto dei biglietti + note vocali</string>
     <string name="fit_card">Inquadra il biglietto nella cornice</string>
     <string name="flash">Flash</string>
-    <string name="flip_card">Gira il biglietto e fotografa il retro</string>
     <string name="front_of_card">Fronte del biglietto</string>
     <string name="front_saved">Fronte salvato</string>
     <string name="has_memo">Con nota</string>
@@ -422,4 +421,7 @@
     <string name="sync_reminder">%1$d biglietti non hanno un backup. Attivare la sincronizzazione con Google Drive?</string>
     <string name="sync_turn_on">Attiva</string>
     <string name="sync_dont_ask">Non chiedere più</string>
+    <string name="scan_back_now">Ora scansiona il retro, se c’è</string>
+    <string name="scan_back_or_skip">Gira il biglietto e scatta una foto, oppure tocca «Niente retro»</string>
+    <string name="nfc_waiting">In attesa di un tocco…</string>
 </resources>

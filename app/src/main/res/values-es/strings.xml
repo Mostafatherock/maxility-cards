@@ -118,7 +118,6 @@
     <string name="export_zip">ZIP: CSV + fotos de tarjetas + notas de voz</string>
     <string name="fit_card">Encuadra la tarjeta en el marco</string>
     <string name="flash">Flash</string>
-    <string name="flip_card">Da la vuelta a la tarjeta y fotografía el reverso</string>
     <string name="front_of_card">Anverso de la tarjeta</string>
     <string name="front_saved">Anverso guardado</string>
     <string name="has_memo">Tiene nota</string>
@@ -422,4 +421,7 @@
     <string name="sync_reminder">%1$d tarjetas sin copia. ¿Activar la sincronización con Google Drive?</string>
     <string name="sync_turn_on">Activar</string>
     <string name="sync_dont_ask">No volver a preguntar</string>
+    <string name="scan_back_now">Ahora escanea el reverso, si lo hay</string>
+    <string name="scan_back_or_skip">Da la vuelta a la tarjeta y haz una foto, o toca «Sin reverso»</string>
+    <string name="nfc_waiting">Esperando un toque…</string>
 </resources>

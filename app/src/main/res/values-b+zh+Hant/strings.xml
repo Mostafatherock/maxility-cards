@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP：CSV + 名片照片 + 語音備註</string>
     <string name="fit_card">將名片對準框內</string>
     <string name="flash">閃光燈</string>
-    <string name="flip_card">翻轉名片，拍攝背面</string>
     <string name="front_of_card">名片正面</string>
     <string name="front_saved">正面已儲存</string>
     <string name="has_memo">有備註</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">有 %1$d 張名片尚未備份。要開啟 Google 雲端硬碟同步嗎？</string>
     <string name="sync_turn_on">開啟</string>
     <string name="sync_dont_ask">不再詢問</string>
+    <string name="scan_back_now">如有背面，請繼續掃描背面</string>
+    <string name="scan_back_or_skip">翻轉名片拍照，或點按「無背面」</string>
+    <string name="nfc_waiting">等待靠近…</string>
 </resources>

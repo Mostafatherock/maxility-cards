@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + fotografije vizitk + glasovne opombe</string>
     <string name="fit_card">Vizitko postavite v okvir</string>
     <string name="flash">Bliskavica</string>
-    <string name="flip_card">Obrnite vizitko in fotografirajte zadnjo stran</string>
     <string name="front_of_card">Sprednja stran vizitke</string>
     <string name="front_saved">Sprednja stran shranjena</string>
     <string name="has_memo">Ima opombo</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d vizitk ni varnostno kopiranih. Vklopim sinhronizacijo z Google Drive?</string>
     <string name="sync_turn_on">Vklopi</string>
     <string name="sync_dont_ask">Ne sprašuj več</string>
+    <string name="scan_back_now">Zdaj skenirajte zadnjo stran, če obstaja</string>
+    <string name="scan_back_or_skip">Obrnite vizitko in jo fotografirajte ali tapnite »Brez zadnje strani«</string>
+    <string name="nfc_waiting">Čakam na dotik…</string>
 </resources>

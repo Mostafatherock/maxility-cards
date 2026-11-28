@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + φωτογραφίες καρτών + φωνητικές σημειώσεις</string>
     <string name="fit_card">Τοποθετήστε την κάρτα μέσα στο πλαίσιο</string>
     <string name="flash">Φλας</string>
-    <string name="flip_card">Γυρίστε την κάρτα και φωτογραφίστε την πίσω πλευρά</string>
     <string name="front_of_card">Μπροστινή πλευρά κάρτας</string>
     <string name="front_saved">Η μπροστινή πλευρά αποθηκεύτηκε</string>
     <string name="has_memo">Με σημείωση</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d κάρτες δεν έχουν αντίγραφο. Ενεργοποίηση συγχρονισμού με Google Drive;</string>
     <string name="sync_turn_on">Ενεργοποίηση</string>
     <string name="sync_dont_ask">Να μην ερωτηθώ ξανά</string>
+    <string name="scan_back_now">Τώρα σαρώστε την πίσω όψη, αν υπάρχει</string>
+    <string name="scan_back_or_skip">Γυρίστε την κάρτα και τραβήξτε φωτογραφία ή πατήστε «Χωρίς πίσω πλευρά»</string>
+    <string name="nfc_waiting">Αναμονή για επαφή…</string>
 </resources>

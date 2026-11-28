@@ -117,7 +117,6 @@
     <string name="export_zip">ZIP: CSV + fotky vizitek + hlasové poznámky</string>
     <string name="fit_card">Umístěte vizitku do rámečku</string>
     <string name="flash">Blesk</string>
-    <string name="flip_card">Otočte vizitku a vyfoťte zadní stranu</string>
     <string name="front_of_card">Přední strana vizitky</string>
     <string name="front_saved">Přední strana uložena</string>
     <string name="has_memo">S poznámkou</string>
@@ -421,4 +420,7 @@
     <string name="sync_reminder">%1$d vizitek není zálohováno. Zapnout synchronizaci s Diskem Google?</string>
     <string name="sync_turn_on">Zapnout</string>
     <string name="sync_dont_ask">Už se neptat</string>
+    <string name="scan_back_now">Teď naskenujte zadní stranu, pokud ji má</string>
+    <string name="scan_back_or_skip">Otočte vizitku a vyfoťte ji, nebo klepněte na „Bez zadní strany“</string>
+    <string name="nfc_waiting">Čekám na přiložení…</string>
 </resources>
