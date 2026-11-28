@@ -151,14 +151,17 @@ data class ListFilter(
     val stages: Set<String> = emptySet(),
     val tags: Set<String> = emptySet(),
     val sort: ListSort = ListSort.Newest,
+    /** Custom-field filters: field id → chosen values (Dropdown / Multi-select: any of them; Yes / No: "Yes"). */
+    val custom: Map<Long, Set<String>> = emptyMap(),
 ) {
-    val active: Boolean get() = favoritesOnly || stages.isNotEmpty() || tags.isNotEmpty()
+    val active: Boolean get() = favoritesOnly || stages.isNotEmpty() || tags.isNotEmpty() || custom.any { it.value.isNotEmpty() }
 
     fun apply(cards: List<CardEntity>): List<CardEntity> {
         val filtered = cards.filter { c ->
             (!favoritesOnly || c.favorite) &&
                 (stages.isEmpty() || c.stage in stages) &&
-                (tags.isEmpty() || c.tags.any { it in tags })
+                (tags.isEmpty() || c.tags.any { it in tags }) &&
+                custom.all { (id, wanted) -> wanted.isEmpty() || multiValues(c.customValues[id].orEmpty()).any { it in wanted } }
         }
         val byName = compareBy<CardEntity, String>(String.CASE_INSENSITIVE_ORDER) { it.name.ifBlank { it.company }.ifBlank { "~" } }
         return when (sort) {

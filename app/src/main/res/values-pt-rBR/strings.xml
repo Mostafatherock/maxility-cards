@@ -531,4 +531,12 @@
     <string name="activity_what">O que aconteceu?</string>
     <string name="activity_today">Hoje</string>
     <string name="activity_yesterday">Ontem</string>
+    <string name="yes">Sim</string>
+    <string name="field_type">Tipo</string>
+    <string name="field_options">Opções, uma por linha</string>
+    <string name="field_type_text">Texto</string>
+    <string name="field_type_long">Texto longo</string>
+    <string name="field_type_dropdown">Uma opção</string>
+    <string name="field_type_yesno">Sim / Não</string>
+    <string name="field_type_multi">Várias opções</string>
 </resources>

@@ -531,4 +531,12 @@
     <string name="activity_what">内容</string>
     <string name="activity_today">今日</string>
     <string name="activity_yesterday">昨日</string>
+    <string name="yes">はい</string>
+    <string name="field_type">種類</string>
+    <string name="field_options">選択肢（1行に1つ）</string>
+    <string name="field_type_text">テキスト</string>
+    <string name="field_type_long">長いテキスト</string>
+    <string name="field_type_dropdown">単一選択</string>
+    <string name="field_type_yesno">はい / いいえ</string>
+    <string name="field_type_multi">複数選択</string>
 </resources>

@@ -531,4 +531,12 @@
     <string name="activity_what">Ne oldu?</string>
     <string name="activity_today">Bugün</string>
     <string name="activity_yesterday">Dün</string>
+    <string name="yes">Evet</string>
+    <string name="field_type">Tür</string>
+    <string name="field_options">Seçenekler, her satıra bir</string>
+    <string name="field_type_text">Metin</string>
+    <string name="field_type_long">Uzun metin</string>
+    <string name="field_type_dropdown">Tek seçim</string>
+    <string name="field_type_yesno">Evet / Hayır</string>
+    <string name="field_type_multi">Çoklu seçim</string>
 </resources>

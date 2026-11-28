@@ -531,4 +531,12 @@
     <string name="activity_what">Vad hände?</string>
     <string name="activity_today">I dag</string>
     <string name="activity_yesterday">I går</string>
+    <string name="yes">Ja</string>
+    <string name="field_type">Typ</string>
+    <string name="field_options">Val, ett per rad</string>
+    <string name="field_type_text">Text</string>
+    <string name="field_type_long">Lång text</string>
+    <string name="field_type_dropdown">Ett val</string>
+    <string name="field_type_yesno">Ja / Nej</string>
+    <string name="field_type_multi">Flera val</string>
 </resources>

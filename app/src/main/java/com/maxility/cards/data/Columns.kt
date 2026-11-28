@@ -144,7 +144,7 @@ enum class Column(
 data class CustomColumn(val def: CustomField) : SheetField {
     override val key: String get() = keyFor(def.id)
     override val widthDp: Int get() = 190
-    override val multiline: Boolean get() = true
+    override val multiline: Boolean get() = def.fieldType == FieldType.LongText || def.fieldType == FieldType.Text
     override val editable: Boolean get() = true
     override fun label(context: Context): String = def.name
     override fun get(c: CardEntity): String = c.customValues[def.id].orEmpty()

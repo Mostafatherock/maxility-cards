@@ -531,4 +531,12 @@
     <string name="activity_what">Co se stalo?</string>
     <string name="activity_today">Dnes</string>
     <string name="activity_yesterday">Včera</string>
+    <string name="yes">Ano</string>
+    <string name="field_type">Typ</string>
+    <string name="field_options">Možnosti, jedna na řádek</string>
+    <string name="field_type_text">Text</string>
+    <string name="field_type_long">Dlouhý text</string>
+    <string name="field_type_dropdown">Jedna možnost</string>
+    <string name="field_type_yesno">Ano / Ne</string>
+    <string name="field_type_multi">Více možností</string>
 </resources>

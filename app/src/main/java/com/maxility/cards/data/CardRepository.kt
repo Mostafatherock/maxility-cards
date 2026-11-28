@@ -43,7 +43,9 @@ class CardRepository(
     // --- Custom fields -----------------------------------------------------------
     fun observeCustomFields() = customFields.observeAll()
     suspend fun allCustomFields() = customFields.getAll()
-    suspend fun createCustomField(name: String): Long = customFields.insert(CustomField(name = name.trim()))
+    suspend fun createCustomField(name: String, type: FieldType = FieldType.Text, options: List<String> = emptyList()): Long =
+        customFields.insert(CustomField(name = name.trim(), type = type.name, options = options))
+    suspend fun updateCustomField(field: CustomField) = customFields.update(field)
     suspend fun renameCustomField(field: CustomField, name: String) = customFields.update(field.copy(name = name.trim()))
 
     /** Deletes a custom field; its values either move into "Other info" or are dropped. */

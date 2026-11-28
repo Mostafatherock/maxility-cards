@@ -215,7 +215,10 @@ fun CardViewContent(
         Column { ActivityTimeline(card, onAddActivity, onDeleteActivity) }
 
         // ---- Work details ----
-        val customs = customFields.mapNotNull { f -> card.customValues[f.id]?.takeIf { it.isNotBlank() }?.let { f.name to it } }
+        val yes = stringResource(R.string.yes)
+        val customs = customFields.mapNotNull { f ->
+            card.customValues[f.id]?.takeIf { it.isNotBlank() }?.let { f.name to (if (f.fieldType == com.maxility.cards.data.FieldType.YesNo && it == "Yes") yes else it) }
+        }
         if (card.services.isNotBlank() || customs.isNotEmpty() || card.qrCodes.isNotEmpty()) SectionBox {
             var first = true
             fun divider(): Boolean { val d = !first; first = false; return d }

@@ -531,4 +531,12 @@
     <string name="activity_what">Kaj se je zgodilo?</string>
     <string name="activity_today">Danes</string>
     <string name="activity_yesterday">Včeraj</string>
+    <string name="yes">Da</string>
+    <string name="field_type">Vrsta</string>
+    <string name="field_options">Izbire, ena v vrstici</string>
+    <string name="field_type_text">Besedilo</string>
+    <string name="field_type_long">Dolgo besedilo</string>
+    <string name="field_type_dropdown">Ena izbira</string>
+    <string name="field_type_yesno">Da / Ne</string>
+    <string name="field_type_multi">Več izbir</string>
 </resources>

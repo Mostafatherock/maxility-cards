@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
+import com.maxility.cards.data.CustomField
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -406,6 +407,7 @@ fun DashboardScreen(
             allTags = allCards.flatMap { it.tags }.distinct().sortedBy { it.lowercase() },
             onChange = settings::updateListFilter,
             onDismiss = { showFilters = false },
+            customFields = customFields,
         )
     }
 
@@ -838,7 +840,7 @@ private fun ActiveFilterBar(filter: ListFilter, onClear: () -> Unit) {
 /** Filter by favourites, lead stage and tags; sort by date, name, company or title. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun FilterSheet(filter: ListFilter, allTags: List<String>, onChange: (ListFilter) -> Unit, onDismiss: () -> Unit) {
+private fun FilterSheet(filter: ListFilter, allTags: List<String>, onChange: (ListFilter) -> Unit, onDismiss: () -> Unit, customFields: List<CustomField> = emptyList()) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 32.dp).verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -874,6 +876,23 @@ private fun FilterSheet(filter: ListFilter, allTags: List<String>, onChange: (Li
                             selected = on,
                             onClick = { onChange(filter.copy(tags = if (on) filter.tags - t else filter.tags + t)) },
                             label = { Text(t) },
+                        )
+                    }
+                }
+            }
+            // Custom fields with choices (dropdown, multi-select, yes / no) can be filtered too.
+            customFields.filter { it.fieldType.hasOptions || it.fieldType == com.maxility.cards.data.FieldType.YesNo }.forEach { f ->
+                Spacer(Modifier.height(12.dp))
+                Text(f.name, style = MaterialTheme.typography.titleSmall)
+                val choices = if (f.fieldType == com.maxility.cards.data.FieldType.YesNo) listOf("Yes") else f.options
+                val wanted = filter.custom[f.id].orEmpty()
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    choices.forEach { o ->
+                        val on = o in wanted
+                        FilterChip(
+                            selected = on,
+                            onClick = { onChange(filter.copy(custom = filter.custom + (f.id to (if (on) wanted - o else wanted + o)))) },
+                            label = { Text(if (o == "Yes") stringResource(R.string.yes) else o) },
                         )
                     }
                 }

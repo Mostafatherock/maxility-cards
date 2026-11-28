@@ -531,4 +531,12 @@
     <string name="activity_what">내용</string>
     <string name="activity_today">오늘</string>
     <string name="activity_yesterday">어제</string>
+    <string name="yes">예</string>
+    <string name="field_type">유형</string>
+    <string name="field_options">선택지(한 줄에 하나)</string>
+    <string name="field_type_text">텍스트</string>
+    <string name="field_type_long">긴 텍스트</string>
+    <string name="field_type_dropdown">단일 선택</string>
+    <string name="field_type_yesno">예 / 아니요</string>
+    <string name="field_type_multi">복수 선택</string>
 </resources>

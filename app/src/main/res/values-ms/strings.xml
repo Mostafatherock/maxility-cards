@@ -531,4 +531,12 @@
     <string name="activity_what">Apa yang berlaku?</string>
     <string name="activity_today">Hari ini</string>
     <string name="activity_yesterday">Semalam</string>
+    <string name="yes">Ya</string>
+    <string name="field_type">Jenis</string>
+    <string name="field_options">Pilihan, satu setiap baris</string>
+    <string name="field_type_text">Teks</string>
+    <string name="field_type_long">Teks panjang</string>
+    <string name="field_type_dropdown">Satu pilihan</string>
+    <string name="field_type_yesno">Ya / Tidak</string>
+    <string name="field_type_multi">Berbilang pilihan</string>
 </resources>

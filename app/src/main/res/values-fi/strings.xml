@@ -531,4 +531,12 @@
     <string name="activity_what">Mitä tapahtui?</string>
     <string name="activity_today">Tänään</string>
     <string name="activity_yesterday">Eilen</string>
+    <string name="yes">Kyllä</string>
+    <string name="field_type">Tyyppi</string>
+    <string name="field_options">Vaihtoehdot, yksi riviä kohden</string>
+    <string name="field_type_text">Teksti</string>
+    <string name="field_type_long">Pitkä teksti</string>
+    <string name="field_type_dropdown">Yksi vaihtoehto</string>
+    <string name="field_type_yesno">Kyllä / Ei</string>
+    <string name="field_type_multi">Useita vaihtoehtoja</string>
 </resources>

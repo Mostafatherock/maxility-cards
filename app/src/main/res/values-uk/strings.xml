@@ -531,4 +531,12 @@
     <string name="activity_what">Що було?</string>
     <string name="activity_today">Сьогодні</string>
     <string name="activity_yesterday">Учора</string>
+    <string name="yes">Так</string>
+    <string name="field_type">Тип</string>
+    <string name="field_options">Варіанти, по одному в рядку</string>
+    <string name="field_type_text">Текст</string>
+    <string name="field_type_long">Довгий текст</string>
+    <string name="field_type_dropdown">Один варіант</string>
+    <string name="field_type_yesno">Так / Ні</string>
+    <string name="field_type_multi">Кілька варіантів</string>
 </resources>

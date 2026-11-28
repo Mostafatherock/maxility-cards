@@ -531,4 +531,12 @@
     <string name="activity_what">Ce s-a întâmplat?</string>
     <string name="activity_today">Azi</string>
     <string name="activity_yesterday">Ieri</string>
+    <string name="yes">Da</string>
+    <string name="field_type">Tip</string>
+    <string name="field_options">Opțiuni, câte una pe rând</string>
+    <string name="field_type_text">Text</string>
+    <string name="field_type_long">Text lung</string>
+    <string name="field_type_dropdown">O singură opțiune</string>
+    <string name="field_type_yesno">Da / Nu</string>
+    <string name="field_type_multi">Mai multe opțiuni</string>
 </resources>

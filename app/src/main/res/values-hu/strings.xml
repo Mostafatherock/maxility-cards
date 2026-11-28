@@ -531,4 +531,12 @@
     <string name="activity_what">Mi történt?</string>
     <string name="activity_today">Ma</string>
     <string name="activity_yesterday">Tegnap</string>
+    <string name="yes">Igen</string>
+    <string name="field_type">Típus</string>
+    <string name="field_options">Választható értékek, soronként egy</string>
+    <string name="field_type_text">Szöveg</string>
+    <string name="field_type_long">Hosszú szöveg</string>
+    <string name="field_type_dropdown">Egy választás</string>
+    <string name="field_type_yesno">Igen / Nem</string>
+    <string name="field_type_multi">Több választás</string>
 </resources>

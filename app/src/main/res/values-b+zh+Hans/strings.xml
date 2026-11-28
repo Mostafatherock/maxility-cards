@@ -531,4 +531,12 @@
     <string name="activity_what">发生了什么？</string>
     <string name="activity_today">今天</string>
     <string name="activity_yesterday">昨天</string>
+    <string name="yes">是</string>
+    <string name="field_type">类型</string>
+    <string name="field_options">选项，每行一个</string>
+    <string name="field_type_text">文本</string>
+    <string name="field_type_long">长文本</string>
+    <string name="field_type_dropdown">单选</string>
+    <string name="field_type_yesno">是 / 否</string>
+    <string name="field_type_multi">多选</string>
 </resources>

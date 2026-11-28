@@ -531,4 +531,12 @@
     <string name="activity_what">Τι έγινε;</string>
     <string name="activity_today">Σήμερα</string>
     <string name="activity_yesterday">Χθες</string>
+    <string name="yes">Ναι</string>
+    <string name="field_type">Τύπος</string>
+    <string name="field_options">Επιλογές, μία ανά γραμμή</string>
+    <string name="field_type_text">Κείμενο</string>
+    <string name="field_type_long">Μεγάλο κείμενο</string>
+    <string name="field_type_dropdown">Μία επιλογή</string>
+    <string name="field_type_yesno">Ναι / Όχι</string>
+    <string name="field_type_multi">Πολλές επιλογές</string>
 </resources>

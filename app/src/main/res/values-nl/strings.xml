@@ -531,4 +531,12 @@
     <string name="activity_what">Wat is er gebeurd?</string>
     <string name="activity_today">Vandaag</string>
     <string name="activity_yesterday">Gisteren</string>
+    <string name="yes">Ja</string>
+    <string name="field_type">Type</string>
+    <string name="field_options">Keuzes, één per regel</string>
+    <string name="field_type_text">Tekst</string>
+    <string name="field_type_long">Lange tekst</string>
+    <string name="field_type_dropdown">Eén keuze</string>
+    <string name="field_type_yesno">Ja / Nee</string>
+    <string name="field_type_multi">Meerdere keuzes</string>
 </resources>

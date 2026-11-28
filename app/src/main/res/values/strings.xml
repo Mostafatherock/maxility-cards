@@ -558,4 +558,12 @@
     <string name="activity_what">What happened?</string>
     <string name="activity_today">Today</string>
     <string name="activity_yesterday">Yesterday</string>
+    <string name="yes">Yes</string>
+    <string name="field_type">Type</string>
+    <string name="field_options">Choices, one per line</string>
+    <string name="field_type_text">Text</string>
+    <string name="field_type_long">Long text</string>
+    <string name="field_type_dropdown">One choice</string>
+    <string name="field_type_yesno">Yes / No</string>
+    <string name="field_type_multi">Several choices</string>
 </resources>

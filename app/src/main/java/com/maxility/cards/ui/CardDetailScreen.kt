@@ -457,7 +457,7 @@ fun CardDetailScreen(
             Field(stringResource(R.string.col_services), services, { services = it }, singleLine = false)
 
             customFields.forEach { f: CustomField ->
-                Field(f.name, custom[f.id].orEmpty(), { custom[f.id] = it }, singleLine = false)
+                CustomFieldInput(f, custom[f.id].orEmpty()) { custom[f.id] = it }
             }
 
             Field(stringResource(R.string.col_memo), memo, { memo = it }, singleLine = false)
