@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Google Play store graphics. Render with: node tools/store-graphics/render.mjs -->
+<style>
+  :root { --primary:#0B6E4F; --primary-container:#C3F1DC; --accent:#F0A646; --bg:#F8F6F4; --ink:#1A1815; --muted:#534F4A; --line:#E8E4DF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; background:#ccc; }
+  .art { position:relative; overflow:hidden; }
+  /* ---- icon 512 ---- */
+  #icon { width:512px; height:512px; background:var(--primary); display:grid; place-items:center; }
+  .cardglyph { width:340px; height:208px; background:#fff; border-radius:26px; position:relative; }
+  .cardglyph .avatar { position:absolute; left:40px; top:52px; width:76px; height:76px; border-radius:50%; background:var(--primary); }
+  .cardglyph .body { position:absolute; left:28px; top:136px; width:100px; height:44px; border-radius:50px 50px 0 0; background:var(--primary); }
+  .cardglyph .l { position:absolute; left:156px; height:20px; border-radius:4px; background:var(--primary); }
+  /* ---- feature 1024x500 ---- */
+  #feature { width:1024px; height:500px; background:linear-gradient(120deg, #0B6E4F 0%, #0E8A63 60%, #12A273 100%); color:#fff; }
+  #feature h1 { position:absolute; left:64px; top:118px; font-size:62px; line-height:1.05; font-weight:700; letter-spacing:-1px; }
+  #feature p { position:absolute; left:66px; top:270px; font-size:26px; opacity:.92; width:470px; line-height:1.35; }
+  #feature .pill { position:absolute; left:66px; top:390px; background:var(--accent); color:#311D03; font-weight:700; font-size:20px; padding:10px 20px; border-radius:30px; }
+  #feature .phone { position:absolute; right:70px; top:40px; transform:rotate(6deg); }
+  /* ---- phone frame ---- */
+  .phone { width:300px; height:610px; border-radius:42px; background:#111; padding:12px; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+  .screen { width:100%; height:100%; border-radius:32px; overflow:hidden; background:var(--bg); position:relative; }
+  /* ---- screenshots 1080x1920 ---- */
+  .shot { width:1080px; height:1920px; background:linear-gradient(180deg, #0B6E4F 0%, #0B6E4F 34%, var(--bg) 34%); }
+  .shot h2 { position:absolute; left:80px; right:80px; top:120px; color:#fff; font-size:76px; line-height:1.08; font-weight:700; letter-spacing:-1px; }
+  .shot .sub { position:absolute; left:82px; right:80px; top:330px; color:#DDF6EA; font-size:38px; line-height:1.3; }
+  .shot .phone { position:absolute; left:50%; top:520px; transform:translateX(-50%) scale(2.25); transform-origin:top center; }
+  /* camera screen */
+  .cam { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, #5d5a55, #2a2826); }
+  .cam .frame { position:absolute; left:9%; right:9%; top:34%; height:30%; border:2px solid #fff; border-radius:8px; box-shadow:0 0 0 999px rgba(0,0,0,.45); }
+  .biz { position:absolute; left:12%; right:12%; top:36%; height:26%; background:#FDFCF9; border-radius:6px; padding:12px 14px; }
+  .biz b { display:block; font-size:15px; color:#123; } .biz i { display:block; font-style:normal; font-size:10px; color:#555; margin-top:2px; }
+  .biz .logo { position:absolute; right:12px; top:12px; width:28px; height:28px; border-radius:8px; background:#C0392B; }
+  .biz .row { font-size:9px; color:#333; margin-top:6px; }
+  .modes { position:absolute; left:50%; transform:translateX(-50%); top:68%; background:rgba(0,0,0,.55); border-radius:30px; padding:3px; display:flex; gap:2px; font-size:10px; color:#fff; white-space:nowrap; }
+  .modes span { padding:5px 9px; border-radius:20px; } .modes .on { background:#fff; color:#000; }
+  .shutter { position:absolute; left:50%; bottom:28px; transform:translateX(-50%); width:58px; height:58px; border:4px solid #fff; border-radius:50%; padding:5px; }
+  .shutter div { width:100%; height:100%; border-radius:50%; background:var(--primary); }
+  .toast { position:absolute; left:8%; right:8%; top:8%; background:rgba(0,0,0,.78); color:#fff; border-radius:12px; padding:10px 12px; font-size:11px; }
+  .toast b { color:#7CD2AE; }
+  /* list screen */
+  .bar { height:52px; display:flex; align-items:center; padding:0 14px; font-size:15px; font-weight:600; color:var(--ink); }
+  .search { margin:0 12px 8px; height:34px; border:1px solid #7E7A74; border-radius:20px; display:flex; align-items:center; padding:0 12px; font-size:12px; color:var(--muted); }
+  .chips { display:flex; gap:6px; padding:0 12px 8px; } .chips span { font-size:10px; padding:4px 9px; border-radius:12px; background:var(--line); color:var(--ink); } .chips .on { background:var(--primary); color:#fff; }
+  .rowc { margin:0 10px 7px; background:#fff; border-radius:12px; padding:8px; display:flex; gap:9px; align-items:center; }
+  .thumb { width:96px; height:60px; border-radius:6px; flex:none; position:relative; overflow:hidden; }
+  .thumb:after { content:""; position:absolute; left:8px; top:8px; width:16px; height:16px; border-radius:4px; background:rgba(255,255,255,.75); }
+  .thumb i { position:absolute; left:8px; bottom:9px; width:50px; height:4px; background:rgba(255,255,255,.85); } .thumb i + i { bottom:17px; width:34px; }
+  .rowc b { display:block; font-size:12px; color:var(--ink); } .rowc s { display:block; text-decoration:none; font-size:10px; color:var(--muted); }
+  .tag { display:inline-block; font-size:9px; padding:2px 6px; border-radius:8px; margin-top:3px; background:var(--primary-container); color:#002F1F; }
+  .tag.hot { background:#FEE0DC; color:#55110F; }
+  /* my card screen */
+  .mc { margin:14px 12px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+  .mc .head { background:var(--primary); color:#fff; padding:18px 16px; position:relative; }
+  .mc .head b { font-size:20px; display:block; } .mc .head span { font-size:11px; opacity:.9; display:block; }
+  .mc .head .ph { position:absolute; right:16px; top:16px; width:58px; height:58px; border-radius:50%; background:#C3F1DC; border:3px solid #fff; }
+  .mc .lines { padding:12px 16px; font-size:11px; color:var(--ink); line-height:2.1; }
+  .mc .lines u { text-decoration:none; display:inline-block; width:20px; height:20px; border-radius:50%; background:var(--primary); vertical-align:middle; margin-right:8px; }
+  .qr { width:150px; height:150px; margin:6px auto 4px; background:#fff; padding:8px; border-radius:12px;
+        background-image:repeating-conic-gradient(#1A1815 0 25%, #fff 0 50%); background-size:18px 18px; border:8px solid #fff; }
+  .cap { text-align:center; font-size:10px; color:var(--muted); }
+  .btn { margin:10px 16px 0; height:38px; border-radius:20px; background:var(--primary); color:#fff; font-size:12px; display:grid; place-items:center; }
+  .btn.o { background:transparent; color:var(--primary); border:1px solid var(--primary); }
+</style></head>
+<body>
+
+<div class="art" id="icon">
+  <div class="cardglyph"><div class="avatar"></div><div class="body"></div>
+    <div class="l" style="top:62px;width:140px"></div><div class="l" style="top:100px;width:112px"></div><div class="l" style="top:138px;width:84px"></div>
+  </div>
+</div>
+
+<div class="art" id="feature">
+  <h1>Scan cards.<br>Follow up fast.</h1>
+  <p>Business cards read in a second, on your phone, even offline.</p>
+  <div class="pill">Made for trade shows</div>
+  <div class="phone"><div class="screen">
+    <div class="cam"></div><div class="frame" style="position:absolute;left:9%;right:9%;top:34%;height:30%;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.45)"></div>
+    <div class="biz"><div class="logo"></div><b>Karim Haddad</b><i>Sales Director</i><i>Goldline Industries</i>
+      <div class="row">M +971 50 111 2222</div><div class="row">karim@goldline-industries.com</div></div>
+    <div class="modes"><span class="on">Card</span><span>Multiple</span><span>QR / Badge</span><span>NFC</span></div>
+    <div class="shutter"><div></div></div>
+  </div></div>
+</div>
+
+<div class="art shot" id="shot1">
+  <h2>Snap a card.<br>Hand it back.</h2>
+  <div class="sub">Read in about a second, offline. Front and back, QR codes, badges and NFC.</div>
+  <div class="phone"><div class="screen">
+    <div class="cam"></div><div class="frame" style="position:absolute;left:9%;right:9%;top:34%;height:30%;border:2px solid #7CD2AE;border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.45)"></div>
+    <div class="biz"><div class="logo"></div><b>Karim Haddad</b><i>Sales Director</i><i>Goldline Industries</i>
+      <div class="row">M +971 50 111 2222 · T +971 4 880 1000</div><div class="row">karim@goldline-industries.com</div><div class="row">www.goldline-industries.com</div></div>
+    <div class="toast"><b>✓ Front saved</b><br>Now scan the back, if there is one</div>
+    <div class="modes"><span class="on">Card</span><span>Multiple</span><span>QR / Badge</span><span>NFC</span></div>
+    <div class="shutter"><div></div></div>
+  </div></div>
+</div>
+
+<div class="art shot" id="shot2">
+  <h2>Every lead,<br>by event.</h2>
+  <div class="sub">Tags, stages, reminders and follow-up messages. Export to Excel, contacts or your CRM.</div>
+  <div class="phone"><div class="screen">
+    <div class="bar">Gitex 2026 (48)</div>
+    <div class="search">🔍&nbsp; Search</div>
+    <div class="chips"><span class="on">Hot</span><span>Warm</span><span>Prospect</span><span>Customer</span></div>
+    <div class="rowc"><div class="thumb" style="background:#C0392B"><i></i><i></i></div><div><b>Karim Haddad</b><s>Sales Director</s><s>Goldline Industries</s><span class="tag hot">Hot</span></div></div>
+    <div class="rowc"><div class="thumb" style="background:#1F4E79"><i></i><i></i></div><div><b>Anna Schmidt</b><s>Head of Purchasing</s><s>Müller Logistik GmbH</s><span class="tag">Prospect</span></div></div>
+    <div class="rowc"><div class="thumb" style="background:#2E7D32"><i></i><i></i></div><div><b>Wei Zhang</b><s>Export Manager</s><s>Shenzhen Brightway</s><span class="tag">Warm</span></div></div>
+    <div class="rowc"><div class="thumb" style="background:#6A1B9A"><i></i><i></i></div><div><b>Sara López</b><s>Founder</s><s>Estudio Norte</s><span class="tag">Customer</span></div></div>
+    <div class="rowc"><div class="thumb" style="background:#E65100"><i></i><i></i></div><div><b>Omar Nasser</b><s>Purchasing Manager</s><s>Al Noor Trading</s><span class="tag hot">Hot</span></div></div>
+  </div></div>
+</div>
+
+<div class="art shot" id="shot3">
+  <h2>Your card,<br>always with you.</h2>
+  <div class="sub">Share it as a QR code, an image, a contact file or your email signature.</div>
+  <div class="phone"><div class="screen">
+    <div class="bar">My card</div>
+    <div class="mc"><div class="head"><b>Jordan Rivers</b><span>Founder</span><span><b style="font-size:11px;display:inline">Maxility</b></span><div class="ph"></div></div>
+      <div class="lines"><u></u>+971 50 123 4567<br><u></u>jordan@maxility.com<br><u></u>maxility.com<br><u></u>Business Bay, Dubai</div></div>
+    <div class="qr"></div>
+    <div class="cap">Scan with any phone camera to save my contact</div>
+    <div class="btn">Show QR full screen</div>
+    <div class="btn o">Share my card</div>
+  </div></div>
+</div>
+
+</body></html>
