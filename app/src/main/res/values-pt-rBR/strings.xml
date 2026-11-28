@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Adicionar aos contatos</string>
     <string name="scan_next">Escanear próximo</string>
     <string name="add_to_memo">Adicionar à nota / regravar</string>
-    <string name="phones_header">Telefones (até %1$d)</string>
+    <string name="phones_header">Telefones</string>
     <string name="phone_label">Rótulo</string>
     <string name="phone_label_default">Telefone</string>
     <string name="phone_number">Número</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Remover unidade</string>
     <string name="location_phones">Números, um por linha (ex. Fax +55 11 3000 0000)</string>
     <string name="col_other_locations">Outras unidades</string>
-    <string name="col_phone_more">Mais telefones</string>
+    <string name="col_phone_more">Outros telefones</string>
+    <string name="show_all_phones">Mostrar todos (%1$d)</string>
 </resources>

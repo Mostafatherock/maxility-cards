@@ -62,7 +62,7 @@
     <string name="add_to_contacts">連絡先に追加</string>
     <string name="scan_next">次をスキャン</string>
     <string name="add_to_memo">メモに追加 / 録り直し</string>
-    <string name="phones_header">電話番号（最大%1$d件）</string>
+    <string name="phones_header">電話番号</string>
     <string name="phone_label">ラベル</string>
     <string name="phone_label_default">電話</string>
     <string name="phone_number">番号</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">番号を1行に1つ（例：Fax +81 3 1234 5678）</string>
     <string name="col_other_locations">その他の拠点</string>
     <string name="col_phone_more">その他の電話番号</string>
+    <string name="show_all_phones">すべて表示（%1$d）</string>
 </resources>

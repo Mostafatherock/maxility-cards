@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Lägg till i kontakter</string>
     <string name="scan_next">Skanna nästa</string>
     <string name="add_to_memo">Lägg till / spela in igen</string>
-    <string name="phones_header">Telefoner (upp till %1$d)</string>
+    <string name="phones_header">Telefoner</string>
     <string name="phone_label">Etikett</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Nummer</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Ta bort plats</string>
     <string name="location_phones">Nummer, ett per rad (t.ex. Fax +46 8 123 456 78)</string>
     <string name="col_other_locations">Andra platser</string>
-    <string name="col_phone_more">Fler telefonnummer</string>
+    <string name="col_phone_more">Andra telefonnummer</string>
+    <string name="show_all_phones">Visa alla (%1$d)</string>
 </resources>

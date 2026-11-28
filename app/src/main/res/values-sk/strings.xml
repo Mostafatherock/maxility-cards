@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Pridať do kontaktov</string>
     <string name="scan_next">Skenovať ďalšiu</string>
     <string name="add_to_memo">Doplniť poznámku / nahrať znova</string>
-    <string name="phones_header">Telefóny (až %1$d)</string>
+    <string name="phones_header">Telefóny</string>
     <string name="phone_label">Štítok</string>
     <string name="phone_label_default">Telefón</string>
     <string name="phone_number">Číslo</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Čísla, jedno na riadok (napr. Fax +421 2 1234 5678)</string>
     <string name="col_other_locations">Ďalšie pobočky</string>
     <string name="col_phone_more">Ďalšie telefóny</string>
+    <string name="show_all_phones">Zobraziť všetko (%1$d)</string>
 </resources>

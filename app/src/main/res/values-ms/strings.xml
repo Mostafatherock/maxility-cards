@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Tambah ke kenalan</string>
     <string name="scan_next">Imbas seterusnya</string>
     <string name="add_to_memo">Tambah ke nota / rakam semula</string>
-    <string name="phones_header">Telefon (sehingga %1$d)</string>
+    <string name="phones_header">Telefon</string>
     <string name="phone_label">Label</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Nombor</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Nombor, satu setiap baris (cth. Fax +60 3 1234 5678)</string>
     <string name="col_other_locations">Lokasi lain</string>
     <string name="col_phone_more">Telefon lain</string>
+    <string name="show_all_phones">Tunjuk semua (%1$d)</string>
 </resources>

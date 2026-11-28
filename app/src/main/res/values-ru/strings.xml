@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Добавить в контакты</string>
     <string name="scan_next">Сканировать следующую</string>
     <string name="add_to_memo">Дополнить заметку / перезаписать</string>
-    <string name="phones_header">Телефоны (до %1$d)</string>
+    <string name="phones_header">Телефоны</string>
     <string name="phone_label">Метка</string>
     <string name="phone_label_default">Телефон</string>
     <string name="phone_number">Номер</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Номера, по одному в строке (напр. Fax +7 495 123 45 67)</string>
     <string name="col_other_locations">Другие площадки</string>
     <string name="col_phone_more">Другие телефоны</string>
+    <string name="show_all_phones">Показать все (%1$d)</string>
 </resources>

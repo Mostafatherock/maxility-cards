@@ -37,7 +37,7 @@ enum class Column(
     PHONE3(R.string.col_phone3, 150),
     PHONE4(R.string.col_phone4, 150),
     PHONE5(R.string.col_phone5, 150),
-    /** Numbers 6–8, separated by "; ". */
+    /** Numbers after the fifth, separated by "; ". */
     PHONE_MORE(R.string.col_phone_more, 200),
     EMAIL1(R.string.col_email1, 210),
     EMAIL2(R.string.col_email2, 210),

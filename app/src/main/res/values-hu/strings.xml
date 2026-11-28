@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Hozzáadás a névjegyzékhez</string>
     <string name="scan_next">Következő beolvasása</string>
     <string name="add_to_memo">Hozzáadás a jegyzethez / újrafelvétel</string>
-    <string name="phones_header">Telefonok (legfeljebb %1$d)</string>
+    <string name="phones_header">Telefonok</string>
     <string name="phone_label">Címke</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Szám</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Számok, soronként egy (pl. Fax +36 1 234 5678)</string>
     <string name="col_other_locations">További telephelyek</string>
     <string name="col_phone_more">További telefonszámok</string>
+    <string name="show_all_phones">Az összes (%1$d)</string>
 </resources>

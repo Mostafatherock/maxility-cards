@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Dodaj u kontakte</string>
     <string name="scan_next">Skeniraj sljedeću</string>
     <string name="add_to_memo">Dodaj bilješci / snimi ponovno</string>
-    <string name="phones_header">Telefoni (do %1$d)</string>
+    <string name="phones_header">Telefoni</string>
     <string name="phone_label">Oznaka</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Broj</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Ukloni lokaciju</string>
     <string name="location_phones">Brojevi, jedan po retku (npr. Fax +385 1 234 5678)</string>
     <string name="col_other_locations">Ostale lokacije</string>
-    <string name="col_phone_more">Još telefona</string>
+    <string name="col_phone_more">Ostali telefoni</string>
+    <string name="show_all_phones">Prikaži sve (%1$d)</string>
 </resources>

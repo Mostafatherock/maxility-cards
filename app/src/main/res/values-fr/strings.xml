@@ -63,7 +63,7 @@
     <string name="add_to_contacts">Ajouter aux contacts</string>
     <string name="scan_next">Scanner la suivante</string>
     <string name="add_to_memo">Compléter le mémo / réenregistrer</string>
-    <string name="phones_header">Téléphones (jusqu’à %1$d)</string>
+    <string name="phones_header">Téléphones</string>
     <string name="phone_label">Libellé</string>
     <string name="phone_label_default">Téléphone</string>
     <string name="phone_number">Numéro</string>
@@ -454,4 +454,5 @@
     <string name="location_phones">Numéros, un par ligne (ex. Fax +33 1 23 45 67 89)</string>
     <string name="col_other_locations">Autres sites</string>
     <string name="col_phone_more">Autres téléphones</string>
+    <string name="show_all_phones">Tout afficher (%1$d)</string>
 </resources>

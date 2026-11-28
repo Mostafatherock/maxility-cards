@@ -62,7 +62,7 @@
     <string name="add_to_contacts">연락처에 추가</string>
     <string name="scan_next">다음 스캔</string>
     <string name="add_to_memo">메모에 추가 / 다시 녹음</string>
-    <string name="phones_header">전화번호(최대 %1$d개)</string>
+    <string name="phones_header">전화번호</string>
     <string name="phone_label">라벨</string>
     <string name="phone_label_default">전화</string>
     <string name="phone_number">번호</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">사업장 삭제</string>
     <string name="location_phones">번호를 한 줄에 하나씩 (예: Fax +82 2 1234 5678)</string>
     <string name="col_other_locations">기타 사업장</string>
-    <string name="col_phone_more">추가 전화번호</string>
+    <string name="col_phone_more">기타 전화번호</string>
+    <string name="show_all_phones">모두 보기(%1$d)</string>
 </resources>

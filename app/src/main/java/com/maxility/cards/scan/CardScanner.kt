@@ -16,7 +16,7 @@ import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
-import com.maxility.cards.data.keepImportant
+import com.maxility.cards.data.ranked
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -164,7 +164,7 @@ class CardScanner(
         }
         val digits = { s: String -> s.filter(Char::isDigit).takeLast(9) }
         val phones = (card.phones + qrPhones.filter { q -> card.phones.none { digits(it.number) == digits(q.number) } })
-            .keepImportant()
+            .ranked()
         return card.copy(
             name = card.name.ifEmpty { info.name?.formattedName.orEmpty() },
             title = card.title.ifEmpty { info.title.orEmpty() },

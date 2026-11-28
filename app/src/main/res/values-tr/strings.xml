@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Kişilere ekle</string>
     <string name="scan_next">Sonrakini tara</string>
     <string name="add_to_memo">Nota ekle / yeniden kaydet</string>
-    <string name="phones_header">Telefonlar (en fazla %1$d)</string>
+    <string name="phones_header">Telefonlar</string>
     <string name="phone_label">Etiket</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Numara</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Numaralar, her satıra bir (örn. Fax +90 212 123 45 67)</string>
     <string name="col_other_locations">Diğer konumlar</string>
     <string name="col_phone_more">Diğer telefonlar</string>
+    <string name="show_all_phones">Tümünü göster (%1$d)</string>
 </resources>

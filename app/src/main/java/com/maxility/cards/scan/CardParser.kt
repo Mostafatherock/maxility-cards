@@ -3,7 +3,7 @@ package com.maxility.cards.scan
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Location
 import com.maxility.cards.data.Phone
-import com.maxility.cards.data.keepImportant
+import com.maxility.cards.data.ranked
 
 /** One line of OCR output. [height] is the text height in pixels (bigger text = likely name/company). */
 /** One line read from the card; [left] / [top] give its position in the upright photo (-1 when unknown). */
@@ -128,14 +128,14 @@ object CardParser {
         "whatsapp" to "WhatsApp", "mobile" to "Mobile", "mob" to "Mobile", "cell" to "Mobile", "gsm" to "Mobile",
         "m" to "Mobile", "fax" to "Fax", "f" to "Fax", "direct" to "Direct", "dir" to "Direct", "d" to "Direct",
         "office" to "Office", "off" to "Office", "o" to "Office", "tel" to "Phone", "phone" to "Phone",
-        "ph" to "Phone", "t" to "Phone", "p" to "Phone", "home" to "Home", "h" to "Home",
+        "ph" to "Phone", "t" to "Office", "p" to "Phone", "home" to "Home", "h" to "Home",
         // Other languages
         "mobil" to "Mobile", "handy" to "Mobile", "móvil" to "Mobile", "movil" to "Mobile", "cel" to "Mobile",
         "celular" to "Mobile", "portable" to "Mobile", "port" to "Mobile", "telemóvel" to "Mobile",
         "telemovel" to "Mobile", "cellulare" to "Mobile", "cell." to "Mobile",
         "telefon" to "Phone", "teléfono" to "Phone", "telefono" to "Phone", "telefone" to "Phone",
         "tél" to "Phone", "tél." to "Phone", "telf" to "Phone", "büro" to "Office", "bureau" to "Office",
-        "oficina" to "Office", "escritório" to "Office", "ufficio" to "Office", "durchwahl" to "Direct",
+        "oficina" to "Office", "toll" to "Toll-free", "tollfree" to "Toll-free", "freephone" to "Toll-free", "switchboard" to "Switchboard", "escritório" to "Office", "ufficio" to "Office", "durchwahl" to "Direct",
     )
 
     /** [customFields] are the names of the user's own fields; labelled lines ("Sister company: ABC") fill them. */
@@ -205,9 +205,9 @@ object CardParser {
                 val digits = m.value.count { it.isDigit() }
                 if (digits !in 7..15) continue
                 if (looksLikeDateOrPostal(m.value)) continue
-                val number = normalizePhone(m.value)
-                if (phones.none { digitsOnly(it.number) == digitsOnly(number) }) {
-                    phones += Phone(labelFor(text, m.range.first), number)
+                val label = labelFor(text, m.range.first)
+                for (number in expandRange(normalizePhone(m.value))) {
+                    if (phones.none { digitsOnly(it.number) == digitsOnly(number) }) phones += Phone(label, number)
                 }
                 digitsInLine += digits
             }
@@ -254,7 +254,7 @@ object CardParser {
             name = nameIdx?.let { toNiceCase(clean[it].text) } ?: "",
             title = titleIdx?.let { clean[it].text } ?: "",
             company = company,
-            phones = phones.keepImportant(),
+            phones = phones.ranked(),
             emails = emails.toList(),
             websites = websites.toList(),
             address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },
@@ -455,6 +455,14 @@ object CardParser {
         Regex("""^\d{1,2}[./\-]\d{1,2}[./\-]\d{2,4}$""").matches(s.trim())
 
     private fun digitsOnly(s: String) = s.filter { it.isDigit() }
+
+    /** "+971 6 538811-12" = two lines: "+971 6 538811" and "+971 6 538812". German "-0" extensions stay as they are. */
+    private fun expandRange(number: String): List<String> {
+        val m = Regex("""^(.*?)(\d{5,})-(\d{2})$""").find(number) ?: return listOf(number)
+        val (prefix, base, end) = m.destructured
+        val second = base.dropLast(2) + end
+        return if (second.toLong() > base.toLong()) listOf(prefix + base, prefix + second) else listOf(number)
+    }
 
     private fun normalizePhone(raw: String): String {
         var s = raw.trim().replace(Regex("""\s+"""), " ")

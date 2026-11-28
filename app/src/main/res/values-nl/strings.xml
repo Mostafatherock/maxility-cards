@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Toevoegen aan contacten</string>
     <string name="scan_next">Volgende scannen</string>
     <string name="add_to_memo">Aan notitie toevoegen / opnieuw opnemen</string>
-    <string name="phones_header">Telefoons (max. %1$d)</string>
+    <string name="phones_header">Telefoons</string>
     <string name="phone_label">Label</string>
     <string name="phone_label_default">Telefoon</string>
     <string name="phone_number">Nummer</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Locatie verwijderen</string>
     <string name="location_phones">Nummers, één per regel (bijv. Fax +31 20 123 4567)</string>
     <string name="col_other_locations">Andere locaties</string>
-    <string name="col_phone_more">Meer telefoonnummers</string>
+    <string name="col_phone_more">Andere telefoonnummers</string>
+    <string name="show_all_phones">Alles tonen (%1$d)</string>
 </resources>

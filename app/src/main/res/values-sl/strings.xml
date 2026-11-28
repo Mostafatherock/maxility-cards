@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Dodaj med stike</string>
     <string name="scan_next">Skeniraj naslednjo</string>
     <string name="add_to_memo">Dodaj k opombi / posnemi znova</string>
-    <string name="phones_header">Telefoni (do %1$d)</string>
+    <string name="phones_header">Telefoni</string>
     <string name="phone_label">Oznaka</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Številka</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Odstrani lokacijo</string>
     <string name="location_phones">Številke, ena v vrstici (npr. Fax +386 1 234 5678)</string>
     <string name="col_other_locations">Druge lokacije</string>
-    <string name="col_phone_more">Več telefonov</string>
+    <string name="col_phone_more">Drugi telefoni</string>
+    <string name="show_all_phones">Pokaži vse (%1$d)</string>
 </resources>

@@ -42,6 +42,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -152,7 +156,9 @@ fun CardViewContent(
         if (hasContact) SectionBox {
             var first = true
             fun divider(): Boolean { val d = !first; first = false; return d }
-            phones.forEach { p ->
+            // The first 5 numbers, then "Show all (n)" for cards with many.
+            var allPhones by rememberSaveable(card.id) { mutableStateOf(false) }
+            (if (allPhones) phones else phones.take(5)).forEach { p ->
                 val acts = ContactActions.forPhone(p.number, phoneRegion)
                 DetailRow(
                     icon = phoneIcon(p.label), label = p.label, value = p.number, divider = divider(),
@@ -165,6 +171,12 @@ fun CardViewContent(
                         }
                     },
                 )
+            }
+            if (phones.size > 5 && !allPhones) {
+                RowDivider(indent = true)
+                TextButton(onClick = { allPhones = true }, modifier = Modifier.padding(start = 48.dp)) {
+                    Text(stringResource(R.string.show_all_phones, phones.size))
+                }
             }
             card.emails.forEach { e ->
                 DetailRow(Icons.Filled.Email, stringResource(R.string.col_email1), e, divider(), onClick = { ContactActions.forEmail(e).first().run(context) })

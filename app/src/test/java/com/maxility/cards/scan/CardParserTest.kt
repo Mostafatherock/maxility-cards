@@ -29,7 +29,7 @@ class CardParserTest {
         assertEquals(3, card.phones.size)
         assertEquals("Mobile", card.phones[0].label)
         assertEquals("+971 50 123 4567", card.phones[0].number)
-        assertEquals("Phone", card.phones[1].label)
+        assertEquals("Office", card.phones[1].label) // "T"
         assertEquals("Fax", card.phones[2].label)
         assertTrue(card.address.contains("Dubai"))
     }
@@ -63,9 +63,10 @@ class CardParserTest {
             Home 011 222 6666
             """.trimIndent()
         )
-        assertEquals(6, card.phones.size) // up to 8 are kept now
+        assertEquals(6, card.phones.size) // every number is kept
         assertEquals("+966 55 111 2222", card.phones[0].number)
-        assertEquals("WhatsApp", card.phones[2].label)
+        assertEquals("WhatsApp", card.phones[1].label) // mobile numbers first
+        assertEquals("Fax", card.phones.last().label)
     }
 
     @Test
@@ -233,7 +234,7 @@ class CardParserTest {
         val (a, b, c) = card.locations
         assertEquals("Plastics Factory (Dubai)", a.name)
         assertEquals("Plot 45, Jebel Ali Industrial Area 1", a.address)
-        assertEquals(listOf("Phone" to "+971 4 880 1000", "Fax" to "+971 4 880 1001"), a.phones.map { it.label to it.number })
+        assertEquals(listOf("Office" to "+971 4 880 1000", "Fax" to "+971 4 880 1001"), a.phones.map { it.label to it.number })
         assertEquals("Brass Products Factory (Sharjah)", b.name)
         assertEquals("Industrial Area 13, Sharjah", b.address)
         assertEquals(2, b.phones.size)
@@ -256,31 +257,27 @@ class CardParserTest {
         assertEquals(1, card.phones.size)
     }
 
-    /** Cards with many numbers: up to 8 are kept, and the mobile is never the one dropped. */
+    /** The owner's example: the person's mobile on the front, three sites with T / F (one as a range) on the back. */
     @Test
-    fun manyNumbersKeepTheMobile() {
+    fun manyNumbersMobileFirstFaxLastRangesSplit() {
         val card = CardParser.parse(
             """
             Omar Nasser
             Purchasing Manager
-            T: +971 4 100 0001
-            T: +971 4 100 0002
-            F: +971 4 100 0003
-            F: +971 4 100 0004
-            T: +971 4 100 0005
-            T: +971 4 100 0006
-            Direct: +971 4 100 0007
-            F: +971 4 100 0008
-            T: +971 4 100 0009
-            M: +971 50 999 8888
-            WhatsApp: +971 55 777 6666
+            mob. +971 50 999 8888
+            omar@example-group.com
+            T +971 4 880 1000
+            F +971 4 880 1001
+            T +971 6 538811-12
+            F +971 6 538813
+            T +971 6 740 3000
+            F +971 6 740 3001
             """.trimIndent()
         )
         assertEquals(8, card.phones.size)
-        assertTrue(card.phones.any { it.number == "+971 50 999 8888" && it.label == "Mobile" })
-        assertTrue(card.phones.any { it.label == "WhatsApp" })
-        assertTrue(card.phones.any { it.label == "Direct" })
-        assertTrue(card.phones.none { it.label == "Fax" }) // faxes go first
-        assertEquals("+971 4 100 0001", card.phones.first().number) // order kept
+        assertEquals("Mobile" to "+971 50 999 8888", card.phones[0].label to card.phones[0].number)
+        assertTrue(card.phones.any { it.number == "+971 6 538811" } && card.phones.any { it.number == "+971 6 538812" })
+        assertEquals(listOf("Office", "Office", "Office", "Office"), card.phones.drop(1).take(4).map { it.label })
+        assertEquals(listOf("Fax", "Fax", "Fax"), card.phones.takeLast(3).map { it.label })
     }
 }

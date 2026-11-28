@@ -62,7 +62,7 @@
     <string name="add_to_contacts">加入聯絡人</string>
     <string name="scan_next">掃描下一張</string>
     <string name="add_to_memo">加入備註 / 重新錄製</string>
-    <string name="phones_header">電話（最多 %1$d 個）</string>
+    <string name="phones_header">電話</string>
     <string name="phone_label">標籤</string>
     <string name="phone_label_default">電話</string>
     <string name="phone_number">號碼</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">移除據點</string>
     <string name="location_phones">號碼，每行一個（如 Fax +886 2 1234 5678）</string>
     <string name="col_other_locations">其他據點</string>
-    <string name="col_phone_more">更多電話</string>
+    <string name="col_phone_more">其他電話</string>
+    <string name="show_all_phones">全部顯示（%1$d）</string>
 </resources>

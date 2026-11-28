@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Додати до контактів</string>
     <string name="scan_next">Сканувати наступну</string>
     <string name="add_to_memo">Доповнити нотатку / перезаписати</string>
-    <string name="phones_header">Телефони (до %1$d)</string>
+    <string name="phones_header">Телефони</string>
     <string name="phone_label">Мітка</string>
     <string name="phone_label_default">Телефон</string>
     <string name="phone_number">Номер</string>
@@ -453,4 +453,5 @@
     <string name="location_phones">Номери, по одному в рядку (напр. Fax +380 44 123 4567)</string>
     <string name="col_other_locations">Інші майданчики</string>
     <string name="col_phone_more">Інші телефони</string>
+    <string name="show_all_phones">Показати всі (%1$d)</string>
 </resources>

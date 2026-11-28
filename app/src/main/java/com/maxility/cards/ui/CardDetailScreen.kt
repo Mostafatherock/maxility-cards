@@ -383,7 +383,7 @@ fun CardDetailScreen(
             Field(stringResource(R.string.col_title), title, { title = it })
             Field(stringResource(R.string.col_company), company, { company = it })
 
-            Text(stringResource(R.string.phones_header, CardEntity.MAX_PHONES), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.phones_header), style = MaterialTheme.typography.titleSmall)
             phones.forEachIndexed { i, p ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(

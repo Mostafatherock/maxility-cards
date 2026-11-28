@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Lisää yhteystietoihin</string>
     <string name="scan_next">Skannaa seuraava</string>
     <string name="add_to_memo">Lisää muistiinpanoon / nauhoita uudelleen</string>
-    <string name="phones_header">Puhelimet (enintään %1$d)</string>
+    <string name="phones_header">Puhelimet</string>
     <string name="phone_label">Tunniste</string>
     <string name="phone_label_default">Puhelin</string>
     <string name="phone_number">Numero</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Poista toimipaikka</string>
     <string name="location_phones">Numerot, yksi riville (esim. Fax +358 9 1234 5678)</string>
     <string name="col_other_locations">Muut toimipaikat</string>
-    <string name="col_phone_more">Lisää puhelinnumeroita</string>
+    <string name="col_phone_more">Muut puhelinnumerot</string>
+    <string name="show_all_phones">Näytä kaikki (%1$d)</string>
 </resources>

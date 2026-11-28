@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Føj til kontakter</string>
     <string name="scan_next">Scan næste</string>
     <string name="add_to_memo">Tilføj til note / optag igen</string>
-    <string name="phones_header">Telefoner (op til %1$d)</string>
+    <string name="phones_header">Telefoner</string>
     <string name="phone_label">Etiket</string>
     <string name="phone_label_default">Telefon</string>
     <string name="phone_number">Nummer</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Fjern lokation</string>
     <string name="location_phones">Numre, ét pr. linje (fx Fax +45 33 12 34 56)</string>
     <string name="col_other_locations">Andre lokationer</string>
-    <string name="col_phone_more">Flere telefonnumre</string>
+    <string name="col_phone_more">Andre telefonnumre</string>
+    <string name="show_all_phones">Vis alle (%1$d)</string>
 </resources>

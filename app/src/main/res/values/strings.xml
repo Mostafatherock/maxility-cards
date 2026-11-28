@@ -85,7 +85,7 @@
     <string name="add_to_contacts">Add to contacts</string>
     <string name="scan_next">Scan next</string>
     <string name="add_to_memo">Add to memo / re-record</string>
-    <string name="phones_header">Phones (up to %1$d)</string>
+    <string name="phones_header">Phones</string>
     <string name="phone_label">Label</string>
     <string name="phone_label_default">Phone</string>
     <string name="phone_number">Number</string>
@@ -479,5 +479,6 @@
     <string name="location_remove">Remove location</string>
     <string name="location_phones">Numbers, one per line (e.g. Fax +971 4 880 1001)</string>
     <string name="col_other_locations">Other locations</string>
-    <string name="col_phone_more">More phones</string>
+    <string name="col_phone_more">Other phones</string>
+    <string name="show_all_phones">Show all (%1$d)</string>
 </resources>

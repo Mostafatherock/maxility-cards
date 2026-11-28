@@ -62,7 +62,7 @@
     <string name="add_to_contacts">Προσθήκη στις επαφές</string>
     <string name="scan_next">Σάρωση επόμενης</string>
     <string name="add_to_memo">Προσθήκη στη σημείωση / νέα ηχογράφηση</string>
-    <string name="phones_header">Τηλέφωνα (έως %1$d)</string>
+    <string name="phones_header">Τηλέφωνα</string>
     <string name="phone_label">Ετικέτα</string>
     <string name="phone_label_default">Τηλέφωνο</string>
     <string name="phone_number">Αριθμός</string>
@@ -452,5 +452,6 @@
     <string name="location_remove">Αφαίρεση τοποθεσίας</string>
     <string name="location_phones">Αριθμοί, ένας ανά γραμμή (π.χ. Fax +30 21 0123 4567)</string>
     <string name="col_other_locations">Άλλες τοποθεσίες</string>
-    <string name="col_phone_more">Περισσότερα τηλέφωνα</string>
+    <string name="col_phone_more">Άλλα τηλέφωνα</string>
+    <string name="show_all_phones">Εμφάνιση όλων (%1$d)</string>
 </resources>
