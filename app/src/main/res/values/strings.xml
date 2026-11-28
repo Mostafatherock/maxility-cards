@@ -486,4 +486,7 @@
     <string name="share_contact_file">Contact file</string>
     <string name="share_contact_hint">A .vcf file: opens as a new contact on the other phone</string>
     <string name="save_contact">Save contact</string>
+    <string name="card_contains">This card contains %1$s</string>
+    <string name="card_unreadable">This card contains characters that can\'t be read. Download the language in Settings → Card languages to scan it correctly.</string>
+    <string name="open_card_languages">Open Card languages</string>
 </resources>

@@ -459,4 +459,7 @@
     <string name="share_contact_file">Αρχείο επαφής</string>
     <string name="share_contact_hint">Ένα αρχείο .vcf: ανοίγει ως νέα επαφή στο άλλο κινητό</string>
     <string name="save_contact">Αποθήκευση επαφής</string>
+    <string name="card_contains">Αυτή η κάρτα περιέχει %1$s</string>
+    <string name="card_unreadable">Αυτή η κάρτα έχει χαρακτήρες που δεν διαβάζονται. Κατεβάστε τη γλώσσα στις Ρυθμίσεις → Γλώσσες καρτών για σωστή σάρωση.</string>
+    <string name="open_card_languages">Άνοιγμα Γλωσσών καρτών</string>
 </resources>

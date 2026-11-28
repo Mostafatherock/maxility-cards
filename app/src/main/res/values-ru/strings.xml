@@ -459,4 +459,7 @@
     <string name="share_contact_file">Файл контакта</string>
     <string name="share_contact_hint">Файл .vcf: откроется на другом телефоне как новый контакт</string>
     <string name="save_contact">Сохранить контакт</string>
+    <string name="card_contains">На визитке есть язык: %1$s</string>
+    <string name="card_unreadable">На визитке есть символы, которые не удаётся прочитать. Скачайте язык в Настройках → Языки визиток, чтобы отсканировать её правильно.</string>
+    <string name="open_card_languages">Открыть «Языки визиток»</string>
 </resources>

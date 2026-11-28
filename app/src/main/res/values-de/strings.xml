@@ -460,4 +460,7 @@
     <string name="share_contact_file">Kontaktdatei</string>
     <string name="share_contact_hint">Eine .vcf-Datei: öffnet sich auf dem anderen Handy als neuer Kontakt</string>
     <string name="save_contact">Kontakt speichern</string>
+    <string name="card_contains">Diese Karte enthält %1$s</string>
+    <string name="card_unreadable">Diese Karte enthält Zeichen, die nicht gelesen werden können. Lade die Sprache unter Einstellungen → Kartensprachen herunter, um sie richtig zu scannen.</string>
+    <string name="open_card_languages">Kartensprachen öffnen</string>
 </resources>

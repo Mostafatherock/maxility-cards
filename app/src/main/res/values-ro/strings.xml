@@ -459,4 +459,7 @@
     <string name="share_contact_file">Fișier de contact</string>
     <string name="share_contact_hint">Un fișier .vcf: se deschide ca un contact nou pe celălalt telefon</string>
     <string name="save_contact">Salvează contactul</string>
+    <string name="card_contains">Această carte conține %1$s</string>
+    <string name="card_unreadable">Această carte conține caractere care nu pot fi citite. Descarcă limba din Setări → Limbile cărților ca să o scanezi corect.</string>
+    <string name="open_card_languages">Deschide Limbile cărților</string>
 </resources>

@@ -28,6 +28,9 @@ import android.nfc.NfcAdapter
 import android.os.Build
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Flip
 import androidx.compose.animation.core.RepeatMode
@@ -175,6 +178,8 @@ fun ScanScreen(
     monetization: Monetization,
     onOpenList: () -> Unit,
     onSaved: (Long) -> Unit,
+    /** Opens Settings → Card languages (from the "can't be read" message). */
+    onCardLanguages: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -448,6 +453,7 @@ fun ScanScreen(
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
                 tagOptions = tagOptions,
+                notice = languageNotice(s.result.languages, s.result.unreadable, onCardLanguages),
                 onSave = { r ->
                     val audio = r.audioPath
                     scope.launch {
@@ -821,5 +827,35 @@ private fun NfcWaiting(nfcOff: Boolean, modifier: Modifier = Modifier) {
             stringResource(R.string.nfc_waiting), color = Color.White.copy(alpha = 0.7f),
             style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
         )
+    }
+}
+
+/**
+ * After a scan: "This card contains Chinese" (languages other than English), or, when part of the card
+ * couldn't be read, a hint to download its language in Settings → Card languages.
+ */
+private fun languageNotice(languages: Set<String>, unreadable: Boolean, onCardLanguages: () -> Unit): (@Composable () -> Unit)? {
+    if (languages.isEmpty() && !unreadable) return null
+    return {
+        val names = languages.map { code ->
+            java.util.Locale.forLanguageTag(code).getDisplayLanguage(java.util.Locale.getDefault()).replaceFirstChar { it.titlecase() }
+        }.filter { it.isNotBlank() }
+        Surface(
+            color = if (unreadable) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(10.dp),
+        ) {
+            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Translate, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (unreadable) stringResource(R.string.card_unreadable)
+                        else stringResource(R.string.card_contains, names.joinToString(", ")),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (unreadable) TextButton(onClick = onCardLanguages) { Text(stringResource(R.string.open_card_languages)) }
+            }
+        }
     }
 }

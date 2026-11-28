@@ -459,4 +459,7 @@
     <string name="share_contact_file">連絡先ファイル</string>
     <string name="share_contact_hint">.vcfファイル：相手のスマホで新しい連絡先として開きます</string>
     <string name="save_contact">連絡先を保存</string>
+    <string name="card_contains">この名刺には%1$sが含まれています</string>
+    <string name="card_unreadable">この名刺には読み取れない文字があります。正しく読み取るには、設定 → 名刺の言語 で言語をダウンロードしてください。</string>
+    <string name="open_card_languages">名刺の言語を開く</string>
 </resources>

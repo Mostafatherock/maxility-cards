@@ -459,4 +459,7 @@
     <string name="share_contact_file">Contactbestand</string>
     <string name="share_contact_hint">Een .vcf-bestand: opent als nieuw contact op de andere telefoon</string>
     <string name="save_contact">Contact opslaan</string>
+    <string name="card_contains">Deze kaart bevat %1$s</string>
+    <string name="card_unreadable">Deze kaart bevat tekens die niet gelezen kunnen worden. Download de taal via Instellingen → Kaarttalen om hem goed te scannen.</string>
+    <string name="open_card_languages">Kaarttalen openen</string>
 </resources>

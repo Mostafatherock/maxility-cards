@@ -459,4 +459,7 @@
     <string name="share_contact_file">Yhteystietotiedosto</string>
     <string name="share_contact_hint">.vcf-tiedosto: avautuu toisessa puhelimessa uutena yhteystietona</string>
     <string name="save_contact">Tallenna yhteystieto</string>
+    <string name="card_contains">Kortissa on kieltä: %1$s</string>
+    <string name="card_unreadable">Kortissa on merkkejä, joita ei voi lukea. Lataa kieli kohdasta Asetukset → Korttien kielet, niin skannaus onnistuu.</string>
+    <string name="open_card_languages">Avaa Korttien kielet</string>
 </resources>

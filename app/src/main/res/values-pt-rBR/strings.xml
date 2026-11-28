@@ -459,4 +459,7 @@
     <string name="share_contact_file">Arquivo de contato</string>
     <string name="share_contact_hint">Um arquivo .vcf: abre como novo contato no outro celular</string>
     <string name="save_contact">Salvar contato</string>
+    <string name="card_contains">Este cartão contém %1$s</string>
+    <string name="card_unreadable">Este cartão tem caracteres que não podem ser lidos. Baixe o idioma em Configurações → Idiomas dos cartões para escaneá-lo corretamente.</string>
+    <string name="open_card_languages">Abrir Idiomas dos cartões</string>
 </resources>

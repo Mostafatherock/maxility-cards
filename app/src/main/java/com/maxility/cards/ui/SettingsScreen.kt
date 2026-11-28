@@ -110,8 +110,10 @@ fun SettingsScreen(
     repo: CardRepository? = null,
     columns: ColumnPrefs? = null,
     cloudSync: CloudSync? = null,
+    /** Opens one setting straight away (e.g. "scripts" for Card languages). */
+    openDialog: String? = null,
 ) {
-    var dialog by remember { mutableStateOf<String?>(null) }
+    var dialog by remember { mutableStateOf(openDialog) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var importUri by remember { mutableStateOf<Uri?>(null) }

@@ -459,4 +459,7 @@
     <string name="share_contact_file">Fail kenalan</string>
     <string name="share_contact_hint">Fail .vcf: dibuka sebagai kenalan baharu pada telefon lain</string>
     <string name="save_contact">Simpan kenalan</string>
+    <string name="card_contains">Kad ini mengandungi %1$s</string>
+    <string name="card_unreadable">Kad ini mengandungi aksara yang tidak dapat dibaca. Muat turun bahasa dalam Tetapan → Bahasa kad untuk mengimbasnya dengan betul.</string>
+    <string name="open_card_languages">Buka Bahasa kad</string>
 </resources>

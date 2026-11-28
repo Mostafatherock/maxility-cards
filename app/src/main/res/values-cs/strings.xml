@@ -459,4 +459,7 @@
     <string name="share_contact_file">Soubor kontaktu</string>
     <string name="share_contact_hint">Soubor .vcf: otevře se jako nový kontakt v druhém telefonu</string>
     <string name="save_contact">Uložit kontakt</string>
+    <string name="card_contains">Tato vizitka obsahuje jazyk: %1$s</string>
+    <string name="card_unreadable">Tato vizitka obsahuje znaky, které nelze přečíst. Stáhněte jazyk v Nastavení → Jazyky vizitek, abyste ji naskenovali správně.</string>
+    <string name="open_card_languages">Otevřít Jazyky vizitek</string>
 </resources>

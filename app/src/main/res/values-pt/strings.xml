@@ -460,4 +460,7 @@
     <string name="share_contact_file">Ficheiro de contacto</string>
     <string name="share_contact_hint">Um ficheiro .vcf: abre como novo contacto no outro telemóvel</string>
     <string name="save_contact">Guardar contacto</string>
+    <string name="card_contains">Este cartão contém %1$s</string>
+    <string name="card_unreadable">Este cartão tem caracteres que não podem ser lidos. Transfira o idioma em Definições → Idiomas dos cartões para o digitalizar corretamente.</string>
+    <string name="open_card_languages">Abrir Idiomas dos cartões</string>
 </resources>

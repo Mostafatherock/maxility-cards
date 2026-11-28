@@ -460,4 +460,7 @@
     <string name="share_contact_file">Archivo de contacto</string>
     <string name="share_contact_hint">Un archivo .vcf: se abre como contacto nuevo en el otro móvil</string>
     <string name="save_contact">Guardar contacto</string>
+    <string name="card_contains">Esta tarjeta contiene %1$s</string>
+    <string name="card_unreadable">Esta tarjeta contiene caracteres que no se pueden leer. Descarga el idioma en Ajustes → Idiomas de tarjetas para escanearla bien.</string>
+    <string name="open_card_languages">Abrir Idiomas de tarjetas</string>
 </resources>

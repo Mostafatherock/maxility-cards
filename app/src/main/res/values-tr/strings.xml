@@ -459,4 +459,7 @@
     <string name="share_contact_file">Kişi dosyası</string>
     <string name="share_contact_hint">Bir .vcf dosyası: diğer telefonda yeni kişi olarak açılır</string>
     <string name="save_contact">Kişiyi kaydet</string>
+    <string name="card_contains">Bu kartta %1$s var</string>
+    <string name="card_unreadable">Bu kartta okunamayan karakterler var. Doğru taramak için dili Ayarlar → Kart dilleri bölümünden indirin.</string>
+    <string name="open_card_languages">Kart dillerini aç</string>
 </resources>

@@ -459,4 +459,7 @@
     <string name="share_contact_file">연락처 파일</string>
     <string name="share_contact_hint">.vcf 파일: 상대 휴대폰에서 새 연락처로 열립니다</string>
     <string name="save_contact">연락처 저장</string>
+    <string name="card_contains">이 명함에는 %1$s가 있습니다</string>
+    <string name="card_unreadable">이 명함에 읽을 수 없는 문자가 있습니다. 설정 → 명함 언어에서 언어를 내려받으면 제대로 스캔할 수 있습니다.</string>
+    <string name="open_card_languages">명함 언어 열기</string>
 </resources>

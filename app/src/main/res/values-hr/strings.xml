@@ -459,4 +459,7 @@
     <string name="share_contact_file">Datoteka kontakta</string>
     <string name="share_contact_hint">Datoteka .vcf: na drugom telefonu otvara se kao novi kontakt</string>
     <string name="save_contact">Spremi kontakt</string>
+    <string name="card_contains">Ova posjetnica sadrži jezik: %1$s</string>
+    <string name="card_unreadable">Ova posjetnica sadrži znakove koji se ne mogu pročitati. Preuzmite jezik u Postavkama → Jezici posjetnica da je ispravno skenirate.</string>
+    <string name="open_card_languages">Otvori Jezici posjetnica</string>
 </resources>

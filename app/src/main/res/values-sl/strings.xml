@@ -459,4 +459,7 @@
     <string name="share_contact_file">Datoteka stika</string>
     <string name="share_contact_hint">Datoteka .vcf: na drugem telefonu se odpre kot nov stik</string>
     <string name="save_contact">Shrani stik</string>
+    <string name="card_contains">Ta vizitka vsebuje jezik: %1$s</string>
+    <string name="card_unreadable">Ta vizitka vsebuje znake, ki jih ni mogoče prebrati. Prenesite jezik v Nastavitvah → Jeziki vizitk, da jo pravilno skenirate.</string>
+    <string name="open_card_languages">Odpri Jeziki vizitk</string>
 </resources>

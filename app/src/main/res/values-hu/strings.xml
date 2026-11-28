@@ -459,4 +459,7 @@
     <string name="share_contact_file">Névjegyfájl</string>
     <string name="share_contact_hint">Egy .vcf fájl: a másik telefonon új névjegyként nyílik meg</string>
     <string name="save_contact">Névjegy mentése</string>
+    <string name="card_contains">A kártya nyelve: %1$s</string>
+    <string name="card_unreadable">A kártyán olvashatatlan karakterek vannak. Töltse le a nyelvet a Beállítások → Kártyanyelvek menüben a helyes beolvasáshoz.</string>
+    <string name="open_card_languages">Kártyanyelvek megnyitása</string>
 </resources>

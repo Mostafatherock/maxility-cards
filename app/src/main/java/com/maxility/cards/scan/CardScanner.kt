@@ -40,14 +40,25 @@ enum class CardScript(val bundled: Boolean) {
     }
 }
 
-/** What was read from one side of a card. */
-class SideScan(val lines: List<OcrLine>, val barcodes: List<Barcode>, val text: String, val millis: Long)
+/**
+ * What was read from one side of a card. [languages]: languages found (language codes, e.g. "zh", "de");
+ * [unreadable]: a good part of the text came out as characters the app's readers can't read (e.g. Korean
+ * or Hindi when those readers aren't downloaded, or Arabic).
+ */
+class SideScan(
+    val lines: List<OcrLine>, val barcodes: List<Barcode>, val text: String, val millis: Long,
+    val languages: Set<String> = emptySet(), val unreadable: Boolean = false,
+)
 
 data class ScanResult(
     val card: ParsedCard,
     val qrCodes: List<String>,
     val rawText: String,
     val millis: Long,
+    /** Languages found on the card other than English (language codes). */
+    val languages: Set<String> = emptySet(),
+    /** Part of the card couldn't be read: suggest downloading its language in Settings. */
+    val unreadable: Boolean = false,
 )
 
 /**
@@ -107,6 +118,7 @@ class CardScanner(
                 }
             )
         }
+        val (languages, unreadable) = languagesOf(texts, scripts.isNotEmpty())
         var lines = texts.flatMap { t ->
             t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) } }
         }.distinctBy { it.text }
@@ -117,7 +129,7 @@ class CardScanner(
             )
             lines = runCatching { d.label(lines, upright) }.getOrDefault(lines)
         }
-        SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start)
+        SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start, languages, unreadable)
     }
 
     suspend fun scan(bitmap: Bitmap, rotationDegrees: Int, customFields: List<String> = emptyList()): ScanResult =
@@ -144,7 +156,10 @@ class CardScanner(
             }
         }
         val rawText = sides.map { it.text }.filter { it.isNotBlank() }.joinToString("\n\n--- Back ---\n\n")
-        return ScanResult(parsed, qr.distinct(), rawText, sides.sumOf { it.millis })
+        return ScanResult(
+            parsed, qr.distinct(), rawText, sides.sumOf { it.millis },
+            languages = sides.flatMap { it.languages }.toSet(), unreadable = sides.any { it.unreadable },
+        )
     }
 
     /** A vCard/MeCard QR code is exact data, so use it to fill anything the OCR missed. */
@@ -179,6 +194,8 @@ class CardScanner(
     private fun recognizerFor(script: CardScript): TextRecognizer = extraRecognizers.getOrPut(script) { script.client() }
 
     companion object {
+        private val HANGUL = Regex("[\\uAC00-\\uD7AF\\u1100-\\u11FF]")
+        private val DEVANAGARI = Regex("[\\u0900-\\u097F]")
         private val KANA = Regex("[\\u3040-\\u30FF]")
         private val HAN = Regex("[\\u4E00-\\u9FFF\\u3400-\\u4DBF]")
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
@@ -218,5 +235,24 @@ class CardScanner(
             FileOutputStream(file).use { upright.compress(Bitmap.CompressFormat.JPEG, 90, it) }
             file.absolutePath
         }
+    }
+
+    /**
+     * Which languages the card is in, and whether part of it couldn't be read. Writing systems are seen in the
+     * text itself; for Latin text ML Kit tags each line with its language. Lines the Latin reader is very unsure
+     * about (low confidence, no language) are what Korean, Hindi or Arabic writing turns into without its reader.
+     */
+    private fun languagesOf(texts: List<Text>, extraReaders: Boolean): Pair<Set<String>, Boolean> {
+        val all = texts.joinToString("\n") { it.text }
+        val found = linkedSetOf<String>()
+        if (KANA.containsMatchIn(all)) found += "ja" else if (HAN.containsMatchIn(all)) found += "zh"
+        if (HANGUL.containsMatchIn(all)) found += "ko"
+        if (DEVANAGARI.containsMatchIn(all)) found += "hi"
+        val lines = texts.flatMap { t -> t.textBlocks.flatMap { it.lines } }
+        lines.map { it.recognizedLanguage }.filter { it.isNotBlank() && it != "und" && it != "en" && it.length <= 3 }
+            .groupingBy { it }.eachCount().filter { it.value >= 2 }.keys.forEach { found += it }
+        val unsure = lines.count { runCatching { it.confidence }.getOrDefault(1f) < 0.45f && it.text.count(Char::isLetter) >= 2 }
+        val unreadable = !extraReaders && found.none { it in setOf("ja", "zh") } && lines.size >= 3 && unsure >= 2 && unsure * 4 >= lines.size
+        return found to unreadable
     }
 }

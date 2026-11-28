@@ -94,6 +94,8 @@ fun MemoDialog(
     initialMemo: String = "",
     dismissLabel: String? = null,
     tagOptions: List<String>? = null,
+    /** Shown at the top, e.g. "This card contains Chinese" after a scan. */
+    notice: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
@@ -162,6 +164,7 @@ fun MemoDialog(
         },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                notice?.let { it(); Spacer(Modifier.height(12.dp)) }
                 if (readMillis >= 0) {
                     ExtractedSummary(card, readMillis)
                     Spacer(Modifier.height(16.dp))

@@ -459,4 +459,7 @@
     <string name="share_contact_file">聯絡人檔案</string>
     <string name="share_contact_hint">.vcf 檔案：在對方手機上開啟為新聯絡人</string>
     <string name="save_contact">儲存聯絡人</string>
+    <string name="card_contains">此名片包含%1$s</string>
+    <string name="card_unreadable">此名片含有無法辨識的文字。請在 設定 → 名片語言 中下載該語言以正確掃描。</string>
+    <string name="open_card_languages">開啟名片語言</string>
 </resources>

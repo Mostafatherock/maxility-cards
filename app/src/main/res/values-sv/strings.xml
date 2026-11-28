@@ -459,4 +459,7 @@
     <string name="share_contact_file">Kontaktfil</string>
     <string name="share_contact_hint">En .vcf-fil: öppnas som ny kontakt i den andra telefonen</string>
     <string name="save_contact">Spara kontakt</string>
+    <string name="card_contains">Kortet innehåller %1$s</string>
+    <string name="card_unreadable">Kortet innehåller tecken som inte kan läsas. Ladda ned språket i Inställningar → Kortspråk för att skanna det rätt.</string>
+    <string name="open_card_languages">Öppna Kortspråk</string>
 </resources>

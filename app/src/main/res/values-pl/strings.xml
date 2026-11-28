@@ -459,4 +459,7 @@
     <string name="share_contact_file">Plik kontaktu</string>
     <string name="share_contact_hint">Plik .vcf: otwiera się jako nowy kontakt na drugim telefonie</string>
     <string name="save_contact">Zapisz kontakt</string>
+    <string name="card_contains">Ta wizytówka zawiera język: %1$s</string>
+    <string name="card_unreadable">Ta wizytówka zawiera znaki, których nie da się odczytać. Pobierz język w Ustawieniach → Języki wizytówek, aby zeskanować ją poprawnie.</string>
+    <string name="open_card_languages">Otwórz Języki wizytówek</string>
 </resources>

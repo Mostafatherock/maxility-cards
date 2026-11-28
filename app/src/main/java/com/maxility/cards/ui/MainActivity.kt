@@ -146,6 +146,7 @@ class MainActivity : AppCompatActivity() {
                             monetization = app.monetization,
                             onOpenList = { goTab("home") },
                             onSaved = { id -> nav.navigate("card/$id") },
+                            onCardLanguages = { nav.navigate("settings/scripts") },
                         )
                     }
                     composable("list") {
@@ -166,6 +167,16 @@ class MainActivity : AppCompatActivity() {
                     }
                     composable("mycard") {
                         MyCardScreen(store = app.myCard, onBack = { if (!nav.popBackStack()) goTab("home") })
+                    }
+                    composable("settings/scripts") {
+                        SettingsScreen(
+                            settings = app.settings, myCard = app.myCard, monetization = app.monetization,
+                            onPlans = { nav.navigate("plans") },
+                            onInfo = { page -> nav.navigate("info/${page.name}") },
+                            onBack = { nav.popBackStack() },
+                            repo = repo, columns = app.columns, cloudSync = app.cloudSync,
+                            openDialog = "scripts",
+                        )
                     }
                     composable("settings") {
                         SettingsScreen(

@@ -460,4 +460,7 @@
     <string name="share_contact_file">File contatto</string>
     <string name="share_contact_hint">Un file .vcf: si apre come nuovo contatto sull’altro telefono</string>
     <string name="save_contact">Salva contatto</string>
+    <string name="card_contains">Questo biglietto contiene %1$s</string>
+    <string name="card_unreadable">Questo biglietto contiene caratteri non leggibili. Scarica la lingua in Impostazioni → Lingue dei biglietti per scansionarlo correttamente.</string>
+    <string name="open_card_languages">Apri Lingue dei biglietti</string>
 </resources>
