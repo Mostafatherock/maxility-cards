@@ -277,7 +277,7 @@
     <string name="nfc_hint">NFC名刺、タグ、またはスマホを端末の背面にかざしてください</string>
     <string name="nfc_off">NFCがオフです。端末の設定でオンにしてください。</string>
     <string name="import_photo">ギャラリーから名刺の写真を読み込む</string>
-    <string name="settings_section_display">表示</string>
+    <string name="settings_section_display">一般</string>
     <string name="settings_section_scanning">スキャン</string>
     <string name="settings_section_my_card">マイカード</string>
     <string name="settings_section_plan">プラン</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">この名刺には%1$sが含まれています</string>
     <string name="card_unreadable">この名刺には読み取れない文字があります。正しく読み取るには、設定 → 名刺の言語 で言語をダウンロードしてください。</string>
     <string name="open_card_languages">名刺の言語を開く</string>
+    <string name="settings_section_list">名刺一覧</string>
+    <string name="help_general">アプリの言語と、ライト・ダーク・スマホに合わせる表示の切り替えです。</string>
+    <string name="help_list">一覧の各行の左側に表示するもの：名刺そのものの画像か、連絡先の写真またはイニシャルです。</string>
+    <string name="help_scanning">カメラの動作：アプリをカメラで開くか、「裏面なし」ボタンの位置、国番号のない電話番号に使う国、追加の名刺の言語、名刺写真をギャラリーに保存するかを設定します。</string>
+    <string name="help_my_card">あなた自身のデジタル名刺：QRコードの表示・非表示とサイズ、SNSアイコンの色を設定します。</string>
+    <string name="help_plan">現在のプランと含まれる内容です。「プランを見る」で無料・Event Pass・Pro Yearly・Lifetimeを比較できます。</string>
+    <string name="help_sync">名刺のコピーをあなた自身のGoogleドライブに保存します。写真・ボイスメモ・プロジェクトごとの表が自動で更新されます。使うのはアプリ専用のフォルダだけです。</string>
+    <string name="help_backup">すべて（名刺・写真・ボイスメモ・プロジェクト）を1つのZIPファイルに保存し、このスマホや新しいスマホに復元できます。以前の書き出しやCSVファイルも取り込めます。</string>
+    <string name="help_info">アプリについて、法的表示、利用規約、プライバシーポリシーです。オフラインでも見られます。</string>
 </resources>

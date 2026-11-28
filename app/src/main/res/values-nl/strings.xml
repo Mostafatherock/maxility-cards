@@ -277,7 +277,7 @@
     <string name="nfc_hint">Houd een NFC-visitekaartje, -tag of -telefoon tegen de achterkant van je telefoon</string>
     <string name="nfc_off">NFC staat uit. Zet het aan in de instellingen van je telefoon.</string>
     <string name="import_photo">Foto van kaartje uit galerij importeren</string>
-    <string name="settings_section_display">Weergave</string>
+    <string name="settings_section_display">Algemeen</string>
     <string name="settings_section_scanning">Scannen</string>
     <string name="settings_section_my_card">Mijn kaart</string>
     <string name="settings_section_plan">Abonnement</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Deze kaart bevat %1$s</string>
     <string name="card_unreadable">Deze kaart bevat tekens die niet gelezen kunnen worden. Download de taal via Instellingen → Kaarttalen om hem goed te scannen.</string>
     <string name="open_card_languages">Kaarttalen openen</string>
+    <string name="settings_section_list">Kaartenlijst</string>
+    <string name="help_general">De taal van de app en of hij licht, donker of zoals de telefoon is.</string>
+    <string name="help_list">Wat elke rij in de lijst links toont: een afbeelding van het visitekaartje zelf, of de foto of initialen van het contact.</string>
+    <string name="help_scanning">Hoe de camera werkt: of de app op de camera opent, aan welke kant de knop ‘Geen achterkant’ staat, het land voor nummers zonder landcode, extra kaarttalen en foto’s opslaan in de galerij.</string>
+    <string name="help_my_card">Je eigen digitale kaart: de QR-code tonen of verbergen, de grootte kiezen en de kleur van de social-media-pictogrammen.</string>
+    <string name="help_plan">Je huidige abonnement en wat het bevat. Via Abonnementen bekijken vergelijk je Gratis, Event Pass, Pro Yearly en Lifetime.</string>
+    <string name="help_sync">Bewaart een kopie van je kaarten in je eigen Google Drive: foto’s, spraaknotities en een spreadsheet per project, automatisch bijgewerkt. Alleen de eigen map van de app wordt gebruikt.</string>
+    <string name="help_backup">Bewaart alles (kaarten, foto’s, spraaknotities, projecten) in één ZIP-bestand dat jij houdt, en zet het terug op deze of een nieuwe telefoon. Oude exports en CSV-bestanden kun je ook importeren.</string>
+    <string name="help_info">Over de app, juridische informatie, gebruiksvoorwaarden en privacybeleid. Werkt ook offline.</string>
 </resources>

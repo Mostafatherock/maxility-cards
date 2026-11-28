@@ -278,7 +278,7 @@
     <string name="nfc_hint">Aproxime um cartão NFC, etiqueta ou telefone da parte de trás do seu telefone</string>
     <string name="nfc_off">O NFC está desligado. Ligue-o nas definições do telefone.</string>
     <string name="import_photo">Importar foto do cartão da galeria</string>
-    <string name="settings_section_display">Ecrã</string>
+    <string name="settings_section_display">Geral</string>
     <string name="settings_section_scanning">Digitalização</string>
     <string name="settings_section_my_card">O meu cartão</string>
     <string name="settings_section_plan">Plano</string>
@@ -463,4 +463,13 @@
     <string name="card_contains">Este cartão contém %1$s</string>
     <string name="card_unreadable">Este cartão tem caracteres que não podem ser lidos. Transfira o idioma em Definições → Idiomas dos cartões para o digitalizar corretamente.</string>
     <string name="open_card_languages">Abrir Idiomas dos cartões</string>
+    <string name="settings_section_list">Lista de cartões</string>
+    <string name="help_general">O idioma da app e se aparece clara, escura ou como o telemóvel.</string>
+    <string name="help_list">O que cada linha da lista mostra à esquerda: uma imagem do próprio cartão ou a foto ou iniciais do contacto.</string>
+    <string name="help_scanning">Como funciona a câmara: se a app abre na câmara, de que lado fica o botão «Sem verso», o país para números sem indicativo, idiomas extra dos cartões e guardar as fotos na Galeria.</string>
+    <string name="help_my_card">O seu cartão digital: mostrar ou ocultar o código QR, escolher o tamanho e a cor dos ícones sociais.</string>
+    <string name="help_plan">O seu plano atual e o que inclui. Em Ver planos compare Gratuito, Event Pass, Pro Yearly e Lifetime.</string>
+    <string name="help_sync">Mantém uma cópia dos seus cartões no seu Google Drive: fotos, notas de voz e uma folha por projeto, atualizadas automaticamente. Só é usada a pasta da app.</string>
+    <string name="help_backup">Guarda tudo (cartões, fotos, notas de voz, projetos) num ficheiro ZIP seu e restaura-o neste ou num novo telemóvel. Também pode importar exportações antigas e ficheiros CSV.</string>
+    <string name="help_info">Sobre a app, aviso legal, termos de utilização e política de privacidade. Funcionam offline.</string>
 </resources>

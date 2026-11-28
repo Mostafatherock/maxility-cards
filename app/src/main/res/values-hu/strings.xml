@@ -277,7 +277,7 @@
     <string name="nfc_hint">Tartson egy NFC-névjegyet, címkét vagy telefont a telefonja hátuljához</string>
     <string name="nfc_off">Az NFC ki van kapcsolva. Kapcsolja be a telefon beállításaiban.</string>
     <string name="import_photo">Névjegyfotó importálása a galériából</string>
-    <string name="settings_section_display">Megjelenítés</string>
+    <string name="settings_section_display">Általános</string>
     <string name="settings_section_scanning">Beolvasás</string>
     <string name="settings_section_my_card">Névjegyem</string>
     <string name="settings_section_plan">Csomag</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">A kártya nyelve: %1$s</string>
     <string name="card_unreadable">A kártyán olvashatatlan karakterek vannak. Töltse le a nyelvet a Beállítások → Kártyanyelvek menüben a helyes beolvasáshoz.</string>
     <string name="open_card_languages">Kártyanyelvek megnyitása</string>
+    <string name="settings_section_list">Kártyalista</string>
+    <string name="help_general">Az alkalmazás nyelve, és hogy világos, sötét vagy a telefonhoz igazodó legyen.</string>
+    <string name="help_list">Mit mutat a lista minden sora bal oldalon: magát a névjegykártyát, vagy a kapcsolat fotóját, illetve monogramját.</string>
+    <string name="help_scanning">Így működik a kamera: a kamerával induljon-e az alkalmazás, melyik oldalon legyen a „Nincs hátoldal” gomb, melyik ország legyen az előhívó nélküli számoké, további kártyanyelvek és a fotók mentése a Galériába.</string>
+    <string name="help_my_card">A saját digitális kártyája: a QR-kód megjelenítése vagy elrejtése, mérete és a közösségi ikonok színe.</string>
+    <string name="help_plan">A jelenlegi csomagja és amit tartalmaz. A Csomagok menüben összevetheti az Ingyenes, Event Pass, Pro Yearly és Lifetime csomagot.</string>
+    <string name="help_sync">Másolatot tart a kártyákról a saját Google Drive-ján: fotók, hangjegyzetek és projektenként egy táblázat, automatikusan frissítve. Csak az alkalmazás saját mappáját használja.</string>
+    <string name="help_backup">Mindent (kártyák, fotók, hangjegyzetek, projektek) egy ZIP-fájlba ment, és visszaállítja ezen vagy egy új telefonon. Régi exportok és CSV-fájlok is importálhatók.</string>
+    <string name="help_info">Az alkalmazásról, impresszum, felhasználási feltételek és adatvédelmi szabályzat. Offline is elérhetők.</string>
 </resources>

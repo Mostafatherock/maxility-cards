@@ -277,7 +277,7 @@
     <string name="nfc_hint">Přiložte NFC vizitku, štítek nebo telefon k zadní straně svého telefonu</string>
     <string name="nfc_off">NFC je vypnuté. Zapněte ho v nastavení telefonu.</string>
     <string name="import_photo">Importovat fotku vizitky z galerie</string>
-    <string name="settings_section_display">Zobrazení</string>
+    <string name="settings_section_display">Obecné</string>
     <string name="settings_section_scanning">Skenování</string>
     <string name="settings_section_my_card">Moje vizitka</string>
     <string name="settings_section_plan">Tarif</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Tato vizitka obsahuje jazyk: %1$s</string>
     <string name="card_unreadable">Tato vizitka obsahuje znaky, které nelze přečíst. Stáhněte jazyk v Nastavení → Jazyky vizitek, abyste ji naskenovali správně.</string>
     <string name="open_card_languages">Otevřít Jazyky vizitek</string>
+    <string name="settings_section_list">Seznam vizitek</string>
+    <string name="help_general">Jazyk aplikace a vzhled: světlý, tmavý, nebo podle telefonu.</string>
+    <string name="help_list">Co každý řádek seznamu ukazuje vlevo: obrázek samotné vizitky, nebo fotku či iniciály kontaktu.</string>
+    <string name="help_scanning">Jak funguje fotoaparát: zda se aplikace otevře na fotoaparátu, na které straně je tlačítko „Bez zadní strany“, země pro čísla bez předvolby, další jazyky vizitek a ukládání fotek do Galerie.</string>
+    <string name="help_my_card">Vaše digitální vizitka: zobrazit nebo skrýt QR kód, zvolit jeho velikost a barvu ikon sociálních sítí.</string>
+    <string name="help_plan">Váš současný tarif a co obsahuje. V Zobrazit tarify porovnáte Zdarma, Event Pass, Pro Yearly a Lifetime.</string>
+    <string name="help_sync">Uchovává kopii vizitek na vašem Disku Google: fotky, hlasové poznámky a tabulku pro každý projekt, automaticky aktualizované. Používá se jen složka aplikace.</string>
+    <string name="help_backup">Uloží vše (vizitky, fotky, hlasové poznámky, projekty) do jednoho souboru ZIP a obnoví ho v tomto nebo novém telefonu. Importovat lze i staré exporty a soubory CSV.</string>
+    <string name="help_info">O aplikaci, právní informace, podmínky použití a zásady ochrany soukromí. Fungují offline.</string>
 </resources>

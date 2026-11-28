@@ -277,7 +277,7 @@
     <string name="nfc_hint">将 NFC 名片、标签或手机靠近手机背面</string>
     <string name="nfc_off">NFC 已关闭。请在手机设置中开启。</string>
     <string name="import_photo">从图库导入名片照片</string>
-    <string name="settings_section_display">显示</string>
+    <string name="settings_section_display">常规</string>
     <string name="settings_section_scanning">扫描</string>
     <string name="settings_section_my_card">我的名片</string>
     <string name="settings_section_plan">套餐</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">此名片包含%1$s</string>
     <string name="card_unreadable">此名片含有无法识别的文字。请在 设置 → 名片语言 中下载该语言以正确扫描。</string>
     <string name="open_card_languages">打开名片语言</string>
+    <string name="settings_section_list">名片列表</string>
+    <string name="help_general">应用的语言，以及浅色、深色或跟随手机的外观。</string>
+    <string name="help_list">名片列表每一行左侧显示的内容：名片本身的图片，或联系人的照片或姓名首字母。</string>
+    <string name="help_scanning">相机的工作方式：是否打开即进入相机、“无背面”按钮在哪一侧、无国家代码号码使用的国家、更多名片语言，以及是否把名片照片保存到相册。</string>
+    <string name="help_my_card">你自己的电子名片：显示或隐藏二维码、选择大小，以及社交图标的颜色。</string>
+    <string name="help_plan">你当前的方案及其包含的内容。在“查看方案”中可比较免费、Event Pass、Pro Yearly 和 Lifetime。</string>
+    <string name="help_sync">在你自己的 Google 云端硬盘中保留名片副本：照片、语音备注和每个项目一张表格，自动更新。只使用应用自己的文件夹。</string>
+    <string name="help_backup">把所有内容（名片、照片、语音备注、项目）保存为一个 ZIP 文件，并可在本机或新手机上恢复。旧的导出文件和 CSV 文件也能导入。</string>
+    <string name="help_info">关于应用、法律声明、使用条款和隐私政策。离线也能查看。</string>
 </resources>

@@ -277,7 +277,7 @@
     <string name="nfc_hint">Πλησιάστε μια κάρτα NFC, ετικέτα ή τηλέφωνο στο πίσω μέρος του τηλεφώνου σας</string>
     <string name="nfc_off">Το NFC είναι απενεργοποιημένο. Ενεργοποιήστε το στις ρυθμίσεις του τηλεφώνου.</string>
     <string name="import_photo">Εισαγωγή φωτογραφίας κάρτας από τη συλλογή</string>
-    <string name="settings_section_display">Εμφάνιση</string>
+    <string name="settings_section_display">Γενικά</string>
     <string name="settings_section_scanning">Σάρωση</string>
     <string name="settings_section_my_card">Η κάρτα μου</string>
     <string name="settings_section_plan">Πρόγραμμα</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Αυτή η κάρτα περιέχει %1$s</string>
     <string name="card_unreadable">Αυτή η κάρτα έχει χαρακτήρες που δεν διαβάζονται. Κατεβάστε τη γλώσσα στις Ρυθμίσεις → Γλώσσες καρτών για σωστή σάρωση.</string>
     <string name="open_card_languages">Άνοιγμα Γλωσσών καρτών</string>
+    <string name="settings_section_list">Λίστα καρτών</string>
+    <string name="help_general">Η γλώσσα της εφαρμογής και αν είναι φωτεινή, σκοτεινή ή όπως το κινητό.</string>
+    <string name="help_list">Τι δείχνει κάθε γραμμή της λίστας αριστερά: εικόνα της ίδιας της κάρτας ή τη φωτογραφία ή τα αρχικά της επαφής.</string>
+    <string name="help_scanning">Πώς λειτουργεί η κάμερα: αν η εφαρμογή ανοίγει στην κάμερα, σε ποια πλευρά είναι το κουμπί «Χωρίς πίσω όψη», η χώρα για αριθμούς χωρίς κωδικό, επιπλέον γλώσσες καρτών και αποθήκευση φωτογραφιών στη Συλλογή.</string>
+    <string name="help_my_card">Η δική σας ψηφιακή κάρτα: εμφάνιση ή απόκρυψη του QR, μέγεθος και χρώμα των εικονιδίων κοινωνικών δικτύων.</string>
+    <string name="help_plan">Το τρέχον πρόγραμμά σας και τι περιλαμβάνει. Στα Προγράμματα συγκρίνετε Δωρεάν, Event Pass, Pro Yearly και Lifetime.</string>
+    <string name="help_sync">Κρατά αντίγραφο των καρτών στο δικό σας Google Drive: φωτογραφίες, φωνητικές σημειώσεις και ένα φύλλο ανά έργο, με αυτόματη ενημέρωση. Χρησιμοποιείται μόνο ο φάκελος της εφαρμογής.</string>
+    <string name="help_backup">Αποθηκεύει τα πάντα (κάρτες, φωτογραφίες, φωνητικές σημειώσεις, έργα) σε ένα αρχείο ZIP και τα επαναφέρει σε αυτό ή σε νέο κινητό. Εισάγονται και παλιές εξαγωγές και αρχεία CSV.</string>
+    <string name="help_info">Σχετικά με την εφαρμογή, νομική σημείωση, όροι χρήσης και πολιτική απορρήτου. Λειτουργούν χωρίς σύνδεση.</string>
 </resources>

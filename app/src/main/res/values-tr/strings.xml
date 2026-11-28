@@ -277,7 +277,7 @@
     <string name="nfc_hint">NFC kartvizit, etiket veya telefonu telefonunuzun arkasına yaklaştırın</string>
     <string name="nfc_off">NFC kapalı. Telefon ayarlarından açın.</string>
     <string name="import_photo">Galeriden kart fotoğrafı içe aktar</string>
-    <string name="settings_section_display">Görünüm</string>
+    <string name="settings_section_display">Genel</string>
     <string name="settings_section_scanning">Tarama</string>
     <string name="settings_section_my_card">Kartım</string>
     <string name="settings_section_plan">Plan</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Bu kartta %1$s var</string>
     <string name="card_unreadable">Bu kartta okunamayan karakterler var. Doğru taramak için dili Ayarlar → Kart dilleri bölümünden indirin.</string>
     <string name="open_card_languages">Kart dillerini aç</string>
+    <string name="settings_section_list">Kart listesi</string>
+    <string name="help_general">Uygulamanın dili ve açık, koyu ya da telefona uygun görünümü.</string>
+    <string name="help_list">Listedeki her satırın solunda ne görünür: kartvizitin kendisinin resmi ya da kişinin fotoğrafı veya baş harfleri.</string>
+    <string name="help_scanning">Kamera nasıl çalışır: uygulamanın kamerada açılıp açılmayacağı, “Arka yok” düğmesinin hangi tarafta olacağı, kodsuz numaralar için ülke, ek kart dilleri ve fotoğrafların Galeriye kaydedilmesi.</string>
+    <string name="help_my_card">Kendi dijital kartınız: QR kodu gösterme ya da gizleme, boyutu ve sosyal medya simgelerinin rengi.</string>
+    <string name="help_plan">Mevcut planınız ve neleri içerdiği. Planları gör bölümünde Ücretsiz, Event Pass, Pro Yearly ve Lifetime’ı karşılaştırın.</string>
+    <string name="help_sync">Kartlarınızın bir kopyasını kendi Google Drive’ınızda tutar: fotoğraflar, sesli notlar ve her proje için bir tablo, otomatik güncellenir. Yalnızca uygulamanın kendi klasörü kullanılır.</string>
+    <string name="help_backup">Her şeyi (kartlar, fotoğraflar, sesli notlar, projeler) sakladığınız tek bir ZIP dosyasına kaydeder ve bu ya da yeni bir telefona geri yükler. Eski dışa aktarmalar ve CSV dosyaları da içe aktarılabilir.</string>
+    <string name="help_info">Uygulama hakkında, yasal bildirim, kullanım koşulları ve gizlilik politikası. Çevrimdışı çalışır.</string>
 </resources>

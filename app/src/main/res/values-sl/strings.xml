@@ -277,7 +277,7 @@
     <string name="nfc_hint">Prislonite vizitko NFC, oznako ali telefon na hrbtno stran telefona</string>
     <string name="nfc_off">NFC je izklopljen. Vklopite ga v nastavitvah telefona.</string>
     <string name="import_photo">Uvozi fotografijo vizitke iz galerije</string>
-    <string name="settings_section_display">Prikaz</string>
+    <string name="settings_section_display">Splošno</string>
     <string name="settings_section_scanning">Skeniranje</string>
     <string name="settings_section_my_card">Moja vizitka</string>
     <string name="settings_section_plan">Paket</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Ta vizitka vsebuje jezik: %1$s</string>
     <string name="card_unreadable">Ta vizitka vsebuje znake, ki jih ni mogoče prebrati. Prenesite jezik v Nastavitvah → Jeziki vizitk, da jo pravilno skenirate.</string>
     <string name="open_card_languages">Odpri Jeziki vizitk</string>
+    <string name="settings_section_list">Seznam vizitk</string>
+    <string name="help_general">Jezik aplikacije in videz: svetel, temen ali kot telefon.</string>
+    <string name="help_list">Kaj vsaka vrstica seznama prikaže levo: sliko same vizitke ali fotografijo oziroma začetnici stika.</string>
+    <string name="help_scanning">Kako deluje kamera: ali se aplikacija odpre na kameri, na kateri strani je gumb »Brez zadnje strani«, država za številke brez klicne kode, dodatni jeziki vizitk in shranjevanje fotografij v Galerijo.</string>
+    <string name="help_my_card">Vaša digitalna vizitka: prikaz ali skritje kode QR, njena velikost in barva ikon družbenih omrežij.</string>
+    <string name="help_plan">Vaš trenutni paket in kaj vključuje. V Ogled paketov primerjate Brezplačno, Event Pass, Pro Yearly in Lifetime.</string>
+    <string name="help_sync">Hrani kopijo vizitk v vašem Google Drivu: fotografije, glasovne zapiske in preglednico za vsak projekt, samodejno posodobljene. Uporablja se le mapa aplikacije.</string>
+    <string name="help_backup">Shrani vse (vizitke, fotografije, glasovne zapiske, projekte) v eno datoteko ZIP in jo obnovi na tem ali novem telefonu. Uvozite lahko tudi stare izvoze in datoteke CSV.</string>
+    <string name="help_info">O aplikaciji, pravno obvestilo, pogoji uporabe in pravilnik o zasebnosti. Delujejo brez povezave.</string>
 </resources>

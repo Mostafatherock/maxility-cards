@@ -277,7 +277,7 @@
     <string name="nfc_hint">Dekatkan kad perniagaan NFC, tag atau telefon ke belakang telefon anda</string>
     <string name="nfc_off">NFC dimatikan. Hidupkan dalam tetapan telefon.</string>
     <string name="import_photo">Import foto kad dari galeri</string>
-    <string name="settings_section_display">Paparan</string>
+    <string name="settings_section_display">Umum</string>
     <string name="settings_section_scanning">Imbasan</string>
     <string name="settings_section_my_card">Kad saya</string>
     <string name="settings_section_plan">Pelan</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Kad ini mengandungi %1$s</string>
     <string name="card_unreadable">Kad ini mengandungi aksara yang tidak dapat dibaca. Muat turun bahasa dalam Tetapan → Bahasa kad untuk mengimbasnya dengan betul.</string>
     <string name="open_card_languages">Buka Bahasa kad</string>
+    <string name="settings_section_list">Senarai kad</string>
+    <string name="help_general">Bahasa apl dan sama ada tema cerah, gelap atau ikut telefon.</string>
+    <string name="help_list">Apa yang ditunjukkan setiap baris senarai di sebelah kiri: gambar kad itu sendiri, atau foto atau huruf awal kenalan.</string>
+    <string name="help_scanning">Cara kamera berfungsi: sama ada apl dibuka pada kamera, di sebelah mana butang “Tiada belakang”, negara untuk nombor tanpa kod, bahasa kad tambahan dan menyimpan foto ke Galeri.</string>
+    <string name="help_my_card">Kad digital anda sendiri: tunjuk atau sembunyi kod QR, pilih saiznya dan warna ikon media sosial.</string>
+    <string name="help_plan">Pelan semasa anda dan apa yang termasuk. Di Lihat pelan, bandingkan Percuma, Event Pass, Pro Yearly dan Lifetime.</string>
+    <string name="help_sync">Menyimpan salinan kad dalam Google Drive anda sendiri: foto, nota suara dan hamparan bagi setiap projek, dikemas kini secara automatik. Hanya folder apl digunakan.</string>
+    <string name="help_backup">Menyimpan semua (kad, foto, nota suara, projek) dalam satu fail ZIP yang anda simpan, dan memulihkannya pada telefon ini atau telefon baharu. Eksport lama dan fail CSV juga boleh diimport.</string>
+    <string name="help_info">Tentang apl, notis undang-undang, terma penggunaan dan dasar privasi. Berfungsi di luar talian.</string>
 </resources>

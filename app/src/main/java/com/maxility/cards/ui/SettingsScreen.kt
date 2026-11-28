@@ -131,20 +131,25 @@ fun SettingsScreen(
         },
     ) { padding ->
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
-            // Display
-            SectionTitle(stringResource(R.string.settings_section_display))
+            // General
+            SettingsSectionTitle(stringResource(R.string.settings_section_display), stringResource(R.string.help_general))
             SectionBox {
                 SettingsRow(Icons.Filled.Palette, stringResource(R.string.settings_theme), stringResource(themeLabel(settings.themeMode)), onClick = { dialog = "theme" })
                 SettingsRow(Icons.Filled.Translate, stringResource(R.string.settings_app_language),
                     currentAppLanguage()?.let { "${languageFlag(it)}  ${nativeLanguageName(it)}" } ?: stringResource(R.string.lang_phone_default),
                     divider = true, onClick = { dialog = "language" })
+            }
+
+            // Card list
+            SettingsSectionTitle(stringResource(R.string.settings_section_list), stringResource(R.string.help_list)) { ListPictureAnimation() }
+            SectionBox {
                 SettingsRow(Icons.Filled.Image, stringResource(R.string.settings_list_picture),
                     stringResource(if (settings.listCardPhoto) R.string.list_picture_card else R.string.list_picture_contact),
-                    divider = true, onClick = { dialog = "picture" })
+                    onClick = { dialog = "picture" })
             }
 
             // Scanning
-            SectionTitle(stringResource(R.string.settings_section_scanning))
+            SettingsSectionTitle(stringResource(R.string.settings_section_scanning), stringResource(R.string.help_scanning)) { ScanAnimation() }
             SectionBox {
                 SettingsRow(Icons.Filled.PhotoCamera, stringResource(R.string.settings_start_title),
                     stringResource(if (settings.startOnCamera) R.string.start_camera else R.string.start_home), onClick = { dialog = "start" })
@@ -161,7 +166,7 @@ fun SettingsScreen(
             }
 
             // My card
-            SectionTitle(stringResource(R.string.settings_section_my_card))
+            SettingsSectionTitle(stringResource(R.string.settings_section_my_card), stringResource(R.string.help_my_card)) { QrAnimation() }
             SectionBox {
                 val card = myCard.card
                 SettingsRow(Icons.Filled.QrCode, stringResource(R.string.settings_my_card_qr),
@@ -173,7 +178,7 @@ fun SettingsScreen(
             }
 
             // Plan
-            SectionTitle(stringResource(R.string.settings_section_plan))
+            SettingsSectionTitle(stringResource(R.string.settings_section_plan), stringResource(R.string.help_plan))
             SectionBox {
                 SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan),
                     if (monetization.admin) stringResource(R.string.plan_admin) else stringResource(planLabel(monetization.plan)),
@@ -219,7 +224,7 @@ fun SettingsScreen(
             // Cloud sync (Google Drive): one-way live backup, marked "Recommended".
             if (cloudSync != null && repo != null) {
                 LaunchedEffect(cloudSync.enabled) { cloudSync.refreshWaiting(repo.getAll()) }
-                SectionTitle(stringResource(R.string.sync_section))
+                SettingsSectionTitle(stringResource(R.string.sync_section), stringResource(R.string.help_sync))
                 SectionBox {
                     fun turnOn() {
                         scope.launch {
@@ -256,7 +261,7 @@ fun SettingsScreen(
 
             // Backup: export everything as a ZIP (paid, like all exports) and import it back (free).
             if (repo != null && columns != null) {
-                SectionTitle(stringResource(R.string.backup_section))
+                SettingsSectionTitle(stringResource(R.string.backup_section), stringResource(R.string.help_backup))
                 SectionBox {
                     SettingsRow(Icons.Filled.Backup, stringResource(R.string.backup_export), stringResource(R.string.backup_export_help), onClick = {
                         if (!monetization.unlimited) { onPlans(); return@SettingsRow }
@@ -275,7 +280,7 @@ fun SettingsScreen(
             }
 
             // Information
-            SectionTitle(stringResource(R.string.settings_section_info))
+            SettingsSectionTitle(stringResource(R.string.settings_section_info), stringResource(R.string.help_info))
             SectionBox {
                 InfoPage.entries.forEachIndexed { i, page ->
                     SettingsRow(page.icon, stringResource(page.title), divider = i > 0, onClick = { onInfo(page) },
@@ -354,10 +359,31 @@ fun SettingsScreen(
             stringResource(R.string.settings_theme), null,
             listOf(ThemeMode.System, ThemeMode.Light, ThemeMode.Dark).map { it to stringResource(themeLabel(it)) },
             settings.themeMode, onDismiss = { dialog = null }) { settings.updateThemeMode(it) }
-        "picture" -> ChoiceDialog(
-            stringResource(R.string.settings_list_picture), null,
-            listOf(true to stringResource(R.string.list_picture_card), false to stringResource(R.string.list_picture_contact)),
-            settings.listCardPhoto, onDismiss = { dialog = null }) { settings.updateListCardPhoto(it) }
+        "picture" -> {
+            // Choices with a live preview of a list row, switching as the user picks.
+            var preview by remember { mutableStateOf(settings.listCardPhoto) }
+            AlertDialog(
+                onDismissRequest = { dialog = null },
+                title = { Text(stringResource(R.string.settings_list_picture)) },
+                text = {
+                    Column {
+                        ListRowPreview(cardPhoto = preview)
+                        Spacer(Modifier.height(12.dp))
+                        listOf(true to R.string.list_picture_card, false to R.string.list_picture_contact).forEach { (v, label) ->
+                            Row(
+                                Modifier.fillMaxWidth().clickable { preview = v }.padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                RadioButton(selected = preview == v, onClick = { preview = v })
+                                Text(stringResource(label))
+                            }
+                        }
+                    }
+                },
+                confirmButton = { TextButton(onClick = { settings.updateListCardPhoto(preview); dialog = null }) { Text(stringResource(R.string.ok)) } },
+                dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
+            )
+        }
         "start" -> ChoiceDialog(
             stringResource(R.string.settings_start_title), null,
             listOf(true to stringResource(R.string.start_camera), false to stringResource(R.string.start_home)),

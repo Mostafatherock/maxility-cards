@@ -278,7 +278,7 @@
     <string name="nfc_hint">NFC-Visitenkarte, -Tag oder -Telefon an die Rückseite Ihres Telefons halten</string>
     <string name="nfc_off">NFC ist aus. In den Telefoneinstellungen einschalten.</string>
     <string name="import_photo">Kartenfoto aus der Galerie importieren</string>
-    <string name="settings_section_display">Anzeige</string>
+    <string name="settings_section_display">Allgemein</string>
     <string name="settings_section_scanning">Scannen</string>
     <string name="settings_section_my_card">Meine Karte</string>
     <string name="settings_section_plan">Tarif</string>
@@ -463,4 +463,13 @@
     <string name="card_contains">Diese Karte enthält %1$s</string>
     <string name="card_unreadable">Diese Karte enthält Zeichen, die nicht gelesen werden können. Lade die Sprache unter Einstellungen → Kartensprachen herunter, um sie richtig zu scannen.</string>
     <string name="open_card_languages">Kartensprachen öffnen</string>
+    <string name="settings_section_list">Kartenliste</string>
+    <string name="help_general">Die Sprache der App und ob sie hell, dunkel oder wie das Handy aussieht.</string>
+    <string name="help_list">Was links in jeder Zeile der Kartenliste steht: ein Bild der Visitenkarte selbst oder das Foto bzw. die Initialen des Kontakts.</string>
+    <string name="help_scanning">So arbeitet die Kamera: ob die App mit der Kamera startet, auf welcher Seite die Taste „Keine Rückseite“ ist, das Land für Nummern ohne Ländervorwahl, weitere Kartensprachen und das Speichern der Kartenfotos in der Galerie.</string>
+    <string name="help_my_card">Deine eigene digitale Karte: QR-Code zeigen oder ausblenden, seine Größe wählen und die Farbe der Social-Media-Symbole.</string>
+    <string name="help_plan">Dein aktueller Plan und was er enthält. Unter „Pläne ansehen“ vergleichst du Free, Event Pass, Pro Yearly und Lifetime.</string>
+    <string name="help_sync">Hält eine Kopie deiner Karten in deinem eigenen Google Drive: Fotos, Sprachnotizen und eine Tabelle pro Projekt, automatisch aktuell. Nur der eigene Ordner der App wird genutzt.</string>
+    <string name="help_backup">Speichert alles (Karten, Fotos, Sprachnotizen, Projekte) in einer ZIP-Datei, die du aufbewahrst, und stellt sie auf diesem oder einem neuen Handy wieder her. Auch alte Exporte und CSV-Dateien lassen sich importieren.</string>
+    <string name="help_info">Über die App, Impressum, Nutzungsbedingungen und Datenschutzerklärung. Sie funktionieren offline.</string>
 </resources>

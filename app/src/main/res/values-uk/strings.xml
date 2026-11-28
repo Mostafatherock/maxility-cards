@@ -277,7 +277,7 @@
     <string name="nfc_hint">Піднесіть NFC-візитку, мітку або телефон до задньої частини телефона</string>
     <string name="nfc_off">NFC вимкнено. Увімкніть його в налаштуваннях телефона.</string>
     <string name="import_photo">Імпортувати фото візитки з галереї</string>
-    <string name="settings_section_display">Екран</string>
+    <string name="settings_section_display">Загальні</string>
     <string name="settings_section_scanning">Сканування</string>
     <string name="settings_section_my_card">Моя візитка</string>
     <string name="settings_section_plan">Тариф</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">На візитці є мова: %1$s</string>
     <string name="card_unreadable">На візитці є символи, які не вдається прочитати. Завантажте мову в Налаштуваннях → Мови візиток, щоб відсканувати її правильно.</string>
     <string name="open_card_languages">Відкрити «Мови візиток»</string>
+    <string name="settings_section_list">Список візиток</string>
+    <string name="help_general">Мова застосунку й оформлення: світле, темне або як у телефоні.</string>
+    <string name="help_list">Що показує ліворуч кожен рядок списку: зображення самої візитки або фото чи ініціали контакту.</string>
+    <string name="help_scanning">Як працює камера: чи відкривати застосунок на камері, з якого боку кнопка «Без звороту», країна для номерів без коду, додаткові мови візиток і збереження фото в Галерею.</string>
+    <string name="help_my_card">Ваша цифрова візитка: показати чи приховати QR-код, вибрати його розмір і колір значків соцмереж.</string>
+    <string name="help_plan">Ваш поточний тариф і що до нього входить. У розділі «Тарифи» можна порівняти Безкоштовний, Event Pass, Pro Yearly і Lifetime.</string>
+    <string name="help_sync">Зберігає копію візиток на вашому Google Диску: фото, голосові нотатки й таблицю для кожного проєкту, оновлюються автоматично. Використовується лише тека застосунку.</string>
+    <string name="help_backup">Зберігає все (візитки, фото, голосові нотатки, проєкти) в один ZIP-файл і відновлює його на цьому чи новому телефоні. Можна імпортувати й старі експорти та CSV-файли.</string>
+    <string name="help_info">Про застосунок, правова інформація, умови використання й політика конфіденційності. Працюють без інтернету.</string>
 </resources>

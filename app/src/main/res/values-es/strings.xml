@@ -278,7 +278,7 @@
     <string name="nfc_hint">Acerque una tarjeta NFC, etiqueta o teléfono a la parte trasera de su teléfono</string>
     <string name="nfc_off">NFC está desactivado. Actívelo en los ajustes del teléfono.</string>
     <string name="import_photo">Importar foto de tarjeta de la galería</string>
-    <string name="settings_section_display">Pantalla</string>
+    <string name="settings_section_display">General</string>
     <string name="settings_section_scanning">Escaneo</string>
     <string name="settings_section_my_card">Mi tarjeta</string>
     <string name="settings_section_plan">Plan</string>
@@ -463,4 +463,13 @@
     <string name="card_contains">Esta tarjeta contiene %1$s</string>
     <string name="card_unreadable">Esta tarjeta contiene caracteres que no se pueden leer. Descarga el idioma en Ajustes → Idiomas de tarjetas para escanearla bien.</string>
     <string name="open_card_languages">Abrir Idiomas de tarjetas</string>
+    <string name="settings_section_list">Lista de tarjetas</string>
+    <string name="help_general">El idioma de la app y si se ve clara, oscura o como el móvil.</string>
+    <string name="help_list">Lo que muestra cada fila de la lista a la izquierda: una imagen de la propia tarjeta o la foto o iniciales del contacto.</string>
+    <string name="help_scanning">Cómo funciona la cámara: si la app abre en la cámara, en qué lado está el botón «Sin reverso», el país para números sin prefijo, idiomas de tarjetas extra y guardar las fotos en la Galería.</string>
+    <string name="help_my_card">Tu propia tarjeta digital: mostrar u ocultar su código QR, elegir su tamaño y el color de los iconos sociales.</string>
+    <string name="help_plan">Tu plan actual y lo que incluye. En Ver planes comparas Gratis, Event Pass, Pro Yearly y Lifetime.</string>
+    <string name="help_sync">Guarda una copia de tus tarjetas en tu propio Google Drive: fotos, notas de voz y una hoja por proyecto, actualizadas automáticamente. Solo se usa la carpeta de la app.</string>
+    <string name="help_backup">Guarda todo (tarjetas, fotos, notas de voz, proyectos) en un archivo ZIP que conservas, y lo restaura en este móvil o en uno nuevo. También se pueden importar exportaciones antiguas y CSV.</string>
+    <string name="help_info">Acerca de la app, aviso legal, términos de uso y política de privacidad. Funcionan sin conexión.</string>
 </resources>

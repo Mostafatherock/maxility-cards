@@ -277,7 +277,7 @@
     <string name="nfc_hint">Przyłóż wizytówkę NFC, tag lub telefon do tyłu telefonu</string>
     <string name="nfc_off">NFC jest wyłączone. Włącz je w ustawieniach telefonu.</string>
     <string name="import_photo">Importuj zdjęcie wizytówki z galerii</string>
-    <string name="settings_section_display">Wyświetlanie</string>
+    <string name="settings_section_display">Ogólne</string>
     <string name="settings_section_scanning">Skanowanie</string>
     <string name="settings_section_my_card">Moja wizytówka</string>
     <string name="settings_section_plan">Plan</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Ta wizytówka zawiera język: %1$s</string>
     <string name="card_unreadable">Ta wizytówka zawiera znaki, których nie da się odczytać. Pobierz język w Ustawieniach → Języki wizytówek, aby zeskanować ją poprawnie.</string>
     <string name="open_card_languages">Otwórz Języki wizytówek</string>
+    <string name="settings_section_list">Lista wizytówek</string>
+    <string name="help_general">Język aplikacji oraz motyw: jasny, ciemny lub jak w telefonie.</string>
+    <string name="help_list">Co każdy wiersz listy pokazuje po lewej: zdjęcie samej wizytówki albo zdjęcie lub inicjały kontaktu.</string>
+    <string name="help_scanning">Jak działa aparat: czy aplikacja otwiera się na aparacie, po której stronie jest przycisk „Bez tyłu”, kraj dla numerów bez kierunkowego, dodatkowe języki wizytówek i zapis zdjęć w Galerii.</string>
+    <string name="help_my_card">Twoja cyfrowa wizytówka: pokaż lub ukryj kod QR, wybierz jego rozmiar i kolor ikon mediów społecznościowych.</string>
+    <string name="help_plan">Twój obecny plan i co zawiera. W Zobacz plany porównasz Darmowy, Event Pass, Pro Yearly i Lifetime.</string>
+    <string name="help_sync">Przechowuje kopię wizytówek na Twoim Dysku Google: zdjęcia, notatki głosowe i arkusz dla każdego projektu, aktualizowane automatycznie. Używany jest tylko folder aplikacji.</string>
+    <string name="help_backup">Zapisuje wszystko (wizytówki, zdjęcia, notatki głosowe, projekty) w jednym pliku ZIP i przywraca na tym lub nowym telefonie. Można też importować stare eksporty i pliki CSV.</string>
+    <string name="help_info">O aplikacji, nota prawna, warunki korzystania i polityka prywatności. Działają offline.</string>
 </resources>

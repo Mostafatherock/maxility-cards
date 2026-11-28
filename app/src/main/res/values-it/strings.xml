@@ -278,7 +278,7 @@
     <string name="nfc_hint">Avvicina un biglietto NFC, un tag o un telefono al retro del telefono</string>
     <string name="nfc_off">L’NFC è disattivato. Attivalo nelle impostazioni del telefono.</string>
     <string name="import_photo">Importa una foto del biglietto dalla galleria</string>
-    <string name="settings_section_display">Schermo</string>
+    <string name="settings_section_display">Generali</string>
     <string name="settings_section_scanning">Scansione</string>
     <string name="settings_section_my_card">Il mio biglietto</string>
     <string name="settings_section_plan">Piano</string>
@@ -463,4 +463,13 @@
     <string name="card_contains">Questo biglietto contiene %1$s</string>
     <string name="card_unreadable">Questo biglietto contiene caratteri non leggibili. Scarica la lingua in Impostazioni → Lingue dei biglietti per scansionarlo correttamente.</string>
     <string name="open_card_languages">Apri Lingue dei biglietti</string>
+    <string name="settings_section_list">Elenco biglietti</string>
+    <string name="help_general">La lingua dell’app e se appare chiara, scura o come il telefono.</string>
+    <string name="help_list">Cosa mostra ogni riga dell’elenco a sinistra: un’immagine del biglietto stesso, oppure la foto o le iniziali del contatto.</string>
+    <string name="help_scanning">Come funziona la fotocamera: se l’app si apre sulla fotocamera, da che lato è il pulsante «Nessun retro», il paese per i numeri senza prefisso, altre lingue dei biglietti e il salvataggio delle foto in Galleria.</string>
+    <string name="help_my_card">Il tuo biglietto digitale: mostrare o nascondere il QR code, sceglierne la dimensione e il colore delle icone social.</string>
+    <string name="help_plan">Il tuo piano attuale e cosa include. In Vedi piani confronti Gratis, Event Pass, Pro Yearly e Lifetime.</string>
+    <string name="help_sync">Tiene una copia dei tuoi biglietti nel tuo Google Drive: foto, note vocali e un foglio per progetto, aggiornati in automatico. Si usa solo la cartella dell’app.</string>
+    <string name="help_backup">Salva tutto (biglietti, foto, note vocali, progetti) in un file ZIP che conservi e lo ripristina su questo o su un nuovo telefono. Si possono importare anche vecchie esportazioni e file CSV.</string>
+    <string name="help_info">Informazioni sull’app, note legali, termini d’uso e informativa sulla privacy. Funzionano offline.</string>
 </resources>

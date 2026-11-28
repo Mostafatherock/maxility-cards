@@ -277,7 +277,7 @@
     <string name="nfc_hint">Apropiați o carte de vizită NFC, o etichetă sau un telefon de spatele telefonului</string>
     <string name="nfc_off">NFC este dezactivat. Activați-l din setările telefonului.</string>
     <string name="import_photo">Importă fotografia cărții din galerie</string>
-    <string name="settings_section_display">Afișare</string>
+    <string name="settings_section_display">General</string>
     <string name="settings_section_scanning">Scanare</string>
     <string name="settings_section_my_card">Cartea mea</string>
     <string name="settings_section_plan">Plan</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Această carte conține %1$s</string>
     <string name="card_unreadable">Această carte conține caractere care nu pot fi citite. Descarcă limba din Setări → Limbile cărților ca să o scanezi corect.</string>
     <string name="open_card_languages">Deschide Limbile cărților</string>
+    <string name="settings_section_list">Lista de cărți</string>
+    <string name="help_general">Limba aplicației și aspectul: luminos, întunecat sau ca telefonul.</string>
+    <string name="help_list">Ce arată fiecare rând din listă în stânga: o imagine a cărții de vizită sau fotografia ori inițialele contactului.</string>
+    <string name="help_scanning">Cum funcționează camera: dacă aplicația pornește pe cameră, pe ce parte e butonul „Fără spate”, țara pentru numerele fără prefix, limbi suplimentare și salvarea fotografiilor în Galerie.</string>
+    <string name="help_my_card">Cartea ta digitală: arată sau ascunde codul QR, alege-i mărimea și culoarea pictogramelor sociale.</string>
+    <string name="help_plan">Planul tău actual și ce include. La Vezi planurile compari Gratuit, Event Pass, Pro Yearly și Lifetime.</string>
+    <string name="help_sync">Păstrează o copie a cărților în propriul Google Drive: fotografii, note vocale și un tabel pe proiect, actualizate automat. Se folosește doar folderul aplicației.</string>
+    <string name="help_backup">Salvează totul (cărți, fotografii, note vocale, proiecte) într-un fișier ZIP pe care îl păstrezi și îl restaurează pe acest telefon sau pe unul nou. Se pot importa și exporturi vechi și fișiere CSV.</string>
+    <string name="help_info">Despre aplicație, mențiuni legale, termeni de utilizare și politica de confidențialitate. Funcționează offline.</string>
 </resources>

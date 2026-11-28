@@ -277,7 +277,7 @@
     <string name="nfc_hint">Pidä NFC-käyntikorttia, -tunnistetta tai puhelinta puhelimesi takaosaa vasten</string>
     <string name="nfc_off">NFC on pois päältä. Ota se käyttöön puhelimen asetuksista.</string>
     <string name="import_photo">Tuo kortin kuva galleriasta</string>
-    <string name="settings_section_display">Näyttö</string>
+    <string name="settings_section_display">Yleiset</string>
     <string name="settings_section_scanning">Skannaus</string>
     <string name="settings_section_my_card">Oma kortti</string>
     <string name="settings_section_plan">Tilaus</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Kortissa on kieltä: %1$s</string>
     <string name="card_unreadable">Kortissa on merkkejä, joita ei voi lukea. Lataa kieli kohdasta Asetukset → Korttien kielet, niin skannaus onnistuu.</string>
     <string name="open_card_languages">Avaa Korttien kielet</string>
+    <string name="settings_section_list">Korttiluettelo</string>
+    <string name="help_general">Sovelluksen kieli ja onko ulkoasu vaalea, tumma vai puhelimen mukainen.</string>
+    <string name="help_list">Mitä luettelon jokainen rivi näyttää vasemmalla: kuvan itse käyntikortista tai yhteyshenkilön kuvan tai nimikirjaimet.</string>
+    <string name="help_scanning">Miten kamera toimii: avautuuko sovellus kameraan, kummalla puolella ”Ei kääntöpuolta” -painike on, maa numeroille ilman maatunnusta, lisää korttien kieliä ja kuvien tallennus Galleriaan.</string>
+    <string name="help_my_card">Oma digitaalinen korttisi: QR-koodin näyttäminen tai piilottaminen, sen koko ja somekuvakkeiden väri.</string>
+    <string name="help_plan">Nykyinen tilauksesi ja mitä se sisältää. Kohdassa Katso tilaukset voit verrata Ilmaista, Event Passia, Pro Yearlyä ja Lifetimea.</string>
+    <string name="help_sync">Säilyttää kopion korteistasi omassa Google Drivessasi: kuvat, äänimuistiinpanot ja taulukon projektia kohden, päivittyy automaattisesti. Vain sovelluksen oma kansio on käytössä.</string>
+    <string name="help_backup">Tallentaa kaiken (kortit, kuvat, äänimuistiinpanot, projektit) yhteen ZIP-tiedostoon ja palauttaa sen tähän tai uuteen puhelimeen. Myös vanhoja vientejä ja CSV-tiedostoja voi tuoda.</string>
+    <string name="help_info">Tietoja sovelluksesta, oikeudelliset tiedot, käyttöehdot ja tietosuojakäytäntö. Toimivat ilman verkkoa.</string>
 </resources>

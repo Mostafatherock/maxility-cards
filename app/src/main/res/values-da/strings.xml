@@ -277,7 +277,7 @@
     <string name="nfc_hint">Hold et NFC-visitkort, tag eller telefon mod bagsiden af din telefon</string>
     <string name="nfc_off">NFC er slået fra. Slå det til i telefonens indstillinger.</string>
     <string name="import_photo">Importér foto af kort fra galleriet</string>
-    <string name="settings_section_display">Visning</string>
+    <string name="settings_section_display">Generelt</string>
     <string name="settings_section_scanning">Scanning</string>
     <string name="settings_section_my_card">Mit kort</string>
     <string name="settings_section_plan">Abonnement</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Kortet indeholder %1$s</string>
     <string name="card_unreadable">Kortet indeholder tegn, der ikke kan læses. Download sproget under Indstillinger → Kortsprog for at scanne det korrekt.</string>
     <string name="open_card_languages">Åbn Kortsprog</string>
+    <string name="settings_section_list">Kortliste</string>
+    <string name="help_general">Appens sprog, og om den er lys, mørk eller følger telefonen.</string>
+    <string name="help_list">Hvad hver række i listen viser til venstre: et billede af selve visitkortet eller kontaktens foto eller initialer.</string>
+    <string name="help_scanning">Sådan virker kameraet: om appen åbner på kameraet, hvilken side knappen ”Ingen bagside” sidder på, landet for numre uden landekode, flere kortsprog og at gemme billeder i Galleriet.</string>
+    <string name="help_my_card">Dit eget digitale kort: vis eller skjul QR-koden, vælg størrelsen og farven på ikonerne for sociale medier.</string>
+    <string name="help_plan">Din nuværende plan og hvad den indeholder. Under Se planer sammenligner du Gratis, Event Pass, Pro Yearly og Lifetime.</string>
+    <string name="help_sync">Gemmer en kopi af dine kort i dit eget Google Drev: billeder, talenoter og et regneark pr. projekt, opdateret automatisk. Kun appens egen mappe bruges.</string>
+    <string name="help_backup">Gemmer alt (kort, billeder, talenoter, projekter) i én ZIP-fil, som du beholder, og gendanner den på denne eller en ny telefon. Gamle eksporter og CSV-filer kan også importeres.</string>
+    <string name="help_info">Om appen, juridisk meddelelse, vilkår for brug og privatlivspolitik. Virker offline.</string>
 </resources>

@@ -278,7 +278,7 @@
     <string name="nfc_hint">Approchez une carte NFC, un tag ou un téléphone du dos de votre téléphone</string>
     <string name="nfc_off">Le NFC est désactivé. Activez-le dans les réglages du téléphone.</string>
     <string name="import_photo">Importer une photo de carte depuis la galerie</string>
-    <string name="settings_section_display">Affichage</string>
+    <string name="settings_section_display">Général</string>
     <string name="settings_section_scanning">Numérisation</string>
     <string name="settings_section_my_card">Ma carte</string>
     <string name="settings_section_plan">Formule</string>
@@ -463,4 +463,13 @@
     <string name="card_contains">Langue de cette carte : %1$s</string>
     <string name="card_unreadable">Cette carte contient des caractères illisibles. Téléchargez la langue dans Réglages → Langues des cartes pour la scanner correctement.</string>
     <string name="open_card_languages">Ouvrir Langues des cartes</string>
+    <string name="settings_section_list">Liste des cartes</string>
+    <string name="help_general">La langue de l’application et son thème : clair, sombre ou comme le téléphone.</string>
+    <string name="help_list">Ce que chaque ligne de la liste affiche à gauche : une image de la carte de visite elle-même, ou la photo ou les initiales du contact.</string>
+    <string name="help_scanning">Le fonctionnement de l’appareil photo : ouverture de l’appli sur l’appareil photo, côté du bouton « Pas de verso », pays pour les numéros sans indicatif, langues de cartes supplémentaires et enregistrement des photos dans la Galerie.</string>
+    <string name="help_my_card">Votre propre carte numérique : afficher ou masquer son QR code, choisir sa taille et la couleur des icônes de réseaux sociaux.</string>
+    <string name="help_plan">Votre forfait actuel et ce qu’il comprend. Voir les forfaits pour comparer Gratuit, Event Pass, Pro Yearly et Lifetime.</string>
+    <string name="help_sync">Garde une copie de vos cartes dans votre propre Google Drive : photos, notes vocales et un tableau par projet, mis à jour automatiquement. Seul le dossier de l’appli est utilisé.</string>
+    <string name="help_backup">Enregistre tout (cartes, photos, notes vocales, projets) dans un fichier ZIP que vous gardez, et le restaure sur ce téléphone ou un nouveau. Les anciens exports et fichiers CSV peuvent aussi être importés.</string>
+    <string name="help_info">À propos de l’appli, mentions légales, conditions d’utilisation et politique de confidentialité. Disponibles hors ligne.</string>
 </resources>

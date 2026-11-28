@@ -277,7 +277,7 @@
     <string name="nfc_hint">Prislonite NFC posjetnicu, oznaku ili telefon na stražnju stranu svog telefona</string>
     <string name="nfc_off">NFC je isključen. Uključite ga u postavkama telefona.</string>
     <string name="import_photo">Uvezi fotografiju posjetnice iz galerije</string>
-    <string name="settings_section_display">Prikaz</string>
+    <string name="settings_section_display">Općenito</string>
     <string name="settings_section_scanning">Skeniranje</string>
     <string name="settings_section_my_card">Moja posjetnica</string>
     <string name="settings_section_plan">Paket</string>
@@ -462,4 +462,13 @@
     <string name="card_contains">Ova posjetnica sadrži jezik: %1$s</string>
     <string name="card_unreadable">Ova posjetnica sadrži znakove koji se ne mogu pročitati. Preuzmite jezik u Postavkama → Jezici posjetnica da je ispravno skenirate.</string>
     <string name="open_card_languages">Otvori Jezici posjetnica</string>
+    <string name="settings_section_list">Popis posjetnica</string>
+    <string name="help_general">Jezik aplikacije i izgled: svijetli, tamni ili kao na telefonu.</string>
+    <string name="help_list">Što svaki redak popisa prikazuje lijevo: sliku same posjetnice ili fotografiju odnosno inicijale kontakta.</string>
+    <string name="help_scanning">Kako radi kamera: otvara li se aplikacija na kameri, s koje je strane gumb „Bez stražnje strane”, država za brojeve bez pozivnog broja, dodatni jezici posjetnica i spremanje fotografija u Galeriju.</string>
+    <string name="help_my_card">Vaša digitalna posjetnica: prikaz ili skrivanje QR koda, njegova veličina i boja ikona društvenih mreža.</string>
+    <string name="help_plan">Vaš trenutačni plan i što uključuje. U Pogledaj planove usporedite Besplatno, Event Pass, Pro Yearly i Lifetime.</string>
+    <string name="help_sync">Čuva kopiju posjetnica na vašem Google Driveu: fotografije, glasovne bilješke i tablicu po projektu, automatski ažurirane. Koristi se samo mapa aplikacije.</string>
+    <string name="help_backup">Sprema sve (posjetnice, fotografije, glasovne bilješke, projekte) u jednu ZIP datoteku i vraća je na ovom ili novom telefonu. Mogu se uvesti i stari izvozi i CSV datoteke.</string>
+    <string name="help_info">O aplikaciji, pravna napomena, uvjeti korištenja i pravila privatnosti. Rade bez veze.</string>
 </resources>

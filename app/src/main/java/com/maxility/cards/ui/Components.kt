@@ -152,7 +152,7 @@ fun SmallChip(text: String, color: Color = MaterialTheme.colorScheme.secondaryCo
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InfoButton(title: String, body: String, modifier: Modifier = Modifier) {
+fun InfoButton(title: String, body: String, modifier: Modifier = Modifier, illustration: (@Composable () -> Unit)? = null) {
     var open by rememberSaveable { mutableStateOf(false) }
     IconButton(onClick = { open = true }, modifier = modifier.size(32.dp)) {
         Icon(
@@ -164,6 +164,7 @@ fun InfoButton(title: String, body: String, modifier: Modifier = Modifier) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.heightIn(min = 8.dp))
+            illustration?.let { it(); Spacer(Modifier.heightIn(min = 12.dp)) }
             Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

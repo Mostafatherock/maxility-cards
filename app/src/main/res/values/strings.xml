@@ -304,7 +304,7 @@
     <string name="nfc_hint">Hold an NFC business card, tag or phone near the back of your phone</string>
     <string name="nfc_off">NFC is turned off. Turn it on in the phone’s settings.</string>
     <string name="import_photo">Import a card photo from the gallery</string>
-    <string name="settings_section_display">Display</string>
+    <string name="settings_section_display">General</string>
     <string name="settings_section_scanning">Scanning</string>
     <string name="settings_section_my_card">My card</string>
     <string name="settings_section_plan">Plan</string>
@@ -489,4 +489,13 @@
     <string name="card_contains">This card contains %1$s</string>
     <string name="card_unreadable">This card contains characters that can\'t be read. Download the language in Settings → Card languages to scan it correctly.</string>
     <string name="open_card_languages">Open Card languages</string>
+    <string name="settings_section_list">Card list</string>
+    <string name="help_general">The app\'s language and whether it looks light, dark or follows the phone.</string>
+    <string name="help_list">What each row of the card list shows on the left: a picture of the business card itself, or the contact\'s photo or initials.</string>
+    <string name="help_scanning">How the camera works: whether the app opens on the camera, which side the \"No back\" button is on, the country used for phone numbers without a country code, extra card languages, and saving card photos to your Gallery.</string>
+    <string name="help_my_card">Your own digital card: show or hide its QR code and choose its size, and how the social icons are coloured.</string>
+    <string name="help_plan">Your current plan and what it includes. See plans to compare Free, Event Pass, Pro Yearly and Lifetime.</string>
+    <string name="help_sync">Keeps a copy of your cards in your own Google Drive: photos, voice notes and a spreadsheet per project, updated automatically. Only the app\'s own folder is used.</string>
+    <string name="help_backup">Saves everything (cards, photos, voice notes, projects) in one ZIP file you keep, and restores it on this or a new phone. Old exports and CSV files can be imported too.</string>
+    <string name="help_info">About the app, the legal notice, the terms of use and the privacy policy. They work offline.</string>
 </resources>
