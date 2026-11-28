@@ -471,4 +471,15 @@
     <string name="help_sync">Хранит копию визиток на вашем Google Диске: фото, голосовые заметки и таблица по каждому проекту, обновляются автоматически. Используется только папка приложения.</string>
     <string name="help_backup">Сохраняет всё (визитки, фото, голосовые заметки, проекты) в один ZIP-файл и восстанавливает его на этом или новом телефоне. Можно импортировать и старые экспорты и CSV-файлы.</string>
     <string name="help_info">О приложении, правовая информация, условия использования и политика конфиденциальности. Работают без интернета.</string>
+    <string name="mode_batch">Несколько</string>
+    <string name="batch_counter">Визиток: %1$d · Проверить</string>
+    <string name="batch_review_title">Проверка визиток: %1$d</string>
+    <string name="batch_save_selected">Сохранить выбранные (%1$d)</string>
+    <string name="batch_tags_all">Теги и этап для всех</string>
+    <string name="batch_reading">Чтение…</string>
+    <string name="batch_retake">Переснять</string>
+    <string name="batch_duplicate">Уже сохранена: %1$s</string>
+    <string name="batch_fix">Исправить данные</string>
+    <string name="batch_saved">Сохранено визиток: %1$d</string>
+    <string name="batch_pro">Снимайте визитки одну за другой у загруженного стенда, затем проверьте все сразу и сохраните нужные. Входит в Event Pass, Pro Yearly и Lifetime.</string>
 </resources>

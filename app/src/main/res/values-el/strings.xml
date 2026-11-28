@@ -471,4 +471,15 @@
     <string name="help_sync">Κρατά αντίγραφο των καρτών στο δικό σας Google Drive: φωτογραφίες, φωνητικές σημειώσεις και ένα φύλλο ανά έργο, με αυτόματη ενημέρωση. Χρησιμοποιείται μόνο ο φάκελος της εφαρμογής.</string>
     <string name="help_backup">Αποθηκεύει τα πάντα (κάρτες, φωτογραφίες, φωνητικές σημειώσεις, έργα) σε ένα αρχείο ZIP και τα επαναφέρει σε αυτό ή σε νέο κινητό. Εισάγονται και παλιές εξαγωγές και αρχεία CSV.</string>
     <string name="help_info">Σχετικά με την εφαρμογή, νομική σημείωση, όροι χρήσης και πολιτική απορρήτου. Λειτουργούν χωρίς σύνδεση.</string>
+    <string name="mode_batch">Πολλές</string>
+    <string name="batch_counter">%1$d κάρτες · Έλεγχος</string>
+    <string name="batch_review_title">Έλεγχος %1$d καρτών</string>
+    <string name="batch_save_selected">Αποθήκευση επιλεγμένων (%1$d)</string>
+    <string name="batch_tags_all">Ετικέτες και στάδιο για όλες</string>
+    <string name="batch_reading">Ανάγνωση…</string>
+    <string name="batch_retake">Ξανά λήψη</string>
+    <string name="batch_duplicate">Ήδη αποθηκευμένη: %1$s</string>
+    <string name="batch_fix">Διόρθωση στοιχείων</string>
+    <string name="batch_saved">Αποθηκεύτηκαν %1$d κάρτες</string>
+    <string name="batch_pro">Φωτογραφίστε τη μία κάρτα μετά την άλλη σε ένα γεμάτο περίπτερο, ελέγξτε τις όλες μαζί και αποθηκεύστε όσες θέλετε. Περιλαμβάνεται σε Event Pass, Pro Yearly και Lifetime.</string>
 </resources>

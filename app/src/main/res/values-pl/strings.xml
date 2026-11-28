@@ -471,4 +471,15 @@
     <string name="help_sync">Przechowuje kopię wizytówek na Twoim Dysku Google: zdjęcia, notatki głosowe i arkusz dla każdego projektu, aktualizowane automatycznie. Używany jest tylko folder aplikacji.</string>
     <string name="help_backup">Zapisuje wszystko (wizytówki, zdjęcia, notatki głosowe, projekty) w jednym pliku ZIP i przywraca na tym lub nowym telefonie. Można też importować stare eksporty i pliki CSV.</string>
     <string name="help_info">O aplikacji, nota prawna, warunki korzystania i polityka prywatności. Działają offline.</string>
+    <string name="mode_batch">Kilka</string>
+    <string name="batch_counter">%1$d wizytówek · Sprawdź</string>
+    <string name="batch_review_title">Sprawdź wizytówki: %1$d</string>
+    <string name="batch_save_selected">Zapisz zaznaczone (%1$d)</string>
+    <string name="batch_tags_all">Tagi i etap dla wszystkich</string>
+    <string name="batch_reading">Odczytywanie…</string>
+    <string name="batch_retake">Zrób ponownie</string>
+    <string name="batch_duplicate">Już zapisana: %1$s</string>
+    <string name="batch_fix">Popraw dane</string>
+    <string name="batch_saved">Zapisano wizytówki: %1$d</string>
+    <string name="batch_pro">Fotografuj wizytówkę za wizytówką przy zatłoczonym stoisku, potem sprawdź wszystkie naraz i zapisz wybrane. W Event Pass, Pro Yearly i Lifetime.</string>
 </resources>

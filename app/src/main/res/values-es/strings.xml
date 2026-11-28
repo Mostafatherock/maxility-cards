@@ -472,4 +472,15 @@
     <string name="help_sync">Guarda una copia de tus tarjetas en tu propio Google Drive: fotos, notas de voz y una hoja por proyecto, actualizadas automáticamente. Solo se usa la carpeta de la app.</string>
     <string name="help_backup">Guarda todo (tarjetas, fotos, notas de voz, proyectos) en un archivo ZIP que conservas, y lo restaura en este móvil o en uno nuevo. También se pueden importar exportaciones antiguas y CSV.</string>
     <string name="help_info">Acerca de la app, aviso legal, términos de uso y política de privacidad. Funcionan sin conexión.</string>
+    <string name="mode_batch">Varias</string>
+    <string name="batch_counter">%1$d tarjetas · Revisar</string>
+    <string name="batch_review_title">Revisar %1$d tarjetas</string>
+    <string name="batch_save_selected">Guardar seleccionadas (%1$d)</string>
+    <string name="batch_tags_all">Etiquetas y etapa para todas</string>
+    <string name="batch_reading">Leyendo…</string>
+    <string name="batch_retake">Repetir esta tarjeta</string>
+    <string name="batch_duplicate">Ya guardada: %1$s</string>
+    <string name="batch_fix">Corregir datos</string>
+    <string name="batch_saved">%1$d tarjetas guardadas</string>
+    <string name="batch_pro">Fotografía tarjeta tras tarjeta en un stand lleno, revísalas todas a la vez y guarda las que quieras. Incluido en Event Pass, Pro Yearly y Lifetime.</string>
 </resources>

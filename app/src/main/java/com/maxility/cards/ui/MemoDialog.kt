@@ -244,7 +244,7 @@ fun MemoDialog(
 /** Quick tag chips (most used first), "More…" for the rest, "+ New tag", and the lead stage. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TagPicker(
+internal fun TagPicker(
     options: List<String>,
     selected: MutableList<String>,
     stage: String,

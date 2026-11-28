@@ -472,4 +472,15 @@
     <string name="help_sync">Hält eine Kopie deiner Karten in deinem eigenen Google Drive: Fotos, Sprachnotizen und eine Tabelle pro Projekt, automatisch aktuell. Nur der eigene Ordner der App wird genutzt.</string>
     <string name="help_backup">Speichert alles (Karten, Fotos, Sprachnotizen, Projekte) in einer ZIP-Datei, die du aufbewahrst, und stellt sie auf diesem oder einem neuen Handy wieder her. Auch alte Exporte und CSV-Dateien lassen sich importieren.</string>
     <string name="help_info">Über die App, Impressum, Nutzungsbedingungen und Datenschutzerklärung. Sie funktionieren offline.</string>
+    <string name="mode_batch">Mehrere</string>
+    <string name="batch_counter">%1$d Karten · Prüfen</string>
+    <string name="batch_review_title">%1$d Karten prüfen</string>
+    <string name="batch_save_selected">Auswahl speichern (%1$d)</string>
+    <string name="batch_tags_all">Tags und Phase für alle Karten</string>
+    <string name="batch_reading">Wird gelesen…</string>
+    <string name="batch_retake">Diese Karte neu aufnehmen</string>
+    <string name="batch_duplicate">Bereits gespeichert: %1$s</string>
+    <string name="batch_fix">Angaben korrigieren</string>
+    <string name="batch_saved">%1$d Karten gespeichert</string>
+    <string name="batch_pro">Am vollen Stand Karte um Karte fotografieren, dann alle auf einmal prüfen und die gewünschten speichern. Enthalten in Event Pass, Pro Yearly und Lifetime.</string>
 </resources>

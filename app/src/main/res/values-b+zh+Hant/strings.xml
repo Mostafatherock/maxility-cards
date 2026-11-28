@@ -471,4 +471,15 @@
     <string name="help_sync">在你自己的 Google 雲端硬碟中保留名片副本：相片、語音備註和每個專案一張表格，自動更新。只使用應用程式自己的資料夾。</string>
     <string name="help_backup">把所有內容（名片、相片、語音備註、專案）儲存為一個 ZIP 檔，並可在本機或新手機上還原。舊的匯出檔和 CSV 檔也能匯入。</string>
     <string name="help_info">關於應用程式、法律聲明、使用條款和隱私權政策。離線也能查看。</string>
+    <string name="mode_batch">批次</string>
+    <string name="batch_counter">%1$d 張 · 檢查</string>
+    <string name="batch_review_title">檢查 %1$d 張名片</string>
+    <string name="batch_save_selected">儲存所選（%1$d）</string>
+    <string name="batch_tags_all">所有名片的標籤和階段</string>
+    <string name="batch_reading">正在辨識…</string>
+    <string name="batch_retake">重拍此張</string>
+    <string name="batch_duplicate">已儲存：%1$s</string>
+    <string name="batch_fix">修改資訊</string>
+    <string name="batch_saved">已儲存 %1$d 張名片</string>
+    <string name="batch_pro">在繁忙的攤位上連續拍攝名片，之後一次檢查全部並儲存需要的名片。包含在 Event Pass、Pro Yearly 和 Lifetime 中。</string>
 </resources>

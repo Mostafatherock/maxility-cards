@@ -471,4 +471,15 @@
     <string name="help_sync">Kartlarınızın bir kopyasını kendi Google Drive’ınızda tutar: fotoğraflar, sesli notlar ve her proje için bir tablo, otomatik güncellenir. Yalnızca uygulamanın kendi klasörü kullanılır.</string>
     <string name="help_backup">Her şeyi (kartlar, fotoğraflar, sesli notlar, projeler) sakladığınız tek bir ZIP dosyasına kaydeder ve bu ya da yeni bir telefona geri yükler. Eski dışa aktarmalar ve CSV dosyaları da içe aktarılabilir.</string>
     <string name="help_info">Uygulama hakkında, yasal bildirim, kullanım koşulları ve gizlilik politikası. Çevrimdışı çalışır.</string>
+    <string name="mode_batch">Çoklu</string>
+    <string name="batch_counter">%1$d kart · İncele</string>
+    <string name="batch_review_title">%1$d kartı incele</string>
+    <string name="batch_save_selected">Seçilenleri kaydet (%1$d)</string>
+    <string name="batch_tags_all">Tüm kartlar için etiket ve aşama</string>
+    <string name="batch_reading">Okunuyor…</string>
+    <string name="batch_retake">Yeniden çek</string>
+    <string name="batch_duplicate">Zaten kayıtlı: %1$s</string>
+    <string name="batch_fix">Bilgileri düzelt</string>
+    <string name="batch_saved">%1$d kart kaydedildi</string>
+    <string name="batch_pro">Kalabalık bir standda kartları art arda çekin, sonra hepsini birlikte inceleyip istediklerinizi kaydedin. Event Pass, Pro Yearly ve Lifetime’a dahildir.</string>
 </resources>

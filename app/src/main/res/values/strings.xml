@@ -498,4 +498,15 @@
     <string name="help_sync">Keeps a copy of your cards in your own Google Drive: photos, voice notes and a spreadsheet per project, updated automatically. Only the app\'s own folder is used.</string>
     <string name="help_backup">Saves everything (cards, photos, voice notes, projects) in one ZIP file you keep, and restores it on this or a new phone. Old exports and CSV files can be imported too.</string>
     <string name="help_info">About the app, the legal notice, the terms of use and the privacy policy. They work offline.</string>
+    <string name="mode_batch">Multiple</string>
+    <string name="batch_counter">%1$d cards · Review</string>
+    <string name="batch_review_title">Review %1$d cards</string>
+    <string name="batch_save_selected">Save selected (%1$d)</string>
+    <string name="batch_tags_all">Tags and stage for all cards</string>
+    <string name="batch_reading">Reading…</string>
+    <string name="batch_retake">Retake this card</string>
+    <string name="batch_duplicate">Already saved: %1$s</string>
+    <string name="batch_fix">Fix details</string>
+    <string name="batch_saved">%1$d cards saved</string>
+    <string name="batch_pro">Shoot card after card at a busy stand, then review them all at once and save the ones you want. Included in Event Pass, Pro Yearly and Lifetime.</string>
 </resources>

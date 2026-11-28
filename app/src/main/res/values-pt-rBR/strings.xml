@@ -471,4 +471,15 @@
     <string name="help_sync">Mantém uma cópia dos seus cartões no seu Google Drive: fotos, notas de voz e uma planilha por projeto, atualizadas automaticamente. Só a pasta do app é usada.</string>
     <string name="help_backup">Salva tudo (cartões, fotos, notas de voz, projetos) em um arquivo ZIP seu e restaura neste ou em um novo celular. Exportações antigas e arquivos CSV também podem ser importados.</string>
     <string name="help_info">Sobre o app, aviso legal, termos de uso e política de privacidade. Funcionam offline.</string>
+    <string name="mode_batch">Vários</string>
+    <string name="batch_counter">%1$d cartões · Revisar</string>
+    <string name="batch_review_title">Revisar %1$d cartões</string>
+    <string name="batch_save_selected">Salvar selecionados (%1$d)</string>
+    <string name="batch_tags_all">Etiquetas e etapa para todos</string>
+    <string name="batch_reading">Lendo…</string>
+    <string name="batch_retake">Refazer este cartão</string>
+    <string name="batch_duplicate">Já salvo: %1$s</string>
+    <string name="batch_fix">Corrigir dados</string>
+    <string name="batch_saved">%1$d cartões salvos</string>
+    <string name="batch_pro">Fotografe cartão após cartão num estande cheio, revise todos de uma vez e salve os que quiser. Incluído no Event Pass, Pro Yearly e Lifetime.</string>
 </resources>

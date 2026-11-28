@@ -471,4 +471,15 @@
     <string name="help_sync">Lagrer en kopi av kortene dine i din egen Google Disk: bilder, talenotater og et regneark per prosjekt, oppdatert automatisk. Bare appens egen mappe brukes.</string>
     <string name="help_backup">Lagrer alt (kort, bilder, talenotater, prosjekter) i én ZIP-fil som du beholder, og gjenoppretter den på denne eller en ny telefon. Gamle eksporter og CSV-filer kan også importeres.</string>
     <string name="help_info">Om appen, juridisk informasjon, vilkår for bruk og personvernerklæring. Fungerer uten nett.</string>
+    <string name="mode_batch">Flere</string>
+    <string name="batch_counter">%1$d kort · Gå gjennom</string>
+    <string name="batch_review_title">Gå gjennom %1$d kort</string>
+    <string name="batch_save_selected">Lagre valgte (%1$d)</string>
+    <string name="batch_tags_all">Etiketter og fase for alle kort</string>
+    <string name="batch_reading">Leser…</string>
+    <string name="batch_retake">Ta på nytt</string>
+    <string name="batch_duplicate">Allerede lagret: %1$s</string>
+    <string name="batch_fix">Rett opplysninger</string>
+    <string name="batch_saved">%1$d kort lagret</string>
+    <string name="batch_pro">Ta bilde av kort etter kort på en travel stand, gå gjennom alle på én gang og lagre dem du vil ha. Inngår i Event Pass, Pro Yearly og Lifetime.</string>
 </resources>

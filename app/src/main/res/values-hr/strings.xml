@@ -471,4 +471,15 @@
     <string name="help_sync">Čuva kopiju posjetnica na vašem Google Driveu: fotografije, glasovne bilješke i tablicu po projektu, automatski ažurirane. Koristi se samo mapa aplikacije.</string>
     <string name="help_backup">Sprema sve (posjetnice, fotografije, glasovne bilješke, projekte) u jednu ZIP datoteku i vraća je na ovom ili novom telefonu. Mogu se uvesti i stari izvozi i CSV datoteke.</string>
     <string name="help_info">O aplikaciji, pravna napomena, uvjeti korištenja i pravila privatnosti. Rade bez veze.</string>
+    <string name="mode_batch">Više</string>
+    <string name="batch_counter">%1$d posjetnica · Pregledaj</string>
+    <string name="batch_review_title">Pregled posjetnica: %1$d</string>
+    <string name="batch_save_selected">Spremi odabrane (%1$d)</string>
+    <string name="batch_tags_all">Oznake i faza za sve</string>
+    <string name="batch_reading">Čitanje…</string>
+    <string name="batch_retake">Ponovno snimi</string>
+    <string name="batch_duplicate">Već spremljeno: %1$s</string>
+    <string name="batch_fix">Ispravi podatke</string>
+    <string name="batch_saved">Spremljeno posjetnica: %1$d</string>
+    <string name="batch_pro">Snimajte posjetnicu za posjetnicom na punom štandu, zatim ih pregledajte odjednom i spremite željene. Uključeno u Event Pass, Pro Yearly i Lifetime.</string>
 </resources>

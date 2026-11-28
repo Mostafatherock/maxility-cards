@@ -471,4 +471,15 @@
     <string name="help_sync">Bewaart een kopie van je kaarten in je eigen Google Drive: foto’s, spraaknotities en een spreadsheet per project, automatisch bijgewerkt. Alleen de eigen map van de app wordt gebruikt.</string>
     <string name="help_backup">Bewaart alles (kaarten, foto’s, spraaknotities, projecten) in één ZIP-bestand dat jij houdt, en zet het terug op deze of een nieuwe telefoon. Oude exports en CSV-bestanden kun je ook importeren.</string>
     <string name="help_info">Over de app, juridische informatie, gebruiksvoorwaarden en privacybeleid. Werkt ook offline.</string>
+    <string name="mode_batch">Meerdere</string>
+    <string name="batch_counter">%1$d kaarten · Controleren</string>
+    <string name="batch_review_title">%1$d kaarten controleren</string>
+    <string name="batch_save_selected">Selectie opslaan (%1$d)</string>
+    <string name="batch_tags_all">Tags en fase voor alle kaarten</string>
+    <string name="batch_reading">Lezen…</string>
+    <string name="batch_retake">Deze kaart opnieuw maken</string>
+    <string name="batch_duplicate">Al opgeslagen: %1$s</string>
+    <string name="batch_fix">Gegevens aanpassen</string>
+    <string name="batch_saved">%1$d kaarten opgeslagen</string>
+    <string name="batch_pro">Fotografeer kaart na kaart op een drukke stand, controleer ze daarna allemaal tegelijk en bewaar de kaarten die je wilt. Inbegrepen bij Event Pass, Pro Yearly en Lifetime.</string>
 </resources>

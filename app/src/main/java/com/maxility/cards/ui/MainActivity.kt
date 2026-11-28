@@ -147,6 +147,7 @@ class MainActivity : AppCompatActivity() {
                             onOpenList = { goTab("home") },
                             onSaved = { id -> nav.navigate("card/$id") },
                             onCardLanguages = { nav.navigate("settings/scripts") },
+                            onPlans = { nav.navigate("plans") },
                         )
                     }
                     composable("list") {

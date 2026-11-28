@@ -471,4 +471,15 @@
     <string name="help_sync">Sparar en kopia av dina kort i din egen Google Drive: foton, röstanteckningar och ett kalkylark per projekt, uppdateras automatiskt. Bara appens egen mapp används.</string>
     <string name="help_backup">Sparar allt (kort, foton, röstanteckningar, projekt) i en ZIP-fil som du behåller och återställer den i den här eller en ny telefon. Gamla exporter och CSV-filer kan också importeras.</string>
     <string name="help_info">Om appen, juridisk information, användarvillkor och integritetspolicy. Fungerar offline.</string>
+    <string name="mode_batch">Flera</string>
+    <string name="batch_counter">%1$d kort · Granska</string>
+    <string name="batch_review_title">Granska %1$d kort</string>
+    <string name="batch_save_selected">Spara valda (%1$d)</string>
+    <string name="batch_tags_all">Taggar och steg för alla kort</string>
+    <string name="batch_reading">Läser…</string>
+    <string name="batch_retake">Ta om</string>
+    <string name="batch_duplicate">Redan sparat: %1$s</string>
+    <string name="batch_fix">Rätta uppgifter</string>
+    <string name="batch_saved">%1$d kort sparade</string>
+    <string name="batch_pro">Fota kort efter kort i en full monter, granska sedan alla på en gång och spara dem du vill ha. Ingår i Event Pass, Pro Yearly och Lifetime.</string>
 </resources>

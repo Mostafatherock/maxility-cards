@@ -471,4 +471,15 @@
     <string name="help_sync">名刺のコピーをあなた自身のGoogleドライブに保存します。写真・ボイスメモ・プロジェクトごとの表が自動で更新されます。使うのはアプリ専用のフォルダだけです。</string>
     <string name="help_backup">すべて（名刺・写真・ボイスメモ・プロジェクト）を1つのZIPファイルに保存し、このスマホや新しいスマホに復元できます。以前の書き出しやCSVファイルも取り込めます。</string>
     <string name="help_info">アプリについて、法的表示、利用規約、プライバシーポリシーです。オフラインでも見られます。</string>
+    <string name="mode_batch">連続</string>
+    <string name="batch_counter">%1$d枚 · 確認</string>
+    <string name="batch_review_title">%1$d枚を確認</string>
+    <string name="batch_save_selected">選択した名刺を保存（%1$d）</string>
+    <string name="batch_tags_all">すべての名刺のタグとステージ</string>
+    <string name="batch_reading">読み取り中…</string>
+    <string name="batch_retake">撮り直す</string>
+    <string name="batch_duplicate">保存済み：%1$s</string>
+    <string name="batch_fix">内容を修正</string>
+    <string name="batch_saved">%1$d枚を保存しました</string>
+    <string name="batch_pro">混雑したブースで名刺を次々に撮影し、あとでまとめて確認して必要な名刺だけ保存できます。Event Pass・Pro Yearly・Lifetimeに含まれます。</string>
 </resources>

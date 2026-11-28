@@ -471,4 +471,15 @@
     <string name="help_sync">Uchovává kopii vizitek na vašem Disku Google: fotky, hlasové poznámky a tabulku pro každý projekt, automaticky aktualizované. Používá se jen složka aplikace.</string>
     <string name="help_backup">Uloží vše (vizitky, fotky, hlasové poznámky, projekty) do jednoho souboru ZIP a obnoví ho v tomto nebo novém telefonu. Importovat lze i staré exporty a soubory CSV.</string>
     <string name="help_info">O aplikaci, právní informace, podmínky použití a zásady ochrany soukromí. Fungují offline.</string>
+    <string name="mode_batch">Více</string>
+    <string name="batch_counter">%1$d vizitek · Zkontrolovat</string>
+    <string name="batch_review_title">Zkontrolovat vizitky: %1$d</string>
+    <string name="batch_save_selected">Uložit vybrané (%1$d)</string>
+    <string name="batch_tags_all">Štítky a fáze pro všechny</string>
+    <string name="batch_reading">Čtení…</string>
+    <string name="batch_retake">Vyfotit znovu</string>
+    <string name="batch_duplicate">Už uloženo: %1$s</string>
+    <string name="batch_fix">Opravit údaje</string>
+    <string name="batch_saved">Uloženo vizitek: %1$d</string>
+    <string name="batch_pro">Foťte vizitku za vizitkou u plného stánku, pak je všechny zkontrolujte najednou a uložte ty, které chcete. Součást Event Pass, Pro Yearly a Lifetime.</string>
 </resources>

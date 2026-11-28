@@ -471,4 +471,15 @@
     <string name="help_sync">Másolatot tart a kártyákról a saját Google Drive-ján: fotók, hangjegyzetek és projektenként egy táblázat, automatikusan frissítve. Csak az alkalmazás saját mappáját használja.</string>
     <string name="help_backup">Mindent (kártyák, fotók, hangjegyzetek, projektek) egy ZIP-fájlba ment, és visszaállítja ezen vagy egy új telefonon. Régi exportok és CSV-fájlok is importálhatók.</string>
     <string name="help_info">Az alkalmazásról, impresszum, felhasználási feltételek és adatvédelmi szabályzat. Offline is elérhetők.</string>
+    <string name="mode_batch">Több</string>
+    <string name="batch_counter">%1$d kártya · Ellenőrzés</string>
+    <string name="batch_review_title">%1$d kártya ellenőrzése</string>
+    <string name="batch_save_selected">Kijelöltek mentése (%1$d)</string>
+    <string name="batch_tags_all">Címkék és szakasz az összeshez</string>
+    <string name="batch_reading">Beolvasás…</string>
+    <string name="batch_retake">Újrafotózás</string>
+    <string name="batch_duplicate">Már mentve: %1$s</string>
+    <string name="batch_fix">Adatok javítása</string>
+    <string name="batch_saved">%1$d kártya mentve</string>
+    <string name="batch_pro">Egy forgalmas standon fotózza le egymás után a kártyákat, majd nézze át egyszerre, és mentse a kívántakat. Az Event Pass, Pro Yearly és Lifetime csomag része.</string>
 </resources>

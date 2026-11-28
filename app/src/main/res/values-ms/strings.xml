@@ -471,4 +471,15 @@
     <string name="help_sync">Menyimpan salinan kad dalam Google Drive anda sendiri: foto, nota suara dan hamparan bagi setiap projek, dikemas kini secara automatik. Hanya folder apl digunakan.</string>
     <string name="help_backup">Menyimpan semua (kad, foto, nota suara, projek) dalam satu fail ZIP yang anda simpan, dan memulihkannya pada telefon ini atau telefon baharu. Eksport lama dan fail CSV juga boleh diimport.</string>
     <string name="help_info">Tentang apl, notis undang-undang, terma penggunaan dan dasar privasi. Berfungsi di luar talian.</string>
+    <string name="mode_batch">Berbilang</string>
+    <string name="batch_counter">%1$d kad · Semak</string>
+    <string name="batch_review_title">Semak %1$d kad</string>
+    <string name="batch_save_selected">Simpan yang dipilih (%1$d)</string>
+    <string name="batch_tags_all">Tag dan peringkat untuk semua</string>
+    <string name="batch_reading">Membaca…</string>
+    <string name="batch_retake">Ambil semula</string>
+    <string name="batch_duplicate">Sudah disimpan: %1$s</string>
+    <string name="batch_fix">Betulkan butiran</string>
+    <string name="batch_saved">%1$d kad disimpan</string>
+    <string name="batch_pro">Ambil gambar kad demi kad di gerai yang sibuk, kemudian semak semuanya sekali gus dan simpan yang anda mahu. Termasuk dalam Event Pass, Pro Yearly dan Lifetime.</string>
 </resources>

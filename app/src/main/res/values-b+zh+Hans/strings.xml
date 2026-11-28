@@ -471,4 +471,15 @@
     <string name="help_sync">在你自己的 Google 云端硬盘中保留名片副本：照片、语音备注和每个项目一张表格，自动更新。只使用应用自己的文件夹。</string>
     <string name="help_backup">把所有内容（名片、照片、语音备注、项目）保存为一个 ZIP 文件，并可在本机或新手机上恢复。旧的导出文件和 CSV 文件也能导入。</string>
     <string name="help_info">关于应用、法律声明、使用条款和隐私政策。离线也能查看。</string>
+    <string name="mode_batch">批量</string>
+    <string name="batch_counter">%1$d 张 · 检查</string>
+    <string name="batch_review_title">检查 %1$d 张名片</string>
+    <string name="batch_save_selected">保存所选（%1$d）</string>
+    <string name="batch_tags_all">所有名片的标签和阶段</string>
+    <string name="batch_reading">正在识别…</string>
+    <string name="batch_retake">重拍此张</string>
+    <string name="batch_duplicate">已保存：%1$s</string>
+    <string name="batch_fix">修改信息</string>
+    <string name="batch_saved">已保存 %1$d 张名片</string>
+    <string name="batch_pro">在繁忙的展位上连续拍摄名片，之后一次检查全部并保存需要的名片。包含在 Event Pass、Pro Yearly 和 Lifetime 中。</string>
 </resources>

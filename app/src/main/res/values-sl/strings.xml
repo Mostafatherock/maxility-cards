@@ -471,4 +471,15 @@
     <string name="help_sync">Hrani kopijo vizitk v vašem Google Drivu: fotografije, glasovne zapiske in preglednico za vsak projekt, samodejno posodobljene. Uporablja se le mapa aplikacije.</string>
     <string name="help_backup">Shrani vse (vizitke, fotografije, glasovne zapiske, projekte) v eno datoteko ZIP in jo obnovi na tem ali novem telefonu. Uvozite lahko tudi stare izvoze in datoteke CSV.</string>
     <string name="help_info">O aplikaciji, pravno obvestilo, pogoji uporabe in pravilnik o zasebnosti. Delujejo brez povezave.</string>
+    <string name="mode_batch">Več</string>
+    <string name="batch_counter">%1$d vizitk · Preglej</string>
+    <string name="batch_review_title">Preglej vizitke: %1$d</string>
+    <string name="batch_save_selected">Shrani izbrane (%1$d)</string>
+    <string name="batch_tags_all">Oznake in faza za vse</string>
+    <string name="batch_reading">Branje…</string>
+    <string name="batch_retake">Ponovno fotografiraj</string>
+    <string name="batch_duplicate">Že shranjeno: %1$s</string>
+    <string name="batch_fix">Popravi podatke</string>
+    <string name="batch_saved">Shranjenih vizitk: %1$d</string>
+    <string name="batch_pro">Fotografirajte vizitko za vizitko ob polni stojnici, nato jih preglejte naenkrat in shranite želene. Vključeno v Event Pass, Pro Yearly in Lifetime.</string>
 </resources>

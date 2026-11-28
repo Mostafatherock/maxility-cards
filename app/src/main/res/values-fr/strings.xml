@@ -472,4 +472,15 @@
     <string name="help_sync">Garde une copie de vos cartes dans votre propre Google Drive : photos, notes vocales et un tableau par projet, mis à jour automatiquement. Seul le dossier de l’appli est utilisé.</string>
     <string name="help_backup">Enregistre tout (cartes, photos, notes vocales, projets) dans un fichier ZIP que vous gardez, et le restaure sur ce téléphone ou un nouveau. Les anciens exports et fichiers CSV peuvent aussi être importés.</string>
     <string name="help_info">À propos de l’appli, mentions légales, conditions d’utilisation et politique de confidentialité. Disponibles hors ligne.</string>
+    <string name="mode_batch">Plusieurs</string>
+    <string name="batch_counter">%1$d cartes · Vérifier</string>
+    <string name="batch_review_title">Vérifier %1$d cartes</string>
+    <string name="batch_save_selected">Enregistrer la sélection (%1$d)</string>
+    <string name="batch_tags_all">Étiquettes et étape pour toutes les cartes</string>
+    <string name="batch_reading">Lecture…</string>
+    <string name="batch_retake">Reprendre cette carte</string>
+    <string name="batch_duplicate">Déjà enregistrée : %1$s</string>
+    <string name="batch_fix">Corriger</string>
+    <string name="batch_saved">%1$d cartes enregistrées</string>
+    <string name="batch_pro">Photographiez carte après carte sur un stand animé, puis vérifiez-les toutes et enregistrez celles que vous voulez. Inclus dans Event Pass, Pro Yearly et Lifetime.</string>
 </resources>

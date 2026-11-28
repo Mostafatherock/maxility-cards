@@ -28,6 +28,8 @@ import android.nfc.NfcAdapter
 import android.os.Build
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.filled.Translate
@@ -145,7 +147,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /** How a contact is captured: photo of a card, a QR code, or an NFC tap. */
-enum class CaptureMode { Card, Qr, Nfc }
+enum class CaptureMode { Card, Batch, Qr, Nfc }
 
 private sealed interface ScanState {
     data object Ready : ScanState
@@ -180,6 +182,8 @@ fun ScanScreen(
     onSaved: (Long) -> Unit,
     /** Opens Settings → Card languages (from the "can't be read" message). */
     onCardLanguages: () -> Unit = {},
+    /** Opens the plans screen (batch scanning is a paid feature in the Google Play version). */
+    onPlans: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -255,6 +259,45 @@ fun ScanScreen(
     }
 
     var mode by remember { mutableStateOf(CaptureMode.Card) }
+    // Batch mode: cards shot one after another, read in the background, reviewed together.
+    val batch = remember { mutableStateListOf<BatchItem>() }
+    var reviewing by remember { mutableStateOf(false) }
+    var batchUpsell by remember { mutableStateOf(false) }
+
+    fun captureBatch() {
+        view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        scope.launch {
+            try {
+                val (full, rotation) = imageCapture.takeInMemory(context)
+                val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
+                val result = async { runCatching { scanner.combine(listOf(scanner.read(bitmap, 0)), customFields.map { it.name }) } }
+                val path = async { CardScanner.saveImage(cardsDir, bitmap, 0) }
+                val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
+                batch += BatchItem(System.nanoTime(), preview, path, result)
+            } catch (e: Exception) {
+                state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
+            }
+        }
+    }
+
+    suspend fun saveBatch(chosen: List<Pair<BatchDraft, BatchItem>>, tags: List<String>, stage: String) {
+        var saved = 0
+        for ((d, item) in chosen) {
+            if (!monetization.canStartScan()) break
+            val path = item.frontPath.await()
+            val card = d.toCard(path)?.copy(projectId = activeProject?.id, tags = tags, stage = stage) ?: continue
+            repo.insert(card)
+            if (settings.saveToGallery) GallerySaver.save(context, path, "")
+            monetization.recordScan()
+            saved++
+        }
+        // Photos of the cards that weren't kept are deleted.
+        val keptIds = chosen.map { it.second.id }.toSet()
+        batch.filter { it.id !in keptIds }.forEach { runCatching { File(it.frontPath.await()).delete() } }
+        batch.clear()
+        (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
+        android.widget.Toast.makeText(context, context.getString(R.string.batch_saved, saved), android.widget.Toast.LENGTH_LONG).show()
+    }
     val nfcAdapter = remember { NfcAdapter.getDefaultAdapter(context) }
     var nfcOff by remember { mutableStateOf(false) }
     val qrBusy = remember { AtomicBoolean(false) }
@@ -416,13 +459,37 @@ fun ScanScreen(
             onOpenList = onOpenList,
             projectName = activeProject?.name,
             onPickProject = { pickingProject = true },
-            onShutter = ::capture,
+            onShutter = { if (mode == CaptureMode.Batch) captureBatch() else capture() },
             shutterEnabled = hasCamera && (state is ScanState.Ready || state is ScanState.AwaitingBack),
             mode = mode,
-            onMode = { if (state is ScanState.Ready) mode = it },
+            onMode = { m ->
+                if (state !is ScanState.Ready) return@ScanControls
+                // Batch scanning is a paid feature in the Google Play version (always on in the personal edition).
+                if (m == CaptureMode.Batch && !monetization.unlimited) batchUpsell = true else mode = m
+            },
             showNfc = nfcAdapter != null,
             nfcOff = nfcOff,
             onImport = { importPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        )
+
+        if (mode == CaptureMode.Batch && batch.isNotEmpty()) {
+            Button(
+                onClick = { reviewing = true },
+                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 52.dp),
+            ) { Text(stringResource(R.string.batch_counter, batch.size)) }
+        }
+        if (reviewing) BatchReviewScreen(
+            items = batch.toList(), existing = savedCards, tagOptions = tagOptions,
+            onRetake = { item -> batch.remove(item); scope.launch { runCatching { File(item.frontPath.await()).delete() } }; reviewing = false },
+            onSave = { chosen, tags, stage -> scope.launch { saveBatch(chosen, tags, stage); reviewing = false } },
+            onClose = { reviewing = false },
+        )
+        if (batchUpsell) AlertDialog(
+            onDismissRequest = { batchUpsell = false },
+            title = { Text(stringResource(R.string.mode_batch) + " · PRO") },
+            text = { Text(stringResource(R.string.batch_pro)) },
+            confirmButton = { TextButton(onClick = { batchUpsell = false; onPlans() }) { Text(stringResource(R.string.see_plans)) } },
+            dismissButton = { TextButton(onClick = { batchUpsell = false }) { Text(stringResource(R.string.cancel)) } },
         )
 
         when (val s = state) {
@@ -627,11 +694,11 @@ internal fun ScanControls(
                 modes.forEach { m ->
                     val sel = m == mode
                     Text(
-                        stringResource(when (m) { CaptureMode.Card -> R.string.mode_card; CaptureMode.Qr -> R.string.mode_qr; CaptureMode.Nfc -> R.string.mode_nfc }),
+                        stringResource(when (m) { CaptureMode.Card -> R.string.mode_card; CaptureMode.Batch -> R.string.mode_batch; CaptureMode.Qr -> R.string.mode_qr; CaptureMode.Nfc -> R.string.mode_nfc }),
                         color = if (sel) Color.Black else Color.White,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(if (sel) Color.White else Color.Transparent)
-                            .clickable { onMode(m) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                            .clickable { onMode(m) }.padding(horizontal = 12.dp, vertical = 8.dp),
                     )
                 }
             }
@@ -644,7 +711,7 @@ internal fun ScanControls(
                 )
             }
         }
-        if (mode == CaptureMode.Card) Text(
+        if (mode == CaptureMode.Card || mode == CaptureMode.Batch) Text(
             stringResource(R.string.fit_card), color = Color.White, style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.align(Alignment.Center).offset(y = frameHeight / 2 + 16.dp),
         )
@@ -686,7 +753,7 @@ internal fun ScanControls(
         ) { Icon(Icons.Filled.PhotoLibrary, stringResource(R.string.import_photo)) }
 
         // Shutter
-        if (mode == CaptureMode.Card) Box(
+        if (mode == CaptureMode.Card || mode == CaptureMode.Batch) Box(
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 36.dp)
                 .size(82.dp).border(4.dp, Color.White, CircleShape).padding(8.dp)
         ) {

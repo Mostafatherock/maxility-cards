@@ -471,4 +471,15 @@
     <string name="help_sync">Gemmer en kopi af dine kort i dit eget Google Drev: billeder, talenoter og et regneark pr. projekt, opdateret automatisk. Kun appens egen mappe bruges.</string>
     <string name="help_backup">Gemmer alt (kort, billeder, talenoter, projekter) i én ZIP-fil, som du beholder, og gendanner den på denne eller en ny telefon. Gamle eksporter og CSV-filer kan også importeres.</string>
     <string name="help_info">Om appen, juridisk meddelelse, vilkår for brug og privatlivspolitik. Virker offline.</string>
+    <string name="mode_batch">Flere</string>
+    <string name="batch_counter">%1$d kort · Gennemse</string>
+    <string name="batch_review_title">Gennemse %1$d kort</string>
+    <string name="batch_save_selected">Gem valgte (%1$d)</string>
+    <string name="batch_tags_all">Tags og fase for alle kort</string>
+    <string name="batch_reading">Læser…</string>
+    <string name="batch_retake">Tag igen</string>
+    <string name="batch_duplicate">Allerede gemt: %1$s</string>
+    <string name="batch_fix">Ret oplysninger</string>
+    <string name="batch_saved">%1$d kort gemt</string>
+    <string name="batch_pro">Fotografér kort efter kort ved en travl stand, gennemse dem alle på én gang og gem dem, du vil have. Indgår i Event Pass, Pro Yearly og Lifetime.</string>
 </resources>
