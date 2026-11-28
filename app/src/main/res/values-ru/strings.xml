@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Как выглядят значки соцсетей на вашей визитке</string>
     <string name="icons_card">Цвета визитки</string>
     <string name="icons_brand">Фирменные цвета платформ</string>
+    <string name="locations">Филиалы и площадки</string>
+    <string name="location_site">Площадка</string>
+    <string name="location_n">Площадка %1$d</string>
+    <string name="location_add">Добавить площадку</string>
+    <string name="location_remove">Удалить площадку</string>
+    <string name="location_phones">Номера, по одному в строке (напр. Fax +7 495 123 45 67)</string>
+    <string name="col_other_locations">Другие площадки</string>
 </resources>

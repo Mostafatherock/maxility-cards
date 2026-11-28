@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Kako izgledaju ikone društvenih mreža na Mojoj posjetnici</string>
     <string name="icons_card">Boje posjetnice</string>
     <string name="icons_brand">Boje svake platforme</string>
+    <string name="locations">Lokacije</string>
+    <string name="location_site">Lokacija</string>
+    <string name="location_n">Lokacija %1$d</string>
+    <string name="location_add">Dodaj lokaciju</string>
+    <string name="location_remove">Ukloni lokaciju</string>
+    <string name="location_phones">Brojevi, jedan po retku (npr. Fax +385 1 234 5678)</string>
+    <string name="col_other_locations">Ostale lokacije</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
@@ -169,6 +170,10 @@ fun CardDetailScreen(
     var websites by remember(card, editKey) { mutableStateOf(card.websites.joinToString("\n")) }
     var social by remember(card, editKey) { mutableStateOf(card.social.joinToString("\n")) }
     var address by remember(card, editKey) { mutableStateOf(card.address) }
+    // Sites: name, address and numbers ("Fax +971 4 880 1001", one per line) while editing.
+    val sites = remember(card, editKey) {
+        mutableStateListOf<SiteDraft>().apply { card.locations.forEach { add(SiteDraft.of(it)) } }
+    }
     var memo by remember(card, editKey) { mutableStateOf(card.memoText) }
     var services by remember(card, editKey) { mutableStateOf(card.services) }
     var stage by remember(card, editKey) { mutableStateOf(card.stage) }
@@ -262,7 +267,9 @@ fun CardDetailScreen(
     fun current() = card.copy(
         name = name.trim(), title = title.trim(), company = company.trim(),
         phones = phones.map { it.copy(number = it.number.trim()) }.trimTrailingBlanks(),
-        emails = lines(emails), websites = lines(websites), social = lines(social), address = address.trim(),
+        emails = lines(emails), websites = lines(websites), social = lines(social),
+        locations = sites.map { it.toLocation(defaultLabel) }.filter { !it.isEmpty },
+        address = sites.map { it.toLocation(defaultLabel) }.firstOrNull { it.address.isNotBlank() }?.address ?: address.trim(),
         memoText = memo.trim(), services = services.trim(),
         customValues = custom.filterValues { it.isNotBlank() }.mapValues { it.value.trim() },
         stage = stage, tags = tags.toList(),
@@ -397,7 +404,30 @@ fun CardDetailScreen(
             Field(stringResource(R.string.websites_one_per_line), websites, { websites = it }, singleLine = false)
 
             Field(stringResource(R.string.social_one_per_line), social, { social = it }, singleLine = false)
-            Field(stringResource(R.string.col_address), address, { address = it }, singleLine = false)
+            if (sites.isEmpty()) Field(stringResource(R.string.col_address), address, { address = it }, singleLine = false)
+
+            // Locations (several sites of the company); one-address cards don't need any.
+            sites.forEachIndexed { i, site ->
+                androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.location_n, i + 1), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            IconButton(onClick = { sites.removeAt(i) }) { Icon(Icons.Filled.Close, stringResource(R.string.location_remove)) }
+                        }
+                        Field(stringResource(R.string.location_site), site.name, { sites[i] = site.copy(name = it) })
+                        Field(stringResource(R.string.col_address), site.address, { sites[i] = site.copy(address = it) }, singleLine = false)
+                        Field(stringResource(R.string.location_phones), site.phones, { sites[i] = site.copy(phones = it) }, singleLine = false)
+                    }
+                }
+            }
+            OutlinedButton(
+                onClick = {
+                    // The first location takes over the card's address, so nothing has to be typed twice.
+                    if (sites.isEmpty() && address.isNotBlank()) sites.add(SiteDraft("", address.trim(), ""))
+                    else sites.add(SiteDraft("", "", ""))
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.location_add)) }
 
             Field(stringResource(R.string.col_services), services, { services = it }, singleLine = false)
 
@@ -619,7 +649,8 @@ fun shareCard(context: Context, c: CardEntity, full: Boolean) {
             c.emails.forEach { appendLine(it) }
             c.websites.forEach { appendLine(it) }
             c.social.forEach { appendLine(it) }
-            if (c.address.isNotEmpty()) appendLine(c.address)
+            if (c.locations.isEmpty()) { if (c.address.isNotEmpty()) appendLine(c.address) }
+            else c.locations.forEach { appendLine(it.summary()) }
             if (c.services.isNotEmpty()) appendLine(context.getString(R.string.col_services) + ": " + c.services)
             c.qrCodes.forEach { appendLine("QR: $it") }
             if (c.memoText.isNotEmpty()) { appendLine(); appendLine(context.getString(R.string.col_memo) + ": " + c.memoText) }
@@ -668,5 +699,21 @@ private fun QuickActions(card: CardEntity, region: String) {
                 Text(stringResource(a.label), style = MaterialTheme.typography.labelSmall)
             }
         }
+    }
+}
+
+/** A location being edited: numbers as text, one per line ("Fax +971 4 880 1001"; no word = default label). */
+internal data class SiteDraft(val name: String, val address: String, val phones: String) {
+    fun toLocation(defaultLabel: String) = com.maxility.cards.data.Location(
+        name.trim(), address.trim(),
+        phones.lines().map { it.trim() }.filter { it.any { c -> c.isDigit() } }.map { line ->
+            val m = Regex("""^([\p{L}][\p{L} .]*?)[:\s]+(\+?[\d(].*)$""").find(line)
+            if (m != null) Phone(m.groupValues[1].trim().trimEnd('.'), m.groupValues[2].trim()) else Phone(defaultLabel, line)
+        },
+    )
+
+    companion object {
+        fun of(l: com.maxility.cards.data.Location) =
+            SiteDraft(l.name, l.address, l.phones.joinToString("\n") { "${it.label} ${it.number}".trim() })
     }
 }

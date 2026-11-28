@@ -7,6 +7,20 @@ import androidx.room.PrimaryKey
 /** A labelled phone number, e.g. ("Mobile", "+971 50 123 4567"). */
 data class Phone(val label: String, val number: String)
 
+/**
+ * One site of the company when a card lists several (e.g. "Plastics Factory (Dubai)"), each with its own
+ * address and numbers. The person's own phone / email stay on the card itself.
+ */
+data class Location(val name: String, val address: String = "", val phones: List<Phone> = emptyList()) {
+    val isEmpty get() = name.isBlank() && address.isBlank() && phones.none { it.number.isNotBlank() }
+
+    /** "Brass Factory: 12 Street, Sharjah · Tel +971 6 … · Fax +971 6 …" (for CSV and sharing). */
+    fun summary(): String = listOfNotNull(
+        address.replace("\n", ", ").takeIf { it.isNotBlank() },
+        phones.filter { it.number.isNotBlank() }.joinToString(" · ") { "${it.label} ${it.number}".trim() }.takeIf { it.isNotBlank() },
+    ).joinToString(" · ").let { if (name.isBlank()) it else "$name: $it" }
+}
+
 @Entity(tableName = "cards")
 data class CardEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -48,6 +62,8 @@ data class CardEntity(
     @ColumnInfo(defaultValue = "") val tags: List<String> = emptyList(),
     /** Lead stage (see [LeadStage]); empty = not set. */
     @ColumnInfo(defaultValue = "") val stage: String = "",
+    /** The company's sites when the card lists several; [address] then holds the first one's address. */
+    @ColumnInfo(defaultValue = "") val locations: List<Location> = emptyList(),
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

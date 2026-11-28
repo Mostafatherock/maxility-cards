@@ -60,6 +60,7 @@ object Duplicates {
             qrCodes = union(existing.qrCodes, new.qrCodes),
             address = pick(existing.address, new.address),
             services = pick(existing.services, new.services),
+            locations = existing.locations.ifEmpty { new.locations },
             otherInfo = pick(existing.otherInfo, new.otherInfo),
             customValues = new.customValues + existing.customValues, // existing values win
             imagePath = existing.imagePath.ifEmpty { new.imagePath },

@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Hvordan ikonene for sosiale medier ser ut på Mitt kort</string>
     <string name="icons_card">Kortets farger</string>
     <string name="icons_brand">Hver plattforms egne farger</string>
+    <string name="locations">Lokasjoner</string>
+    <string name="location_site">Lokasjon</string>
+    <string name="location_n">Lokasjon %1$d</string>
+    <string name="location_add">Legg til lokasjon</string>
+    <string name="location_remove">Fjern lokasjon</string>
+    <string name="location_phones">Numre, ett per linje (f.eks. Fax +47 22 12 34 56)</string>
+    <string name="col_other_locations">Andre lokasjoner</string>
 </resources>

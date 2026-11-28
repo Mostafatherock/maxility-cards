@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Wygląd ikon mediów społecznościowych na Mojej wizytówce</string>
     <string name="icons_card">Kolory wizytówki</string>
     <string name="icons_brand">Kolory każdej platformy</string>
+    <string name="locations">Lokalizacje</string>
+    <string name="location_site">Oddział</string>
+    <string name="location_n">Lokalizacja %1$d</string>
+    <string name="location_add">Dodaj lokalizację</string>
+    <string name="location_remove">Usuń lokalizację</string>
+    <string name="location_phones">Numery, jeden w wierszu (np. Fax +48 22 123 45 67)</string>
+    <string name="col_other_locations">Inne lokalizacje</string>
 </resources>

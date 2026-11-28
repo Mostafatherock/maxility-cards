@@ -1,6 +1,7 @@
 package com.maxility.cards.scan
 
 import com.maxility.cards.data.CardEntity
+import com.maxility.cards.data.Location
 import com.maxility.cards.data.Phone
 
 /** One line of OCR output. [height] is the text height in pixels (bigger text = likely name/company). */
@@ -22,6 +23,8 @@ data class ParsedCard(
     val otherInfo: String = "",
     /** Values for the user's custom fields, by field name. */
     val custom: Map<String, String> = emptyMap(),
+    /** The company's sites when the card lists several (each with its address and numbers). */
+    val locations: List<Location> = emptyList(),
 )
 
 /**
@@ -186,9 +189,14 @@ object CardParser {
             }
         }
 
+        // --- Several sites (factory, showroom, branch…), each with its own address and numbers ---------
+        val (locations, locationLines) = findLocations(clean, consumed)
+        locationLines.forEach { consumed[it] = true }
+
         // --- Phones ---------------------------------------------------------------
         val phones = mutableListOf<Phone>()
         clean.forEachIndexed { i, line ->
+            if (i in locationLines) return@forEachIndexed
             if (EMAIL.containsMatchIn(line.text) && !line.text.any { it.isDigit() }) return@forEachIndexed
             val text = EMAIL.replace(line.text, " ")
             var digitsInLine = 0
@@ -248,13 +256,94 @@ object CardParser {
             phones = phones,
             emails = emails.toList(),
             websites = websites.toList(),
-            address = address,
+            address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },
             services = services,
             social = social.toList(),
             otherInfo = otherInfo,
             custom = custom,
+            locations = locations,
         )
     }
+
+    /** Words that start a site block: "Plastics Factory", "Showroom - Office", "Head Office", "Branch"… */
+    private val SITE_WORDS = listOf(
+        "factory", "plant", "showroom", "show room", "office", "head office", "branch", "warehouse", "workshop",
+        "headquarters", "hq", "store", "shop", "outlet", "depot", "studio", "mill", "works", "site", "unit",
+        "fabrik", "werk", "lager", "filiale", "niederlassung", "zentrale", "ausstellung", "werkstatt",
+        "usine", "entrepôt", "entrepot", "agence", "succursale", "siège", "siege", "magasin", "atelier",
+        "fábrica", "fabrica", "planta", "almacén", "almacen", "sucursal", "sede", "tienda", "taller", "oficina",
+        "stabilimento", "magazzino", "negozio", "ufficio", "armazém", "armazem", "filial", "loja", "escritório",
+        "fabrika", "depo", "şube", "sube", "ofis", "mağaza", "fabriek", "magazijn", "vestiging", "kantoor",
+    )
+    private val SITE_SPLIT = Regex("""\s*[|│¦┃]\s*""")
+    private val INLINE_ADDRESS = Regex("""^([^:]{3,40}):\s*(.+)$""")
+
+    /** A line that names a site, e.g. "DUBAI | Plastics Factory" or "Showroom - Office". */
+    private fun isSiteHeading(text: String): Boolean {
+        if (text.length > 60 || text.count { it.isDigit() } > 3) return false
+        if (EMAIL.containsMatchIn(text) || URL.containsMatchIn(text)) return false
+        if (isTitle(text)) return false // "Office Manager", "Branch Director"
+        return containsWord(text, SITE_WORDS)
+    }
+
+    /** A city written on its own, in capitals: "DUBAI", "ABU DHABI". */
+    private fun isCityLine(text: String): Boolean =
+        text.length in 3..25 && text.none { it.isDigit() } && text.any { it.isLetter() } &&
+            text.filter { it.isLetter() }.all { it.isUpperCase() } && !containsWord(text, SITE_WORDS)
+
+    /**
+     * Groups the card into sites when it lists two or more: a block starts at a site heading (with the city
+     * in capitals before it, on the same line before "|" or on the line above) and collects the address
+     * line(s) and the numbers that follow, until the next heading. Returns nothing for ordinary cards.
+     */
+    private fun findLocations(lines: List<OcrLine>, consumed: BooleanArray): Pair<List<Location>, Set<Int>> {
+        val headings = lines.indices.filter { !consumed[it] && isSiteHeading(lines[it].text) }
+        if (headings.size < 2) return emptyList<Location>() to emptySet()
+        val result = mutableListOf<Location>()
+        val used = mutableSetOf<Int>()
+        headings.forEachIndexed { n, h ->
+            val parts = SITE_SPLIT.split(lines[h].text).map { it.trim() }.filter { it.isNotEmpty() }
+            var city = parts.firstOrNull { isCityLine(it) }
+            var site = parts.filter { it != city }.joinToString(" ").ifEmpty { lines[h].text.trim() }
+            // "Head Office: Business Bay, Dubai": the address can follow on the same line.
+            var inlineAddress = ""
+            INLINE_ADDRESS.find(site)?.let { m ->
+                if (containsWord(m.groupValues[1], SITE_WORDS) && m.groupValues[2].count { it.isDigit() } < 7) {
+                    site = m.groupValues[1].trim(); inlineAddress = m.groupValues[2].trim()
+                }
+            }
+            val blockUsed = mutableSetOf(h)
+            if (city == null && h > 0 && h - 1 !in used && !consumed[h - 1] && isCityLine(lines[h - 1].text)) {
+                city = lines[h - 1].text.trim(); blockUsed += h - 1
+            }
+            val end = headings.getOrNull(n + 1)?.let { next ->
+                if (next > 0 && isCityLine(lines[next - 1].text)) next - 1 else next
+            } ?: lines.size
+            val address = mutableListOf<String>().apply { if (inlineAddress.isNotEmpty()) add(inlineAddress) }
+            val phones = mutableListOf<Phone>()
+            for (i in h + 1 until minOf(end, h + 7)) {
+                if (consumed[i]) continue
+                val text = lines[i].text
+                val found = PHONE.findAll(text).filter { m -> m.value.count { it.isDigit() } in 7..15 && !looksLikeDateOrPostal(m.value) }.toList()
+                if (found.isNotEmpty()) {
+                    found.forEach { m ->
+                        val number = normalizePhone(m.value)
+                        if (phones.none { digitsOnly(it.number) == digitsOnly(number) }) phones += Phone(labelFor(text, m.range.first), number)
+                    }
+                    blockUsed += i
+                } else if (text.count { it.isLetterOrDigit() } >= 3) {
+                    address += text.trim(); blockUsed += i
+                }
+            }
+            val name = if (city != null) "${toNiceCase(site)} (${toNiceCase(city)})" else toNiceCase(site)
+            result += Location(name, address.joinToString(", "), phones)
+            used += blockUsed
+        }
+        // Real sites have an address or a number; otherwise it was just a title like "Sales Office Manager".
+        if (result.count { it.address.isNotBlank() || it.phones.isNotEmpty() } < 2) return emptyList<Location>() to emptySet()
+        return result to used
+    }
+
 
     fun parse(text: String, customFields: List<String> = emptyList()): ParsedCard =
         parse(text.lines().map { OcrLine(it) }, customFields)

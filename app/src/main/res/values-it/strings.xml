@@ -446,4 +446,11 @@
     <string name="settings_my_card_icons_help">Aspetto delle icone social sul tuo biglietto</string>
     <string name="icons_card">Colori del biglietto</string>
     <string name="icons_brand">Colori di ogni piattaforma</string>
+    <string name="locations">Sedi</string>
+    <string name="location_site">Sede</string>
+    <string name="location_n">Sede %1$d</string>
+    <string name="location_add">Aggiungi sede</string>
+    <string name="location_remove">Rimuovi sede</string>
+    <string name="location_phones">Numeri, uno per riga (es. Fax +39 02 1234 5678)</string>
+    <string name="col_other_locations">Altre sedi</string>
 </resources>

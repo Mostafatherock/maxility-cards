@@ -23,7 +23,21 @@ object ExportFormats {
             }
             c.emails.forEach { append("EMAIL;TYPE=WORK:${esc(it)}\r\n") }
             c.websites.forEach { append("URL:${esc(it)}\r\n") }
-            if (c.address.isNotBlank()) append("ADR;TYPE=WORK:;;${esc(c.address)};;;;\r\n")
+            if (c.locations.isEmpty()) {
+                if (c.address.isNotBlank()) append("ADR;TYPE=WORK:;;${esc(c.address)};;;;\r\n")
+            } else {
+                // Each site's address and numbers, labelled with the site's name (shown as the label on phones).
+                var item = 0
+                c.locations.forEach { l ->
+                    val label = esc(l.name.ifBlank { c.company })
+                    if (l.address.isNotBlank()) { item++; append("item$item.ADR;TYPE=WORK:;;${esc(l.address)};;;;\r\nitem$item.X-ABLabel:$label\r\n") }
+                    l.phones.filter { it.number.isNotBlank() }.forEach { p ->
+                        item++
+                        val fax = if (p.label == "Fax") ",FAX" else ""
+                        append("item$item.TEL;TYPE=WORK$fax:${esc(p.number)}\r\nitem$item.X-ABLabel:$label${if (p.label == "Fax") " Fax" else ""}\r\n")
+                    }
+                }
+            }
             val note = listOf(c.memoText, c.services).filter { it.isNotBlank() }.joinToString("\n")
             if (note.isNotBlank()) append("NOTE:${esc(note)}\r\n")
             val cats = listOfNotNull(groupName?.takeIf { it.isNotBlank() }) + c.tags

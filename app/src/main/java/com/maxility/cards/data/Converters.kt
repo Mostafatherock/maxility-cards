@@ -34,6 +34,24 @@ class Converters {
             id to parts.getOrElse(1) { "" }
         }.toMap()
 
+    /** Locations as JSON (names and addresses can contain anything). */
+    @TypeConverter
+    fun fromLocations(list: List<Location>): String = if (list.isEmpty()) "" else org.json.JSONArray(list.map { l ->
+        org.json.JSONObject().put("name", l.name).put("address", l.address)
+            .put("phones", org.json.JSONArray(l.phones.map { org.json.JSONObject().put("label", it.label).put("number", it.number) }))
+    }).toString()
+
+    @TypeConverter
+    fun toLocations(value: String): List<Location> = if (value.isBlank()) emptyList() else runCatching {
+        val a = org.json.JSONArray(value)
+        (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            val p = o.optJSONArray("phones")
+            Location(o.optString("name"), o.optString("address"),
+                (0 until (p?.length() ?: 0)).map { j -> p!!.getJSONObject(j).let { Phone(it.optString("label"), it.optString("number")) } })
+        }
+    }.getOrDefault(emptyList())
+
     private companion object {
         const val ITEM = "\u001E"
         const val FIELD = "\u001F"

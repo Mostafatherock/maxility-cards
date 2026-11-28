@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Hoe de social-media-pictogrammen op Mijn kaart eruitzien</string>
     <string name="icons_card">Kaartkleuren</string>
     <string name="icons_brand">Eigen kleuren van elk platform</string>
+    <string name="locations">Locaties</string>
+    <string name="location_site">Locatie</string>
+    <string name="location_n">Locatie %1$d</string>
+    <string name="location_add">Locatie toevoegen</string>
+    <string name="location_remove">Locatie verwijderen</string>
+    <string name="location_phones">Nummers, één per regel (bijv. Fax +31 20 123 4567)</string>
+    <string name="col_other_locations">Andere locaties</string>
 </resources>

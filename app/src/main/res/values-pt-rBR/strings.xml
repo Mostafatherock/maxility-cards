@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Como os ícones de redes sociais aparecem no Meu cartão</string>
     <string name="icons_card">Cores do cartão</string>
     <string name="icons_brand">Cores de cada plataforma</string>
+    <string name="locations">Unidades</string>
+    <string name="location_site">Unidade</string>
+    <string name="location_n">Unidade %1$d</string>
+    <string name="location_add">Adicionar unidade</string>
+    <string name="location_remove">Remover unidade</string>
+    <string name="location_phones">Números, um por linha (ex. Fax +55 11 3000 0000)</string>
+    <string name="col_other_locations">Outras unidades</string>
 </resources>

@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Kako so videti ikone družbenih omrežij na Moji vizitki</string>
     <string name="icons_card">Barve vizitke</string>
     <string name="icons_brand">Barve posamezne platforme</string>
+    <string name="locations">Lokacije</string>
+    <string name="location_site">Lokacija</string>
+    <string name="location_n">Lokacija %1$d</string>
+    <string name="location_add">Dodaj lokacijo</string>
+    <string name="location_remove">Odstrani lokacijo</string>
+    <string name="location_phones">Številke, ena v vrstici (npr. Fax +386 1 234 5678)</string>
+    <string name="col_other_locations">Druge lokacije</string>
 </resources>

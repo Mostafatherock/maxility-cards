@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">我的名片上社群圖示的樣式</string>
     <string name="icons_card">名片顏色</string>
     <string name="icons_brand">各平台自己的顏色</string>
+    <string name="locations">據點</string>
+    <string name="location_site">據點名稱</string>
+    <string name="location_n">據點 %1$d</string>
+    <string name="location_add">新增據點</string>
+    <string name="location_remove">移除據點</string>
+    <string name="location_phones">號碼，每行一個（如 Fax +886 2 1234 5678）</string>
+    <string name="col_other_locations">其他據點</string>
 </resources>

@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Miltä somekuvakkeet näyttävät omassa kortissasi</string>
     <string name="icons_card">Kortin värit</string>
     <string name="icons_brand">Kunkin palvelun omat värit</string>
+    <string name="locations">Toimipaikat</string>
+    <string name="location_site">Toimipaikka</string>
+    <string name="location_n">Toimipaikka %1$d</string>
+    <string name="location_add">Lisää toimipaikka</string>
+    <string name="location_remove">Poista toimipaikka</string>
+    <string name="location_phones">Numerot, yksi riville (esim. Fax +358 9 1234 5678)</string>
+    <string name="col_other_locations">Muut toimipaikat</string>
 </resources>

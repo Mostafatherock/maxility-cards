@@ -446,4 +446,11 @@
     <string name="settings_my_card_icons_help">So sehen die Social-Media-Symbole auf deiner Karte aus</string>
     <string name="icons_card">Kartenfarben</string>
     <string name="icons_brand">Farben der jeweiligen Plattform</string>
+    <string name="locations">Standorte</string>
+    <string name="location_site">Standort</string>
+    <string name="location_n">Standort %1$d</string>
+    <string name="location_add">Standort hinzufügen</string>
+    <string name="location_remove">Standort entfernen</string>
+    <string name="location_phones">Nummern, eine pro Zeile (z. B. Fax +49 89 123 456)</string>
+    <string name="col_other_locations">Weitere Standorte</string>
 </resources>

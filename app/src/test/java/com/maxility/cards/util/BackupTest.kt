@@ -2,6 +2,8 @@ package com.maxility.cards.util
 
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
+import com.maxility.cards.data.Location
+import com.maxility.cards.data.Column
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -81,5 +83,31 @@ class BackupTest {
         assertTrue(ics.contains("DTSTART:20260101T100000Z"))
         assertTrue(ics.contains("DTSTART:20260101T101500Z"))
         assertTrue(ics.contains("SUMMARY:Follow up: Sam\\, Lee – Northwind Logistics"))
+    }
+
+    private val sites = card.copy(
+        address = "Plot 45, Jebel Ali",
+        locations = listOf(
+            Location("Plastics Factory (Dubai)", "Plot 45, Jebel Ali", listOf(Phone("Phone", "+971 4 880 1000"), Phone("Fax", "+971 4 880 1001"))),
+            Location("Showroom (Ajman)", "Sheikh Rashid Street", listOf(Phone("Phone", "+971 6 740 3000"))),
+        ),
+    )
+
+    @Test
+    fun locationsSurviveBackupVcfAndCsv() {
+        val item = BackupFormat.Item(sites, null, emptyMap(), BackupFormat.Files("", "", "", ""))
+        assertEquals(sites.locations, BackupFormat.read(BackupFormat.write(listOf(item))).single().card.locations)
+
+        val v = ExportFormats.vcf(listOf(sites), null)
+        assertTrue(v.contains("item1.ADR;TYPE=WORK:;;Plot 45\\, Jebel Ali;;;;\r\nitem1.X-ABLabel:Plastics Factory (Dubai)"))
+        assertTrue(v.contains("TEL;TYPE=WORK,FAX:+971 4 880 1001\r\nitem3.X-ABLabel:Plastics Factory (Dubai) Fax"))
+        assertTrue(v.contains("X-ABLabel:Showroom (Ajman)"))
+        assertTrue(!v.contains("\nADR;TYPE=WORK:;;Plot 45")) // not twice
+
+        assertEquals(
+            "Plastics Factory (Dubai): Phone +971 4 880 1000 · Fax +971 4 880 1001 | Showroom (Ajman): Sheikh Rashid Street · Phone +971 6 740 3000",
+            Column.LOCATIONS.get(sites),
+        )
+        assertEquals("", Column.LOCATIONS.get(card))
     }
 }

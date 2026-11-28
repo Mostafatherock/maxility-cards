@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">マイカードのSNSアイコンの見た目</string>
     <string name="icons_card">名刺の色</string>
     <string name="icons_brand">各サービスのブランドカラー</string>
+    <string name="locations">拠点</string>
+    <string name="location_site">拠点名</string>
+    <string name="location_n">拠点 %1$d</string>
+    <string name="location_add">拠点を追加</string>
+    <string name="location_remove">拠点を削除</string>
+    <string name="location_phones">番号を1行に1つ（例：Fax +81 3 1234 5678）</string>
+    <string name="col_other_locations">その他の拠点</string>
 </resources>

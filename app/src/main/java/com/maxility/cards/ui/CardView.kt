@@ -59,6 +59,7 @@ import com.maxility.cards.data.Seniority
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.CustomField
 import com.maxility.cards.data.LeadStage
+import com.maxility.cards.data.Location
 import com.maxility.cards.util.ContactAction
 import com.maxility.cards.util.ContactActions
 import java.io.File
@@ -147,7 +148,7 @@ fun CardViewContent(
         // ---- Contact details (only filled ones) ----
         val phones = card.phones.filter { it.number.isNotBlank() }
         val hasContact = phones.isNotEmpty() || card.emails.isNotEmpty() || card.websites.isNotEmpty() ||
-            card.social.isNotEmpty() || card.address.isNotBlank()
+            card.social.isNotEmpty() || (card.address.isNotBlank() && card.locations.isEmpty())
         if (hasContact) SectionBox {
             var first = true
             fun divider(): Boolean { val d = !first; first = false; return d }
@@ -178,7 +179,7 @@ fun CardViewContent(
                     divider(), onClick = { acts.firstOrNull()?.run(context) },
                 )
             }
-            if (card.address.isNotBlank()) {
+            if (card.address.isNotBlank() && card.locations.isEmpty()) {
                 val open = { ContactActions.forAddress(card.address).first().run(context) }
                 DetailRow(
                     Icons.Filled.Place, stringResource(R.string.col_address), card.address, divider(), onClick = open,
@@ -186,6 +187,13 @@ fun CardViewContent(
                     maxLines = 3,
                 )
             }
+        }
+
+        // ---- Locations: each site with its own address and numbers ----
+        val sites = card.locations.filter { !it.isEmpty }
+        if (sites.isNotEmpty()) {
+            SectionTitle(stringResource(R.string.locations))
+            sites.forEach { loc -> LocationBox(loc, phoneRegion) }
         }
 
         // ---- Work details ----
@@ -288,6 +296,38 @@ private fun MapThumbnail(modifier: Modifier = Modifier) {
             drawPath(Path().apply { moveTo(c.x - w * 0.1f, c.y + w * 0.06f); lineTo(c.x, c.y + w * 0.26f); lineTo(c.x + w * 0.1f, c.y + w * 0.06f); close() }, pin)
             drawCircle(road, radius = w * 0.05f, center = c)
             drawCircle(pin.copy(alpha = 0.25f), radius = w * 0.13f, center = c, style = Stroke(1f))
+        }
+    }
+}
+
+/** One site of the company: its name, address (with map) and numbers (tap to call, chat icon for WhatsApp). */
+@Composable
+private fun LocationBox(loc: Location, phoneRegion: String) {
+    val context = LocalContext.current
+    SectionBox {
+        var first = true
+        fun divider(): Boolean { val d = !first; first = false; return d }
+        if (loc.name.isNotBlank()) DetailRow(Icons.Filled.Business, stringResource(R.string.location_site), loc.name, divider())
+        if (loc.address.isNotBlank()) {
+            val open = { ContactActions.forAddress(loc.address).first().run(context) }
+            DetailRow(
+                Icons.Filled.Place, stringResource(R.string.col_address), loc.address, divider(), onClick = open,
+                trailing = { MapThumbnail(Modifier.padding(start = 8.dp).clickable(onClick = open)) }, maxLines = 3,
+            )
+        }
+        loc.phones.filter { it.number.isNotBlank() }.forEach { p ->
+            val acts = ContactActions.forPhone(p.number, phoneRegion)
+            DetailRow(
+                icon = phoneIcon(p.label), label = p.label, value = p.number, divider = divider(),
+                onClick = { acts.firstOrNull()?.run(context) },
+                trailing = {
+                    acts.getOrNull(1)?.let { wa ->
+                        IconButton(onClick = { wa.run(context) }) {
+                            Icon(Icons.AutoMirrored.Filled.Chat, stringResource(wa.label), tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                },
+            )
         }
     }
 }

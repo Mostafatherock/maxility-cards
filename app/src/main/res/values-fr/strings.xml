@@ -446,4 +446,11 @@
     <string name="settings_my_card_icons_help">Apparence des icônes de réseaux sociaux sur Ma carte</string>
     <string name="icons_card">Couleurs de la carte</string>
     <string name="icons_brand">Couleurs de chaque plateforme</string>
+    <string name="locations">Sites</string>
+    <string name="location_site">Site</string>
+    <string name="location_n">Site %1$d</string>
+    <string name="location_add">Ajouter un site</string>
+    <string name="location_remove">Supprimer le site</string>
+    <string name="location_phones">Numéros, un par ligne (ex. Fax +33 1 23 45 67 89)</string>
+    <string name="col_other_locations">Autres sites</string>
 </resources>

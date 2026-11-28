@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Rupa ikon media sosial pada Kad saya</string>
     <string name="icons_card">Warna kad</string>
     <string name="icons_brand">Warna setiap platform</string>
+    <string name="locations">Lokasi</string>
+    <string name="location_site">Lokasi</string>
+    <string name="location_n">Lokasi %1$d</string>
+    <string name="location_add">Tambah lokasi</string>
+    <string name="location_remove">Buang lokasi</string>
+    <string name="location_phones">Nombor, satu setiap baris (cth. Fax +60 3 1234 5678)</string>
+    <string name="col_other_locations">Lokasi lain</string>
 </resources>

@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">내 명함의 SNS 아이콘 모양</string>
     <string name="icons_card">명함 색상</string>
     <string name="icons_brand">각 플랫폼 고유 색상</string>
+    <string name="locations">사업장</string>
+    <string name="location_site">사업장</string>
+    <string name="location_n">사업장 %1$d</string>
+    <string name="location_add">사업장 추가</string>
+    <string name="location_remove">사업장 삭제</string>
+    <string name="location_phones">번호를 한 줄에 하나씩 (예: Fax +82 2 1234 5678)</string>
+    <string name="col_other_locations">기타 사업장</string>
 </resources>

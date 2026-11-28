@@ -203,4 +203,56 @@ class CardParserTest {
         assertEquals("WhatsApp", card.phones.first { it.number.contains("50 123") }.label)
         assertEquals("Fax", card.phones.first { it.number.contains("4300") }.label)
     }
+
+    /** The owner's example: three sites on the back, each with city, site name, address, T and F. */
+    @Test
+    fun severalSitesBecomeLocations() {
+        val card = CardParser.parse(
+            """
+            Karim Haddad
+            Sales Director
+            M: +971 50 111 2222
+            karim@goldline-industries.com
+            www.goldline-industries.com
+            DUBAI | Plastics Factory
+            Plot 45, Jebel Ali Industrial Area 1
+            T +971 4 880 1000  F +971 4 880 1001
+            SHARJAH
+            Brass Products Factory
+            Industrial Area 13, Sharjah
+            T +971 6 530 2000
+            F +971 6 530 2001
+            AJMAN | Showroom - Office
+            Sheikh Rashid Street, Al Jurf
+            T +971 6 740 3000  F +971 6 740 3001
+            """.trimIndent()
+        )
+        assertEquals("Karim Haddad", card.name)
+        assertEquals(listOf("+971 50 111 2222"), card.phones.map { it.number })
+        assertEquals(3, card.locations.size)
+        val (a, b, c) = card.locations
+        assertEquals("Plastics Factory (Dubai)", a.name)
+        assertEquals("Plot 45, Jebel Ali Industrial Area 1", a.address)
+        assertEquals(listOf("Phone" to "+971 4 880 1000", "Fax" to "+971 4 880 1001"), a.phones.map { it.label to it.number })
+        assertEquals("Brass Products Factory (Sharjah)", b.name)
+        assertEquals("Industrial Area 13, Sharjah", b.address)
+        assertEquals(2, b.phones.size)
+        assertEquals("Showroom - Office (Ajman)", c.name)
+        assertEquals("Fax", c.phones[1].label)
+        assertEquals(a.address, card.address)
+    }
+
+    @Test
+    fun oneOfficeAddressIsNotALocation() {
+        val card = CardParser.parse(
+            """
+            Sara Lopez
+            Office Manager
+            T: +34 91 555 0101
+            Head Office: Calle Mayor 10, Madrid
+            """.trimIndent()
+        )
+        assertTrue(card.locations.isEmpty())
+        assertEquals(1, card.phones.size)
+    }
 }

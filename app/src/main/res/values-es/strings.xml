@@ -446,4 +446,11 @@
     <string name="settings_my_card_icons_help">Cómo se ven los iconos de redes sociales en Mi tarjeta</string>
     <string name="icons_card">Colores de la tarjeta</string>
     <string name="icons_brand">Colores de cada plataforma</string>
+    <string name="locations">Ubicaciones</string>
+    <string name="location_site">Sede</string>
+    <string name="location_n">Ubicación %1$d</string>
+    <string name="location_add">Añadir ubicación</string>
+    <string name="location_remove">Quitar ubicación</string>
+    <string name="location_phones">Números, uno por línea (p. ej. Fax +34 91 555 0101)</string>
+    <string name="col_other_locations">Otras ubicaciones</string>
 </resources>

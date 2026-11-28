@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Sosyal medya simgelerinin Kartım’da görünümü</string>
     <string name="icons_card">Kart renkleri</string>
     <string name="icons_brand">Her platformun kendi renkleri</string>
+    <string name="locations">Konumlar</string>
+    <string name="location_site">Tesis</string>
+    <string name="location_n">Konum %1$d</string>
+    <string name="location_add">Konum ekle</string>
+    <string name="location_remove">Konumu kaldır</string>
+    <string name="location_phones">Numaralar, her satıra bir (örn. Fax +90 212 123 45 67)</string>
+    <string name="col_other_locations">Diğer konumlar</string>
 </resources>

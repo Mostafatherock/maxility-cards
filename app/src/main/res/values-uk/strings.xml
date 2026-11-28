@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Як виглядають значки соцмереж на вашій візитці</string>
     <string name="icons_card">Кольори візитки</string>
     <string name="icons_brand">Фірмові кольори платформ</string>
+    <string name="locations">Філії та майданчики</string>
+    <string name="location_site">Майданчик</string>
+    <string name="location_n">Майданчик %1$d</string>
+    <string name="location_add">Додати майданчик</string>
+    <string name="location_remove">Видалити майданчик</string>
+    <string name="location_phones">Номери, по одному в рядку (напр. Fax +380 44 123 4567)</string>
+    <string name="col_other_locations">Інші майданчики</string>
 </resources>

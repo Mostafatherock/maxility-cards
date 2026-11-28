@@ -70,7 +70,23 @@ object ContactsSaver {
                 }
                 c.emails.forEach { data(CommonDataKinds.Email.CONTENT_ITEM_TYPE, CommonDataKinds.Email.ADDRESS to it, CommonDataKinds.Email.TYPE to CommonDataKinds.Email.TYPE_WORK) }
                 c.websites.forEach { data(CommonDataKinds.Website.CONTENT_ITEM_TYPE, CommonDataKinds.Website.URL to it) }
-                if (c.address.isNotBlank()) data(CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE, CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS to c.address)
+                if (c.locations.isEmpty()) {
+                    if (c.address.isNotBlank()) data(CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE, CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS to c.address)
+                } else c.locations.forEach { l ->
+                    // Each site with its name as the label ("Brass Factory (Sharjah)").
+                    val label = l.name.ifBlank { c.company }
+                    if (l.address.isNotBlank()) data(
+                        CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE, CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS to l.address,
+                        CommonDataKinds.StructuredPostal.TYPE to CommonDataKinds.StructuredPostal.TYPE_CUSTOM, CommonDataKinds.StructuredPostal.LABEL to label,
+                    )
+                    l.phones.filter { it.number.isNotBlank() }.forEach { p ->
+                        data(
+                            CommonDataKinds.Phone.CONTENT_ITEM_TYPE, CommonDataKinds.Phone.NUMBER to p.number,
+                            CommonDataKinds.Phone.TYPE to CommonDataKinds.Phone.TYPE_CUSTOM,
+                            CommonDataKinds.Phone.LABEL to if (p.label == "Fax") "$label Fax" else label,
+                        )
+                    }
+                }
                 val note = listOf(c.memoText, c.services).filter { it.isNotBlank() }.joinToString("\n")
                 if (note.isNotBlank()) data(CommonDataKinds.Note.CONTENT_ITEM_TYPE, CommonDataKinds.Note.NOTE to note)
                 val picture = listOf(c.photoPath, c.imagePath).firstOrNull { it.isNotEmpty() && File(it).exists() }

@@ -40,6 +40,8 @@ enum class Column(
     EMAIL1(R.string.col_email1, 210),
     EMAIL2(R.string.col_email2, 210),
     ADDRESS(R.string.col_address, 230, multiline = true),
+    /** Every site after the first (the first one's address is in Address). Edited on the card page. */
+    LOCATIONS(R.string.col_other_locations, 260, multiline = true, editable = false),
     WEBSITES(R.string.col_websites, 190),
     SOCIAL(R.string.col_social, 230),
     SERVICES(R.string.col_services, 230, multiline = true),
@@ -65,6 +67,10 @@ enum class Column(
         // "Email 2" also carries any further emails so nothing is lost.
         EMAIL2 -> c.emails.drop(1).joinToString("; ")
         ADDRESS -> c.address
+        // The first site's address is already in Address, so it shows only its name and numbers here.
+        LOCATIONS -> c.locations.mapIndexed { i, l -> if (i == 0 && l.address == c.address) l.copy(address = "") else l }
+            .filter { it.address.isNotBlank() || it.phones.any { p -> p.number.isNotBlank() } }
+            .joinToString(" | ") { it.summary() }
         WEBSITES -> c.websites.joinToString("; ")
         SOCIAL -> c.social.joinToString("; ")
         SERVICES -> c.services
@@ -92,6 +98,7 @@ enum class Column(
             EMAIL1 -> c.copy(emails = (listOf(v) + c.emails.drop(1)).filter { it.isNotEmpty() })
             EMAIL2 -> c.copy(emails = (c.emails.take(1) + split(v)).filter { it.isNotEmpty() })
             ADDRESS -> c.copy(address = v)
+            LOCATIONS -> c
             WEBSITES -> c.copy(websites = split(v))
             SOCIAL -> c.copy(social = split(v))
             SERVICES -> c.copy(services = v)
@@ -116,7 +123,7 @@ enum class Column(
         fun split(s: String) = s.split(';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
 
         val DEFAULT_ORDER = listOf(
-            NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, WEBSITES, SOCIAL, SERVICES,
+            NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, LOCATIONS, WEBSITES, SOCIAL, SERVICES,
             QR_LINK, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, SCANNED,
         )
         val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, SCANNED, FAVORITE)

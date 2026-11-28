@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Πώς εμφανίζονται τα εικονίδια κοινωνικών δικτύων στην κάρτα σας</string>
     <string name="icons_card">Χρώματα της κάρτας</string>
     <string name="icons_brand">Τα χρώματα κάθε πλατφόρμας</string>
+    <string name="locations">Τοποθεσίες</string>
+    <string name="location_site">Τοποθεσία</string>
+    <string name="location_n">Τοποθεσία %1$d</string>
+    <string name="location_add">Προσθήκη τοποθεσίας</string>
+    <string name="location_remove">Αφαίρεση τοποθεσίας</string>
+    <string name="location_phones">Αριθμοί, ένας ανά γραμμή (π.χ. Fax +30 21 0123 4567)</string>
+    <string name="col_other_locations">Άλλες τοποθεσίες</string>
 </resources>

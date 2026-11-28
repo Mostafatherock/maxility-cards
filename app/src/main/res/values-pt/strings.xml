@@ -446,4 +446,11 @@
     <string name="settings_my_card_icons_help">Aspeto dos ícones de redes sociais no Meu cartão</string>
     <string name="icons_card">Cores do cartão</string>
     <string name="icons_brand">Cores de cada plataforma</string>
+    <string name="locations">Locais</string>
+    <string name="location_site">Local</string>
+    <string name="location_n">Local %1$d</string>
+    <string name="location_add">Adicionar local</string>
+    <string name="location_remove">Remover local</string>
+    <string name="location_phones">Números, um por linha (ex. Fax +351 21 000 0000)</string>
+    <string name="col_other_locations">Outros locais</string>
 </resources>

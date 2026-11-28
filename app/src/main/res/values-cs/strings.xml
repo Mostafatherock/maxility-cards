@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Jak vypadají ikony sociálních sítí na Mé vizitce</string>
     <string name="icons_card">Barvy vizitky</string>
     <string name="icons_brand">Barvy jednotlivých platforem</string>
+    <string name="locations">Pobočky</string>
+    <string name="location_site">Pobočka</string>
+    <string name="location_n">Pobočka %1$d</string>
+    <string name="location_add">Přidat pobočku</string>
+    <string name="location_remove">Odebrat pobočku</string>
+    <string name="location_phones">Čísla, jedno na řádek (např. Fax +420 222 123 456)</string>
+    <string name="col_other_locations">Další pobočky</string>
 </resources>

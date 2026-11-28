@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Cum arată pictogramele rețelelor sociale pe Cartea mea</string>
     <string name="icons_card">Culorile cărții</string>
     <string name="icons_brand">Culorile fiecărei platforme</string>
+    <string name="locations">Locații</string>
+    <string name="location_site">Locație</string>
+    <string name="location_n">Locația %1$d</string>
+    <string name="location_add">Adaugă locație</string>
+    <string name="location_remove">Elimină locația</string>
+    <string name="location_phones">Numere, unul pe rând (ex. Fax +40 21 123 4567)</string>
+    <string name="col_other_locations">Alte locații</string>
 </resources>

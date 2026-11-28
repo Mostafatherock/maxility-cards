@@ -445,4 +445,11 @@
     <string name="settings_my_card_icons_help">Így néznek ki a közösségi ikonok a saját kártyáján</string>
     <string name="icons_card">A kártya színei</string>
     <string name="icons_brand">Az egyes platformok saját színei</string>
+    <string name="locations">Telephelyek</string>
+    <string name="location_site">Telephely</string>
+    <string name="location_n">%1$d. telephely</string>
+    <string name="location_add">Telephely hozzáadása</string>
+    <string name="location_remove">Telephely eltávolítása</string>
+    <string name="location_phones">Számok, soronként egy (pl. Fax +36 1 234 5678)</string>
+    <string name="col_other_locations">További telephelyek</string>
 </resources>
