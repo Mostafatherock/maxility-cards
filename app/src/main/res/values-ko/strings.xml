@@ -502,4 +502,18 @@
     <string name="remind_pick_date">날짜 선택</string>
     <string name="remind_clear">알림 삭제</string>
     <string name="follow_ups">후속 연락</string>
+    <string name="copy">복사</string>
+    <string name="follow_up_message">후속 메시지</string>
+    <string name="message_templates">메시지 템플릿</string>
+    <string name="message_templates_row">바로 쓰는 후속 이메일과 WhatsApp 메시지</string>
+    <string name="message_templates_help">다음 단어는 명함마다 채워집니다: {first name}, {name}, {company}, {event}(프로젝트), {my name}, {my company}(내 명함에서).</string>
+    <string name="tpl_nice_title">만나서 반가웠습니다</string>
+    <string name="tpl_nice_text">{name}님, {event}에서 만나 뵙게 되어 반가웠습니다. 약속드린 대로 제 연락처를 보내 드립니다. 앞으로도 연락 주고받아요! {my company} {my name}</string>
+    <string name="tpl_info_title">자료 보내기</string>
+    <string name="tpl_info_text">{name}님, {event}에서 들러 주셔서 감사합니다. 말씀 나눈 {company} 관련 자료를 보내 드리겠습니다. 궁금한 점은 여기로 답장 주세요. {my name}</string>
+    <string name="tpl_meeting_title">미팅 요청</string>
+    <string name="tpl_meeting_text">{name}님, {event}에서 이야기 나눠 즐거웠습니다. 다음 주에 {company}에 도움이 될 방법에 대해 20분 정도 짧게 통화하실 수 있을까요? {my company} {my name}</string>
+    <string name="tpl_new_title">새 템플릿</string>
+    <string name="tpl_add">템플릿 추가</string>
+    <string name="tpl_reset">기본 템플릿으로 되돌리기</string>
 </resources>

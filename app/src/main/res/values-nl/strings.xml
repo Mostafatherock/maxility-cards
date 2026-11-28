@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Datum kiezen</string>
     <string name="remind_clear">Herinnering verwijderen</string>
     <string name="follow_ups">Opvolgen</string>
+    <string name="copy">Kopiëren</string>
+    <string name="follow_up_message">Opvolgbericht</string>
+    <string name="message_templates">Berichtsjablonen</string>
+    <string name="message_templates_row">Kant-en-klare opvolgmails en WhatsApp-berichten</string>
+    <string name="message_templates_help">Deze woorden worden per kaart ingevuld: {first name}, {name}, {company}, {event} (het project), {my name}, {my company} (uit Mijn kaart).</string>
+    <string name="tpl_nice_title">Leuk je te ontmoeten</string>
+    <string name="tpl_nice_text">Hoi {first name}, leuk je ontmoet te hebben op {event}. Zoals beloofd hier mijn gegevens. Laten we contact houden! {my name}, {my company}</string>
+    <string name="tpl_info_title">Informatie sturen</string>
+    <string name="tpl_info_text">Hoi {first name}, bedankt voor je bezoek op {event}. Ik stuur je de informatie waarover we spraken voor {company}. Vragen? Antwoord gewoon hier. {my name}</string>
+    <string name="tpl_meeting_title">Afspraak voorstellen</string>
+    <string name="tpl_meeting_text">Hoi {first name}, fijn dat we elkaar spraken op {event}. Heb je volgende week 20 minuten voor een kort gesprek over hoe we {company} kunnen helpen? {my name}, {my company}</string>
+    <string name="tpl_new_title">Nieuw sjabloon</string>
+    <string name="tpl_add">Sjabloon toevoegen</string>
+    <string name="tpl_reset">Terug naar de standaardsjablonen</string>
 </resources>

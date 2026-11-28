@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Odaberi datum</string>
     <string name="remind_clear">Ukloni podsjetnik</string>
     <string name="follow_ups">Za javljanje</string>
+    <string name="copy">Kopiraj</string>
+    <string name="follow_up_message">Poruka nakon susreta</string>
+    <string name="message_templates">Predlošci poruka</string>
+    <string name="message_templates_row">Gotove e-poruke i WhatsApp poruke</string>
+    <string name="message_templates_help">Ove se riječi ispunjavaju za svaku posjetnicu: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (iz Moje posjetnice).</string>
+    <string name="tpl_nice_title">Drago mi je</string>
+    <string name="tpl_nice_text">Pozdrav {first name}, drago mi je što smo se upoznali na {event}. Kao što sam obećao, šaljem svoje podatke. Ostanimo u kontaktu! {my name}, {my company}</string>
+    <string name="tpl_info_title">Slanje informacija</string>
+    <string name="tpl_info_text">Pozdrav {first name}, hvala na posjetu na {event}. Šaljem informacije za {company} o kojima smo razgovarali. Za pitanja samo odgovorite. {my name}</string>
+    <string name="tpl_meeting_title">Prijedlog sastanka</string>
+    <string name="tpl_meeting_text">Pozdrav {first name}, drago mi je što smo razgovarali na {event}. Imate li sljedeći tjedan 20 minuta za kratak razgovor o tome kako možemo pomoći tvrtki {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Novi predložak</string>
+    <string name="tpl_add">Dodaj predložak</string>
+    <string name="tpl_reset">Vrati zadane predloške</string>
 </resources>

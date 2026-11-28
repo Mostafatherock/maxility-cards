@@ -502,4 +502,18 @@
     <string name="remind_pick_date">选择日期</string>
     <string name="remind_clear">移除提醒</string>
     <string name="follow_ups">待跟进</string>
+    <string name="copy">复制</string>
+    <string name="follow_up_message">跟进消息</string>
+    <string name="message_templates">消息模板</string>
+    <string name="message_templates_row">现成的跟进邮件和 WhatsApp 消息</string>
+    <string name="message_templates_help">这些词会按每张名片自动填写：{first name}、{name}、{company}、{event}（项目）、{my name}、{my company}（来自我的名片）。</string>
+    <string name="tpl_nice_title">很高兴认识您</string>
+    <string name="tpl_nice_text">{name}您好，很高兴在{event}认识您。如约发送我的联系方式，保持联系！{my company} {my name}</string>
+    <string name="tpl_info_title">发送资料</string>
+    <string name="tpl_info_text">{name}您好，感谢您在{event}光临。我会把为{company}讨论的资料发给您，有任何问题直接回复即可。{my name}</string>
+    <string name="tpl_meeting_title">约见面</string>
+    <string name="tpl_meeting_text">{name}您好，很高兴在{event}交流。下周能否抽 20 分钟简短通个电话，聊聊我们如何帮助{company}？{my company} {my name}</string>
+    <string name="tpl_new_title">新模板</string>
+    <string name="tpl_add">添加模板</string>
+    <string name="tpl_reset">恢复默认模板</string>
 </resources>

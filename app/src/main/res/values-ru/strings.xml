@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Выбрать дату</string>
     <string name="remind_clear">Удалить напоминание</string>
     <string name="follow_ups">Связаться</string>
+    <string name="copy">Копировать</string>
+    <string name="follow_up_message">Сообщение после встречи</string>
+    <string name="message_templates">Шаблоны сообщений</string>
+    <string name="message_templates_row">Готовые письма и сообщения WhatsApp</string>
+    <string name="message_templates_help">Эти слова подставляются для каждой визитки: {first name}, {name}, {company}, {event} (проект), {my name}, {my company} (из Моей визитки).</string>
+    <string name="tpl_nice_title">Рад знакомству</string>
+    <string name="tpl_nice_text">Здравствуйте, {first name}! Был рад познакомиться на {event}. Как и обещал, отправляю свои контакты. Будем на связи! {my name}, {my company}</string>
+    <string name="tpl_info_title">Отправить информацию</string>
+    <string name="tpl_info_text">Здравствуйте, {first name}! Спасибо, что зашли к нам на {event}. Отправляю информацию для {company}, о которой мы говорили. Если будут вопросы, просто ответьте. {my name}</string>
+    <string name="tpl_meeting_title">Предложить встречу</string>
+    <string name="tpl_meeting_text">Здравствуйте, {first name}! Было приятно пообщаться на {event}. Найдётся ли у вас 20 минут на следующей неделе для короткого звонка о том, чем мы можем помочь {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Новый шаблон</string>
+    <string name="tpl_add">Добавить шаблон</string>
+    <string name="tpl_reset">Вернуть готовые шаблоны</string>
 </resources>

@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Alege o dată</string>
     <string name="remind_clear">Elimină mementoul</string>
     <string name="follow_ups">De revenit</string>
+    <string name="copy">Copiază</string>
+    <string name="follow_up_message">Mesaj de follow-up</string>
+    <string name="message_templates">Șabloane de mesaje</string>
+    <string name="message_templates_row">E-mailuri și mesaje WhatsApp gata scrise</string>
+    <string name="message_templates_help">Aceste cuvinte se completează pentru fiecare carte: {first name}, {name}, {company}, {event} (proiectul), {my name}, {my company} (din Cartea mea).</string>
+    <string name="tpl_nice_title">Încântat de cunoștință</string>
+    <string name="tpl_nice_text">Bună {first name}, m-am bucurat să te cunosc la {event}. Cum am promis, îți trimit datele mele. Să rămânem în legătură! {my name}, {my company}</string>
+    <string name="tpl_info_title">Trimite informații</string>
+    <string name="tpl_info_text">Bună {first name}, mulțumesc că ai trecut pe la {event}. Îți trimit informațiile discutate pentru {company}. Pentru întrebări, răspunde aici. {my name}</string>
+    <string name="tpl_meeting_title">Propune o întâlnire</string>
+    <string name="tpl_meeting_text">Bună {first name}, m-am bucurat să vorbim la {event}. Ai avea 20 de minute săptămâna viitoare pentru un apel scurt despre cum putem ajuta {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Șablon nou</string>
+    <string name="tpl_add">Adaugă șablon</string>
+    <string name="tpl_reset">Revino la șabloanele inițiale</string>
 </resources>

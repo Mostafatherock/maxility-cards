@@ -503,4 +503,18 @@
     <string name="remind_pick_date">Datum wählen</string>
     <string name="remind_clear">Erinnerung entfernen</string>
     <string name="follow_ups">Nachfassen</string>
+    <string name="copy">Kopieren</string>
+    <string name="follow_up_message">Nachfass-Nachricht</string>
+    <string name="message_templates">Nachrichtenvorlagen</string>
+    <string name="message_templates_row">Fertige Nachfass-E-Mails und WhatsApp-Nachrichten</string>
+    <string name="message_templates_help">Diese Wörter werden für jede Karte ausgefüllt: {first name}, {name}, {company}, {event} (das Projekt), {my name}, {my company} (aus Meine Karte).</string>
+    <string name="tpl_nice_title">Schön, Sie kennenzulernen</string>
+    <string name="tpl_nice_text">Hallo {first name}, es war schön, Sie bei {event} kennenzulernen. Wie versprochen hier meine Kontaktdaten. Lassen Sie uns in Kontakt bleiben! {my name}, {my company}</string>
+    <string name="tpl_info_title">Infos senden</string>
+    <string name="tpl_info_text">Hallo {first name}, danke für Ihren Besuch bei {event}. Ich schicke Ihnen die besprochenen Informationen für {company}. Bei Fragen antworten Sie einfach hier. {my name}</string>
+    <string name="tpl_meeting_title">Termin vorschlagen</string>
+    <string name="tpl_meeting_text">Hallo {first name}, schön, dass wir bei {event} gesprochen haben. Hätten Sie nächste Woche 20 Minuten für ein kurzes Gespräch, wie wir {company} helfen können? {my name}, {my company}</string>
+    <string name="tpl_new_title">Neue Vorlage</string>
+    <string name="tpl_add">Vorlage hinzufügen</string>
+    <string name="tpl_reset">Zurück zu den fertigen Vorlagen</string>
 </resources>

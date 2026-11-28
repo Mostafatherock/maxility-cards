@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Dátum választása</string>
     <string name="remind_clear">Emlékeztető törlése</string>
     <string name="follow_ups">Utókövetés</string>
+    <string name="copy">Másolás</string>
+    <string name="follow_up_message">Utókövető üzenet</string>
+    <string name="message_templates">Üzenetsablonok</string>
+    <string name="message_templates_row">Kész utókövető e-mailek és WhatsApp-üzenetek</string>
+    <string name="message_templates_help">Ezek a szavak minden kártyánál kitöltődnek: {first name}, {name}, {company}, {event} (a projekt), {my name}, {my company} (a saját kártyáról).</string>
+    <string name="tpl_nice_title">Örültem a találkozásnak</string>
+    <string name="tpl_nice_text">Kedves {first name}! Örültem, hogy megismerhettem a(z) {event} rendezvényen. Ahogy ígértem, küldöm az elérhetőségeimet. Tartsuk a kapcsolatot! {my name}, {my company}</string>
+    <string name="tpl_info_title">Információ küldése</string>
+    <string name="tpl_info_text">Kedves {first name}! Köszönöm, hogy benézett a(z) {event} rendezvényen. Küldöm a megbeszélt információkat a(z) {company} részére. Kérdés esetén csak válaszoljon. {my name}</string>
+    <string name="tpl_meeting_title">Találkozó kérése</string>
+    <string name="tpl_meeting_text">Kedves {first name}! Örültem a beszélgetésnek a(z) {event} rendezvényen. Lenne jövő héten 20 perce egy rövid hívásra arról, hogyan segíthetünk a(z) {company} cégnek? {my name}, {my company}</string>
+    <string name="tpl_new_title">Új sablon</string>
+    <string name="tpl_add">Sablon hozzáadása</string>
+    <string name="tpl_reset">Vissza a kész sablonokhoz</string>
 </resources>

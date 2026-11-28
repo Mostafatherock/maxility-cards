@@ -503,4 +503,18 @@
     <string name="remind_pick_date">Elegir fecha</string>
     <string name="remind_clear">Quitar recordatorio</string>
     <string name="follow_ups">Seguimientos</string>
+    <string name="copy">Copiar</string>
+    <string name="follow_up_message">Mensaje de seguimiento</string>
+    <string name="message_templates">Plantillas de mensajes</string>
+    <string name="message_templates_row">Correos y mensajes de WhatsApp de seguimiento listos</string>
+    <string name="message_templates_help">Estas palabras se rellenan para cada tarjeta: {first name}, {name}, {company}, {event} (el proyecto), {my name}, {my company} (de Mi tarjeta).</string>
+    <string name="tpl_nice_title">Encantado de conocerte</string>
+    <string name="tpl_nice_text">Hola {first name}, fue un placer conocerte en {event}. Como te prometí, aquí tienes mis datos. ¡Seguimos en contacto! {my name}, {my company}</string>
+    <string name="tpl_info_title">Enviar información</string>
+    <string name="tpl_info_text">Hola {first name}, gracias por pasar por {event}. Te envío la información que comentamos para {company}. Si tienes preguntas, responde aquí. {my name}</string>
+    <string name="tpl_meeting_title">Proponer reunión</string>
+    <string name="tpl_meeting_text">Hola {first name}, me alegró hablar contigo en {event}. ¿Tendrías 20 minutos la próxima semana para una llamada breve sobre cómo podemos ayudar a {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Nueva plantilla</string>
+    <string name="tpl_add">Añadir plantilla</string>
+    <string name="tpl_reset">Volver a las plantillas originales</string>
 </resources>

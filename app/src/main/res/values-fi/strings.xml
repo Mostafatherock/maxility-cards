@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Valitse päivä</string>
     <string name="remind_clear">Poista muistutus</string>
     <string name="follow_ups">Muistutukset</string>
+    <string name="copy">Kopioi</string>
+    <string name="follow_up_message">Jatkoviesti</string>
+    <string name="message_templates">Viestipohjat</string>
+    <string name="message_templates_row">Valmiit jatkosähköpostit ja WhatsApp-viestit</string>
+    <string name="message_templates_help">Nämä sanat täytetään jokaiselle kortille: {first name}, {name}, {company}, {event} (projekti), {my name}, {my company} (omasta kortista).</string>
+    <string name="tpl_nice_title">Mukava tavata</string>
+    <string name="tpl_nice_text">Hei {first name}, oli mukava tavata {event}-tapahtumassa. Kuten lupasin, tässä yhteystietoni. Pidetään yhteyttä! {my name}, {my company}</string>
+    <string name="tpl_info_title">Lähetä tietoja</string>
+    <string name="tpl_info_text">Hei {first name}, kiitos käynnistä {event}-tapahtumassa. Lähetän {company}-yritystä koskevat tiedot, joista puhuimme. Kysymyksiin voit vastata tähän. {my name}</string>
+    <string name="tpl_meeting_title">Ehdota tapaamista</string>
+    <string name="tpl_meeting_text">Hei {first name}, oli mukava jutella {event}-tapahtumassa. Olisiko sinulla ensi viikolla 20 minuuttia lyhyeen puheluun siitä, miten voimme auttaa {company}-yritystä? {my name}, {my company}</string>
+    <string name="tpl_new_title">Uusi pohja</string>
+    <string name="tpl_add">Lisää pohja</string>
+    <string name="tpl_reset">Palauta valmiit pohjat</string>
 </resources>

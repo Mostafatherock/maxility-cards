@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Velg dato</string>
     <string name="remind_clear">Fjern påminnelse</string>
     <string name="follow_ups">Oppfølginger</string>
+    <string name="copy">Kopier</string>
+    <string name="follow_up_message">Oppfølgingsmelding</string>
+    <string name="message_templates">Meldingsmaler</string>
+    <string name="message_templates_row">Ferdige oppfølgingsmeldinger på e-post og WhatsApp</string>
+    <string name="message_templates_help">Disse ordene fylles ut for hvert kort: {first name}, {name}, {company}, {event} (prosjektet), {my name}, {my company} (fra Mitt kort).</string>
+    <string name="tpl_nice_title">Hyggelig å møte deg</string>
+    <string name="tpl_nice_text">Hei {first name}, hyggelig å møte deg på {event}. Som lovet får du her kontaktinformasjonen min. La oss holde kontakten! {my name}, {my company}</string>
+    <string name="tpl_info_title">Send informasjon</string>
+    <string name="tpl_info_text">Hei {first name}, takk for besøket på {event}. Jeg sender informasjonen vi snakket om for {company}. Har du spørsmål, er det bare å svare her. {my name}</string>
+    <string name="tpl_meeting_title">Foreslå et møte</string>
+    <string name="tpl_meeting_text">Hei {first name}, hyggelig å snakke med deg på {event}. Har du 20 minutter neste uke til en kort samtale om hvordan vi kan hjelpe {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Ny mal</string>
+    <string name="tpl_add">Legg til mal</string>
+    <string name="tpl_reset">Tilbake til ferdige maler</string>
 </resources>

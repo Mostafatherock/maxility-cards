@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Vybrať dátum</string>
     <string name="remind_clear">Odstrániť pripomenutie</string>
     <string name="follow_ups">Ozvať sa</string>
+    <string name="copy">Kopírovať</string>
+    <string name="follow_up_message">Správa po stretnutí</string>
+    <string name="message_templates">Šablóny správ</string>
+    <string name="message_templates_row">Pripravené e-maily a správy WhatsApp</string>
+    <string name="message_templates_help">Tieto slová sa vyplnia pri každej vizitke: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (z Mojej vizitky).</string>
+    <string name="tpl_nice_title">Rád som vás spoznal</string>
+    <string name="tpl_nice_text">Dobrý deň {first name}, rád som vás spoznal na {event}. Ako som sľúbil, posielam svoje kontakty. Zostaňme v kontakte! {my name}, {my company}</string>
+    <string name="tpl_info_title">Poslať informácie</string>
+    <string name="tpl_info_text">Dobrý deň {first name}, ďakujem za návštevu na {event}. Posielam informácie pre {company}, o ktorých sme hovorili. S otázkami stačí odpovedať. {my name}</string>
+    <string name="tpl_meeting_title">Návrh stretnutia</string>
+    <string name="tpl_meeting_text">Dobrý deň {first name}, rád som s vami hovoril na {event}. Mali by ste budúci týždeň 20 minút na krátky hovor o tom, ako môžeme pomôcť {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Nová šablóna</string>
+    <string name="tpl_add">Pridať šablónu</string>
+    <string name="tpl_reset">Obnoviť predvolené šablóny</string>
 </resources>

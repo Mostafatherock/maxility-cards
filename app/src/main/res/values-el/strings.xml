@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Επιλογή ημερομηνίας</string>
     <string name="remind_clear">Κατάργηση υπενθύμισης</string>
     <string name="follow_ups">Για επικοινωνία</string>
+    <string name="copy">Αντιγραφή</string>
+    <string name="follow_up_message">Μήνυμα επικοινωνίας</string>
+    <string name="message_templates">Πρότυπα μηνυμάτων</string>
+    <string name="message_templates_row">Έτοιμα email και μηνύματα WhatsApp</string>
+    <string name="message_templates_help">Αυτές οι λέξεις συμπληρώνονται για κάθε κάρτα: {first name}, {name}, {company}, {event} (το έργο), {my name}, {my company} (από την κάρτα σας).</string>
+    <string name="tpl_nice_title">Χάρηκα για τη γνωριμία</string>
+    <string name="tpl_nice_text">Γεια σας {first name}, χάρηκα πολύ που γνωριστήκαμε στην {event}. Όπως υποσχέθηκα, σας στέλνω τα στοιχεία μου. Ας μείνουμε σε επαφή! {my name}, {my company}</string>
+    <string name="tpl_info_title">Αποστολή πληροφοριών</string>
+    <string name="tpl_info_text">Γεια σας {first name}, ευχαριστώ για την επίσκεψη στην {event}. Σας στέλνω τις πληροφορίες που συζητήσαμε για την {company}. Για ερωτήσεις, απαντήστε εδώ. {my name}</string>
+    <string name="tpl_meeting_title">Πρόταση συνάντησης</string>
+    <string name="tpl_meeting_text">Γεια σας {first name}, χάρηκα για τη συζήτηση στην {event}. Θα είχατε 20 λεπτά την επόμενη εβδομάδα για μια σύντομη κλήση για το πώς μπορούμε να βοηθήσουμε την {company}; {my name}, {my company}</string>
+    <string name="tpl_new_title">Νέο πρότυπο</string>
+    <string name="tpl_add">Προσθήκη προτύπου</string>
+    <string name="tpl_reset">Επαναφορά έτοιμων προτύπων</string>
 </resources>

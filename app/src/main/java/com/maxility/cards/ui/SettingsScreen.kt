@@ -55,6 +55,7 @@ import com.maxility.cards.data.SkipSide
 import com.maxility.cards.data.ThemeMode
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Textsms
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Palette
@@ -174,6 +175,8 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.QrCode, stringResource(R.string.settings_my_card_qr),
                     if (card.qrVisible) stringResource(R.string.settings_qr_shown, card.qrSize.coerceIn(25, 100)) else stringResource(R.string.settings_qr_hidden),
                     onClick = { dialog = "qr" })
+                SettingsRow(Icons.Filled.Textsms, stringResource(R.string.message_templates), stringResource(R.string.message_templates_row),
+                    divider = true, onClick = { dialog = "templates" })
                 SettingsRow(Icons.Filled.Palette, stringResource(R.string.settings_my_card_icons),
                     stringResource(if (card.brandIcons) R.string.icons_brand else R.string.icons_card),
                     divider = true, onClick = { dialog = "icons" })
@@ -431,6 +434,7 @@ fun SettingsScreen(
             },
             confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
         )
+        "templates" -> MessageTemplatesDialog { dialog = null }
         "icons" -> ChoiceDialog(
             stringResource(R.string.settings_my_card_icons), stringResource(R.string.settings_my_card_icons_help),
             listOf(false to stringResource(R.string.icons_card), true to stringResource(R.string.icons_brand)),

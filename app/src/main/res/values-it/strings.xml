@@ -503,4 +503,18 @@
     <string name="remind_pick_date">Scegli una data</string>
     <string name="remind_clear">Rimuovi promemoria</string>
     <string name="follow_ups">Da ricontattare</string>
+    <string name="copy">Copia</string>
+    <string name="follow_up_message">Messaggio di follow-up</string>
+    <string name="message_templates">Modelli di messaggio</string>
+    <string name="message_templates_row">E-mail e messaggi WhatsApp di follow-up pronti</string>
+    <string name="message_templates_help">Queste parole vengono compilate per ogni biglietto: {first name}, {name}, {company}, {event} (il progetto), {my name}, {my company} (dal tuo biglietto).</string>
+    <string name="tpl_nice_title">Piacere di conoscerti</string>
+    <string name="tpl_nice_text">Ciao {first name}, è stato un piacere conoscerti a {event}. Come promesso, ecco i miei contatti. Restiamo in contatto! {my name}, {my company}</string>
+    <string name="tpl_info_title">Invio informazioni</string>
+    <string name="tpl_info_text">Ciao {first name}, grazie per essere passato a {event}. Ti invio le informazioni di cui abbiamo parlato per {company}. Per domande, rispondi pure qui. {my name}</string>
+    <string name="tpl_meeting_title">Proporre un incontro</string>
+    <string name="tpl_meeting_text">Ciao {first name}, è stato bello parlare a {event}. Avresti 20 minuti la prossima settimana per una breve chiamata su come possiamo aiutare {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Nuovo modello</string>
+    <string name="tpl_add">Aggiungi modello</string>
+    <string name="tpl_reset">Torna ai modelli originali</string>
 </resources>

@@ -503,4 +503,18 @@
     <string name="remind_pick_date">Escolher data</string>
     <string name="remind_clear">Remover lembrete</string>
     <string name="follow_ups">Seguimentos</string>
+    <string name="copy">Copiar</string>
+    <string name="follow_up_message">Mensagem de seguimento</string>
+    <string name="message_templates">Modelos de mensagens</string>
+    <string name="message_templates_row">E-mails e mensagens de WhatsApp de seguimento prontos</string>
+    <string name="message_templates_help">Estas palavras são preenchidas para cada cartão: {first name}, {name}, {company}, {event} (o projeto), {my name}, {my company} (do Meu cartão).</string>
+    <string name="tpl_nice_title">Prazer em conhecê-lo</string>
+    <string name="tpl_nice_text">Olá {first name}, foi um prazer conhecê-lo na {event}. Como prometido, aqui estão os meus contactos. Vamos manter o contacto! {my name}, {my company}</string>
+    <string name="tpl_info_title">Enviar informação</string>
+    <string name="tpl_info_text">Olá {first name}, obrigado pela visita na {event}. Vou enviar a informação de que falámos para a {company}. Se tiver dúvidas, responda aqui. {my name}</string>
+    <string name="tpl_meeting_title">Propor reunião</string>
+    <string name="tpl_meeting_text">Olá {first name}, gostei muito da conversa na {event}. Teria 20 minutos na próxima semana para uma chamada rápida sobre como podemos ajudar a {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Novo modelo</string>
+    <string name="tpl_add">Adicionar modelo</string>
+    <string name="tpl_reset">Voltar aos modelos originais</string>
 </resources>

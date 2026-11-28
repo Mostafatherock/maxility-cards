@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Välj datum</string>
     <string name="remind_clear">Ta bort påminnelse</string>
     <string name="follow_ups">Uppföljningar</string>
+    <string name="copy">Kopiera</string>
+    <string name="follow_up_message">Uppföljningsmeddelande</string>
+    <string name="message_templates">Meddelandemallar</string>
+    <string name="message_templates_row">Färdiga uppföljningsmejl och WhatsApp-meddelanden</string>
+    <string name="message_templates_help">De här orden fylls i för varje kort: {first name}, {name}, {company}, {event} (projektet), {my name}, {my company} (från Mitt kort).</string>
+    <string name="tpl_nice_title">Trevligt att träffas</string>
+    <string name="tpl_nice_text">Hej {first name}, trevligt att träffas på {event}. Som utlovat kommer här mina uppgifter. Vi hörs! {my name}, {my company}</string>
+    <string name="tpl_info_title">Skicka information</string>
+    <string name="tpl_info_text">Hej {first name}, tack för besöket på {event}. Jag skickar informationen vi pratade om för {company}. Har du frågor är det bara att svara här. {my name}</string>
+    <string name="tpl_meeting_title">Föreslå ett möte</string>
+    <string name="tpl_meeting_text">Hej {first name}, kul att vi pratades vid på {event}. Har du 20 minuter nästa vecka för ett kort samtal om hur vi kan hjälpa {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Ny mall</string>
+    <string name="tpl_add">Lägg till mall</string>
+    <string name="tpl_reset">Tillbaka till färdiga mallar</string>
 </resources>

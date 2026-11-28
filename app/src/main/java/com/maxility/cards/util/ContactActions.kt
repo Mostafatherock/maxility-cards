@@ -84,11 +84,14 @@ object ContactActions {
     fun call(ctx: Context, number: String) =
         start(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + dialable(number))))
 
-    fun sms(ctx: Context, number: String) =
-        start(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + dialable(number))))
+    fun sms(ctx: Context, number: String, text: String? = null) =
+        start(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + dialable(number))).apply { if (text != null) putExtra("sms_body", text) })
 
-    fun email(ctx: Context, address: String) {
-        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + address.trim()))
+    fun email(ctx: Context, address: String, subject: String? = null, body: String? = null) {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + address.trim())).apply {
+            if (subject != null) putExtra(Intent.EXTRA_SUBJECT, subject)
+            if (body != null) putExtra(Intent.EXTRA_TEXT, body)
+        }
         start(ctx, Intent.createChooser(intent, ctx.getString(R.string.action_email)))
     }
 
@@ -101,8 +104,8 @@ object ContactActions {
      * Opens a WhatsApp chat. With both WhatsApp and WhatsApp Business installed, Android asks which one;
      * with a dual/cloned WhatsApp, the phone itself asks which copy to use.
      */
-    fun whatsApp(ctx: Context, number: String, region: String) {
-        val uri = Uri.parse("https://wa.me/" + toInternational(number, region).removePrefix("+"))
+    fun whatsApp(ctx: Context, number: String, region: String, text: String? = null) {
+        val uri = Uri.parse("https://wa.me/" + toInternational(number, region).removePrefix("+") + (if (text != null) "?text=" + Uri.encode(text) else ""))
         val installed = WHATSAPP_PACKAGES.filter { isInstalled(ctx, it) }
         when (installed.size) {
             0 -> start(ctx, Intent(Intent.ACTION_VIEW, uri)) // opens WhatsApp web / store page

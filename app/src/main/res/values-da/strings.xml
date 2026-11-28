@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Vælg dato</string>
     <string name="remind_clear">Fjern påmindelse</string>
     <string name="follow_ups">Opfølgninger</string>
+    <string name="copy">Kopiér</string>
+    <string name="follow_up_message">Opfølgningsbesked</string>
+    <string name="message_templates">Beskedskabeloner</string>
+    <string name="message_templates_row">Færdige opfølgningsmails og WhatsApp-beskeder</string>
+    <string name="message_templates_help">Disse ord udfyldes for hvert kort: {first name}, {name}, {company}, {event} (projektet), {my name}, {my company} (fra Mit kort).</string>
+    <string name="tpl_nice_title">Rart at møde dig</string>
+    <string name="tpl_nice_text">Hej {first name}, det var rart at møde dig på {event}. Som lovet får du her mine oplysninger. Lad os holde kontakten! {my name}, {my company}</string>
+    <string name="tpl_info_title">Send information</string>
+    <string name="tpl_info_text">Hej {first name}, tak for besøget på {event}. Jeg sender de oplysninger, vi talte om, til {company}. Har du spørgsmål, så svar bare her. {my name}</string>
+    <string name="tpl_meeting_title">Foreslå et møde</string>
+    <string name="tpl_meeting_text">Hej {first name}, godt at tale med dig på {event}. Har du 20 minutter i næste uge til et kort opkald om, hvordan vi kan hjælpe {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Ny skabelon</string>
+    <string name="tpl_add">Tilføj skabelon</string>
+    <string name="tpl_reset">Tilbage til standardskabeloner</string>
 </resources>

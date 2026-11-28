@@ -529,4 +529,18 @@
     <string name="remind_pick_date">Pick a date</string>
     <string name="remind_clear">Remove reminder</string>
     <string name="follow_ups">Follow-ups</string>
+    <string name="copy">Copy</string>
+    <string name="follow_up_message">Follow-up message</string>
+    <string name="message_templates">Message templates</string>
+    <string name="message_templates_row">Ready-made follow-up emails and WhatsApp messages</string>
+    <string name="message_templates_help">These words are filled in for each card: {first name}, {name}, {company}, {event} (the project), {my name}, {my company} (from My card).</string>
+    <string name="tpl_nice_title">Nice to meet you</string>
+    <string name="tpl_nice_text">Hi {first name}, it was great meeting you at {event}. As promised, here are my details. Let\'s stay in touch! {my name}, {my company}</string>
+    <string name="tpl_info_title">Send information</string>
+    <string name="tpl_info_text">Hi {first name}, thanks for stopping by at {event}. I\'ll send you the information we talked about for {company}. Any questions, just reply here. {my name}</string>
+    <string name="tpl_meeting_title">Ask for a meeting</string>
+    <string name="tpl_meeting_text">Hi {first name}, great talking at {event}. Would you have 20 minutes next week for a short call about how we can help {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">New template</string>
+    <string name="tpl_add">Add template</string>
+    <string name="tpl_reset">Back to the ready-made templates</string>
 </resources>

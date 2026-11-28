@@ -502,4 +502,18 @@
     <string name="remind_pick_date">Izberi datum</string>
     <string name="remind_clear">Odstrani opomnik</string>
     <string name="follow_ups">Za nadaljevanje</string>
+    <string name="copy">Kopiraj</string>
+    <string name="follow_up_message">Sporočilo po srečanju</string>
+    <string name="message_templates">Predloge sporočil</string>
+    <string name="message_templates_row">Pripravljena e-poštna in WhatsApp sporočila</string>
+    <string name="message_templates_help">Te besede se izpolnijo za vsako vizitko: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (iz Moje vizitke).</string>
+    <string name="tpl_nice_title">Lepo vas je bilo spoznati</string>
+    <string name="tpl_nice_text">Pozdravljeni {first name}, lepo vas je bilo spoznati na {event}. Kot obljubljeno, pošiljam svoje podatke. Ostaniva v stiku! {my name}, {my company}</string>
+    <string name="tpl_info_title">Pošlji informacije</string>
+    <string name="tpl_info_text">Pozdravljeni {first name}, hvala za obisk na {event}. Pošiljam informacije za {company}, o katerih sva govorila. Za vprašanja kar odgovorite. {my name}</string>
+    <string name="tpl_meeting_title">Predlog sestanka</string>
+    <string name="tpl_meeting_text">Pozdravljeni {first name}, lepo je bilo govoriti na {event}. Bi imeli naslednji teden 20 minut za kratek klic o tem, kako lahko pomagamo {company}? {my name}, {my company}</string>
+    <string name="tpl_new_title">Nova predloga</string>
+    <string name="tpl_add">Dodaj predlogo</string>
+    <string name="tpl_reset">Nazaj na privzete predloge</string>
 </resources>

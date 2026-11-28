@@ -502,4 +502,18 @@
     <string name="remind_pick_date">日付を選択</string>
     <string name="remind_clear">リマインドを削除</string>
     <string name="follow_ups">フォローアップ</string>
+    <string name="copy">コピー</string>
+    <string name="follow_up_message">フォローアップメッセージ</string>
+    <string name="message_templates">メッセージのテンプレート</string>
+    <string name="message_templates_row">すぐ使えるフォローアップのメールとWhatsAppメッセージ</string>
+    <string name="message_templates_help">次の語は名刺ごとに置き換わります：{first name}、{name}、{company}、{event}（プロジェクト）、{my name}、{my company}（マイカードから）。</string>
+    <string name="tpl_nice_title">お会いできて光栄です</string>
+    <string name="tpl_nice_text">{name}様　先日は{event}でお会いでき、ありがとうございました。お約束どおり連絡先をお送りします。今後ともよろしくお願いいたします。{my company} {my name}</string>
+    <string name="tpl_info_title">資料のご案内</string>
+    <string name="tpl_info_text">{name}様　{event}ではブースにお立ち寄りいただき、ありがとうございました。お話しした{company}様向けの資料をお送りします。ご不明な点はこちらにご返信ください。{my name}</string>
+    <string name="tpl_meeting_title">打ち合わせのお願い</string>
+    <string name="tpl_meeting_text">{name}様　{event}ではお話しいただきありがとうございました。来週、{company}様のお役に立てる点について20分ほどお電話でお話しできればと存じますが、ご都合はいかがでしょうか。{my company} {my name}</string>
+    <string name="tpl_new_title">新しいテンプレート</string>
+    <string name="tpl_add">テンプレートを追加</string>
+    <string name="tpl_reset">既定のテンプレートに戻す</string>
 </resources>
