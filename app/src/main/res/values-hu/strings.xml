@@ -482,4 +482,24 @@
     <string name="batch_fix">Adatok javítása</string>
     <string name="batch_saved">%1$d kártya mentve</string>
     <string name="batch_pro">Egy forgalmas standon fotózza le egymás után a kártyákat, majd nézze át egyszerre, és mentse a kívántakat. Az Event Pass, Pro Yearly és Lifetime csomag része.</string>
+    <string name="notif_channel_reminders">Emlékeztetők</string>
+    <string name="notif_channel_news">Hírek és ajánlatok</string>
+    <string name="notif_follow_up">Utókövetés: %1$s</string>
+    <string name="notif_follow_up_text">Koppintson a kártya megnyitásához</string>
+    <string name="notif_backup_title">Mentse a kártyáit</string>
+    <string name="notif_backup_text">%1$d kártya csak ezen a telefonon van. Kapcsolja be a Google Drive-szinkronizálást, vagy mentsen a Beállításokban.</string>
+    <string name="notif_section">Értesítések</string>
+    <string name="notif_reminders">Emlékeztetők</string>
+    <string name="notif_reminders_help">A kártyákon beállított utókövetések és mentési emlékeztető</string>
+    <string name="notif_news">Hírek és ajánlatok</string>
+    <string name="notif_news_help">Új funkciók és alkalmi ajánlatok</string>
+    <string name="help_notifications">Az emlékeztetők a kártyán választott időpontban jelennek meg („Emlékeztess”), és ha sok kártyáról nincs mentés. A telefonon ütemeződnek, és offline is működnek. A hírek és ajánlatok a Maxility alkalmi üzenetei.</string>
+    <string name="remind_me">Emlékeztess</string>
+    <string name="reminder_set_for">Emlékeztető: %1$s</string>
+    <string name="remind_tomorrow">Holnap reggel</string>
+    <string name="remind_3_days">3 nap múlva</string>
+    <string name="remind_next_week">Jövő héten</string>
+    <string name="remind_pick_date">Dátum választása</string>
+    <string name="remind_clear">Emlékeztető törlése</string>
+    <string name="follow_ups">Utókövetés</string>
 </resources>

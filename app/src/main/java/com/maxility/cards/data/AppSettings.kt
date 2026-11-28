@@ -40,6 +40,20 @@ class AppSettings(context: Context) {
     }
 
     /** Also save a copy of each card photo to the phone's Gallery ("Maxility" album). */
+    /** Follow-up and backup reminders (local notifications). */
+    var remindersOn by mutableStateOf(prefs.getBoolean("remindersOn", true))
+        private set
+    fun updateRemindersOn(on: Boolean) { remindersOn = on; prefs.edit().putBoolean("remindersOn", on).apply() }
+
+    /** News and offers sent by the owner (push). */
+    var newsOn by mutableStateOf(prefs.getBoolean("newsOn", true))
+        private set
+    fun updateNewsOn(on: Boolean) { newsOn = on; prefs.edit().putBoolean("newsOn", on).apply() }
+
+    /** When the last full backup was exported (for the backup reminder). */
+    val lastBackupAt: Long get() = prefs.getLong("lastBackupAt", 0L)
+    fun markBackedUp() { prefs.edit().putLong("lastBackupAt", System.currentTimeMillis()).apply() }
+
     var saveToGallery by mutableStateOf(prefs.getBoolean("saveToGallery", false))
         private set
 

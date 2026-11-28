@@ -483,4 +483,24 @@
     <string name="batch_fix">Correggi dati</string>
     <string name="batch_saved">%1$d biglietti salvati</string>
     <string name="batch_pro">Scatta un biglietto dopo l’altro allo stand affollato, poi controllali tutti insieme e salva quelli che vuoi. Incluso in Event Pass, Pro Yearly e Lifetime.</string>
+    <string name="notif_channel_reminders">Promemoria</string>
+    <string name="notif_channel_news">Novità e offerte</string>
+    <string name="notif_follow_up">Ricontatta: %1$s</string>
+    <string name="notif_follow_up_text">Tocca per aprire il biglietto</string>
+    <string name="notif_backup_title">Fai un backup dei biglietti</string>
+    <string name="notif_backup_text">%1$d biglietti sono solo su questo telefono. Attiva la sincronizzazione con Google Drive o salva un backup nelle Impostazioni.</string>
+    <string name="notif_section">Notifiche</string>
+    <string name="notif_reminders">Promemoria</string>
+    <string name="notif_reminders_help">Ricontatti impostati sui biglietti e promemoria di backup</string>
+    <string name="notif_news">Novità e offerte</string>
+    <string name="notif_news_help">Nuove funzioni e offerte occasionali</string>
+    <string name="help_notifications">I promemoria compaiono all’ora scelta su un biglietto («Ricordamelo») e quando molti biglietti non hanno un backup. Sono programmati sul telefono e funzionano offline. Novità e offerte sono messaggi occasionali di Maxility.</string>
+    <string name="remind_me">Ricordamelo</string>
+    <string name="reminder_set_for">Promemoria: %1$s</string>
+    <string name="remind_tomorrow">Domani mattina</string>
+    <string name="remind_3_days">Tra 3 giorni</string>
+    <string name="remind_next_week">La settimana prossima</string>
+    <string name="remind_pick_date">Scegli una data</string>
+    <string name="remind_clear">Rimuovi promemoria</string>
+    <string name="follow_ups">Da ricontattare</string>
 </resources>

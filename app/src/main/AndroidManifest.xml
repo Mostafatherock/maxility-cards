@@ -18,6 +18,8 @@
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".MaxilityApp"
         android:allowBackup="true"
@@ -64,6 +66,15 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Push messages from the owner (Firebase Cloud Messaging); only active in builds with Firebase settings. -->
+        <service android:name=".notify.PushService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="news" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notification" />
 
         <!-- Bundle the ML Kit models at install time instead of on first use. -->
         <meta-data

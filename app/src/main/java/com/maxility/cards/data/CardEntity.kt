@@ -64,6 +64,8 @@ data class CardEntity(
     @ColumnInfo(defaultValue = "") val stage: String = "",
     /** The company's sites when the card lists several; [address] then holds the first one's address. */
     @ColumnInfo(defaultValue = "") val locations: List<Location> = emptyList(),
+    /** Follow-up reminder time (epoch ms); 0 = none. */
+    @ColumnInfo(defaultValue = "0") val remindAt: Long = 0,
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

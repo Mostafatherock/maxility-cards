@@ -482,4 +482,24 @@
     <string name="batch_fix">Betulkan butiran</string>
     <string name="batch_saved">%1$d kad disimpan</string>
     <string name="batch_pro">Ambil gambar kad demi kad di gerai yang sibuk, kemudian semak semuanya sekali gus dan simpan yang anda mahu. Termasuk dalam Event Pass, Pro Yearly dan Lifetime.</string>
+    <string name="notif_channel_reminders">Peringatan</string>
+    <string name="notif_channel_news">Berita dan tawaran</string>
+    <string name="notif_follow_up">Susulan: %1$s</string>
+    <string name="notif_follow_up_text">Ketik untuk membuka kad</string>
+    <string name="notif_backup_title">Sandarkan kad anda</string>
+    <string name="notif_backup_text">%1$d kad hanya ada pada telefon ini. Hidupkan penyegerakan Google Drive atau simpan sandaran dalam Tetapan.</string>
+    <string name="notif_section">Pemberitahuan</string>
+    <string name="notif_reminders">Peringatan</string>
+    <string name="notif_reminders_help">Susulan pada kad dan peringatan sandaran</string>
+    <string name="notif_news">Berita dan tawaran</string>
+    <string name="notif_news_help">Ciri baharu dan tawaran sekali-sekala</string>
+    <string name="help_notifications">Peringatan muncul pada masa yang anda pilih pada kad (“Ingatkan saya”) dan apabila banyak kad belum disandarkan. Ia dijadualkan pada telefon dan berfungsi di luar talian. Berita dan tawaran ialah mesej sekali-sekala daripada Maxility.</string>
+    <string name="remind_me">Ingatkan saya</string>
+    <string name="reminder_set_for">Peringatan: %1$s</string>
+    <string name="remind_tomorrow">Esok pagi</string>
+    <string name="remind_3_days">Dalam 3 hari</string>
+    <string name="remind_next_week">Minggu depan</string>
+    <string name="remind_pick_date">Pilih tarikh</string>
+    <string name="remind_clear">Buang peringatan</string>
+    <string name="follow_ups">Susulan</string>
 </resources>

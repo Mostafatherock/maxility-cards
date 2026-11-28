@@ -172,6 +172,10 @@ fun HomeScreen(
         }
 
         item {
+            val followUps by remember { repo.observeReminders() }.collectAsState(initial = emptyList())
+            Column(Modifier.padding(horizontal = 16.dp)) { FollowUpsList(followUps, onOpen) }
+        }
+        item {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.recent_scans), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 if (cards.isNotEmpty()) TextButton(onClick = { onOpenCards(false) }) { Text(stringResource(R.string.see_all)) }

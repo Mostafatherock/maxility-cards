@@ -482,4 +482,24 @@
     <string name="batch_fix">内容を修正</string>
     <string name="batch_saved">%1$d枚を保存しました</string>
     <string name="batch_pro">混雑したブースで名刺を次々に撮影し、あとでまとめて確認して必要な名刺だけ保存できます。Event Pass・Pro Yearly・Lifetimeに含まれます。</string>
+    <string name="notif_channel_reminders">リマインダー</string>
+    <string name="notif_channel_news">お知らせとキャンペーン</string>
+    <string name="notif_follow_up">フォローアップ：%1$s</string>
+    <string name="notif_follow_up_text">タップして名刺を開く</string>
+    <string name="notif_backup_title">名刺をバックアップしましょう</string>
+    <string name="notif_backup_text">%1$d枚の名刺がこのスマホにしかありません。設定でGoogleドライブ同期をオンにするか、バックアップを保存してください。</string>
+    <string name="notif_section">通知</string>
+    <string name="notif_reminders">リマインダー</string>
+    <string name="notif_reminders_help">名刺に設定したフォローアップとバックアップのお知らせ</string>
+    <string name="notif_news">お知らせとキャンペーン</string>
+    <string name="notif_news_help">新機能とときどきのキャンペーン</string>
+    <string name="help_notifications">リマインダーは名刺で選んだ時刻（「リマインド」）と、多くの名刺がバックアップされていないときに届きます。スマホ上で予約され、オフラインでも動きます。お知らせとキャンペーンはMaxilityからのときどきのメッセージです。</string>
+    <string name="remind_me">リマインド</string>
+    <string name="reminder_set_for">リマインド：%1$s</string>
+    <string name="remind_tomorrow">明日の朝</string>
+    <string name="remind_3_days">3日後</string>
+    <string name="remind_next_week">来週</string>
+    <string name="remind_pick_date">日付を選択</string>
+    <string name="remind_clear">リマインドを削除</string>
+    <string name="follow_ups">フォローアップ</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.maxility.cards.ui
 
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -56,6 +60,22 @@ fun InfoScreen(page: InfoPage, onBack: () -> Unit) {
                         Spacer(Modifier.height(16.dp))
                         Text(block.removePrefix("## "), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(6.dp))
+                    }
+                    // Tapping the version 5 times copies this phone's notification ID (for test messages from Firebase).
+                    block.startsWith("Version ") -> {
+                        val context = androidx.compose.ui.platform.LocalContext.current
+                        var taps by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+                        Text(block, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clickable {
+                            if (++taps >= 5) {
+                                taps = 0
+                                com.maxility.cards.notify.Notifications.pushToken { token ->
+                                    val cm = context.getSystemService(android.content.ClipboardManager::class.java)
+                                    if (token != null) cm?.setPrimaryClip(android.content.ClipData.newPlainText("FCM token", token))
+                                    android.widget.Toast.makeText(context, if (token != null) "Notification ID copied" else "Push isn't set up in this build", android.widget.Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        })
+                        Spacer(Modifier.height(8.dp))
                     }
                     else -> {
                         Text(block, style = MaterialTheme.typography.bodyMedium)

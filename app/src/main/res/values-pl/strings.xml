@@ -482,4 +482,24 @@
     <string name="batch_fix">Popraw dane</string>
     <string name="batch_saved">Zapisano wizytówki: %1$d</string>
     <string name="batch_pro">Fotografuj wizytówkę za wizytówką przy zatłoczonym stoisku, potem sprawdź wszystkie naraz i zapisz wybrane. W Event Pass, Pro Yearly i Lifetime.</string>
+    <string name="notif_channel_reminders">Przypomnienia</string>
+    <string name="notif_channel_news">Nowości i oferty</string>
+    <string name="notif_follow_up">Kontakt: %1$s</string>
+    <string name="notif_follow_up_text">Dotknij, aby otworzyć wizytówkę</string>
+    <string name="notif_backup_title">Zrób kopię wizytówek</string>
+    <string name="notif_backup_text">Wizytówki tylko na tym telefonie: %1$d. Włącz synchronizację z Dyskiem Google lub zapisz kopię w Ustawieniach.</string>
+    <string name="notif_section">Powiadomienia</string>
+    <string name="notif_reminders">Przypomnienia</string>
+    <string name="notif_reminders_help">Przypomnienia o kontakcie i o kopii zapasowej</string>
+    <string name="notif_news">Nowości i oferty</string>
+    <string name="notif_news_help">Nowe funkcje i okazjonalne oferty</string>
+    <string name="help_notifications">Przypomnienia pojawiają się o godzinie wybranej na wizytówce („Przypomnij mi”) i gdy wiele wizytówek nie ma kopii. Są planowane w telefonie i działają offline. Nowości i oferty to okazjonalne wiadomości od Maxility.</string>
+    <string name="remind_me">Przypomnij mi</string>
+    <string name="reminder_set_for">Przypomnienie: %1$s</string>
+    <string name="remind_tomorrow">Jutro rano</string>
+    <string name="remind_3_days">Za 3 dni</string>
+    <string name="remind_next_week">W przyszłym tygodniu</string>
+    <string name="remind_pick_date">Wybierz datę</string>
+    <string name="remind_clear">Usuń przypomnienie</string>
+    <string name="follow_ups">Do kontaktu</string>
 </resources>

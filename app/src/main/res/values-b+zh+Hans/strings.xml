@@ -482,4 +482,24 @@
     <string name="batch_fix">修改信息</string>
     <string name="batch_saved">已保存 %1$d 张名片</string>
     <string name="batch_pro">在繁忙的展位上连续拍摄名片，之后一次检查全部并保存需要的名片。包含在 Event Pass、Pro Yearly 和 Lifetime 中。</string>
+    <string name="notif_channel_reminders">提醒</string>
+    <string name="notif_channel_news">新闻和优惠</string>
+    <string name="notif_follow_up">跟进：%1$s</string>
+    <string name="notif_follow_up_text">点按打开名片</string>
+    <string name="notif_backup_title">备份你的名片</string>
+    <string name="notif_backup_text">有 %1$d 张名片只在这部手机上。请在设置中开启 Google 云端硬盘同步或保存备份。</string>
+    <string name="notif_section">通知</string>
+    <string name="notif_reminders">提醒</string>
+    <string name="notif_reminders_help">名片上设置的跟进提醒和备份提醒</string>
+    <string name="notif_news">新闻和优惠</string>
+    <string name="notif_news_help">新功能和不定期优惠</string>
+    <string name="help_notifications">提醒会在你为名片选择的时间（“提醒我”）出现，也会在很多名片未备份时出现。提醒在手机上安排，离线也能用。新闻和优惠是 Maxility 不定期发送的消息。</string>
+    <string name="remind_me">提醒我</string>
+    <string name="reminder_set_for">提醒：%1$s</string>
+    <string name="remind_tomorrow">明天上午</string>
+    <string name="remind_3_days">3 天后</string>
+    <string name="remind_next_week">下周</string>
+    <string name="remind_pick_date">选择日期</string>
+    <string name="remind_clear">移除提醒</string>
+    <string name="follow_ups">待跟进</string>
 </resources>

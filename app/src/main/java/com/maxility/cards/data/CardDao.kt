@@ -25,6 +25,10 @@ interface CardDao {
     )
     fun search(q: String, project: Long): Flow<List<CardEntity>>
 
+    /** Cards with a follow-up reminder, soonest first. */
+    @Query("SELECT * FROM cards WHERE remindAt > 0 ORDER BY remindAt ASC")
+    fun observeReminders(): Flow<List<CardEntity>>
+
     @Query("UPDATE cards SET projectId = :projectId WHERE id IN (:ids)")
     suspend fun moveToProject(ids: Collection<Long>, projectId: Long?)
 

@@ -482,4 +482,24 @@
     <string name="batch_fix">Popravi podatke</string>
     <string name="batch_saved">Shranjenih vizitk: %1$d</string>
     <string name="batch_pro">Fotografirajte vizitko za vizitko ob polni stojnici, nato jih preglejte naenkrat in shranite želene. Vključeno v Event Pass, Pro Yearly in Lifetime.</string>
+    <string name="notif_channel_reminders">Opomniki</string>
+    <string name="notif_channel_news">Novice in ponudbe</string>
+    <string name="notif_follow_up">Nadaljevanje: %1$s</string>
+    <string name="notif_follow_up_text">Tapnite, da odprete vizitko</string>
+    <string name="notif_backup_title">Varnostno kopirajte vizitke</string>
+    <string name="notif_backup_text">Vizitke samo v tem telefonu: %1$d. Vklopite sinhronizacijo z Google Drivom ali shranite varnostno kopijo v Nastavitvah.</string>
+    <string name="notif_section">Obvestila</string>
+    <string name="notif_reminders">Opomniki</string>
+    <string name="notif_reminders_help">Opomniki na vizitkah in opomnik za varnostno kopijo</string>
+    <string name="notif_news">Novice in ponudbe</string>
+    <string name="notif_news_help">Nove funkcije in občasne ponudbe</string>
+    <string name="help_notifications">Opomniki se prikažejo ob času, izbranem na vizitki (»Opomni me«), in ko veliko vizitk nima varnostne kopije. Načrtujejo se v telefonu in delujejo brez povezave. Novice in ponudbe so občasna sporočila Maxility.</string>
+    <string name="remind_me">Opomni me</string>
+    <string name="reminder_set_for">Opomnik: %1$s</string>
+    <string name="remind_tomorrow">Jutri zjutraj</string>
+    <string name="remind_3_days">Čez 3 dni</string>
+    <string name="remind_next_week">Naslednji teden</string>
+    <string name="remind_pick_date">Izberi datum</string>
+    <string name="remind_clear">Odstrani opomnik</string>
+    <string name="follow_ups">Za nadaljevanje</string>
 </resources>

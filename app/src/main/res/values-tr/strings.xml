@@ -482,4 +482,24 @@
     <string name="batch_fix">Bilgileri düzelt</string>
     <string name="batch_saved">%1$d kart kaydedildi</string>
     <string name="batch_pro">Kalabalık bir standda kartları art arda çekin, sonra hepsini birlikte inceleyip istediklerinizi kaydedin. Event Pass, Pro Yearly ve Lifetime’a dahildir.</string>
+    <string name="notif_channel_reminders">Hatırlatıcılar</string>
+    <string name="notif_channel_news">Haberler ve teklifler</string>
+    <string name="notif_follow_up">Takip: %1$s</string>
+    <string name="notif_follow_up_text">Kartı açmak için dokunun</string>
+    <string name="notif_backup_title">Kartlarınızı yedekleyin</string>
+    <string name="notif_backup_text">%1$d kart yalnızca bu telefonda. Google Drive eşitlemeyi açın veya Ayarlar’dan yedek kaydedin.</string>
+    <string name="notif_section">Bildirimler</string>
+    <string name="notif_reminders">Hatırlatıcılar</string>
+    <string name="notif_reminders_help">Kartlardaki takip hatırlatıcıları ve yedek hatırlatıcısı</string>
+    <string name="notif_news">Haberler ve teklifler</string>
+    <string name="notif_news_help">Yeni özellikler ve ara sıra teklifler</string>
+    <string name="help_notifications">Hatırlatıcılar bir kartta seçtiğiniz saatte (“Hatırlat”) ve çok sayıda kart yedeklenmediğinde görünür. Telefonda planlanır ve çevrimdışı çalışır. Haberler ve teklifler Maxility’den ara sıra gelen mesajlardır.</string>
+    <string name="remind_me">Hatırlat</string>
+    <string name="reminder_set_for">Hatırlatıcı: %1$s</string>
+    <string name="remind_tomorrow">Yarın sabah</string>
+    <string name="remind_3_days">3 gün sonra</string>
+    <string name="remind_next_week">Gelecek hafta</string>
+    <string name="remind_pick_date">Tarih seç</string>
+    <string name="remind_clear">Hatırlatıcıyı kaldır</string>
+    <string name="follow_ups">Takipler</string>
 </resources>

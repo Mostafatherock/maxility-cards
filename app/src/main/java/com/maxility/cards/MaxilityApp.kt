@@ -14,7 +14,11 @@ import com.maxility.cards.data.MyCardStore
 class MaxilityApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        instance = this
         CrashReporter.install(this)
+        com.maxility.cards.notify.Notifications.createChannels(this)
+        com.maxility.cards.notify.Notifications.scheduleBackupCheck(this)
+        com.maxility.cards.notify.Notifications.setNews(settings.newsOn)
         ai // set up early so Google Play purchases made before a restart are confirmed
     }
 
@@ -27,4 +31,9 @@ class MaxilityApp : Application() {
     val myCard: MyCardStore by lazy { MyCardStore(this) }
     val ai: AiService by lazy { AiService(this, monetization.billing) { monetization.updateAdmin(it) } }
     val cloudSync: CloudSync by lazy { CloudSync(this) }
+
+    companion object {
+        lateinit var instance: MaxilityApp
+            private set
+    }
 }

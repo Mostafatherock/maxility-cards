@@ -482,4 +482,24 @@
     <string name="batch_fix">정보 수정</string>
     <string name="batch_saved">명함 %1$d장 저장됨</string>
     <string name="batch_pro">붐비는 부스에서 명함을 연달아 찍고, 나중에 한꺼번에 확인해 원하는 것만 저장하세요. Event Pass, Pro Yearly, Lifetime에 포함됩니다.</string>
+    <string name="notif_channel_reminders">알림</string>
+    <string name="notif_channel_news">소식 및 혜택</string>
+    <string name="notif_follow_up">후속 연락: %1$s</string>
+    <string name="notif_follow_up_text">탭하여 명함 열기</string>
+    <string name="notif_backup_title">명함을 백업하세요</string>
+    <string name="notif_backup_text">명함 %1$d장이 이 휴대폰에만 있습니다. 설정에서 Google 드라이브 동기화를 켜거나 백업을 저장하세요.</string>
+    <string name="notif_section">알림</string>
+    <string name="notif_reminders">리마인더</string>
+    <string name="notif_reminders_help">명함에 설정한 후속 연락과 백업 알림</string>
+    <string name="notif_news">소식 및 혜택</string>
+    <string name="notif_news_help">새 기능과 가끔 있는 혜택</string>
+    <string name="help_notifications">리마인더는 명함에서 고른 시간(‘알림 설정’)과 많은 명함이 백업되지 않았을 때 표시됩니다. 휴대폰에서 예약되며 오프라인에서도 작동합니다. 소식 및 혜택은 Maxility가 가끔 보내는 메시지입니다.</string>
+    <string name="remind_me">알림 설정</string>
+    <string name="reminder_set_for">알림: %1$s</string>
+    <string name="remind_tomorrow">내일 아침</string>
+    <string name="remind_3_days">3일 후</string>
+    <string name="remind_next_week">다음 주</string>
+    <string name="remind_pick_date">날짜 선택</string>
+    <string name="remind_clear">알림 삭제</string>
+    <string name="follow_ups">후속 연락</string>
 </resources>

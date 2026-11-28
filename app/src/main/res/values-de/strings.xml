@@ -483,4 +483,24 @@
     <string name="batch_fix">Angaben korrigieren</string>
     <string name="batch_saved">%1$d Karten gespeichert</string>
     <string name="batch_pro">Am vollen Stand Karte um Karte fotografieren, dann alle auf einmal prüfen und die gewünschten speichern. Enthalten in Event Pass, Pro Yearly und Lifetime.</string>
+    <string name="notif_channel_reminders">Erinnerungen</string>
+    <string name="notif_channel_news">Neuigkeiten und Angebote</string>
+    <string name="notif_follow_up">Nachfassen: %1$s</string>
+    <string name="notif_follow_up_text">Tippen, um die Karte zu öffnen</string>
+    <string name="notif_backup_title">Sichere deine Karten</string>
+    <string name="notif_backup_text">%1$d Karten sind nur auf diesem Handy. Schalte die Google-Drive-Synchronisierung ein oder speichere ein Backup in den Einstellungen.</string>
+    <string name="notif_section">Benachrichtigungen</string>
+    <string name="notif_reminders">Erinnerungen</string>
+    <string name="notif_reminders_help">Nachfass-Termine auf Karten und eine Backup-Erinnerung</string>
+    <string name="notif_news">Neuigkeiten und Angebote</string>
+    <string name="notif_news_help">Neue Funktionen und gelegentliche Angebote</string>
+    <string name="help_notifications">Erinnerungen erscheinen zur Zeit, die du auf einer Karte wählst („Erinnern“), und wenn viele Karten nicht gesichert sind. Sie werden auf dem Handy geplant und funktionieren offline. Neuigkeiten und Angebote sind gelegentliche Nachrichten von Maxility.</string>
+    <string name="remind_me">Erinnern</string>
+    <string name="reminder_set_for">Erinnerung: %1$s</string>
+    <string name="remind_tomorrow">Morgen früh</string>
+    <string name="remind_3_days">In 3 Tagen</string>
+    <string name="remind_next_week">Nächste Woche</string>
+    <string name="remind_pick_date">Datum wählen</string>
+    <string name="remind_clear">Erinnerung entfernen</string>
+    <string name="follow_ups">Nachfassen</string>
 </resources>

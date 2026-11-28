@@ -482,4 +482,24 @@
     <string name="batch_fix">Gegevens aanpassen</string>
     <string name="batch_saved">%1$d kaarten opgeslagen</string>
     <string name="batch_pro">Fotografeer kaart na kaart op een drukke stand, controleer ze daarna allemaal tegelijk en bewaar de kaarten die je wilt. Inbegrepen bij Event Pass, Pro Yearly en Lifetime.</string>
+    <string name="notif_channel_reminders">Herinneringen</string>
+    <string name="notif_channel_news">Nieuws en aanbiedingen</string>
+    <string name="notif_follow_up">Opvolgen: %1$s</string>
+    <string name="notif_follow_up_text">Tik om de kaart te openen</string>
+    <string name="notif_backup_title">Maak een back-up van je kaarten</string>
+    <string name="notif_backup_text">%1$d kaarten staan alleen op deze telefoon. Zet Google Drive-synchronisatie aan of maak een back-up in Instellingen.</string>
+    <string name="notif_section">Meldingen</string>
+    <string name="notif_reminders">Herinneringen</string>
+    <string name="notif_reminders_help">Opvolgingen op kaarten en een back-upherinnering</string>
+    <string name="notif_news">Nieuws en aanbiedingen</string>
+    <string name="notif_news_help">Nieuwe functies en af en toe een aanbieding</string>
+    <string name="help_notifications">Herinneringen verschijnen op het tijdstip dat je op een kaart kiest (‘Herinner me’) en als veel kaarten geen back-up hebben. Ze worden op de telefoon gepland en werken offline. Nieuws en aanbiedingen zijn af en toe berichten van Maxility.</string>
+    <string name="remind_me">Herinner me</string>
+    <string name="reminder_set_for">Herinnering: %1$s</string>
+    <string name="remind_tomorrow">Morgenochtend</string>
+    <string name="remind_3_days">Over 3 dagen</string>
+    <string name="remind_next_week">Volgende week</string>
+    <string name="remind_pick_date">Datum kiezen</string>
+    <string name="remind_clear">Herinnering verwijderen</string>
+    <string name="follow_ups">Opvolgen</string>
 </resources>

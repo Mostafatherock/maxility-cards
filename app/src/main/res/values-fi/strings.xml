@@ -482,4 +482,24 @@
     <string name="batch_fix">Korjaa tiedot</string>
     <string name="batch_saved">%1$d korttia tallennettu</string>
     <string name="batch_pro">Kuvaa kortti kortin perään kiireisellä osastolla, tarkista ne sitten kaikki kerralla ja tallenna haluamasi. Sisältyy Event Passiin, Pro Yearlyyn ja Lifetimeen.</string>
+    <string name="notif_channel_reminders">Muistutukset</string>
+    <string name="notif_channel_news">Uutiset ja tarjoukset</string>
+    <string name="notif_follow_up">Ota yhteyttä: %1$s</string>
+    <string name="notif_follow_up_text">Avaa kortti napauttamalla</string>
+    <string name="notif_backup_title">Varmuuskopioi korttisi</string>
+    <string name="notif_backup_text">%1$d korttia on vain tässä puhelimessa. Ota Google Drive -synkronointi käyttöön tai tallenna varmuuskopio Asetuksista.</string>
+    <string name="notif_section">Ilmoitukset</string>
+    <string name="notif_reminders">Muistutukset</string>
+    <string name="notif_reminders_help">Korteille asetetut muistutukset ja varmuuskopiomuistutus</string>
+    <string name="notif_news">Uutiset ja tarjoukset</string>
+    <string name="notif_news_help">Uudet ominaisuudet ja satunnaiset tarjoukset</string>
+    <string name="help_notifications">Muistutukset näkyvät kortille valittuna aikana (”Muistuta minua”) ja kun moni kortti on varmuuskopioimatta. Ne ajastetaan puhelimessa ja toimivat ilman verkkoa. Uutiset ja tarjoukset ovat Maxilityn satunnaisia viestejä.</string>
+    <string name="remind_me">Muistuta minua</string>
+    <string name="reminder_set_for">Muistutus: %1$s</string>
+    <string name="remind_tomorrow">Huomenna aamulla</string>
+    <string name="remind_3_days">3 päivän päästä</string>
+    <string name="remind_next_week">Ensi viikolla</string>
+    <string name="remind_pick_date">Valitse päivä</string>
+    <string name="remind_clear">Poista muistutus</string>
+    <string name="follow_ups">Muistutukset</string>
 </resources>

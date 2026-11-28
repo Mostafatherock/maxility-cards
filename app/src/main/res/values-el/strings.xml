@@ -482,4 +482,24 @@
     <string name="batch_fix">Διόρθωση στοιχείων</string>
     <string name="batch_saved">Αποθηκεύτηκαν %1$d κάρτες</string>
     <string name="batch_pro">Φωτογραφίστε τη μία κάρτα μετά την άλλη σε ένα γεμάτο περίπτερο, ελέγξτε τις όλες μαζί και αποθηκεύστε όσες θέλετε. Περιλαμβάνεται σε Event Pass, Pro Yearly και Lifetime.</string>
+    <string name="notif_channel_reminders">Υπενθυμίσεις</string>
+    <string name="notif_channel_news">Νέα και προσφορές</string>
+    <string name="notif_follow_up">Επικοινωνία: %1$s</string>
+    <string name="notif_follow_up_text">Πατήστε για να ανοίξει η κάρτα</string>
+    <string name="notif_backup_title">Δημιουργήστε αντίγραφο των καρτών</string>
+    <string name="notif_backup_text">%1$d κάρτες υπάρχουν μόνο σε αυτό το κινητό. Ενεργοποιήστε τον συγχρονισμό Google Drive ή αποθηκεύστε αντίγραφο στις Ρυθμίσεις.</string>
+    <string name="notif_section">Ειδοποιήσεις</string>
+    <string name="notif_reminders">Υπενθυμίσεις</string>
+    <string name="notif_reminders_help">Υπενθυμίσεις στις κάρτες και υπενθύμιση αντιγράφου</string>
+    <string name="notif_news">Νέα και προσφορές</string>
+    <string name="notif_news_help">Νέες λειτουργίες και περιστασιακές προσφορές</string>
+    <string name="help_notifications">Οι υπενθυμίσεις εμφανίζονται την ώρα που επιλέγετε σε μια κάρτα («Υπενθύμιση») και όταν πολλές κάρτες δεν έχουν αντίγραφο. Προγραμματίζονται στο κινητό και λειτουργούν χωρίς σύνδεση. Τα νέα και οι προσφορές είναι περιστασιακά μηνύματα της Maxility.</string>
+    <string name="remind_me">Υπενθύμιση</string>
+    <string name="reminder_set_for">Υπενθύμιση: %1$s</string>
+    <string name="remind_tomorrow">Αύριο το πρωί</string>
+    <string name="remind_3_days">Σε 3 ημέρες</string>
+    <string name="remind_next_week">Την επόμενη εβδομάδα</string>
+    <string name="remind_pick_date">Επιλογή ημερομηνίας</string>
+    <string name="remind_clear">Κατάργηση υπενθύμισης</string>
+    <string name="follow_ups">Για επικοινωνία</string>
 </resources>

@@ -50,7 +50,7 @@ class AiService(
     private val prefs = app.getSharedPreferences("ai", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
-    val available: Boolean = runCatching { FirebaseApp.getApps(app).isNotEmpty() || FirebaseApp.initializeApp(app) != null }.getOrDefault(false)
+    val available: Boolean = BuildConfig.AI_ENABLED && runCatching { FirebaseApp.getApps(app).isNotEmpty() || FirebaseApp.initializeApp(app) != null }.getOrDefault(false)
 
     private val auth: FirebaseAuth? = if (available) FirebaseAuth.getInstance() else null
     private val functions: FirebaseFunctions? = if (available) FirebaseFunctions.getInstance(REGION) else null

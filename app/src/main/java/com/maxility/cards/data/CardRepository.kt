@@ -10,6 +10,7 @@ class CardRepository(
     fun observeAll() = dao.observeAll()
     fun search(query: String, filter: ProjectFilter = ProjectFilter.All) = dao.search(query.trim(), filter.code)
     fun observe(id: Long) = dao.observe(id)
+    fun observeReminders() = dao.observeReminders()
     suspend fun get(id: Long) = dao.get(id)
     suspend fun getAll() = dao.getAll()
     suspend fun getByIds(ids: Collection<Long>) = dao.getByIds(ids)

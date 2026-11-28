@@ -483,4 +483,24 @@
     <string name="batch_fix">Corregir datos</string>
     <string name="batch_saved">%1$d tarjetas guardadas</string>
     <string name="batch_pro">Fotografía tarjeta tras tarjeta en un stand lleno, revísalas todas a la vez y guarda las que quieras. Incluido en Event Pass, Pro Yearly y Lifetime.</string>
+    <string name="notif_channel_reminders">Recordatorios</string>
+    <string name="notif_channel_news">Novedades y ofertas</string>
+    <string name="notif_follow_up">Seguimiento: %1$s</string>
+    <string name="notif_follow_up_text">Toca para abrir la tarjeta</string>
+    <string name="notif_backup_title">Haz una copia de tus tarjetas</string>
+    <string name="notif_backup_text">%1$d tarjetas solo están en este móvil. Activa la sincronización con Google Drive o guarda una copia en Ajustes.</string>
+    <string name="notif_section">Notificaciones</string>
+    <string name="notif_reminders">Recordatorios</string>
+    <string name="notif_reminders_help">Seguimientos de tus tarjetas y aviso de copia de seguridad</string>
+    <string name="notif_news">Novedades y ofertas</string>
+    <string name="notif_news_help">Funciones nuevas y ofertas ocasionales</string>
+    <string name="help_notifications">Los recordatorios aparecen a la hora elegida en una tarjeta («Recordármelo») y cuando muchas tarjetas no tienen copia. Se programan en el móvil y funcionan sin conexión. Las novedades y ofertas son mensajes ocasionales de Maxility.</string>
+    <string name="remind_me">Recordármelo</string>
+    <string name="reminder_set_for">Recordatorio: %1$s</string>
+    <string name="remind_tomorrow">Mañana por la mañana</string>
+    <string name="remind_3_days">En 3 días</string>
+    <string name="remind_next_week">La próxima semana</string>
+    <string name="remind_pick_date">Elegir fecha</string>
+    <string name="remind_clear">Quitar recordatorio</string>
+    <string name="follow_ups">Seguimientos</string>
 </resources>

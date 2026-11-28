@@ -482,4 +482,24 @@
     <string name="batch_fix">Opravit údaje</string>
     <string name="batch_saved">Uloženo vizitek: %1$d</string>
     <string name="batch_pro">Foťte vizitku za vizitkou u plného stánku, pak je všechny zkontrolujte najednou a uložte ty, které chcete. Součást Event Pass, Pro Yearly a Lifetime.</string>
+    <string name="notif_channel_reminders">Připomenutí</string>
+    <string name="notif_channel_news">Novinky a nabídky</string>
+    <string name="notif_follow_up">Ozvat se: %1$s</string>
+    <string name="notif_follow_up_text">Klepnutím otevřete vizitku</string>
+    <string name="notif_backup_title">Zálohujte vizitky</string>
+    <string name="notif_backup_text">Vizitky jen v tomto telefonu: %1$d. Zapněte synchronizaci s Diskem Google nebo uložte zálohu v Nastavení.</string>
+    <string name="notif_section">Oznámení</string>
+    <string name="notif_reminders">Připomenutí</string>
+    <string name="notif_reminders_help">Připomenutí na vizitkách a připomenutí zálohy</string>
+    <string name="notif_news">Novinky a nabídky</string>
+    <string name="notif_news_help">Nové funkce a občasné nabídky</string>
+    <string name="help_notifications">Připomenutí se zobrazí v čase zvoleném u vizitky („Připomenout“) a když mnoho vizitek není zálohováno. Plánují se v telefonu a fungují offline. Novinky a nabídky jsou občasné zprávy od Maxility.</string>
+    <string name="remind_me">Připomenout</string>
+    <string name="reminder_set_for">Připomenutí: %1$s</string>
+    <string name="remind_tomorrow">Zítra ráno</string>
+    <string name="remind_3_days">Za 3 dny</string>
+    <string name="remind_next_week">Příští týden</string>
+    <string name="remind_pick_date">Vybrat datum</string>
+    <string name="remind_clear">Odebrat připomenutí</string>
+    <string name="follow_ups">Ozvat se</string>
 </resources>

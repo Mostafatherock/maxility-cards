@@ -482,4 +482,24 @@
     <string name="batch_fix">Исправить данные</string>
     <string name="batch_saved">Сохранено визиток: %1$d</string>
     <string name="batch_pro">Снимайте визитки одну за другой у загруженного стенда, затем проверьте все сразу и сохраните нужные. Входит в Event Pass, Pro Yearly и Lifetime.</string>
+    <string name="notif_channel_reminders">Напоминания</string>
+    <string name="notif_channel_news">Новости и предложения</string>
+    <string name="notif_follow_up">Связаться: %1$s</string>
+    <string name="notif_follow_up_text">Нажмите, чтобы открыть визитку</string>
+    <string name="notif_backup_title">Сделайте резервную копию визиток</string>
+    <string name="notif_backup_text">Визиток только на этом телефоне: %1$d. Включите синхронизацию с Google Диском или сохраните копию в Настройках.</string>
+    <string name="notif_section">Уведомления</string>
+    <string name="notif_reminders">Напоминания</string>
+    <string name="notif_reminders_help">Напоминания на визитках и о резервной копии</string>
+    <string name="notif_news">Новости и предложения</string>
+    <string name="notif_news_help">Новые функции и редкие предложения</string>
+    <string name="help_notifications">Напоминания приходят в выбранное на визитке время («Напомнить») и когда много визиток без резервной копии. Они планируются на телефоне и работают без интернета. Новости и предложения — редкие сообщения от Maxility.</string>
+    <string name="remind_me">Напомнить</string>
+    <string name="reminder_set_for">Напоминание: %1$s</string>
+    <string name="remind_tomorrow">Завтра утром</string>
+    <string name="remind_3_days">Через 3 дня</string>
+    <string name="remind_next_week">На следующей неделе</string>
+    <string name="remind_pick_date">Выбрать дату</string>
+    <string name="remind_clear">Удалить напоминание</string>
+    <string name="follow_ups">Связаться</string>
 </resources>

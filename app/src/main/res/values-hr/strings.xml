@@ -482,4 +482,24 @@
     <string name="batch_fix">Ispravi podatke</string>
     <string name="batch_saved">Spremljeno posjetnica: %1$d</string>
     <string name="batch_pro">Snimajte posjetnicu za posjetnicom na punom štandu, zatim ih pregledajte odjednom i spremite željene. Uključeno u Event Pass, Pro Yearly i Lifetime.</string>
+    <string name="notif_channel_reminders">Podsjetnici</string>
+    <string name="notif_channel_news">Novosti i ponude</string>
+    <string name="notif_follow_up">Javiti se: %1$s</string>
+    <string name="notif_follow_up_text">Dodirnite za otvaranje posjetnice</string>
+    <string name="notif_backup_title">Napravite sigurnosnu kopiju posjetnica</string>
+    <string name="notif_backup_text">Posjetnice samo na ovom telefonu: %1$d. Uključite sinkronizaciju s Google Driveom ili spremite kopiju u Postavkama.</string>
+    <string name="notif_section">Obavijesti</string>
+    <string name="notif_reminders">Podsjetnici</string>
+    <string name="notif_reminders_help">Podsjetnici na posjetnicama i podsjetnik za kopiju</string>
+    <string name="notif_news">Novosti i ponude</string>
+    <string name="notif_news_help">Nove značajke i povremene ponude</string>
+    <string name="help_notifications">Podsjetnici se pojavljuju u vrijeme odabrano na posjetnici („Podsjeti me”) i kad mnogo posjetnica nema kopiju. Zakazuju se na telefonu i rade bez veze. Novosti i ponude povremene su poruke tvrtke Maxility.</string>
+    <string name="remind_me">Podsjeti me</string>
+    <string name="reminder_set_for">Podsjetnik: %1$s</string>
+    <string name="remind_tomorrow">Sutra ujutro</string>
+    <string name="remind_3_days">Za 3 dana</string>
+    <string name="remind_next_week">Sljedeći tjedan</string>
+    <string name="remind_pick_date">Odaberi datum</string>
+    <string name="remind_clear">Ukloni podsjetnik</string>
+    <string name="follow_ups">Za javljanje</string>
 </resources>

@@ -483,4 +483,24 @@
     <string name="batch_fix">Corrigir dados</string>
     <string name="batch_saved">%1$d cartões guardados</string>
     <string name="batch_pro">Fotografe cartão atrás de cartão num stand cheio, reveja todos de uma vez e guarde os que quiser. Incluído no Event Pass, Pro Yearly e Lifetime.</string>
+    <string name="notif_channel_reminders">Lembretes</string>
+    <string name="notif_channel_news">Novidades e ofertas</string>
+    <string name="notif_follow_up">Seguimento: %1$s</string>
+    <string name="notif_follow_up_text">Toque para abrir o cartão</string>
+    <string name="notif_backup_title">Faça cópia dos seus cartões</string>
+    <string name="notif_backup_text">%1$d cartões só estão neste telemóvel. Ative a sincronização com o Google Drive ou guarde uma cópia nas Definições.</string>
+    <string name="notif_section">Notificações</string>
+    <string name="notif_reminders">Lembretes</string>
+    <string name="notif_reminders_help">Seguimentos nos cartões e lembrete de cópia de segurança</string>
+    <string name="notif_news">Novidades e ofertas</string>
+    <string name="notif_news_help">Novas funções e ofertas ocasionais</string>
+    <string name="help_notifications">Os lembretes aparecem à hora escolhida num cartão («Lembrar-me») e quando muitos cartões não têm cópia. São agendados no telemóvel e funcionam offline. As novidades e ofertas são mensagens ocasionais da Maxility.</string>
+    <string name="remind_me">Lembrar-me</string>
+    <string name="reminder_set_for">Lembrete: %1$s</string>
+    <string name="remind_tomorrow">Amanhã de manhã</string>
+    <string name="remind_3_days">Daqui a 3 dias</string>
+    <string name="remind_next_week">Na próxima semana</string>
+    <string name="remind_pick_date">Escolher data</string>
+    <string name="remind_clear">Remover lembrete</string>
+    <string name="follow_ups">Seguimentos</string>
 </resources>

@@ -482,4 +482,24 @@
     <string name="batch_fix">Corectează datele</string>
     <string name="batch_saved">%1$d cărți salvate</string>
     <string name="batch_pro">Fotografiază carte după carte la un stand aglomerat, apoi verifică-le pe toate deodată și salvează-le pe cele dorite. Inclus în Event Pass, Pro Yearly și Lifetime.</string>
+    <string name="notif_channel_reminders">Mementouri</string>
+    <string name="notif_channel_news">Noutăți și oferte</string>
+    <string name="notif_follow_up">Revino la: %1$s</string>
+    <string name="notif_follow_up_text">Atinge pentru a deschide cartea</string>
+    <string name="notif_backup_title">Fă o copie a cărților</string>
+    <string name="notif_backup_text">%1$d cărți sunt doar pe acest telefon. Pornește sincronizarea Google Drive sau salvează o copie din Setări.</string>
+    <string name="notif_section">Notificări</string>
+    <string name="notif_reminders">Mementouri</string>
+    <string name="notif_reminders_help">Mementouri setate pe cărți și memento de copie</string>
+    <string name="notif_news">Noutăți și oferte</string>
+    <string name="notif_news_help">Funcții noi și oferte ocazionale</string>
+    <string name="help_notifications">Mementourile apar la ora aleasă pe o carte („Amintește-mi”) și când multe cărți nu au copie. Sunt programate pe telefon și funcționează offline. Noutățile și ofertele sunt mesaje ocazionale de la Maxility.</string>
+    <string name="remind_me">Amintește-mi</string>
+    <string name="reminder_set_for">Memento: %1$s</string>
+    <string name="remind_tomorrow">Mâine dimineață</string>
+    <string name="remind_3_days">Peste 3 zile</string>
+    <string name="remind_next_week">Săptămâna viitoare</string>
+    <string name="remind_pick_date">Alege o dată</string>
+    <string name="remind_clear">Elimină mementoul</string>
+    <string name="follow_ups">De revenit</string>
 </resources>

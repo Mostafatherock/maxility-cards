@@ -55,6 +55,8 @@ import com.maxility.cards.data.SkipSide
 import com.maxility.cards.data.ThemeMode
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Language
@@ -177,6 +179,17 @@ fun SettingsScreen(
                     divider = true, onClick = { dialog = "icons" })
             }
 
+            // Notifications
+            SettingsSectionTitle(stringResource(R.string.notif_section), stringResource(R.string.help_notifications))
+            SectionBox {
+                SettingsRow(Icons.Filled.Alarm, stringResource(R.string.notif_reminders), stringResource(R.string.notif_reminders_help),
+                    onClick = { settings.updateRemindersOn(!settings.remindersOn) },
+                    trailing = { Switch(checked = settings.remindersOn, onCheckedChange = { settings.updateRemindersOn(it) }) })
+                if (com.maxility.cards.notify.Notifications.pushAvailable) SettingsRow(Icons.Filled.Campaign, stringResource(R.string.notif_news), stringResource(R.string.notif_news_help),
+                    divider = true, onClick = { settings.updateNewsOn(!settings.newsOn); com.maxility.cards.notify.Notifications.setNews(settings.newsOn) },
+                    trailing = { Switch(checked = settings.newsOn, onCheckedChange = { settings.updateNewsOn(it); com.maxility.cards.notify.Notifications.setNews(it) }) })
+            }
+
             // Plan
             SettingsSectionTitle(stringResource(R.string.settings_section_plan), stringResource(R.string.help_plan))
             SectionBox {
@@ -271,6 +284,7 @@ fun SettingsScreen(
                                 val fields = repo.allCustomFields()
                                 val projects = repo.allProjects().associate { it.id to it.name }
                                 Exporters.share(context, cards, columns.ordered(fields), true, projects, null, fields.associate { it.id to it.name })
+                                settings.markBackedUp()
                             }
                         }
                     })

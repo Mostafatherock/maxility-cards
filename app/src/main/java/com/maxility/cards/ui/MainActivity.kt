@@ -55,7 +55,11 @@ class MainActivity : AppCompatActivity() {
     /** A sign-in link from the email that opened the app (AI account). */
     private var signInLink by mutableStateOf<Uri?>(null)
 
+    /** A card to open (tapped reminder notification). */
+    private var openCard by mutableStateOf<Long?>(null)
+
     private fun takeLink(intent: Intent?) {
+        intent?.getLongExtra(com.maxility.cards.notify.Notifications.EXTRA_CARD, 0L)?.takeIf { it > 0 }?.let { openCard = it }
         val uri = intent?.data ?: return
         if ((application as MaxilityApp).ai.isSignInLink(uri)) signInLink = uri
     }
@@ -102,6 +106,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 signInLink?.let { link -> AiCompleteSignIn(app.ai, link) { signInLink = null } }
                 val nav = rememberNavController()
+                openCard?.let { id -> LaunchedEffect(id) { nav.navigate("card/$id"); openCard = null } }
                 fun goScan() { if (!nav.popBackStack("scan", inclusive = false)) nav.navigate("scan") }
                 fun goTab(route: String) {
                     nav.navigate(route) { popUpTo(nav.graph.startDestinationId) { saveState = true }; launchSingleTop = true; restoreState = true }

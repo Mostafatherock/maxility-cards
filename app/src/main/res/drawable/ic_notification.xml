@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: a business card (white; Android tints it). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M3,5h18a2,2 0 0,1 2,2v10a2,2 0 0,1 -2,2H3a2,2 0 0,1 -2,-2V7a2,2 0 0,1 2,-2zM6,9a2,2 0 1,0 0.01,0zM10,9v1.5h9V9zM10,12.5V14h6v-1.5zM4,15.5V17h5v-1.5z" />
+</vector>

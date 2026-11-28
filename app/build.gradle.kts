@@ -26,6 +26,9 @@ android {
         // Shown on the About us / Legal notice pages. Replace with the company's real name and address.
         buildConfigField("String", "COMPANY_NAME", "\"[Company name]\"")
         buildConfigField("String", "COMPANY_ADDRESS", "\"[Street, postcode, city, country]\"")
+        // AI features ship later (launch without AI): off unless built with -Pai.enabled=true, so Firebase
+        // settings can be added for push notifications without showing AI.
+        buildConfigField("boolean", "AI_ENABLED", (project.findProperty("ai.enabled") ?: "false").toString())
     }
 
     // Signing keys live in /signing (not in git). Without them, builds fall back to the debug key.
@@ -146,6 +149,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-functions")
+    implementation("com.google.firebase:firebase-messaging")
     implementation("com.google.firebase:firebase-appcheck-playintegrity")
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
     implementation("androidx.credentials:credentials:1.3.0")

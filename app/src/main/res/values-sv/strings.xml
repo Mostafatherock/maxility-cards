@@ -482,4 +482,24 @@
     <string name="batch_fix">Rätta uppgifter</string>
     <string name="batch_saved">%1$d kort sparade</string>
     <string name="batch_pro">Fota kort efter kort i en full monter, granska sedan alla på en gång och spara dem du vill ha. Ingår i Event Pass, Pro Yearly och Lifetime.</string>
+    <string name="notif_channel_reminders">Påminnelser</string>
+    <string name="notif_channel_news">Nyheter och erbjudanden</string>
+    <string name="notif_follow_up">Följ upp: %1$s</string>
+    <string name="notif_follow_up_text">Tryck för att öppna kortet</string>
+    <string name="notif_backup_title">Säkerhetskopiera dina kort</string>
+    <string name="notif_backup_text">%1$d kort finns bara i den här telefonen. Slå på Google Drive-synk eller spara en säkerhetskopia i Inställningar.</string>
+    <string name="notif_section">Aviseringar</string>
+    <string name="notif_reminders">Påminnelser</string>
+    <string name="notif_reminders_help">Uppföljningar på kort och påminnelse om säkerhetskopia</string>
+    <string name="notif_news">Nyheter och erbjudanden</string>
+    <string name="notif_news_help">Nya funktioner och ibland erbjudanden</string>
+    <string name="help_notifications">Påminnelser visas vid den tid du väljer på ett kort (”Påminn mig”) och när många kort saknar säkerhetskopia. De schemaläggs i telefonen och fungerar offline. Nyheter och erbjudanden är meddelanden från Maxility då och då.</string>
+    <string name="remind_me">Påminn mig</string>
+    <string name="reminder_set_for">Påminnelse: %1$s</string>
+    <string name="remind_tomorrow">I morgon förmiddag</string>
+    <string name="remind_3_days">Om 3 dagar</string>
+    <string name="remind_next_week">Nästa vecka</string>
+    <string name="remind_pick_date">Välj datum</string>
+    <string name="remind_clear">Ta bort påminnelse</string>
+    <string name="follow_ups">Uppföljningar</string>
 </resources>

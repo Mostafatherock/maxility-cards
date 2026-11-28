@@ -483,4 +483,24 @@
     <string name="batch_fix">Corriger</string>
     <string name="batch_saved">%1$d cartes enregistrées</string>
     <string name="batch_pro">Photographiez carte après carte sur un stand animé, puis vérifiez-les toutes et enregistrez celles que vous voulez. Inclus dans Event Pass, Pro Yearly et Lifetime.</string>
+    <string name="notif_channel_reminders">Rappels</string>
+    <string name="notif_channel_news">Actualités et offres</string>
+    <string name="notif_follow_up">Relance : %1$s</string>
+    <string name="notif_follow_up_text">Touchez pour ouvrir la carte</string>
+    <string name="notif_backup_title">Sauvegardez vos cartes</string>
+    <string name="notif_backup_text">%1$d cartes ne sont que sur ce téléphone. Activez la synchro Google Drive ou faites une sauvegarde dans les Réglages.</string>
+    <string name="notif_section">Notifications</string>
+    <string name="notif_reminders">Rappels</string>
+    <string name="notif_reminders_help">Relances programmées sur les cartes et rappel de sauvegarde</string>
+    <string name="notif_news">Actualités et offres</string>
+    <string name="notif_news_help">Nouvelles fonctions et offres occasionnelles</string>
+    <string name="help_notifications">Les rappels s’affichent à l’heure choisie sur une carte (« Me le rappeler ») et quand beaucoup de cartes ne sont pas sauvegardées. Ils sont programmés sur le téléphone et fonctionnent hors ligne. Les actualités et offres sont des messages occasionnels de Maxility.</string>
+    <string name="remind_me">Me le rappeler</string>
+    <string name="reminder_set_for">Rappel : %1$s</string>
+    <string name="remind_tomorrow">Demain matin</string>
+    <string name="remind_3_days">Dans 3 jours</string>
+    <string name="remind_next_week">La semaine prochaine</string>
+    <string name="remind_pick_date">Choisir une date</string>
+    <string name="remind_clear">Supprimer le rappel</string>
+    <string name="follow_ups">Relances</string>
 </resources>

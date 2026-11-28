@@ -509,4 +509,24 @@
     <string name="batch_fix">Fix details</string>
     <string name="batch_saved">%1$d cards saved</string>
     <string name="batch_pro">Shoot card after card at a busy stand, then review them all at once and save the ones you want. Included in Event Pass, Pro Yearly and Lifetime.</string>
+    <string name="notif_channel_reminders">Reminders</string>
+    <string name="notif_channel_news">News and offers</string>
+    <string name="notif_follow_up">Follow up: %1$s</string>
+    <string name="notif_follow_up_text">Tap to open the card</string>
+    <string name="notif_backup_title">Back up your cards</string>
+    <string name="notif_backup_text">%1$d cards are only on this phone. Turn on Google Drive sync or save a backup in Settings.</string>
+    <string name="notif_section">Notifications</string>
+    <string name="notif_reminders">Reminders</string>
+    <string name="notif_reminders_help">Follow-ups you set on cards, and a backup reminder</string>
+    <string name="notif_news">News and offers</string>
+    <string name="notif_news_help">New features and occasional offers</string>
+    <string name="help_notifications">Reminders appear at the time you choose on a card (\"Remind me\"), and when many cards aren\'t backed up. They\'re scheduled on the phone and work offline. News and offers are occasional messages from Maxility.</string>
+    <string name="remind_me">Remind me</string>
+    <string name="reminder_set_for">Reminder: %1$s</string>
+    <string name="remind_tomorrow">Tomorrow morning</string>
+    <string name="remind_3_days">In 3 days</string>
+    <string name="remind_next_week">Next week</string>
+    <string name="remind_pick_date">Pick a date</string>
+    <string name="remind_clear">Remove reminder</string>
+    <string name="follow_ups">Follow-ups</string>
 </resources>
