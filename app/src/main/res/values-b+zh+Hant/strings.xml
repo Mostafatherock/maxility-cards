@@ -236,8 +236,6 @@
     <string name="scan_to_save">用任何手機相機掃描，儲存我的聯絡資訊</string>
     <string name="show_qr_full_screen">全螢幕顯示 QR 碼</string>
     <string name="share_my_card">分享我的名片</string>
-    <string name="share_as_image">以圖片分享（含 QR 碼）</string>
-    <string name="share_as_contact">以聯絡人檔案分享（.vcf）</string>
     <string name="close">關閉</string>
     <string name="my_card_intro">建立你自己的數位名片。對方用手機相機掃描 QR 碼即可儲存你的聯絡資訊，不需要應用程式，也不需要網路。</string>
     <string name="upload_photo">上傳照片</string>
@@ -456,4 +454,9 @@
     <string name="show_all">全部顯示</string>
     <string name="add_thumbnail">新增縮圖</string>
     <string name="change_thumbnail">更換縮圖</string>
+    <string name="share_horizontal">橫版</string>
+    <string name="share_vertical">直版</string>
+    <string name="share_contact_file">聯絡人檔案</string>
+    <string name="share_contact_hint">.vcf 檔案：在對方手機上開啟為新聯絡人</string>
+    <string name="save_contact">儲存聯絡人</string>
 </resources>

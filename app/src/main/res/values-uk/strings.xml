@@ -236,8 +236,6 @@
     <string name="scan_to_save">Відскануйте камерою будь-якого телефона, щоб зберегти мій контакт</string>
     <string name="show_qr_full_screen">QR на весь екран</string>
     <string name="share_my_card">Поділитися моєю візиткою</string>
-    <string name="share_as_image">Як зображення (з QR)</string>
-    <string name="share_as_contact">Як файл контакту (.vcf)</string>
     <string name="close">Закрити</string>
     <string name="my_card_intro">Створіть власну цифрову візитку. Люди сканують її QR-код камерою телефона й зберігають ваш контакт, без застосунку й без інтернету.</string>
     <string name="upload_photo">Завантажити фото</string>
@@ -456,4 +454,9 @@
     <string name="show_all">Показати всі</string>
     <string name="add_thumbnail">Додати мініатюру</string>
     <string name="change_thumbnail">Змінити мініатюру</string>
+    <string name="share_horizontal">Горизонтально</string>
+    <string name="share_vertical">Вертикально</string>
+    <string name="share_contact_file">Файл контакту</string>
+    <string name="share_contact_hint">Файл .vcf: відкриється на іншому телефоні як новий контакт</string>
+    <string name="save_contact">Зберегти контакт</string>
 </resources>

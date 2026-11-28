@@ -236,8 +236,6 @@
     <string name="scan_to_save">Scan met elke telefooncamera om mijn contact op te slaan</string>
     <string name="show_qr_full_screen">QR op volledig scherm</string>
     <string name="share_my_card">Mijn kaartje delen</string>
-    <string name="share_as_image">Als afbeelding (met QR)</string>
-    <string name="share_as_contact">Als contactbestand (.vcf)</string>
     <string name="close">Sluiten</string>
     <string name="my_card_intro">Maak je eigen digitale visitekaartje. Mensen scannen de QR-code met hun telefooncamera om je contact op te slaan, zonder app en zonder internet.</string>
     <string name="upload_photo">Foto uploaden</string>
@@ -456,4 +454,9 @@
     <string name="show_all">Alles tonen</string>
     <string name="add_thumbnail">Miniatuur toevoegen</string>
     <string name="change_thumbnail">Miniatuur wijzigen</string>
+    <string name="share_horizontal">Liggend</string>
+    <string name="share_vertical">Staand</string>
+    <string name="share_contact_file">Contactbestand</string>
+    <string name="share_contact_hint">Een .vcf-bestand: opent als nieuw contact op de andere telefoon</string>
+    <string name="save_contact">Contact opslaan</string>
 </resources>

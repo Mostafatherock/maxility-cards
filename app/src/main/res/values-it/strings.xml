@@ -237,8 +237,6 @@
     <string name="scan_to_save">Scansiona con la fotocamera di qualsiasi telefono per salvare il mio contatto</string>
     <string name="show_qr_full_screen">Mostra QR a schermo intero</string>
     <string name="share_my_card">Condividi il mio biglietto</string>
-    <string name="share_as_image">Come immagine (con QR)</string>
-    <string name="share_as_contact">Come file contatto (.vcf)</string>
     <string name="close">Chiudi</string>
     <string name="my_card_intro">Crea il tuo biglietto da visita digitale. Gli altri scansionano il codice QR con la fotocamera del telefono e salvano il tuo contatto, senza app né internet.</string>
     <string name="upload_photo">Carica foto</string>
@@ -457,4 +455,9 @@
     <string name="show_all">Mostra tutto</string>
     <string name="add_thumbnail">Aggiungi miniatura</string>
     <string name="change_thumbnail">Cambia miniatura</string>
+    <string name="share_horizontal">Orizzontale</string>
+    <string name="share_vertical">Verticale</string>
+    <string name="share_contact_file">File contatto</string>
+    <string name="share_contact_hint">Un file .vcf: si apre come nuovo contatto sull’altro telefono</string>
+    <string name="save_contact">Salva contatto</string>
 </resources>

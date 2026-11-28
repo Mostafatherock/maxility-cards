@@ -126,7 +126,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
     val context = LocalContext.current
     var editing by remember { mutableStateOf(store.card.isEmpty) }
     var fullScreenQr by remember { mutableStateOf(false) }
-    var shareMenu by remember { mutableStateOf(false) }
+    var sharing by remember { mutableStateOf(false) }
     val card = store.card
 
     Scaffold(
@@ -174,16 +174,11 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                     Text(stringResource(R.string.show_qr_full_screen), style = MaterialTheme.typography.titleMedium)
                 }
                 Spacer(Modifier.height(10.dp))
-                Box {
-                    OutlinedButton(onClick = { shareMenu = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp)) {
-                        Icon(Icons.Filled.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share_my_card))
-                    }
-                    DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.share_as_image)) }, onClick = { shareMenu = false; shareMyCardImage(context, card) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.share_as_contact)) }, onClick = { shareMenu = false; shareMyCardVcf(context, card) })
-                    }
+                OutlinedButton(onClick = { sharing = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp)) {
+                    Icon(Icons.Filled.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share_my_card))
                 }
             }
+            if (sharing) ShareMyCardScreen(card) { sharing = false }
             if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
         }
     }
@@ -195,7 +190,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MyCardView(card: MyCard) {
+internal fun MyCardView(card: MyCard) {
     val main = card.mainColor()
     val accent = card.accentColor()
     val onMain = contentOn(main)
@@ -538,88 +533,4 @@ fun shareMyCardVcf(context: Context, card: MyCard) {
     context.startActivity(Intent.createChooser(send, context.getString(R.string.share_my_card)))
 }
 
-/** Shares a picture of the card with the QR code (e.g. by WhatsApp). */
-fun shareMyCardImage(context: Context, card: MyCard) {
-    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-    val file = File(dir, safeFileName(card.name) + ".png")
-    file.outputStream().use { renderMyCard(context, card).compress(Bitmap.CompressFormat.PNG, 100, it) }
-    val send = Intent(Intent.ACTION_SEND).apply {
-        type = "image/png"
-        putExtra(Intent.EXTRA_STREAM, Exporters.fileUri(context, file))
-        putExtra(Intent.EXTRA_TEXT, (listOf(card.name, card.title, card.company, card.mobile, card.email, card.website) +
-            card.fields(MyFieldType.ADDRESS).map { it.value.replace("\n", ", ") })
-            .filter { it.isNotBlank() }.joinToString("\n"))
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_my_card)))
-}
-
 private fun safeFileName(s: String) = s.replace(Regex("""[^\p{L}\p{N}]+"""), "_").trim('_').ifEmpty { "my_card" }.take(40)
-
-/** Draws the card (header, photo, name, details, QR) into a 1080×1600 image. */
-private fun renderMyCard(context: Context, card: MyCard): Bitmap {
-    val w = 1080; val h = 1600
-    val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-    val cv = Canvas(bmp)
-    val theme = card.mainColor().toArgb()
-    val accent = card.accentColor().toArgb()
-    val onTheme = contentOn(card.mainColor()).toArgb()
-    cv.drawColor(android.graphics.Color.WHITE)
-    val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    // Header sized to its text: name, title, company on the left, photo on the right, centred on the text.
-    val pad = 72f
-    val photo = card.photoPath.takeIf { it.isNotEmpty() && File(it).exists() }?.let { BitmapFactory.decodeFile(it) }
-    val r = if (photo != null) 110f * (card.photoSize.coerceIn(60, 160) / 100f) else 0f
-    val textRight = if (photo != null) w - pad - r * 2 - 40f else w - pad
-    val lines = listOf(
-        Triple(card.name, 68f, true), Triple(card.title, 40f, false), Triple(card.company, 44f, true),
-    ).filter { it.first.isNotBlank() }
-    val textH = lines.sumOf { (it.second * 1.3f).toDouble() }.toFloat()
-    val headerH = maxOf(textH, r * 2) + pad * 2
-    p.color = theme; cv.drawRect(0f, 0f, w.toFloat(), headerH, p)
-    if (card.accent != 0L) {
-        p.color = accent; p.alpha = 90; cv.drawCircle(w * 1.02f, headerH * 1.1f, headerH * 0.9f, p); p.alpha = 255
-    }
-    var ty = (headerH - textH) / 2f
-    p.textAlign = Paint.Align.LEFT
-    for ((text, size, bold) in lines) {
-        p.textSize = size; p.color = onTheme; p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        var t = text
-        while (t.length > 3 && p.measureText(t) > textRight - pad) t = t.dropLast(2) + "…"
-        ty += size
-        cv.drawText(t, pad, ty, p)
-        ty += size * 0.3f
-    }
-    if (photo != null) {
-        val cx = w - pad - r; val cy = headerH / 2f
-        p.color = onTheme; cv.drawCircle(cx, cy, r + 6, p)
-        val side = minOf(photo.width, photo.height)
-        val square = Bitmap.createBitmap(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side)
-        val scaled = Bitmap.createScaledBitmap(square, (r * 2).toInt(), (r * 2).toInt(), true)
-        val shader = android.graphics.BitmapShader(scaled, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
-        shader.setLocalMatrix(android.graphics.Matrix().apply { setTranslate(cx - r, cy - r) })
-        cv.drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader })
-    }
-    // Contact lines, centred below the header
-    val cx = w / 2f
-    p.textAlign = Paint.Align.CENTER
-    var y = headerH + 110f
-    fun line(text: String, size: Float, color: Int, bold: Boolean = false) {
-        if (text.isBlank()) return
-        p.textSize = size; p.color = color; p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        cv.drawText(text.take(40), cx, y, p); y += size * 1.35f
-    }
-    line(card.mobile, 38f, 0xFF14161C.toInt())
-    line(card.email, 38f, 0xFF14161C.toInt())
-    line(card.website, 38f, 0xFF14161C.toInt())
-    card.fields(MyFieldType.ADDRESS).take(1).forEach { a -> a.value.split("\n").filter { it.isNotBlank() }.take(2).forEach { line(it.trim(), 32f, 0xFF5D6472.toInt()) } }
-    // QR
-    val qrSize = 560
-    val qr = Qr.bitmap(card.toVCard(), qrSize)
-    if (!card.qrVisible) return bmp
-    val top = maxOf(y + 20f, 900f).coerceAtMost((h - qrSize - 120).toFloat())
-    cv.drawBitmap(qr, null, RectF(cx - qrSize / 2f, top, cx + qrSize / 2f, top + qrSize), null)
-    p.textSize = 34f; p.color = 0xFF5D6472.toInt(); p.typeface = Typeface.DEFAULT
-    cv.drawText(context.getString(R.string.scan_to_save), cx, top + qrSize + 60f, p)
-    return bmp
-}

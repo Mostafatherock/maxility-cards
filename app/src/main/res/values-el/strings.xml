@@ -236,8 +236,6 @@
     <string name="scan_to_save">Σαρώστε με την κάμερα οποιουδήποτε τηλεφώνου για να αποθηκεύσετε την επαφή μου</string>
     <string name="show_qr_full_screen">QR σε πλήρη οθόνη</string>
     <string name="share_my_card">Κοινοποίηση της κάρτας μου</string>
-    <string name="share_as_image">Ως εικόνα (με QR)</string>
-    <string name="share_as_contact">Ως αρχείο επαφής (.vcf)</string>
     <string name="close">Κλείσιμο</string>
     <string name="my_card_intro">Δημιουργήστε τη δική σας ψηφιακή επαγγελματική κάρτα. Οι άλλοι σαρώνουν τον κωδικό QR με την κάμερα του τηλεφώνου και αποθηκεύουν την επαφή σας, χωρίς εφαρμογή και χωρίς internet.</string>
     <string name="upload_photo">Μεταφόρτωση φωτογραφίας</string>
@@ -456,4 +454,9 @@
     <string name="show_all">Εμφάνιση όλων</string>
     <string name="add_thumbnail">Προσθήκη μικρογραφίας</string>
     <string name="change_thumbnail">Αλλαγή μικρογραφίας</string>
+    <string name="share_horizontal">Οριζόντια</string>
+    <string name="share_vertical">Κάθετα</string>
+    <string name="share_contact_file">Αρχείο επαφής</string>
+    <string name="share_contact_hint">Ένα αρχείο .vcf: ανοίγει ως νέα επαφή στο άλλο κινητό</string>
+    <string name="save_contact">Αποθήκευση επαφής</string>
 </resources>

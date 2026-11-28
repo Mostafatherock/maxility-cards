@@ -263,8 +263,6 @@
     <string name="scan_to_save">Scan with any phone camera to save my contact</string>
     <string name="show_qr_full_screen">Show QR full screen</string>
     <string name="share_my_card">Share my card</string>
-    <string name="share_as_image">As an image (with QR)</string>
-    <string name="share_as_contact">As a contact file (.vcf)</string>
     <string name="close">Close</string>
     <string name="my_card_intro">Create your own digital business card. People scan its QR code with their phone camera to save your contact, with no app and no internet needed.</string>
     <string name="upload_photo">Upload photo</string>
@@ -483,4 +481,9 @@
     <string name="show_all">Show all</string>
     <string name="add_thumbnail">Add thumbnail</string>
     <string name="change_thumbnail">Change thumbnail</string>
+    <string name="share_horizontal">Horizontal</string>
+    <string name="share_vertical">Vertical</string>
+    <string name="share_contact_file">Contact file</string>
+    <string name="share_contact_hint">A .vcf file: opens as a new contact on the other phone</string>
+    <string name="save_contact">Save contact</string>
 </resources>

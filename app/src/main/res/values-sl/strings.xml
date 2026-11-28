@@ -236,8 +236,6 @@
     <string name="scan_to_save">Skenirajte s kamero katerega koli telefona, da shranite moj stik</string>
     <string name="show_qr_full_screen">Pokaži QR čez cel zaslon</string>
     <string name="share_my_card">Deli mojo vizitko</string>
-    <string name="share_as_image">Kot sliko (s QR)</string>
-    <string name="share_as_contact">Kot datoteko stika (.vcf)</string>
     <string name="close">Zapri</string>
     <string name="my_card_intro">Ustvarite svojo digitalno vizitko. Drugi s kamero telefona skenirajo kodo QR in shranijo vaš stik, brez aplikacije in brez interneta.</string>
     <string name="upload_photo">Naloži fotografijo</string>
@@ -456,4 +454,9 @@
     <string name="show_all">Pokaži vse</string>
     <string name="add_thumbnail">Dodaj sličico</string>
     <string name="change_thumbnail">Zamenjaj sličico</string>
+    <string name="share_horizontal">Ležeče</string>
+    <string name="share_vertical">Pokončno</string>
+    <string name="share_contact_file">Datoteka stika</string>
+    <string name="share_contact_hint">Datoteka .vcf: na drugem telefonu se odpre kot nov stik</string>
+    <string name="save_contact">Shrani stik</string>
 </resources>
