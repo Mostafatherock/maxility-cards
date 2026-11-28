@@ -106,7 +106,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Version ${BuildConfig.VERSION_NAME}",
         "## Credits",
         "Icon recognition trained with Font Awesome Free icons by Fonticons, Inc. (CC BY 4.0, fontawesome.com). " +
-            "Brand logos are trademarks of their owners. Card reading by Google ML Kit. Font: IBM Plex Sans (SIL Open Font License).",
+            "Brand logos are trademarks of their owners. Card reading by Google ML Kit; Arabic by Tesseract (Apache License 2.0). Font: IBM Plex Sans (SIL Open Font License).",
     )
     InfoPage.Legal -> listOf(
         "## Provider",

@@ -35,7 +35,7 @@ More:
 Planned features are in [ROADMAP.md](ROADMAP.md); store texts in `docs/play-store/`.
 
 **Languages:** the app is in 28 languages (follows the phone's language). Cards in any Latin-alphabet language,
-Chinese and Japanese are read built in; Korean and Hindi can be switched on in Settings (downloaded on demand). Voice memos can be dictated in the phone's language or a chosen one.
+Chinese is read built in; Arabic can be switched on in Settings → Card languages (offline, Tesseract). Voice memos can be dictated in the phone's language or a chosen one.
 
 ## Install
 
@@ -86,7 +86,7 @@ Open the folder in Android Studio to run on a device.
 
 ## Notes / limits
 
-- OCR supports Latin-script cards (English, French, etc.). Arabic text is not read by this model yet.
+- OCR: Latin-script and Chinese cards with ML Kit; Arabic with Tesseract 4 (switch on in Settings → Card languages).
 - Speech-to-text uses the phone's speech service; for offline use, download the language in
   *Settings → Google → Voice → Offline speech recognition*.
 - The release APK is signed with a debug key, so it is fine for personal use. Use your own key before publishing.

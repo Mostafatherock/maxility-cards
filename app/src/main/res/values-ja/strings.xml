@@ -171,7 +171,7 @@
     <string name="voice_memo">ボイスメモ</string>
     <string name="voice_recorded">ボイスメモを録音しました ✓（タップで録り直し）</string>
     <string name="settings_languages_title">名刺の言語</string>
-    <string name="settings_languages_help">英語、ドイツ語、フランス語、スペイン語、ポルトガル語、イタリア語など、ラテン文字の名刺は常に読み取れます。追加で読み取る言語:</string>
+    <string name="settings_languages_help">ラテン文字（英語・ドイツ語・フランス語・スペイン語など）と中国語の名刺は常に読み取れます。追加で読み取る言語：</string>
     <string name="language_ready">言語をダウンロードしました</string>
     <string name="duplicate_title">スキャン済み</string>
     <string name="duplicate_saved_on">%1$s に保存</string>

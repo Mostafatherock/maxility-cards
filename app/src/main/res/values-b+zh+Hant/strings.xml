@@ -171,7 +171,7 @@
     <string name="voice_memo">語音備註</string>
     <string name="voice_recorded">語音備註已錄製 ✓（輕觸重錄）</string>
     <string name="settings_languages_title">名片語言</string>
-    <string name="settings_languages_help">英文、德文、法文、西班牙文、葡萄牙文、義大利文等拉丁字母名片一律可讀取。另外讀取：</string>
+    <string name="settings_languages_help">拉丁字母（英文、德文、法文、西班牙文等）和中文名片一律可辨識。另外辨識：</string>
     <string name="language_ready">語言已下載，可以使用</string>
     <string name="duplicate_title">已掃描過</string>
     <string name="duplicate_saved_on">儲存於 %1$s</string>

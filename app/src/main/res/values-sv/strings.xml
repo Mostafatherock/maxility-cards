@@ -171,7 +171,7 @@
     <string name="voice_memo">Röstanteckning</string>
     <string name="voice_recorded">Röstanteckning inspelad ✓ (tryck för att göra om)</string>
     <string name="settings_languages_title">Kortspråk</string>
-    <string name="settings_languages_help">Kort på engelska, tyska, franska, spanska, portugisiska, italienska och andra språk med latinska alfabetet läses alltid. Läs även:</string>
+    <string name="settings_languages_help">Kort med latinska bokstäver (engelska, tyska, franska, spanska…) och kinesiska läses alltid. Läs även:</string>
     <string name="language_ready">Språket har laddats ner och är klart</string>
     <string name="duplicate_title">Redan skannat</string>
     <string name="duplicate_saved_on">Sparat %1$s</string>

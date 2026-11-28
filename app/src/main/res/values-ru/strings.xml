@@ -171,7 +171,7 @@
     <string name="voice_memo">Голосовая заметка</string>
     <string name="voice_recorded">Голосовая заметка записана ✓ (нажмите, чтобы перезаписать)</string>
     <string name="settings_languages_title">Языки визиток</string>
-    <string name="settings_languages_help">Визитки на английском, немецком, французском, испанском, португальском, итальянском и других языках с латиницей распознаются всегда. Также распознавать:</string>
+    <string name="settings_languages_help">Визитки на латинице (английский, немецкий, французский, испанский…) и на китайском читаются всегда. Также читать:</string>
     <string name="language_ready">Язык загружен и готов</string>
     <string name="duplicate_title">Уже отсканирована</string>
     <string name="duplicate_saved_on">Сохранено %1$s</string>

@@ -195,7 +195,9 @@ fun ScanScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
-    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context)) }
+    // The Arabic reader is set up only when a card is read with Arabic switched on.
+    val arabicReader = remember { lazy { com.maxility.cards.scan.ArabicReader.create(context) } }
+    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context), { arabicReader.value }) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }

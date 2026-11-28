@@ -172,7 +172,7 @@
     <string name="voice_memo">Mémo vocal</string>
     <string name="voice_recorded">Mémo vocal enregistré ✓ (touchez pour refaire)</string>
     <string name="settings_languages_title">Langues des cartes</string>
-    <string name="settings_languages_help">Les cartes en français, anglais, allemand, espagnol, portugais, italien et autres langues à alphabet latin sont toujours lues. Lire aussi :</string>
+    <string name="settings_languages_help">Les cartes en alphabet latin (anglais, allemand, français, espagnol…) et en chinois sont toujours lues. Lire aussi :</string>
     <string name="language_ready">Langue téléchargée et prête</string>
     <string name="duplicate_title">Déjà scannée</string>
     <string name="duplicate_saved_on">Enregistrée le %1$s</string>

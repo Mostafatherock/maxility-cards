@@ -172,7 +172,7 @@
     <string name="voice_memo">Nota de voz</string>
     <string name="voice_recorded">Nota de voz gravada ✓ (toque para repetir)</string>
     <string name="settings_languages_title">Idiomas dos cartões</string>
-    <string name="settings_languages_help">Os cartões em português, inglês, alemão, francês, espanhol, italiano e outros idiomas com alfabeto latino são sempre lidos. Ler também:</string>
+    <string name="settings_languages_help">Os cartões em alfabeto latino (inglês, alemão, francês, espanhol…) e em chinês são sempre lidos. Ler também:</string>
     <string name="language_ready">Idioma transferido e pronto</string>
     <string name="duplicate_title">Já digitalizado</string>
     <string name="duplicate_saved_on">Guardado em %1$s</string>

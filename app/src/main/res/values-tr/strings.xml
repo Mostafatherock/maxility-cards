@@ -171,7 +171,7 @@
     <string name="voice_memo">Sesli not</string>
     <string name="voice_recorded">Sesli not kaydedildi ✓ (yeniden kaydetmek için dokunun)</string>
     <string name="settings_languages_title">Kart dilleri</string>
-    <string name="settings_languages_help">İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca ve diğer Latin alfabeli dillerdeki kartlar her zaman okunur. Ayrıca oku:</string>
+    <string name="settings_languages_help">Latin alfabeli (İngilizce, Almanca, Fransızca, İspanyolca…) ve Çince kartlar her zaman okunur. Ayrıca oku:</string>
     <string name="language_ready">Dil indirildi ve hazır</string>
     <string name="duplicate_title">Zaten tarandı</string>
     <string name="duplicate_saved_on">%1$s tarihinde kaydedildi</string>

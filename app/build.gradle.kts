@@ -127,9 +127,8 @@ dependencies {
     // Extra card languages, downloaded by Google Play services only when switched on in Settings.
     // Chinese and Japanese readers are bundled (~4 MB each per phone type), so they work offline from the first scan.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.2")
-    implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.2")
+    // Arabic card reading (offline Tesseract 4; the Arabic model is in assets/tessdata)
+    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0")
     implementation("com.google.android.gms:play-services-base:18.11.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
 

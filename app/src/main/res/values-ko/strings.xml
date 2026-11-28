@@ -171,7 +171,7 @@
     <string name="voice_memo">음성 메모</string>
     <string name="voice_recorded">음성 메모 녹음됨 ✓(탭하여 다시 녹음)</string>
     <string name="settings_languages_title">명함 언어</string>
-    <string name="settings_languages_help">영어, 독일어, 프랑스어, 스페인어, 포르투갈어, 이탈리아어 등 라틴 문자 명함은 항상 읽습니다. 추가로 읽기:</string>
+    <string name="settings_languages_help">라틴 문자(영어, 독일어, 프랑스어, 스페인어 등)와 중국어 명함은 항상 읽습니다. 추가로 읽기:</string>
     <string name="language_ready">언어가 다운로드되어 준비되었습니다</string>
     <string name="duplicate_title">이미 스캔함</string>
     <string name="duplicate_saved_on">%1$s에 저장됨</string>

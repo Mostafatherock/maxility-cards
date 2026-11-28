@@ -171,7 +171,7 @@
     <string name="voice_memo">Notatka głosowa</string>
     <string name="voice_recorded">Notatka głosowa nagrana ✓ (dotknij, aby powtórzyć)</string>
     <string name="settings_languages_title">Języki wizytówek</string>
-    <string name="settings_languages_help">Wizytówki po angielsku, niemiecku, francusku, hiszpańsku, portugalsku, włosku i w innych językach z alfabetem łacińskim są zawsze odczytywane. Odczytuj też:</string>
+    <string name="settings_languages_help">Wizytówki w alfabecie łacińskim (angielski, niemiecki, francuski, hiszpański…) i po chińsku są zawsze odczytywane. Odczytuj też:</string>
     <string name="language_ready">Język pobrany i gotowy</string>
     <string name="duplicate_title">Już zeskanowano</string>
     <string name="duplicate_saved_on">Zapisano %1$s</string>

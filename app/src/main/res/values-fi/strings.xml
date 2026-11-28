@@ -171,7 +171,7 @@
     <string name="voice_memo">Äänimuistiinpano</string>
     <string name="voice_recorded">Äänimuistiinpano nauhoitettu ✓ (napauta uudelleen)</string>
     <string name="settings_languages_title">Korttien kielet</string>
-    <string name="settings_languages_help">Englannin-, saksan-, ranskan-, espanjan-, portugalin- ja italiankieliset sekä muut latinalaisin aakkosin kirjoitetut kortit luetaan aina. Lue myös:</string>
+    <string name="settings_languages_help">Latinalaisin kirjaimin (englanti, saksa, ranska, espanja…) ja kiinaksi kirjoitetut kortit luetaan aina. Lue myös:</string>
     <string name="language_ready">Kieli ladattu ja valmis</string>
     <string name="duplicate_title">Jo skannattu</string>
     <string name="duplicate_saved_on">Tallennettu %1$s</string>

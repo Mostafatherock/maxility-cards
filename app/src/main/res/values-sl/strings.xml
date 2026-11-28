@@ -171,7 +171,7 @@
     <string name="voice_memo">Glasovna opomba</string>
     <string name="voice_recorded">Glasovna opomba posneta ✓ (tapnite za ponovitev)</string>
     <string name="settings_languages_title">Jeziki vizitk</string>
-    <string name="settings_languages_help">Vizitke v angleščini, nemščini, francoščini, španščini, portugalščini, italijanščini in drugih jezikih z latinico se vedno preberejo. Beri tudi:</string>
+    <string name="settings_languages_help">Vizitke v latinici (angleščina, nemščina, francoščina, španščina…) in v kitajščini se vedno preberejo. Beri tudi:</string>
     <string name="language_ready">Jezik je prenesen in pripravljen</string>
     <string name="duplicate_title">Že skenirano</string>
     <string name="duplicate_saved_on">Shranjeno %1$s</string>

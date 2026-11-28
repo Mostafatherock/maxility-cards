@@ -24,8 +24,6 @@ import android.content.Context
 import android.widget.Toast
 import androidx.compose.material3.Checkbox
 import androidx.compose.ui.platform.LocalContext
-import com.google.android.gms.common.moduleinstall.ModuleInstall
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import java.util.Locale
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -421,7 +419,6 @@ fun SettingsScreen(
                         Row(
                             Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
                                 settings.setCardScript(script, !on)
-                                if (!on) requestDownload(context, script)
                             },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -493,24 +490,13 @@ fun planLabel(plan: Plan) = when (plan) {
 
 /** "Latin, 中文, 日本語" plus any downloaded extras. */
 private fun cardLanguagesLabel(extra: Set<CardScript>): String =
-    (listOf("Latin (English, Deutsch, Español…)", "中文", "日本語") + extra.filterNot { it.bundled }.map { scriptName(it).substringBefore(" (") })
+    (listOf("Latin (English, Deutsch, Español…)", "中文") + extra.filterNot { it.bundled }.map { scriptName(it).substringBefore(" (") })
         .joinToString(", ")
 
 /** Names shown in their own script, so they're recognisable whatever the app language. */
 private fun scriptName(script: CardScript) = when (script) {
     CardScript.Chinese -> "中文 (Chinese)"
-    CardScript.Japanese -> "日本語 (Japanese)"
-    CardScript.Korean -> "한국어 (Korean)"
-    CardScript.Devanagari -> "हिन्दी / देवनागरी (Hindi, Marathi, Nepali)"
-}
-
-/** Asks Google Play services to download that language's reader now, rather than at the first scan. */
-private fun requestDownload(context: Context, script: CardScript) {
-    runCatching {
-        ModuleInstall.getClient(context)
-            .installModules(ModuleInstallRequest.newBuilder().addApi(script.client()).build())
-            .addOnSuccessListener { Toast.makeText(context, R.string.language_ready, Toast.LENGTH_SHORT).show() }
-    }
+    CardScript.Arabic -> "العربية (Arabic)"
 }
 
 /** "🇦🇪 United Arab Emirates (+971)" */
