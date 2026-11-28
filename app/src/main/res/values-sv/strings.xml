@@ -210,7 +210,6 @@
     <string name="see_all">Visa alla</string>
     <string name="nav_home">Hem</string>
     <string name="nav_cards">Kort</string>
-    <string name="change_photo">Byt foto</string>
     <string name="remove_photo">Ta bort foto</string>
     <string name="remove_tag">Ta bort %1$s</string>
     <string name="add_tag_hint">Skriv en tagg och tryck på Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Andra platser</string>
     <string name="col_phone_more">Andra telefonnummer</string>
     <string name="show_all_phones">Visa alla (%1$d)</string>
+    <string name="show_all">Visa alla</string>
+    <string name="add_thumbnail">Lägg till miniatyr</string>
+    <string name="change_thumbnail">Byt miniatyr</string>
 </resources>

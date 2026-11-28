@@ -210,7 +210,6 @@
     <string name="see_all">모두 보기</string>
     <string name="nav_home">홈</string>
     <string name="nav_cards">명함</string>
-    <string name="change_photo">사진 변경</string>
     <string name="remove_photo">사진 삭제</string>
     <string name="remove_tag">%1$s 삭제</string>
     <string name="add_tag_hint">태그를 입력하고 Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">기타 사업장</string>
     <string name="col_phone_more">기타 전화번호</string>
     <string name="show_all_phones">모두 보기(%1$d)</string>
+    <string name="show_all">모두 보기</string>
+    <string name="add_thumbnail">썸네일 추가</string>
+    <string name="change_thumbnail">썸네일 변경</string>
 </resources>

@@ -210,7 +210,6 @@
     <string name="see_all">Όλα</string>
     <string name="nav_home">Αρχική</string>
     <string name="nav_cards">Κάρτες</string>
-    <string name="change_photo">Αλλαγή φωτογραφίας</string>
     <string name="remove_photo">Αφαίρεση φωτογραφίας</string>
     <string name="remove_tag">Αφαίρεση %1$s</string>
     <string name="add_tag_hint">Γράψτε μια ετικέτα και πατήστε Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Άλλες τοποθεσίες</string>
     <string name="col_phone_more">Άλλα τηλέφωνα</string>
     <string name="show_all_phones">Εμφάνιση όλων (%1$d)</string>
+    <string name="show_all">Εμφάνιση όλων</string>
+    <string name="add_thumbnail">Προσθήκη μικρογραφίας</string>
+    <string name="change_thumbnail">Αλλαγή μικρογραφίας</string>
 </resources>

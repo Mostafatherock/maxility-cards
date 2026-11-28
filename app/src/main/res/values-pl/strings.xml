@@ -210,7 +210,6 @@
     <string name="see_all">Zobacz wszystkie</string>
     <string name="nav_home">Start</string>
     <string name="nav_cards">Wizytówki</string>
-    <string name="change_photo">Zmień zdjęcie</string>
     <string name="remove_photo">Usuń zdjęcie</string>
     <string name="remove_tag">Usuń %1$s</string>
     <string name="add_tag_hint">Wpisz tag i naciśnij Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Inne lokalizacje</string>
     <string name="col_phone_more">Inne telefony</string>
     <string name="show_all_phones">Pokaż wszystkie (%1$d)</string>
+    <string name="show_all">Pokaż wszystko</string>
+    <string name="add_thumbnail">Dodaj miniaturę</string>
+    <string name="change_thumbnail">Zmień miniaturę</string>
 </resources>

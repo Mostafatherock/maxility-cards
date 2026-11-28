@@ -210,7 +210,6 @@
     <string name="see_all">Все</string>
     <string name="nav_home">Главная</string>
     <string name="nav_cards">Визитки</string>
-    <string name="change_photo">Сменить фото</string>
     <string name="remove_photo">Удалить фото</string>
     <string name="remove_tag">Удалить %1$s</string>
     <string name="add_tag_hint">Введите тег и нажмите Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Другие площадки</string>
     <string name="col_phone_more">Другие телефоны</string>
     <string name="show_all_phones">Показать все (%1$d)</string>
+    <string name="show_all">Показать все</string>
+    <string name="add_thumbnail">Добавить миниатюру</string>
+    <string name="change_thumbnail">Изменить миниатюру</string>
 </resources>

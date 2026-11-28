@@ -186,10 +186,16 @@ fun HomeScreen(
                 )
             }
         }
-        items(cards.take(8), key = { it.id }) { card ->
+        items(cards.take(3), key = { it.id }) { card ->
             ContactRow(card, onClick = { onOpen(card.id) }, onToggleFavorite = {
                 scope.launch { repo.setFavorite(card.id, !card.favorite) }
             }, cardPhoto = settings.listCardPhoto)
+        }
+        // Only the 3 latest here; the full list is one tap away.
+        if (cards.size > 3) item {
+            OutlinedButton(onClick = { onOpenCards(false) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Text(stringResource(R.string.show_all))
+            }
         }
         item { Spacer(Modifier.height(24.dp)) }
     }

@@ -210,7 +210,6 @@
     <string name="see_all">Összes</string>
     <string name="nav_home">Kezdőlap</string>
     <string name="nav_cards">Névjegyek</string>
-    <string name="change_photo">Fotó cseréje</string>
     <string name="remove_photo">Fotó eltávolítása</string>
     <string name="remove_tag">%1$s eltávolítása</string>
     <string name="add_tag_hint">Írjon be egy címkét, és nyomja meg az Entert…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">További telephelyek</string>
     <string name="col_phone_more">További telefonszámok</string>
     <string name="show_all_phones">Az összes (%1$d)</string>
+    <string name="show_all">Az összes</string>
+    <string name="add_thumbnail">Bélyegkép hozzáadása</string>
+    <string name="change_thumbnail">Bélyegkép módosítása</string>
 </resources>

@@ -237,7 +237,6 @@
     <string name="see_all">See all</string>
     <string name="nav_home">Home</string>
     <string name="nav_cards">Cards</string>
-    <string name="change_photo">Change photo</string>
     <string name="remove_photo">Remove photo</string>
     <string name="remove_tag">Remove %1$s</string>
     <string name="add_tag_hint">Add a tag and press enter…</string>
@@ -481,4 +480,7 @@
     <string name="col_other_locations">Other locations</string>
     <string name="col_phone_more">Other phones</string>
     <string name="show_all_phones">Show all (%1$d)</string>
+    <string name="show_all">Show all</string>
+    <string name="add_thumbnail">Add thumbnail</string>
+    <string name="change_thumbnail">Change thumbnail</string>
 </resources>

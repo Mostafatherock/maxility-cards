@@ -210,7 +210,6 @@
     <string name="see_all">Prikaži sve</string>
     <string name="nav_home">Početna</string>
     <string name="nav_cards">Posjetnice</string>
-    <string name="change_photo">Promijeni fotografiju</string>
     <string name="remove_photo">Ukloni fotografiju</string>
     <string name="remove_tag">Ukloni %1$s</string>
     <string name="add_tag_hint">Upišite oznaku i pritisnite Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Ostale lokacije</string>
     <string name="col_phone_more">Ostali telefoni</string>
     <string name="show_all_phones">Prikaži sve (%1$d)</string>
+    <string name="show_all">Prikaži sve</string>
+    <string name="add_thumbnail">Dodaj minijaturu</string>
+    <string name="change_thumbnail">Promijeni minijaturu</string>
 </resources>

@@ -210,7 +210,6 @@
     <string name="see_all">Vezi tot</string>
     <string name="nav_home">Acasă</string>
     <string name="nav_cards">Cărți</string>
-    <string name="change_photo">Schimbă fotografia</string>
     <string name="remove_photo">Elimină fotografia</string>
     <string name="remove_tag">Elimină %1$s</string>
     <string name="add_tag_hint">Scrieți o etichetă și apăsați Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Alte locații</string>
     <string name="col_phone_more">Alte telefoane</string>
     <string name="show_all_phones">Arată tot (%1$d)</string>
+    <string name="show_all">Arată tot</string>
+    <string name="add_thumbnail">Adaugă miniatură</string>
+    <string name="change_thumbnail">Schimbă miniatura</string>
 </resources>

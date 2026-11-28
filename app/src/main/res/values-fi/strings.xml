@@ -210,7 +210,6 @@
     <string name="see_all">Näytä kaikki</string>
     <string name="nav_home">Koti</string>
     <string name="nav_cards">Kortit</string>
-    <string name="change_photo">Vaihda kuva</string>
     <string name="remove_photo">Poista kuva</string>
     <string name="remove_tag">Poista %1$s</string>
     <string name="add_tag_hint">Kirjoita tunniste ja paina Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Muut toimipaikat</string>
     <string name="col_phone_more">Muut puhelinnumerot</string>
     <string name="show_all_phones">Näytä kaikki (%1$d)</string>
+    <string name="show_all">Näytä kaikki</string>
+    <string name="add_thumbnail">Lisää pikkukuva</string>
+    <string name="change_thumbnail">Vaihda pikkukuva</string>
 </resources>

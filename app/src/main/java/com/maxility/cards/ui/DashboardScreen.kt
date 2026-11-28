@@ -157,7 +157,6 @@ fun DashboardScreen(
     val listFilter = settings.listFilter
     val cards = remember(allCards, listFilter) { listFilter.apply(allCards) }
     var showFilters by remember { mutableStateOf(false) }
-    var searching by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     val projects by remember { repo.observeProjects() }.collectAsState(initial = emptyList())
     val customFields by remember { repo.observeCustomFields() }.collectAsState(initial = emptyList())
@@ -212,29 +211,6 @@ fun DashboardScreen(
                         }
                     },
                 )
-            } else if (searching) {
-                // Search opens as a full-width bar over the title; back arrow closes it and clears the search.
-                val focus = remember { FocusRequester() }
-                TopAppBar(
-                    navigationIcon = { IconButton(onClick = { searching = false; query = "" }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
-                    title = {
-                        TextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            placeholder = { Text(stringResource(R.string.search)) },
-                            singleLine = true,
-                            colors = TextFieldDefaults.colors(
-                                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
-                            ),
-                            modifier = Modifier.fillMaxWidth().focusRequester(focus),
-                        )
-                    },
-                    actions = {
-                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear_search)) }
-                    },
-                )
-                LaunchedEffect(Unit) { focus.requestFocus() }
             } else {
                 TopAppBar(
                     title = {
@@ -246,7 +222,6 @@ fun DashboardScreen(
                         Text("$name (${cards.size})", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
                     actions = {
-                        IconButton(onClick = { searching = true }) { Icon(Icons.Filled.Search, stringResource(R.string.search)) }
                         if (monetization.storeEdition) ProButton(monetization, onPlans)
                         Box {
                             IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.more_options)) }
@@ -280,25 +255,20 @@ fun DashboardScreen(
         },
     ) { padding ->
         Column(Modifier.padding(padding).padding(bottom = bottomPadding.calculateBottomPadding()).fillMaxSize()) {
+            // A clearly visible search bar (bordered, with the word "Search").
+            OutlinedTextField(
+                value = query, onValueChange = { query = it },
+                placeholder = { Text(stringResource(R.string.search)) },
+                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear_search)) } }) else null,
+                singleLine = true, shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp),
+            )
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (query.isNotEmpty() && !searching) {
-                    // A search is still applied after the bar was closed: show it so the list isn't mysteriously short.
-                    InputChip(
-                        selected = true, onClick = { searching = true },
-                        label = { Text(query, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingIcon = { Icon(Icons.Filled.Search, null, Modifier.size(18.dp)) },
-                        trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.clear_search), Modifier.size(18.dp).clickable { query = "" }) },
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                }
                 Spacer(Modifier.weight(1f))
-                // Filter & sort; a dot shows when a filter is on.
-                BadgedBox(badge = { if (listFilter.active) Badge() }) {
-                    IconButton(onClick = { showFilters = true }) { Icon(Icons.Filled.FilterList, stringResource(R.string.filter_sort)) }
-                }
                 SingleChoiceSegmentedButtonRow {
                     ViewMode.entries.forEachIndexed { i, m ->
                         SegmentedButton(
@@ -324,6 +294,11 @@ fun DashboardScreen(
                             )
                         }
                     }
+                }
+                // Filter & sort after the layout switch; a dot shows when a filter is on.
+                Spacer(Modifier.width(4.dp))
+                BadgedBox(badge = { if (listFilter.active) Badge() }) {
+                    IconButton(onClick = { showFilters = true }) { Icon(Icons.Filled.FilterList, stringResource(R.string.filter_sort)) }
                 }
             }
 

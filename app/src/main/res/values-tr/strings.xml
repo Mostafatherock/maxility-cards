@@ -210,7 +210,6 @@
     <string name="see_all">Tümünü gör</string>
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_cards">Kartlar</string>
-    <string name="change_photo">Fotoğrafı değiştir</string>
     <string name="remove_photo">Fotoğrafı kaldır</string>
     <string name="remove_tag">%1$s kaldır</string>
     <string name="add_tag_hint">Etiket yazıp Enter’a basın…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Diğer konumlar</string>
     <string name="col_phone_more">Diğer telefonlar</string>
     <string name="show_all_phones">Tümünü göster (%1$d)</string>
+    <string name="show_all">Tümünü göster</string>
+    <string name="add_thumbnail">Küçük resim ekle</string>
+    <string name="change_thumbnail">Küçük resmi değiştir</string>
 </resources>

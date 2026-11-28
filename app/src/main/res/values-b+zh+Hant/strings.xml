@@ -210,7 +210,6 @@
     <string name="see_all">查看全部</string>
     <string name="nav_home">首頁</string>
     <string name="nav_cards">名片</string>
-    <string name="change_photo">更換照片</string>
     <string name="remove_photo">移除照片</string>
     <string name="remove_tag">移除 %1$s</string>
     <string name="add_tag_hint">輸入標籤後按 Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">其他據點</string>
     <string name="col_phone_more">其他電話</string>
     <string name="show_all_phones">全部顯示（%1$d）</string>
+    <string name="show_all">全部顯示</string>
+    <string name="add_thumbnail">新增縮圖</string>
+    <string name="change_thumbnail">更換縮圖</string>
 </resources>

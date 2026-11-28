@@ -211,7 +211,6 @@
     <string name="see_all">Ver todas</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_cards">Tarjetas</string>
-    <string name="change_photo">Cambiar foto</string>
     <string name="remove_photo">Quitar foto</string>
     <string name="remove_tag">Quitar %1$s</string>
     <string name="add_tag_hint">Escribe una etiqueta y pulsa intro…</string>
@@ -455,4 +454,7 @@
     <string name="col_other_locations">Otras ubicaciones</string>
     <string name="col_phone_more">Otros teléfonos</string>
     <string name="show_all_phones">Ver todos (%1$d)</string>
+    <string name="show_all">Ver todo</string>
+    <string name="add_thumbnail">Añadir miniatura</string>
+    <string name="change_thumbnail">Cambiar miniatura</string>
 </resources>

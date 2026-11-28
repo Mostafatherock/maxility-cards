@@ -210,7 +210,6 @@
     <string name="see_all">Se alle</string>
     <string name="nav_home">Hjem</string>
     <string name="nav_cards">Kort</string>
-    <string name="change_photo">Bytt bilde</string>
     <string name="remove_photo">Fjern bilde</string>
     <string name="remove_tag">Fjern %1$s</string>
     <string name="add_tag_hint">Skriv en tagg og trykk Enter …</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Andre lokasjoner</string>
     <string name="col_phone_more">Andre telefonnumre</string>
     <string name="show_all_phones">Vis alle (%1$d)</string>
+    <string name="show_all">Vis alle</string>
+    <string name="add_thumbnail">Legg til miniatyrbilde</string>
+    <string name="change_thumbnail">Endre miniatyrbilde</string>
 </resources>

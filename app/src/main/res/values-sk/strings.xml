@@ -210,7 +210,6 @@
     <string name="see_all">Zobraziť všetko</string>
     <string name="nav_home">Domov</string>
     <string name="nav_cards">Vizitky</string>
-    <string name="change_photo">Zmeniť fotku</string>
     <string name="remove_photo">Odstrániť fotku</string>
     <string name="remove_tag">Odstrániť %1$s</string>
     <string name="add_tag_hint">Napíšte štítok a stlačte Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Ďalšie pobočky</string>
     <string name="col_phone_more">Ďalšie telefóny</string>
     <string name="show_all_phones">Zobraziť všetko (%1$d)</string>
+    <string name="show_all">Zobraziť všetko</string>
+    <string name="add_thumbnail">Pridať miniatúru</string>
+    <string name="change_thumbnail">Zmeniť miniatúru</string>
 </resources>

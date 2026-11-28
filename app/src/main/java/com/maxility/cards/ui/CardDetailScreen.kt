@@ -325,7 +325,7 @@ fun CardDetailScreen(
                                 onClick = { menu = false; pickingProject = true },
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(if (card.photoPath.isEmpty()) R.string.upload_photo else R.string.change_photo)) },
+                                text = { Text(stringResource(if (card.photoPath.isEmpty()) R.string.add_thumbnail else R.string.change_thumbnail)) },
                                 leadingIcon = { Icon(Icons.Filled.PhotoCamera, null) },
                                 onClick = { menu = false; pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                             )

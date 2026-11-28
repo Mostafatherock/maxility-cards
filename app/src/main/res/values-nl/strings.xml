@@ -210,7 +210,6 @@
     <string name="see_all">Alles bekijken</string>
     <string name="nav_home">Start</string>
     <string name="nav_cards">Kaartjes</string>
-    <string name="change_photo">Foto wijzigen</string>
     <string name="remove_photo">Foto verwijderen</string>
     <string name="remove_tag">%1$s verwijderen</string>
     <string name="add_tag_hint">Typ een tag en druk op Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Andere locaties</string>
     <string name="col_phone_more">Andere telefoonnummers</string>
     <string name="show_all_phones">Alles tonen (%1$d)</string>
+    <string name="show_all">Alles tonen</string>
+    <string name="add_thumbnail">Miniatuur toevoegen</string>
+    <string name="change_thumbnail">Miniatuur wijzigen</string>
 </resources>

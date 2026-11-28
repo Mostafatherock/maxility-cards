@@ -210,7 +210,6 @@
     <string name="see_all">Lihat semua</string>
     <string name="nav_home">Utama</string>
     <string name="nav_cards">Kad</string>
-    <string name="change_photo">Tukar foto</string>
     <string name="remove_photo">Alih keluar foto</string>
     <string name="remove_tag">Alih keluar %1$s</string>
     <string name="add_tag_hint">Taip tag dan tekan Enter…</string>
@@ -454,4 +453,7 @@
     <string name="col_other_locations">Lokasi lain</string>
     <string name="col_phone_more">Telefon lain</string>
     <string name="show_all_phones">Tunjuk semua (%1$d)</string>
+    <string name="show_all">Tunjuk semua</string>
+    <string name="add_thumbnail">Tambah lakaran kecil</string>
+    <string name="change_thumbnail">Tukar lakaran kecil</string>
 </resources>
