@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Hozzáadás a naptárhoz</string>
     <string name="follow_up_title">Visszajelzés: %1$s</string>
     <string name="mode_card">Névjegy</string>
-    <string name="mode_qr">QR-kód</string>
+    <string name="mode_qr">QR / Kitűző</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Irányítsa a kamerát egy QR-kódra: automatikusan mentődik</string>
     <string name="nfc_hint">Tartson egy NFC-névjegyet, címkét vagy telefont a telefonja hátuljához</string>

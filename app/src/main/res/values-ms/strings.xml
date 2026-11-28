@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Tambah ke kalendar</string>
     <string name="follow_up_title">Susulan: %1$s</string>
     <string name="mode_card">Kad</string>
-    <string name="mode_qr">Kod QR</string>
+    <string name="mode_qr">QR / Lencana</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Halakan kamera ke kod QR: ia disimpan secara automatik</string>
     <string name="nfc_hint">Dekatkan kad perniagaan NFC, tag atau telefon ke belakang telefon anda</string>

@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Lägg till i kalendern</string>
     <string name="follow_up_title">Följ upp: %1$s</string>
     <string name="mode_card">Kort</string>
-    <string name="mode_qr">QR-kod</string>
+    <string name="mode_qr">QR / Badge</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Rikta kameran mot en QR-kod: den sparas automatiskt</string>
     <string name="nfc_hint">Håll ett NFC-visitkort, en tagg eller en telefon mot baksidan av telefonen</string>

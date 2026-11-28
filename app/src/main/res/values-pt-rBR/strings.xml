@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Adicionar à agenda</string>
     <string name="follow_up_title">Retorno: %1$s</string>
     <string name="mode_card">Cartão</string>
-    <string name="mode_qr">QR code</string>
+    <string name="mode_qr">QR / Crachá</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Aponte a câmera para um QR code: ele é salvo automaticamente</string>
     <string name="nfc_hint">Aproxime um cartão NFC, tag ou celular da parte de trás do seu celular</string>

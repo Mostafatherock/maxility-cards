@@ -271,7 +271,7 @@
     <string name="add_to_calendar">添加到日历</string>
     <string name="follow_up_title">跟进：%1$s</string>
     <string name="mode_card">名片</string>
-    <string name="mode_qr">二维码</string>
+    <string name="mode_qr">二维码 / 胸卡</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">将相机对准二维码，会自动保存</string>
     <string name="nfc_hint">将 NFC 名片、标签或手机靠近手机背面</string>

@@ -271,7 +271,7 @@
     <string name="add_to_calendar">캘린더에 추가</string>
     <string name="follow_up_title">후속 연락: %1$s</string>
     <string name="mode_card">명함</string>
-    <string name="mode_qr">QR 코드</string>
+    <string name="mode_qr">QR / 명찰</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">카메라를 QR 코드에 대면 자동으로 저장됩니다</string>
     <string name="nfc_hint">NFC 명함, 태그 또는 휴대폰을 휴대폰 뒷면에 대세요</string>

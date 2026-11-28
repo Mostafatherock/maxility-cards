@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Takvime ekle</string>
     <string name="follow_up_title">Takip: %1$s</string>
     <string name="mode_card">Kart</string>
-    <string name="mode_qr">QR kod</string>
+    <string name="mode_qr">QR / Yaka kartı</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Kamerayı bir QR koda tutun: otomatik kaydedilir</string>
     <string name="nfc_hint">NFC kartvizit, etiket veya telefonu telefonunuzun arkasına yaklaştırın</string>

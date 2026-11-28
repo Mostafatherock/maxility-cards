@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Adaugă în calendar</string>
     <string name="follow_up_title">Revenire: %1$s</string>
     <string name="mode_card">Carte</string>
-    <string name="mode_qr">Cod QR</string>
+    <string name="mode_qr">QR / Ecuson</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Îndreptați camera spre un cod QR: se salvează automat</string>
     <string name="nfc_hint">Apropiați o carte de vizită NFC, o etichetă sau un telefon de spatele telefonului</string>

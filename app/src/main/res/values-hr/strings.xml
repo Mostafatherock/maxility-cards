@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Dodaj u kalendar</string>
     <string name="follow_up_title">Javiti se: %1$s</string>
     <string name="mode_card">Posjetnica</string>
-    <string name="mode_qr">QR kod</string>
+    <string name="mode_qr">QR / Akreditacija</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Usmjerite kameru prema QR kodu: sprema se automatski</string>
     <string name="nfc_hint">Prislonite NFC posjetnicu, oznaku ili telefon na stražnju stranu svog telefona</string>

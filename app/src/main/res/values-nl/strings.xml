@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Toevoegen aan agenda</string>
     <string name="follow_up_title">Opvolgen: %1$s</string>
     <string name="mode_card">Kaartje</string>
-    <string name="mode_qr">QR-code</string>
+    <string name="mode_qr">QR / Badge</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Richt de camera op een QR-code: wordt automatisch opgeslagen</string>
     <string name="nfc_hint">Houd een NFC-visitekaartje, -tag of -telefoon tegen de achterkant van je telefoon</string>

@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Προσθήκη στο ημερολόγιο</string>
     <string name="follow_up_title">Επικοινωνία: %1$s</string>
     <string name="mode_card">Κάρτα</string>
-    <string name="mode_qr">Κωδικός QR</string>
+    <string name="mode_qr">QR / Κονκάρδα</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Στρέψτε την κάμερα σε έναν κωδικό QR: αποθηκεύεται αυτόματα</string>
     <string name="nfc_hint">Πλησιάστε μια κάρτα NFC, ετικέτα ή τηλέφωνο στο πίσω μέρος του τηλεφώνου σας</string>

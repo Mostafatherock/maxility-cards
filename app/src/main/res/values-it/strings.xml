@@ -272,7 +272,7 @@
     <string name="add_to_calendar">Aggiungi al calendario</string>
     <string name="follow_up_title">Ricontattare: %1$s</string>
     <string name="mode_card">Biglietto</string>
-    <string name="mode_qr">Codice QR</string>
+    <string name="mode_qr">QR / Badge</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Inquadra un codice QR: viene salvato automaticamente</string>
     <string name="nfc_hint">Avvicina un biglietto NFC, un tag o un telefono al retro del telefono</string>

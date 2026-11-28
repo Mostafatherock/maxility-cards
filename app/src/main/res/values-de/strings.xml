@@ -272,7 +272,7 @@
     <string name="add_to_calendar">Zum Kalender hinzufügen</string>
     <string name="follow_up_title">Nachfassen: %1$s</string>
     <string name="mode_card">Karte</string>
-    <string name="mode_qr">QR-Code</string>
+    <string name="mode_qr">QR / Badge</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Kamera auf einen QR-Code richten: wird automatisch gespeichert</string>
     <string name="nfc_hint">NFC-Visitenkarte, -Tag oder -Telefon an die Rückseite Ihres Telefons halten</string>

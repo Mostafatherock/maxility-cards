@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Přidat do kalendáře</string>
     <string name="follow_up_title">Ozvat se: %1$s</string>
     <string name="mode_card">Vizitka</string>
-    <string name="mode_qr">QR kód</string>
+    <string name="mode_qr">QR / Visačka</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Namiřte fotoaparát na QR kód: uloží se automaticky</string>
     <string name="nfc_hint">Přiložte NFC vizitku, štítek nebo telefon k zadní straně svého telefonu</string>

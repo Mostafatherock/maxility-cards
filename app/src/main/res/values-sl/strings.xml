@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Dodaj v koledar</string>
     <string name="follow_up_title">Javiti se: %1$s</string>
     <string name="mode_card">Vizitka</string>
-    <string name="mode_qr">Koda QR</string>
+    <string name="mode_qr">QR / Priponka</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Usmerite kamero v kodo QR: shrani se samodejno</string>
     <string name="nfc_hint">Prislonite vizitko NFC, oznako ali telefon na hrbtno stran telefona</string>

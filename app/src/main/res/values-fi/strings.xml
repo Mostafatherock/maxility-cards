@@ -271,7 +271,7 @@
     <string name="add_to_calendar">Lisää kalenteriin</string>
     <string name="follow_up_title">Palaa asiaan: %1$s</string>
     <string name="mode_card">Kortti</string>
-    <string name="mode_qr">QR-koodi</string>
+    <string name="mode_qr">QR / Nimikortti</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Osoita kameralla QR-koodia: se tallennetaan automaattisesti</string>
     <string name="nfc_hint">Pidä NFC-käyntikorttia, -tunnistetta tai puhelinta puhelimesi takaosaa vasten</string>

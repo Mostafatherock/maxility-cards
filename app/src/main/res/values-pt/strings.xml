@@ -272,7 +272,7 @@
     <string name="add_to_calendar">Adicionar ao calendário</string>
     <string name="follow_up_title">Seguimento: %1$s</string>
     <string name="mode_card">Cartão</string>
-    <string name="mode_qr">Código QR</string>
+    <string name="mode_qr">QR / Crachá</string>
     <string name="mode_nfc">NFC</string>
     <string name="qr_hint">Aponte a câmara para um código QR: é guardado automaticamente</string>
     <string name="nfc_hint">Aproxime um cartão NFC, etiqueta ou telefone da parte de trás do seu telefone</string>
