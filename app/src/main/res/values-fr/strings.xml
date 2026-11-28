@@ -244,8 +244,6 @@
     <string name="my_card_intro">Créez votre carte de visite numérique. Les autres scannent son code QR avec l’appareil photo de leur téléphone pour enregistrer votre contact, sans app ni internet.</string>
     <string name="upload_photo">Ajouter une photo</string>
     <string name="card_colour">Couleur de la carte</string>
-    <string name="mobile">Portable</string>
-    <string name="office_phone">Téléphone bureau</string>
     <string name="save_my_card">Enregistrer ma carte</string>
     <string name="show_qr">Afficher le code QR</string>
     <string name="qr_size">Taille QR</string>
@@ -437,4 +435,15 @@
     <string name="info_pack_rule">Un pack contient 30 recherches, ou 150 notes vocales, ou n’importe quel mélange (1 recherche = 5 notes vocales). Choisissez jusqu’à 100 de chaque avec les curseurs ; le prix indique le nombre de packs nécessaires (jusqu’à 10 par achat).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin : illimité (limites quotidiennes appliquées)</string>
+    <string name="myfield_phone">Téléphone</string>
+    <string name="myfield_other_link">Autre lien</string>
+    <string name="myfield_choose_type">Choisir un champ</string>
+    <string name="myfield_change_type">Changer le type de champ</string>
+    <string name="myfield_remove">Supprimer le champ</string>
+    <string name="myfield_services_hint">Une phrase, ou un service par ligne</string>
+    <string name="myfield_photo_size">Taille de la photo</string>
+    <string name="settings_my_card_icons">Couleur des icônes</string>
+    <string name="settings_my_card_icons_help">Apparence des icônes de réseaux sociaux sur Ma carte</string>
+    <string name="icons_card">Couleurs de la carte</string>
+    <string name="icons_brand">Couleurs de chaque plateforme</string>
 </resources>

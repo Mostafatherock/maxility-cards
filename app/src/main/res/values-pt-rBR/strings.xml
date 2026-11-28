@@ -243,8 +243,6 @@
     <string name="my_card_intro">Crie seu próprio cartão de visita digital. As pessoas escaneiam o código QR com a câmera do celular para salvar seu contato, sem app e sem internet.</string>
     <string name="upload_photo">Enviar foto</string>
     <string name="card_colour">Cor do cartão</string>
-    <string name="mobile">Celular</string>
-    <string name="office_phone">Telefone comercial</string>
     <string name="save_my_card">Salvar meu cartão</string>
     <string name="show_qr">Mostrar código QR</string>
     <string name="qr_size">Tamanho do QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Um pacote inclui 30 pesquisas, ou 150 notas de voz, ou qualquer combinação (1 pesquisa = 5 notas de voz). Escolha até 100 de cada nos controles; o preço mostra quantos pacotes são necessários (até 10 por compra).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: ilimitado (com limites diários)</string>
+    <string name="myfield_phone">Telefone</string>
+    <string name="myfield_other_link">Outro link</string>
+    <string name="myfield_choose_type">Escolha um campo</string>
+    <string name="myfield_change_type">Alterar tipo de campo</string>
+    <string name="myfield_remove">Remover campo</string>
+    <string name="myfield_services_hint">Uma frase ou um serviço por linha</string>
+    <string name="myfield_photo_size">Tamanho da foto</string>
+    <string name="settings_my_card_icons">Cor dos ícones</string>
+    <string name="settings_my_card_icons_help">Como os ícones de redes sociais aparecem no Meu cartão</string>
+    <string name="icons_card">Cores do cartão</string>
+    <string name="icons_brand">Cores de cada plataforma</string>
 </resources>

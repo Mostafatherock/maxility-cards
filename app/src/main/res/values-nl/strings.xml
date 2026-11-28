@@ -243,8 +243,6 @@
     <string name="my_card_intro">Maak je eigen digitale visitekaartje. Mensen scannen de QR-code met hun telefooncamera om je contact op te slaan, zonder app en zonder internet.</string>
     <string name="upload_photo">Foto uploaden</string>
     <string name="card_colour">Kleur van kaartje</string>
-    <string name="mobile">Mobiel</string>
-    <string name="office_phone">Telefoon kantoor</string>
     <string name="save_my_card">Mijn kaartje opslaan</string>
     <string name="show_qr">QR-code tonen</string>
     <string name="qr_size">QR-grootte</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Een pakket bevat 30 onderzoeken, of 150 spraaknotities, of elke mix (1 onderzoek = 5 spraaknotities). Kies met de schuifjes tot 100 van elk; de prijs toont hoeveel pakketten dat zijn (tot 10 per aankoop).</string>
     <string name="plan_admin">Beheerder</string>
     <string name="ai_balance_admin">Beheerder: onbeperkt (daglimieten gelden)</string>
+    <string name="myfield_phone">Telefoon</string>
+    <string name="myfield_other_link">Andere link</string>
+    <string name="myfield_choose_type">Kies een veld</string>
+    <string name="myfield_change_type">Veldtype wijzigen</string>
+    <string name="myfield_remove">Veld verwijderen</string>
+    <string name="myfield_services_hint">Een zin, of één dienst per regel</string>
+    <string name="myfield_photo_size">Fotogrootte</string>
+    <string name="settings_my_card_icons">Kleur van pictogrammen</string>
+    <string name="settings_my_card_icons_help">Hoe de social-media-pictogrammen op Mijn kaart eruitzien</string>
+    <string name="icons_card">Kaartkleuren</string>
+    <string name="icons_brand">Eigen kleuren van elk platform</string>
 </resources>

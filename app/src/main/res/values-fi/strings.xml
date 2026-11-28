@@ -243,8 +243,6 @@
     <string name="my_card_intro">Luo oma digitaalinen käyntikortti. Muut skannaavat QR-koodin puhelimen kameralla ja tallentavat yhteystietosi ilman sovellusta ja internetiä.</string>
     <string name="upload_photo">Lataa kuva</string>
     <string name="card_colour">Kortin väri</string>
-    <string name="mobile">Matkapuhelin</string>
-    <string name="office_phone">Työpuhelin</string>
     <string name="save_my_card">Tallenna oma kortti</string>
     <string name="show_qr">Näytä QR-koodi</string>
     <string name="qr_size">QR-koko</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Yksi paketti sisältää 30 hakua tai 150 äänimuistiinpanoa tai minkä tahansa yhdistelmän (1 haku = 5 äänimuistiinpanoa). Valitse liukusäätimillä enintään 100 kumpaakin; hinta näyttää, montako pakettia siihen tarvitaan (enintään 10 kerralla).</string>
     <string name="plan_admin">Ylläpitäjä</string>
     <string name="ai_balance_admin">Ylläpitäjä: rajaton (päivärajat ovat voimassa)</string>
+    <string name="myfield_phone">Puhelin</string>
+    <string name="myfield_other_link">Muu linkki</string>
+    <string name="myfield_choose_type">Valitse kenttä</string>
+    <string name="myfield_change_type">Vaihda kentän tyyppi</string>
+    <string name="myfield_remove">Poista kenttä</string>
+    <string name="myfield_services_hint">Lause tai yksi palvelu riviä kohden</string>
+    <string name="myfield_photo_size">Kuvan koko</string>
+    <string name="settings_my_card_icons">Kuvakkeiden värit</string>
+    <string name="settings_my_card_icons_help">Miltä somekuvakkeet näyttävät omassa kortissasi</string>
+    <string name="icons_card">Kortin värit</string>
+    <string name="icons_brand">Kunkin palvelun omat värit</string>
 </resources>

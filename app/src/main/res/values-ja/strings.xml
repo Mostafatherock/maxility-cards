@@ -243,8 +243,6 @@
     <string name="my_card_intro">自分のデジタル名刺を作りましょう。相手はスマホのカメラでQRコードを読み取るだけで連絡先を保存できます。アプリもインターネットも不要です。</string>
     <string name="upload_photo">写真をアップロード</string>
     <string name="card_colour">名刺の色</string>
-    <string name="mobile">携帯</string>
-    <string name="office_phone">会社電話</string>
     <string name="save_my_card">自分の名刺を保存</string>
     <string name="show_qr">QRコードを表示</string>
     <string name="qr_size">QRのサイズ</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">1パックはリサーチ30回、またはボイスメモ150件、またはその組み合わせです（リサーチ1回＝ボイスメモ5件）。スライダーでそれぞれ最大100まで選べ、必要なパック数が価格に表示されます（1回の購入で最大10パック）。</string>
     <string name="plan_admin">管理者</string>
     <string name="ai_balance_admin">管理者：無制限（1日の上限あり）</string>
+    <string name="myfield_phone">電話</string>
+    <string name="myfield_other_link">その他のリンク</string>
+    <string name="myfield_choose_type">項目を選択</string>
+    <string name="myfield_change_type">項目の種類を変更</string>
+    <string name="myfield_remove">項目を削除</string>
+    <string name="myfield_services_hint">文章で、または1行に1つずつ</string>
+    <string name="myfield_photo_size">写真のサイズ</string>
+    <string name="settings_my_card_icons">アイコンの色</string>
+    <string name="settings_my_card_icons_help">マイカードのSNSアイコンの見た目</string>
+    <string name="icons_card">名刺の色</string>
+    <string name="icons_brand">各サービスのブランドカラー</string>
 </resources>

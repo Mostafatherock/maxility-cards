@@ -243,8 +243,6 @@
     <string name="my_card_intro">Створіть власну цифрову візитку. Люди сканують її QR-код камерою телефона й зберігають ваш контакт, без застосунку й без інтернету.</string>
     <string name="upload_photo">Завантажити фото</string>
     <string name="card_colour">Колір візитки</string>
-    <string name="mobile">Мобільний</string>
-    <string name="office_phone">Робочий телефон</string>
     <string name="save_my_card">Зберегти мою візитку</string>
     <string name="show_qr">Показати QR-код</string>
     <string name="qr_size">Розмір QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">У пакеті 30 пошуків, або 150 голосових нотаток, або будь-яке поєднання (1 пошук = 5 нотаток). Оберіть повзунками до 100 кожного; ціна показує, скільки пакетів потрібно (до 10 за одну покупку).</string>
     <string name="plan_admin">Адміністратор</string>
     <string name="ai_balance_admin">Адміністратор: без обмежень (діють денні ліміти)</string>
+    <string name="myfield_phone">Телефон</string>
+    <string name="myfield_other_link">Інше посилання</string>
+    <string name="myfield_choose_type">Виберіть поле</string>
+    <string name="myfield_change_type">Змінити тип поля</string>
+    <string name="myfield_remove">Видалити поле</string>
+    <string name="myfield_services_hint">Речення або одна послуга на рядок</string>
+    <string name="myfield_photo_size">Розмір фото</string>
+    <string name="settings_my_card_icons">Колір значків</string>
+    <string name="settings_my_card_icons_help">Як виглядають значки соцмереж на вашій візитці</string>
+    <string name="icons_card">Кольори візитки</string>
+    <string name="icons_brand">Фірмові кольори платформ</string>
 </resources>

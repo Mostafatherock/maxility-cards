@@ -243,8 +243,6 @@
     <string name="my_card_intro">Lav dit eget digitale visitkort. Andre scanner QR-koden med telefonens kamera for at gemme din kontakt, uden app og uden internet.</string>
     <string name="upload_photo">Upload foto</string>
     <string name="card_colour">Kortets farve</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Kontortelefon</string>
     <string name="save_my_card">Gem mit kort</string>
     <string name="show_qr">Vis QR-kode</string>
     <string name="qr_size">QR-størrelse</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">En pakke indeholder 30 research, eller 150 talenoter, eller en hvilken som helst blanding (1 research = 5 talenoter). Vælg op til 100 af hver med skyderne; prisen viser, hvor mange pakker det kræver (op til 10 pr. køb).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: ubegrænset (daglige grænser gælder)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Andet link</string>
+    <string name="myfield_choose_type">Vælg et felt</string>
+    <string name="myfield_change_type">Skift felttype</string>
+    <string name="myfield_remove">Fjern felt</string>
+    <string name="myfield_services_hint">En sætning, eller én ydelse pr. linje</string>
+    <string name="myfield_photo_size">Billedstørrelse</string>
+    <string name="settings_my_card_icons">Ikonfarver</string>
+    <string name="settings_my_card_icons_help">Hvordan ikonerne for sociale medier ser ud på Mit kort</string>
+    <string name="icons_card">Kortets farver</string>
+    <string name="icons_brand">Hver platforms egne farver</string>
 </resources>

@@ -16,7 +16,12 @@ class MyCardTest {
     private val me = MyCard(
         name = "Jordan Rivers", title = "Founder", company = "Maxility",
         mobile = "+971 50 123 4567", email = "jordan@maxility.com", website = "https://maxility.com",
-        linkedin = "jordanrivers", instagram = "@jordan.r", address = "Business Bay, Dubai; UAE",
+        services = "Trade show leads; CRM export",
+        extra = listOf(
+            MyField(MyFieldType.LINKEDIN, "jordanrivers"), MyField(MyFieldType.INSTAGRAM, "@jordan.r"),
+            MyField(MyFieldType.ADDRESS, "Business Bay, Dubai"), MyField(MyFieldType.WHATSAPP, "+971 50 123 4567"),
+            MyField(MyFieldType.PHONE, "+971 4 000 0000"),
+        ),
     )
 
     @Test
@@ -29,8 +34,30 @@ class MyCardTest {
         assertTrue(v.contains("TEL;TYPE=CELL:+971 50 123 4567"))
         assertTrue(v.contains("URL;TYPE=LinkedIn:https://linkedin.com/in/jordanrivers"))
         assertTrue(v.contains("URL;TYPE=Instagram:https://instagram.com/jordan.r"))
-        assertTrue(v.contains("NOTE:Services: Business Bay\\, Dubai\\; UAE"))
+        assertTrue(v.contains("TEL;TYPE=WORK,VOICE:+971 4 000 0000"))
+        assertTrue(v.contains("ADR;TYPE=WORK:;;Business Bay\\, Dubai;;;;"))
+        assertTrue(v.contains("URL;TYPE=WhatsApp:https://wa.me/971501234567"))
+        assertTrue(v.contains("NOTE:Services: Trade show leads\\; CRM export"))
         assertTrue(v.endsWith("END:VCARD"))
+    }
+
+    @Test
+    fun savedCardReadsBack() {
+        assertEquals(me, MyCardStore.fromJson(MyCardStore.toJson(me)))
+    }
+
+    /** Cards saved by the first version: fixed social fields, and Services kept in "address". */
+    @Test
+    fun oldFormatMovesIntoFields() {
+        val old = org.json.JSONObject()
+            .put("name", "Ana").put("mobile", "+1 555").put("phone", "+1 666").put("linkedin", "ana")
+            .put("youtube", "anachannel").put("address", "Design, print")
+        val c = MyCardStore.fromJson(old)
+        assertEquals("Design, print", c.services)
+        assertEquals(
+            listOf(MyField(MyFieldType.PHONE, "+1 666"), MyField(MyFieldType.LINKEDIN, "ana"), MyField(MyFieldType.YOUTUBE, "anachannel")),
+            c.extra,
+        )
     }
 
     /** Encode the vCard as a QR code and decode it again, as a phone camera would. */

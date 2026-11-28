@@ -243,8 +243,6 @@
     <string name="my_card_intro">Stwórz własną cyfrową wizytówkę. Inni skanują jej kod QR aparatem telefonu, aby zapisać Twój kontakt, bez aplikacji i bez internetu.</string>
     <string name="upload_photo">Prześlij zdjęcie</string>
     <string name="card_colour">Kolor wizytówki</string>
-    <string name="mobile">Komórka</string>
-    <string name="office_phone">Telefon służbowy</string>
     <string name="save_my_card">Zapisz moją wizytówkę</string>
     <string name="show_qr">Pokaż kod QR</string>
     <string name="qr_size">Rozmiar QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Pakiet zawiera 30 wyszukiwań albo 150 notatek głosowych, albo dowolne połączenie (1 wyszukiwanie = 5 notatek). Suwakami wybierz do 100 każdego; cena pokazuje, ile pakietów to wymaga (do 10 w jednym zakupie).</string>
     <string name="plan_admin">Administrator</string>
     <string name="ai_balance_admin">Administrator: bez limitu (obowiązują limity dzienne)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Inny link</string>
+    <string name="myfield_choose_type">Wybierz pole</string>
+    <string name="myfield_change_type">Zmień typ pola</string>
+    <string name="myfield_remove">Usuń pole</string>
+    <string name="myfield_services_hint">Zdanie albo jedna usługa w wierszu</string>
+    <string name="myfield_photo_size">Rozmiar zdjęcia</string>
+    <string name="settings_my_card_icons">Kolory ikon</string>
+    <string name="settings_my_card_icons_help">Wygląd ikon mediów społecznościowych na Mojej wizytówce</string>
+    <string name="icons_card">Kolory wizytówki</string>
+    <string name="icons_brand">Kolory każdej platformy</string>
 </resources>

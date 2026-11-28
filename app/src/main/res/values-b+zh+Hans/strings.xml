@@ -243,8 +243,6 @@
     <string name="my_card_intro">创建你自己的电子名片。对方用手机相机扫描二维码即可保存你的联系方式，无需应用，也无需联网。</string>
     <string name="upload_photo">上传照片</string>
     <string name="card_colour">名片颜色</string>
-    <string name="mobile">手机</string>
-    <string name="office_phone">办公电话</string>
     <string name="save_my_card">保存我的名片</string>
     <string name="show_qr">显示二维码</string>
     <string name="qr_size">二维码大小</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">一个资源包含 30 次调研，或 150 条语音备注，或两者任意组合（1 次调研 = 5 条语音备注）。用滑块各选最多 100；价格会显示所需的资源包数量（单次最多 10 个）。</string>
     <string name="plan_admin">管理员</string>
     <string name="ai_balance_admin">管理员：不限量（受每日上限约束）</string>
+    <string name="myfield_phone">电话</string>
+    <string name="myfield_other_link">其他链接</string>
+    <string name="myfield_choose_type">选择字段</string>
+    <string name="myfield_change_type">更改字段类型</string>
+    <string name="myfield_remove">删除字段</string>
+    <string name="myfield_services_hint">一句话，或每行一项服务</string>
+    <string name="myfield_photo_size">照片大小</string>
+    <string name="settings_my_card_icons">图标颜色</string>
+    <string name="settings_my_card_icons_help">我的名片上社交图标的样式</string>
+    <string name="icons_card">名片颜色</string>
+    <string name="icons_brand">各平台自己的颜色</string>
 </resources>

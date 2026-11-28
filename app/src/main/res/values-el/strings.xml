@@ -243,8 +243,6 @@
     <string name="my_card_intro">Δημιουργήστε τη δική σας ψηφιακή επαγγελματική κάρτα. Οι άλλοι σαρώνουν τον κωδικό QR με την κάμερα του τηλεφώνου και αποθηκεύουν την επαφή σας, χωρίς εφαρμογή και χωρίς internet.</string>
     <string name="upload_photo">Μεταφόρτωση φωτογραφίας</string>
     <string name="card_colour">Χρώμα κάρτας</string>
-    <string name="mobile">Κινητό</string>
-    <string name="office_phone">Τηλέφωνο γραφείου</string>
     <string name="save_my_card">Αποθήκευση της κάρτας μου</string>
     <string name="show_qr">Εμφάνιση κωδικού QR</string>
     <string name="qr_size">Μέγεθος QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Ένα πακέτο περιέχει 30 έρευνες ή 150 φωνητικές σημειώσεις ή οποιονδήποτε συνδυασμό (1 έρευνα = 5 φωνητικές σημειώσεις). Επιλέξτε έως 100 από το καθένα με τα ρυθμιστικά· η τιμή δείχνει πόσα πακέτα χρειάζονται (έως 10 ανά αγορά).</string>
     <string name="plan_admin">Διαχειριστής</string>
     <string name="ai_balance_admin">Διαχειριστής: απεριόριστα (ισχύουν ημερήσια όρια)</string>
+    <string name="myfield_phone">Τηλέφωνο</string>
+    <string name="myfield_other_link">Άλλος σύνδεσμος</string>
+    <string name="myfield_choose_type">Επιλέξτε πεδίο</string>
+    <string name="myfield_change_type">Αλλαγή τύπου πεδίου</string>
+    <string name="myfield_remove">Αφαίρεση πεδίου</string>
+    <string name="myfield_services_hint">Μια πρόταση ή μία υπηρεσία ανά γραμμή</string>
+    <string name="myfield_photo_size">Μέγεθος φωτογραφίας</string>
+    <string name="settings_my_card_icons">Χρώματα εικονιδίων</string>
+    <string name="settings_my_card_icons_help">Πώς εμφανίζονται τα εικονίδια κοινωνικών δικτύων στην κάρτα σας</string>
+    <string name="icons_card">Χρώματα της κάρτας</string>
+    <string name="icons_brand">Τα χρώματα κάθε πλατφόρμας</string>
 </resources>

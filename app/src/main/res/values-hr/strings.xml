@@ -243,8 +243,6 @@
     <string name="my_card_intro">Izradite vlastitu digitalnu posjetnicu. Drugi kamerom telefona skeniraju QR kod i spremaju vaš kontakt, bez aplikacije i bez interneta.</string>
     <string name="upload_photo">Prenesi fotografiju</string>
     <string name="card_colour">Boja posjetnice</string>
-    <string name="mobile">Mobitel</string>
-    <string name="office_phone">Uredski telefon</string>
     <string name="save_my_card">Spremi moju posjetnicu</string>
     <string name="show_qr">Prikaži QR kod</string>
     <string name="qr_size">Veličina QR-a</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Jedan paket sadrži 30 istraživanja ili 150 glasovnih bilješki ili bilo koju kombinaciju (1 istraživanje = 5 bilješki). Klizačima odaberite do 100 svakog; cijena pokazuje koliko je to paketa (do 10 u jednoj kupnji).</string>
     <string name="plan_admin">Administrator</string>
     <string name="ai_balance_admin">Administrator: neograničeno (vrijede dnevna ograničenja)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Druga poveznica</string>
+    <string name="myfield_choose_type">Odaberite polje</string>
+    <string name="myfield_change_type">Promijeni vrstu polja</string>
+    <string name="myfield_remove">Ukloni polje</string>
+    <string name="myfield_services_hint">Rečenica ili jedna usluga po retku</string>
+    <string name="myfield_photo_size">Veličina fotografije</string>
+    <string name="settings_my_card_icons">Boje ikona</string>
+    <string name="settings_my_card_icons_help">Kako izgledaju ikone društvenih mreža na Mojoj posjetnici</string>
+    <string name="icons_card">Boje posjetnice</string>
+    <string name="icons_brand">Boje svake platforme</string>
 </resources>

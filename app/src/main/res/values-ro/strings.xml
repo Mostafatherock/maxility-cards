@@ -243,8 +243,6 @@
     <string name="my_card_intro">Creați-vă propria carte de vizită digitală. Ceilalți scanează codul QR cu camera telefonului și vă salvează contactul, fără aplicație și fără internet.</string>
     <string name="upload_photo">Încarcă fotografie</string>
     <string name="card_colour">Culoarea cărții</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Telefon birou</string>
     <string name="save_my_card">Salvează cartea mea</string>
     <string name="show_qr">Arată codul QR</string>
     <string name="qr_size">Mărime QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Un pachet conține 30 de cercetări, sau 150 de note vocale, sau orice combinație (1 cercetare = 5 note vocale). Alege până la 100 din fiecare cu glisoarele; prețul arată câte pachete sunt necesare (până la 10 într-o cumpărare).</string>
     <string name="plan_admin">Administrator</string>
     <string name="ai_balance_admin">Administrator: nelimitat (se aplică limitele zilnice)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Alt link</string>
+    <string name="myfield_choose_type">Alege un câmp</string>
+    <string name="myfield_change_type">Schimbă tipul câmpului</string>
+    <string name="myfield_remove">Elimină câmpul</string>
+    <string name="myfield_services_hint">O propoziție sau un serviciu pe rând</string>
+    <string name="myfield_photo_size">Dimensiunea fotografiei</string>
+    <string name="settings_my_card_icons">Culorile pictogramelor</string>
+    <string name="settings_my_card_icons_help">Cum arată pictogramele rețelelor sociale pe Cartea mea</string>
+    <string name="icons_card">Culorile cărții</string>
+    <string name="icons_brand">Culorile fiecărei platforme</string>
 </resources>

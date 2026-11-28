@@ -243,8 +243,6 @@
     <string name="my_card_intro">建立你自己的數位名片。對方用手機相機掃描 QR 碼即可儲存你的聯絡資訊，不需要應用程式，也不需要網路。</string>
     <string name="upload_photo">上傳照片</string>
     <string name="card_colour">名片顏色</string>
-    <string name="mobile">手機</string>
-    <string name="office_phone">辦公室電話</string>
     <string name="save_my_card">儲存我的名片</string>
     <string name="show_qr">顯示 QR 碼</string>
     <string name="qr_size">QR 碼大小</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">一個資源包含 30 次調查，或 150 則語音備註，或兩者任意組合（1 次調查 = 5 則語音備註）。用滑桿各選最多 100；價格會顯示所需的資源包數量（單次最多 10 個）。</string>
     <string name="plan_admin">管理員</string>
     <string name="ai_balance_admin">管理員：不限量（受每日上限約束）</string>
+    <string name="myfield_phone">電話</string>
+    <string name="myfield_other_link">其他連結</string>
+    <string name="myfield_choose_type">選擇欄位</string>
+    <string name="myfield_change_type">變更欄位類型</string>
+    <string name="myfield_remove">移除欄位</string>
+    <string name="myfield_services_hint">一句話，或每行一項服務</string>
+    <string name="myfield_photo_size">相片大小</string>
+    <string name="settings_my_card_icons">圖示顏色</string>
+    <string name="settings_my_card_icons_help">我的名片上社群圖示的樣式</string>
+    <string name="icons_card">名片顏色</string>
+    <string name="icons_brand">各平台自己的顏色</string>
 </resources>

@@ -243,8 +243,6 @@
     <string name="my_card_intro">Kendi dijital kartvizitinizi oluşturun. İnsanlar QR kodunu telefon kamerasıyla tarayarak kişinizi kaydeder; uygulama ve internet gerekmez.</string>
     <string name="upload_photo">Fotoğraf yükle</string>
     <string name="card_colour">Kart rengi</string>
-    <string name="mobile">Cep</string>
-    <string name="office_phone">İş telefonu</string>
     <string name="save_my_card">Kartımı kaydet</string>
     <string name="show_qr">QR kodunu göster</string>
     <string name="qr_size">QR boyutu</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Bir paket 30 araştırma ya da 150 sesli not ya da ikisinin herhangi bir karışımını içerir (1 araştırma = 5 sesli not). Kaydırıcılarla her birinden 100’e kadar seçin; fiyat kaç paket gerektiğini gösterir (tek alımda en fazla 10).</string>
     <string name="plan_admin">Yönetici</string>
     <string name="ai_balance_admin">Yönetici: sınırsız (günlük sınırlar geçerli)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Diğer bağlantı</string>
+    <string name="myfield_choose_type">Bir alan seçin</string>
+    <string name="myfield_change_type">Alan türünü değiştir</string>
+    <string name="myfield_remove">Alanı kaldır</string>
+    <string name="myfield_services_hint">Bir cümle veya her satıra bir hizmet</string>
+    <string name="myfield_photo_size">Fotoğraf boyutu</string>
+    <string name="settings_my_card_icons">Simge renkleri</string>
+    <string name="settings_my_card_icons_help">Sosyal medya simgelerinin Kartım’da görünümü</string>
+    <string name="icons_card">Kart renkleri</string>
+    <string name="icons_brand">Her platformun kendi renkleri</string>
 </resources>

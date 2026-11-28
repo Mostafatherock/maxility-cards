@@ -270,8 +270,6 @@
     <string name="my_card_intro">Create your own digital business card. People scan its QR code with their phone camera to save your contact, with no app and no internet needed.</string>
     <string name="upload_photo">Upload photo</string>
     <string name="card_colour">Card colour</string>
-    <string name="mobile">Mobile</string>
-    <string name="office_phone">Office phone</string>
     <string name="save_my_card">Save my card</string>
     <string name="show_qr">Show QR code</string>
     <string name="qr_size">QR size</string>
@@ -463,4 +461,15 @@
     <string name="info_pack_rule">One pack holds 30 researches, or 150 voice notes, or any mix of the two (1 research = 5 voice notes). Choose up to 100 of each with the sliders; the price shows how many packs that takes (up to 10 in one purchase).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: unlimited (daily limits apply)</string>
+    <string name="myfield_phone">Phone</string>
+    <string name="myfield_other_link">Other link</string>
+    <string name="myfield_choose_type">Choose a field</string>
+    <string name="myfield_change_type">Change field type</string>
+    <string name="myfield_remove">Remove field</string>
+    <string name="myfield_services_hint">A sentence, or one service per line</string>
+    <string name="myfield_photo_size">Photo size</string>
+    <string name="settings_my_card_icons">Icon colours</string>
+    <string name="settings_my_card_icons_help">How the social icons look on My card</string>
+    <string name="icons_card">Card colours</string>
+    <string name="icons_brand">Each platform’s own colours</string>
 </resources>

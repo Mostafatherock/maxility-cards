@@ -98,6 +98,15 @@ import androidx.compose.ui.window.DialogWindowProvider
 import coil.compose.AsyncImage
 import com.maxility.cards.R
 import com.maxility.cards.data.MyCard
+import com.maxility.cards.data.MyField
+import com.maxility.cards.data.MyFieldType
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.text.style.TextOverflow
 import com.maxility.cards.data.MyCardStore
 import com.maxility.cards.util.Exporters
 import com.maxility.cards.util.Photos
@@ -212,43 +221,77 @@ private fun MyCardView(card: MyCard) {
                 }
                 if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
                     Spacer(Modifier.width(16.dp))
-                    MyPhoto(card, 76.dp, Modifier.border(3.dp, onMain.copy(alpha = 0.9f), CircleShape))
+                    MyPhoto(card, 76.dp * (card.photoSize.coerceIn(60, 160) / 100f), Modifier.border(3.dp, onMain.copy(alpha = 0.9f), CircleShape))
                 }
             }
         }
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            InfoLine(Icons.Filled.PhoneAndroid, card.mobile, accent)
-            InfoLine(Icons.Filled.Phone, card.phone, accent)
-            InfoLine(Icons.Filled.Email, card.email, accent)
-            InfoLine(Icons.Filled.Language, card.website, accent)
-            InfoLine(Icons.Filled.Work, card.address, accent) // "address" field is used for Services
-            val socials = listOf("in" to card.linkedin, "IG" to card.instagram, "X" to card.x, "f" to card.facebook, "TT" to card.tiktok, "YT" to card.youtube)
-                .filter { it.second.isNotBlank() }
-            if (socials.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    socials.forEach { (tag, _) ->
-                        Box(
-                            Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(8.dp)),
-                            contentAlignment = Alignment.Center,
-                        ) { Text(tag, color = accent, fontWeight = FontWeight.ExtraBold) }
-                    }
-                }
+            InfoLine(rememberVector(Icons.Filled.PhoneAndroid), card.mobile, accent)
+            card.fields(MyFieldType.PHONE).forEach { InfoLine(rememberVector(Icons.Filled.Phone), it.value, accent) }
+            InfoLine(rememberVector(Icons.Filled.Email), card.email, accent)
+            card.fields(MyFieldType.EMAIL).forEach { InfoLine(rememberVector(Icons.Filled.Email), it.value, accent) }
+            InfoLine(rememberVector(Icons.Filled.Language), card.website, accent)
+            card.fields(MyFieldType.WEBSITE).forEach { InfoLine(rememberVector(Icons.Filled.Language), it.value, accent) }
+            card.fields(MyFieldType.ADDRESS).forEach { InfoLine(rememberVector(Icons.Filled.LocationOn), it.value, accent) }
+            card.extra.filter { it.value.isNotBlank() && (it.type.isSocial || it.type == MyFieldType.LINK) }.forEach {
+                val tint = if (card.brandIcons && it.type.isSocial) Color(it.type.brand.toInt()) else accent
+                InfoLine(fieldIcon(it.type), it.value, tint)
             }
+            InfoLine(rememberVector(Icons.Filled.Work), card.services, accent)
         }
     }
 }
 
 @Composable
-private fun InfoLine(icon: ImageVector, text: String, tint: Color) {
+private fun InfoLine(icon: Painter, text: String, tint: Color) {
     if (text.isBlank()) return
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(verticalAlignment = Alignment.Top) {
         Box(Modifier.size(34.dp).clip(CircleShape).background(tint), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = contentOn(tint), modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(12.dp))
-        Text(text, style = MaterialTheme.typography.bodyLarge)
+        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 6.dp))
     }
+}
+
+@Composable
+private fun rememberVector(v: ImageVector): Painter = androidx.compose.ui.graphics.vector.rememberVectorPainter(v)
+
+/** Platform logo for social fields (Font Awesome Free, CC BY 4.0); a plain icon for the others. */
+@Composable
+internal fun fieldIcon(type: MyFieldType): Painter = when (type) {
+    MyFieldType.LINKEDIN -> painterResource(R.drawable.ic_social_linkedin)
+    MyFieldType.INSTAGRAM -> painterResource(R.drawable.ic_social_instagram)
+    MyFieldType.X -> painterResource(R.drawable.ic_social_x)
+    MyFieldType.FACEBOOK -> painterResource(R.drawable.ic_social_facebook)
+    MyFieldType.YOUTUBE -> painterResource(R.drawable.ic_social_youtube)
+    MyFieldType.TIKTOK -> painterResource(R.drawable.ic_social_tiktok)
+    MyFieldType.WHATSAPP -> painterResource(R.drawable.ic_social_whatsapp)
+    MyFieldType.TELEGRAM -> painterResource(R.drawable.ic_social_telegram)
+    MyFieldType.SNAPCHAT -> painterResource(R.drawable.ic_social_snapchat)
+    MyFieldType.PHONE -> rememberVector(Icons.Filled.Phone)
+    MyFieldType.EMAIL -> rememberVector(Icons.Filled.Email)
+    MyFieldType.ADDRESS -> rememberVector(Icons.Filled.LocationOn)
+    MyFieldType.WEBSITE -> rememberVector(Icons.Filled.Language)
+    MyFieldType.LINK -> rememberVector(Icons.Filled.Link)
+}
+
+@Composable
+internal fun fieldLabel(type: MyFieldType): String = when (type) {
+    MyFieldType.PHONE -> stringResource(R.string.myfield_phone)
+    MyFieldType.EMAIL -> stringResource(R.string.col_email1)
+    MyFieldType.ADDRESS -> stringResource(R.string.col_address)
+    MyFieldType.WEBSITE -> stringResource(R.string.website)
+    MyFieldType.LINK -> stringResource(R.string.myfield_other_link)
+    MyFieldType.X -> "X (Twitter)"
+    else -> type.vcardType
+}
+
+private fun keyboardFor(type: MyFieldType) = when (type) {
+    MyFieldType.PHONE, MyFieldType.WHATSAPP -> KeyboardType.Phone
+    MyFieldType.EMAIL -> KeyboardType.Email
+    MyFieldType.ADDRESS -> KeyboardType.Text
+    else -> KeyboardType.Uri
 }
 
 @Composable
@@ -386,17 +429,48 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
         F(stringResource(R.string.col_title), c.title) { c = c.copy(title = it) }
         F(stringResource(R.string.col_company), c.company) { c = c.copy(company = it) }
-        F(stringResource(R.string.mobile), c.mobile, KeyboardType.Phone) { c = c.copy(mobile = it) }
-        F(stringResource(R.string.office_phone), c.phone, KeyboardType.Phone) { c = c.copy(phone = it) }
+        F(stringResource(R.string.myfield_phone), c.mobile, KeyboardType.Phone) { c = c.copy(mobile = it) }
         F(stringResource(R.string.col_email1), c.email, KeyboardType.Email) { c = c.copy(email = it) }
         F(stringResource(R.string.website), c.website, KeyboardType.Uri) { c = c.copy(website = it) }
-        F("LinkedIn", c.linkedin, KeyboardType.Uri) { c = c.copy(linkedin = it) }
-        F("Instagram", c.instagram, KeyboardType.Uri) { c = c.copy(instagram = it) }
-        F("X (Twitter)", c.x, KeyboardType.Uri) { c = c.copy(x = it) }
-        F("Facebook", c.facebook, KeyboardType.Uri) { c = c.copy(facebook = it) }
-        F("TikTok", c.tiktok, KeyboardType.Uri) { c = c.copy(tiktok = it) }
-        F("YouTube", c.youtube, KeyboardType.Uri) { c = c.copy(youtube = it) }
-        F(stringResource(R.string.col_services), c.address) { c = c.copy(address = it) }
+        // Fields added with "+ Add field": each shows its icon; the icon button changes the type, ✕ removes it.
+        var changing by remember { mutableStateOf<Int?>(null) }
+        var adding by remember { mutableStateOf(false) }
+        c.extra.forEachIndexed { i, f ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { changing = i }) {
+                    Icon(fieldIcon(f.type), stringResource(R.string.myfield_change_type), Modifier.size(22.dp),
+                        tint = if (c.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()).let { if (f.type == MyFieldType.SNAPCHAT) Color(0xFF14161C) else it } else MaterialTheme.colorScheme.primary)
+                }
+                OutlinedTextField(
+                    value = f.value, onValueChange = { v -> c = c.copy(extra = c.extra.toMutableList().also { it[i] = f.copy(value = v) }) },
+                    label = { Text(fieldLabel(f.type)) }, singleLine = f.type != MyFieldType.ADDRESS,
+                    minLines = if (f.type == MyFieldType.ADDRESS) 2 else 1,
+                    keyboardOptions = KeyboardOptions(keyboardType = keyboardFor(f.type)), modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { c = c.copy(extra = c.extra.toMutableList().also { it.removeAt(i) }) }) {
+                    Icon(Icons.Filled.Close, stringResource(R.string.myfield_remove))
+                }
+            }
+        }
+        OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_field))
+        }
+        if (adding) FieldTypeDialog(onDismiss = { adding = false }) { t -> c = c.copy(extra = c.extra + MyField(t, "")); adding = false }
+        changing?.let { i ->
+            FieldTypeDialog(onDismiss = { changing = null }) { t ->
+                c = c.copy(extra = c.extra.toMutableList().also { it[i] = it[i].copy(type = t) }); changing = null
+            }
+        }
+        OutlinedTextField(
+            value = c.services, onValueChange = { c = c.copy(services = it) },
+            label = { Text(stringResource(R.string.col_services)) },
+            supportingText = { Text(stringResource(R.string.myfield_services_hint)) },
+            minLines = 3, modifier = Modifier.fillMaxWidth(),
+        )
+        if (c.photoPath.isNotEmpty()) {
+            Text(stringResource(R.string.myfield_photo_size), style = MaterialTheme.typography.labelLarge)
+            Slider(value = c.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { c = c.copy(photoSize = it.toInt()) }, valueRange = 60f..160f)
+        }
         Spacer(Modifier.height(4.dp))
         Button(
             onClick = { onSave(c.copy(name = c.name.trim())) },
@@ -406,6 +480,28 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/** Picks the kind of field to add (or to change a field to). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FieldTypeDialog(onDismiss: () -> Unit, onPick: (MyFieldType) -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.myfield_choose_type)) },
+        text = {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MyFieldType.entries.forEach { t ->
+                    androidx.compose.material3.AssistChip(
+                        onClick = { onPick(t) }, label = { Text(fieldLabel(t)) },
+                        leadingIcon = { Icon(fieldIcon(t), null, Modifier.size(18.dp)) },
+                    )
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable
@@ -450,7 +546,8 @@ fun shareMyCardImage(context: Context, card: MyCard) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "image/png"
         putExtra(Intent.EXTRA_STREAM, Exporters.fileUri(context, file))
-        putExtra(Intent.EXTRA_TEXT, listOf(card.name, card.title, card.company, card.mobile, card.email, card.website)
+        putExtra(Intent.EXTRA_TEXT, (listOf(card.name, card.title, card.company, card.mobile, card.email, card.website) +
+            card.fields(MyFieldType.ADDRESS).map { it.value.replace("\n", ", ") })
             .filter { it.isNotBlank() }.joinToString("\n"))
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
@@ -472,7 +569,7 @@ private fun renderMyCard(context: Context, card: MyCard): Bitmap {
     // Header sized to its text: name, title, company on the left, photo on the right, centred on the text.
     val pad = 72f
     val photo = card.photoPath.takeIf { it.isNotEmpty() && File(it).exists() }?.let { BitmapFactory.decodeFile(it) }
-    val r = if (photo != null) 110f else 0f
+    val r = if (photo != null) 110f * (card.photoSize.coerceIn(60, 160) / 100f) else 0f
     val textRight = if (photo != null) w - pad - r * 2 - 40f else w - pad
     val lines = listOf(
         Triple(card.name, 68f, true), Triple(card.title, 40f, false), Triple(card.company, 44f, true),
@@ -515,6 +612,7 @@ private fun renderMyCard(context: Context, card: MyCard): Bitmap {
     line(card.mobile, 38f, 0xFF14161C.toInt())
     line(card.email, 38f, 0xFF14161C.toInt())
     line(card.website, 38f, 0xFF14161C.toInt())
+    card.fields(MyFieldType.ADDRESS).take(1).forEach { a -> a.value.split("\n").filter { it.isNotBlank() }.take(2).forEach { line(it.trim(), 32f, 0xFF5D6472.toInt()) } }
     // QR
     val qrSize = 560
     val qr = Qr.bitmap(card.toVCard(), qrSize)

@@ -243,8 +243,6 @@
     <string name="my_card_intro">Vytvořte si vlastní digitální vizitku. Ostatní naskenují její QR kód fotoaparátem telefonu a uloží si váš kontakt, bez aplikace a bez internetu.</string>
     <string name="upload_photo">Nahrát fotku</string>
     <string name="card_colour">Barva vizitky</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Pracovní telefon</string>
     <string name="save_my_card">Uložit moji vizitku</string>
     <string name="show_qr">Zobrazit QR kód</string>
     <string name="qr_size">Velikost QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Balíček obsahuje 30 průzkumů, nebo 150 hlasových poznámek, nebo libovolnou kombinaci (1 průzkum = 5 poznámek). Posuvníky vyberte až 100 od každého; cena ukazuje, kolik balíčků to je (až 10 v jednom nákupu).</string>
     <string name="plan_admin">Správce</string>
     <string name="ai_balance_admin">Správce: neomezeně (platí denní limity)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Jiný odkaz</string>
+    <string name="myfield_choose_type">Vyberte pole</string>
+    <string name="myfield_change_type">Změnit typ pole</string>
+    <string name="myfield_remove">Odebrat pole</string>
+    <string name="myfield_services_hint">Věta, nebo jedna služba na řádek</string>
+    <string name="myfield_photo_size">Velikost fotky</string>
+    <string name="settings_my_card_icons">Barvy ikon</string>
+    <string name="settings_my_card_icons_help">Jak vypadají ikony sociálních sítí na Mé vizitce</string>
+    <string name="icons_card">Barvy vizitky</string>
+    <string name="icons_brand">Barvy jednotlivých platforem</string>
 </resources>

@@ -243,8 +243,6 @@
     <string name="my_card_intro">Készítse el saját digitális névjegyét. Mások a telefonjuk kamerájával beolvassák a QR-kódot, és mentik a kapcsolatát, alkalmazás és internet nélkül.</string>
     <string name="upload_photo">Fotó feltöltése</string>
     <string name="card_colour">Névjegy színe</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Irodai telefon</string>
     <string name="save_my_card">Saját névjegy mentése</string>
     <string name="show_qr">QR-kód megjelenítése</string>
     <string name="qr_size">QR mérete</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Egy csomag 30 kutatást vagy 150 hangjegyzetet vagy ezek tetszőleges keverékét tartalmazza (1 kutatás = 5 hangjegyzet). A csúszkákkal mindegyikből 100-ig választhat; az ár mutatja, hány csomag kell hozzá (egy vásárlásban legfeljebb 10).</string>
     <string name="plan_admin">Adminisztrátor</string>
     <string name="ai_balance_admin">Adminisztrátor: korlátlan (napi korlátokkal)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Egyéb link</string>
+    <string name="myfield_choose_type">Válasszon mezőt</string>
+    <string name="myfield_change_type">Mezőtípus módosítása</string>
+    <string name="myfield_remove">Mező eltávolítása</string>
+    <string name="myfield_services_hint">Egy mondat, vagy soronként egy szolgáltatás</string>
+    <string name="myfield_photo_size">Fotó mérete</string>
+    <string name="settings_my_card_icons">Ikonok színe</string>
+    <string name="settings_my_card_icons_help">Így néznek ki a közösségi ikonok a saját kártyáján</string>
+    <string name="icons_card">A kártya színei</string>
+    <string name="icons_brand">Az egyes platformok saját színei</string>
 </resources>

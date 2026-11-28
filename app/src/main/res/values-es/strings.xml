@@ -244,8 +244,6 @@
     <string name="my_card_intro">Crea tu propia tarjeta de visita digital. Los demás escanean su código QR con la cámara del móvil y guardan tu contacto, sin app ni internet.</string>
     <string name="upload_photo">Subir foto</string>
     <string name="card_colour">Color de la tarjeta</string>
-    <string name="mobile">Móvil</string>
-    <string name="office_phone">Teléfono oficina</string>
     <string name="save_my_card">Guardar mi tarjeta</string>
     <string name="show_qr">Mostrar código QR</string>
     <string name="qr_size">Tamaño QR</string>
@@ -437,4 +435,15 @@
     <string name="info_pack_rule">Un pack incluye 30 investigaciones, o 150 notas de voz, o cualquier combinación (1 investigación = 5 notas de voz). Elige hasta 100 de cada con los controles; el precio indica cuántos packs hacen falta (hasta 10 por compra).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: ilimitado (con límites diarios)</string>
+    <string name="myfield_phone">Teléfono</string>
+    <string name="myfield_other_link">Otro enlace</string>
+    <string name="myfield_choose_type">Elige un campo</string>
+    <string name="myfield_change_type">Cambiar tipo de campo</string>
+    <string name="myfield_remove">Quitar campo</string>
+    <string name="myfield_services_hint">Una frase o un servicio por línea</string>
+    <string name="myfield_photo_size">Tamaño de la foto</string>
+    <string name="settings_my_card_icons">Color de los iconos</string>
+    <string name="settings_my_card_icons_help">Cómo se ven los iconos de redes sociales en Mi tarjeta</string>
+    <string name="icons_card">Colores de la tarjeta</string>
+    <string name="icons_brand">Colores de cada plataforma</string>
 </resources>

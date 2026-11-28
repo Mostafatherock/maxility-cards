@@ -243,8 +243,6 @@
     <string name="my_card_intro">Skapa ditt eget digitala visitkort. Andra skannar QR-koden med mobilkameran för att spara din kontakt, utan app och utan internet.</string>
     <string name="upload_photo">Ladda upp foto</string>
     <string name="card_colour">Kortets färg</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Kontorstelefon</string>
     <string name="save_my_card">Spara mitt kort</string>
     <string name="show_qr">Visa QR-kod</string>
     <string name="qr_size">QR-storlek</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Ett paket innehåller 30 researcher, eller 150 röstanteckningar, eller valfri blandning (1 research = 5 röstanteckningar). Välj upp till 100 av varje med reglagen; priset visar hur många paket det blir (upp till 10 per köp).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: obegränsat (dagliga gränser gäller)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Annan länk</string>
+    <string name="myfield_choose_type">Välj ett fält</string>
+    <string name="myfield_change_type">Ändra fälttyp</string>
+    <string name="myfield_remove">Ta bort fält</string>
+    <string name="myfield_services_hint">En mening, eller en tjänst per rad</string>
+    <string name="myfield_photo_size">Fotostorlek</string>
+    <string name="settings_my_card_icons">Ikonfärger</string>
+    <string name="settings_my_card_icons_help">Hur ikonerna för sociala medier ser ut på Mitt kort</string>
+    <string name="icons_card">Kortets färger</string>
+    <string name="icons_brand">Varje plattforms egna färger</string>
 </resources>

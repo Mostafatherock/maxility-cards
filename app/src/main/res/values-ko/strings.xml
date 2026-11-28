@@ -243,8 +243,6 @@
     <string name="my_card_intro">나만의 디지털 명함을 만드세요. 상대방은 휴대폰 카메라로 QR 코드를 스캔해 내 연락처를 저장할 수 있으며, 앱이나 인터넷이 필요 없습니다.</string>
     <string name="upload_photo">사진 업로드</string>
     <string name="card_colour">명함 색상</string>
-    <string name="mobile">휴대전화</string>
-    <string name="office_phone">회사 전화</string>
     <string name="save_my_card">내 명함 저장</string>
     <string name="show_qr">QR 코드 보기</string>
     <string name="qr_size">QR 크기</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">1팩은 리서치 30회 또는 음성 메모 150개, 또는 그 조합입니다(리서치 1회 = 음성 메모 5개). 슬라이더로 각각 최대 100까지 고르면 필요한 팩 수가 가격에 표시됩니다(1회 구매당 최대 10팩).</string>
     <string name="plan_admin">관리자</string>
     <string name="ai_balance_admin">관리자: 무제한(일일 한도 적용)</string>
+    <string name="myfield_phone">전화</string>
+    <string name="myfield_other_link">기타 링크</string>
+    <string name="myfield_choose_type">항목 선택</string>
+    <string name="myfield_change_type">항목 종류 변경</string>
+    <string name="myfield_remove">항목 삭제</string>
+    <string name="myfield_services_hint">한 문장 또는 한 줄에 하나씩</string>
+    <string name="myfield_photo_size">사진 크기</string>
+    <string name="settings_my_card_icons">아이콘 색상</string>
+    <string name="settings_my_card_icons_help">내 명함의 SNS 아이콘 모양</string>
+    <string name="icons_card">명함 색상</string>
+    <string name="icons_brand">각 플랫폼 고유 색상</string>
 </resources>

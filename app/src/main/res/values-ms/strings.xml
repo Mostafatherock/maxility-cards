@@ -243,8 +243,6 @@
     <string name="my_card_intro">Cipta kad perniagaan digital anda sendiri. Orang lain mengimbas kod QR dengan kamera telefon untuk menyimpan kenalan anda, tanpa aplikasi dan tanpa internet.</string>
     <string name="upload_photo">Muat naik foto</string>
     <string name="card_colour">Warna kad</string>
-    <string name="mobile">Telefon bimbit</string>
-    <string name="office_phone">Telefon pejabat</string>
     <string name="save_my_card">Simpan kad saya</string>
     <string name="show_qr">Tunjukkan kod QR</string>
     <string name="qr_size">Saiz QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">Satu pek mengandungi 30 kajian, atau 150 nota suara, atau sebarang gabungan (1 kajian = 5 nota suara). Pilih sehingga 100 setiap satu dengan peluncur; harga menunjukkan bilangan pek yang diperlukan (sehingga 10 bagi satu pembelian).</string>
     <string name="plan_admin">Pentadbir</string>
     <string name="ai_balance_admin">Pentadbir: tanpa had (had harian dikenakan)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Pautan lain</string>
+    <string name="myfield_choose_type">Pilih medan</string>
+    <string name="myfield_change_type">Tukar jenis medan</string>
+    <string name="myfield_remove">Buang medan</string>
+    <string name="myfield_services_hint">Satu ayat, atau satu perkhidmatan setiap baris</string>
+    <string name="myfield_photo_size">Saiz foto</string>
+    <string name="settings_my_card_icons">Warna ikon</string>
+    <string name="settings_my_card_icons_help">Rupa ikon media sosial pada Kad saya</string>
+    <string name="icons_card">Warna kad</string>
+    <string name="icons_brand">Warna setiap platform</string>
 </resources>

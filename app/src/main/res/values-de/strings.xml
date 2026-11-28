@@ -244,8 +244,6 @@
     <string name="my_card_intro">Erstelle deine eigene digitale Visitenkarte. Andere scannen den QR-Code mit der Handykamera und speichern deinen Kontakt, ohne App und ohne Internet.</string>
     <string name="upload_photo">Foto hochladen</string>
     <string name="card_colour">Kartenfarbe</string>
-    <string name="mobile">Mobil</string>
-    <string name="office_phone">Telefon Büro</string>
     <string name="save_my_card">Meine Karte speichern</string>
     <string name="show_qr">QR-Code anzeigen</string>
     <string name="qr_size">QR-Größe</string>
@@ -437,4 +435,15 @@
     <string name="info_pack_rule">Ein Pack enthält 30 Recherchen oder 150 Sprachnotizen oder eine beliebige Mischung (1 Recherche = 5 Sprachnotizen). Wähle mit den Reglern bis zu 100 von jedem; der Preis zeigt, wie viele Packs das sind (bis zu 10 pro Kauf).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: unbegrenzt (Tageslimits gelten)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Anderer Link</string>
+    <string name="myfield_choose_type">Feld auswählen</string>
+    <string name="myfield_change_type">Feldtyp ändern</string>
+    <string name="myfield_remove">Feld entfernen</string>
+    <string name="myfield_services_hint">Ein Satz oder eine Leistung pro Zeile</string>
+    <string name="myfield_photo_size">Fotogröße</string>
+    <string name="settings_my_card_icons">Symbolfarben</string>
+    <string name="settings_my_card_icons_help">So sehen die Social-Media-Symbole auf deiner Karte aus</string>
+    <string name="icons_card">Kartenfarben</string>
+    <string name="icons_brand">Farben der jeweiligen Plattform</string>
 </resources>

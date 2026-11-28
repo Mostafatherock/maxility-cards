@@ -243,8 +243,6 @@
     <string name="my_card_intro">Ustvarite svojo digitalno vizitko. Drugi s kamero telefona skenirajo kodo QR in shranijo vaš stik, brez aplikacije in brez interneta.</string>
     <string name="upload_photo">Naloži fotografijo</string>
     <string name="card_colour">Barva vizitke</string>
-    <string name="mobile">Mobilni</string>
-    <string name="office_phone">Službeni telefon</string>
     <string name="save_my_card">Shrani mojo vizitko</string>
     <string name="show_qr">Pokaži kodo QR</string>
     <string name="qr_size">Velikost QR</string>
@@ -436,4 +434,15 @@
     <string name="info_pack_rule">En paket vsebuje 30 raziskav ali 150 glasovnih zapiskov ali poljubno kombinacijo (1 raziskava = 5 zapiskov). Z drsniki izberite do 100 vsakega; cena pokaže, koliko paketov je to (do 10 v enem nakupu).</string>
     <string name="plan_admin">Skrbnik</string>
     <string name="ai_balance_admin">Skrbnik: neomejeno (veljajo dnevne omejitve)</string>
+    <string name="myfield_phone">Telefon</string>
+    <string name="myfield_other_link">Druga povezava</string>
+    <string name="myfield_choose_type">Izberite polje</string>
+    <string name="myfield_change_type">Spremeni vrsto polja</string>
+    <string name="myfield_remove">Odstrani polje</string>
+    <string name="myfield_services_hint">Stavek ali ena storitev v vrstici</string>
+    <string name="myfield_photo_size">Velikost fotografije</string>
+    <string name="settings_my_card_icons">Barve ikon</string>
+    <string name="settings_my_card_icons_help">Kako so videti ikone družbenih omrežij na Moji vizitki</string>
+    <string name="icons_card">Barve vizitke</string>
+    <string name="icons_brand">Barve posamezne platforme</string>
 </resources>

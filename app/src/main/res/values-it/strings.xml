@@ -244,8 +244,6 @@
     <string name="my_card_intro">Crea il tuo biglietto da visita digitale. Gli altri scansionano il codice QR con la fotocamera del telefono e salvano il tuo contatto, senza app né internet.</string>
     <string name="upload_photo">Carica foto</string>
     <string name="card_colour">Colore del biglietto</string>
-    <string name="mobile">Cellulare</string>
-    <string name="office_phone">Telefono ufficio</string>
     <string name="save_my_card">Salva il mio biglietto</string>
     <string name="show_qr">Mostra codice QR</string>
     <string name="qr_size">Dimensione QR</string>
@@ -437,4 +435,15 @@
     <string name="info_pack_rule">Un pacchetto contiene 30 ricerche, o 150 note vocali, o qualsiasi combinazione (1 ricerca = 5 note vocali). Scegli fino a 100 di ciascuna con i cursori; il prezzo mostra quanti pacchetti servono (fino a 10 per acquisto).</string>
     <string name="plan_admin">Admin</string>
     <string name="ai_balance_admin">Admin: illimitato (con limiti giornalieri)</string>
+    <string name="myfield_phone">Telefono</string>
+    <string name="myfield_other_link">Altro link</string>
+    <string name="myfield_choose_type">Scegli un campo</string>
+    <string name="myfield_change_type">Cambia tipo di campo</string>
+    <string name="myfield_remove">Rimuovi campo</string>
+    <string name="myfield_services_hint">Una frase o un servizio per riga</string>
+    <string name="myfield_photo_size">Dimensione foto</string>
+    <string name="settings_my_card_icons">Colore delle icone</string>
+    <string name="settings_my_card_icons_help">Aspetto delle icone social sul tuo biglietto</string>
+    <string name="icons_card">Colori del biglietto</string>
+    <string name="icons_brand">Colori di ogni piattaforma</string>
 </resources>
