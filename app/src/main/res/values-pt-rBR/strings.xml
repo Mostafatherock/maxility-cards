@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Uma opção</string>
     <string name="field_type_yesno">Sim / Não</string>
     <string name="field_type_multi">Várias opções</string>
+    <string name="email_signature">Assinatura de e-mail</string>
+    <string name="signature_copy_html">Copiar assinatura (com links)</string>
+    <string name="signature_copy_image">Copiar como imagem</string>
+    <string name="signature_copy_text">Copiar como texto</string>
+    <string name="signature_how_title">Como adicionar</string>
+    <string name="signature_how">Gmail (computador): Configurações → Ver todas as configurações → Assinatura → colar. Outlook: Configurações → E-mail → Escrever e responder → Assinatura → colar. Apple Mail (iPhone): Ajustes → Mail → Assinatura → colar. O app do Gmail no celular só aceita texto: use “Copiar como texto”.</string>
 </resources>

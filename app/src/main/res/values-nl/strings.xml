@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Eén keuze</string>
     <string name="field_type_yesno">Ja / Nee</string>
     <string name="field_type_multi">Meerdere keuzes</string>
+    <string name="email_signature">E-mailhandtekening</string>
+    <string name="signature_copy_html">Handtekening kopiëren (met links)</string>
+    <string name="signature_copy_image">Kopiëren als afbeelding</string>
+    <string name="signature_copy_text">Kopiëren als platte tekst</string>
+    <string name="signature_how_title">Zo voeg je hem toe</string>
+    <string name="signature_how">Gmail (computer): Instellingen → Alle instellingen → Handtekening → plakken. Outlook: Instellingen → E-mail → Opstellen en beantwoorden → Handtekening → plakken. Apple Mail (iPhone): Instellingen → Mail → Handtekening → plakken. De Gmail-app op de telefoon neemt alleen tekst: gebruik ‘Kopiëren als platte tekst’.</string>
 </resources>

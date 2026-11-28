@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">단일 선택</string>
     <string name="field_type_yesno">예 / 아니요</string>
     <string name="field_type_multi">복수 선택</string>
+    <string name="email_signature">이메일 서명</string>
+    <string name="signature_copy_html">서명 복사(링크 포함)</string>
+    <string name="signature_copy_image">이미지로 복사</string>
+    <string name="signature_copy_text">텍스트로 복사</string>
+    <string name="signature_how_title">추가 방법</string>
+    <string name="signature_how">Gmail(컴퓨터): 설정 → 모든 설정 보기 → 서명 → 붙여넣기. Outlook: 설정 → 메일 → 작성 및 회신 → 서명 → 붙여넣기. Apple Mail(iPhone): 설정 → Mail → 서명 → 붙여넣기. 휴대폰 Gmail 앱은 텍스트만 받습니다: ‘텍스트로 복사’를 사용하세요.</string>
 </resources>

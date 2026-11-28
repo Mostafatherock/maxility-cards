@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Jedna možnosť</string>
     <string name="field_type_yesno">Áno / Nie</string>
     <string name="field_type_multi">Viac možností</string>
+    <string name="email_signature">E-mailový podpis</string>
+    <string name="signature_copy_html">Kopírovať podpis (s odkazmi)</string>
+    <string name="signature_copy_image">Kopírovať ako obrázok</string>
+    <string name="signature_copy_text">Kopírovať ako text</string>
+    <string name="signature_how_title">Ako ho pridať</string>
+    <string name="signature_how">Gmail (počítač): Nastavenia → Zobraziť všetky nastavenia → Podpis → vložiť. Outlook: Nastavenia → Pošta → Písanie a odpovedanie → Podpis → vložiť. Apple Mail (iPhone): Nastavenia → Mail → Podpis → vložiť. Aplikácia Gmail v telefóne berie len text: použite „Kopírovať ako text“.</string>
 </resources>

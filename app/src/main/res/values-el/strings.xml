@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Μία επιλογή</string>
     <string name="field_type_yesno">Ναι / Όχι</string>
     <string name="field_type_multi">Πολλές επιλογές</string>
+    <string name="email_signature">Υπογραφή email</string>
+    <string name="signature_copy_html">Αντιγραφή υπογραφής (με συνδέσμους)</string>
+    <string name="signature_copy_image">Αντιγραφή ως εικόνα</string>
+    <string name="signature_copy_text">Αντιγραφή ως κείμενο</string>
+    <string name="signature_how_title">Πώς να την προσθέσετε</string>
+    <string name="signature_how">Gmail (υπολογιστής): Ρυθμίσεις → Όλες οι ρυθμίσεις → Υπογραφή → επικόλληση. Outlook: Ρυθμίσεις → Αλληλογραφία → Σύνταξη και απάντηση → Υπογραφή → επικόλληση. Apple Mail (iPhone): Ρυθμίσεις → Mail → Υπογραφή → επικόλληση. Η εφαρμογή Gmail στο κινητό δέχεται μόνο κείμενο: χρησιμοποιήστε «Αντιγραφή ως κείμενο».</string>
 </resources>

@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">単一選択</string>
     <string name="field_type_yesno">はい / いいえ</string>
     <string name="field_type_multi">複数選択</string>
+    <string name="email_signature">メール署名</string>
+    <string name="signature_copy_html">署名をコピー（リンク付き）</string>
+    <string name="signature_copy_image">画像としてコピー</string>
+    <string name="signature_copy_text">テキストとしてコピー</string>
+    <string name="signature_how_title">追加方法</string>
+    <string name="signature_how">Gmail（パソコン）：設定 → すべての設定を表示 → 署名 → 貼り付け。Outlook：設定 → メール → 作成と返信 → 署名 → 貼り付け。Apple Mail（iPhone）：設定 → メール → 署名 → 貼り付け。スマホのGmailアプリはテキストのみ：「テキストとしてコピー」を使ってください。</string>
 </resources>

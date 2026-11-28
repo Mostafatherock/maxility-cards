@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Jedan izbor</string>
     <string name="field_type_yesno">Da / Ne</string>
     <string name="field_type_multi">Više izbora</string>
+    <string name="email_signature">Potpis e-pošte</string>
+    <string name="signature_copy_html">Kopiraj potpis (s poveznicama)</string>
+    <string name="signature_copy_image">Kopiraj kao sliku</string>
+    <string name="signature_copy_text">Kopiraj kao tekst</string>
+    <string name="signature_how_title">Kako ga dodati</string>
+    <string name="signature_how">Gmail (računalo): Postavke → Prikaži sve postavke → Potpis → zalijepi. Outlook: Postavke → Pošta → Sastavljanje i odgovaranje → Potpis → zalijepi. Apple Mail (iPhone): Postavke → Mail → Potpis → zalijepi. Aplikacija Gmail na telefonu prima samo tekst: upotrijebite „Kopiraj kao tekst”.</string>
 </resources>

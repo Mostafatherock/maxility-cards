@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Satu pilihan</string>
     <string name="field_type_yesno">Ya / Tidak</string>
     <string name="field_type_multi">Berbilang pilihan</string>
+    <string name="email_signature">Tandatangan e-mel</string>
+    <string name="signature_copy_html">Salin tandatangan (dengan pautan)</string>
+    <string name="signature_copy_image">Salin sebagai gambar</string>
+    <string name="signature_copy_text">Salin sebagai teks</string>
+    <string name="signature_how_title">Cara menambahnya</string>
+    <string name="signature_how">Gmail (komputer): Tetapan → Lihat semua tetapan → Tandatangan → tampal. Outlook: Tetapan → Mel → Karang dan balas → Tandatangan → tampal. Apple Mail (iPhone): Tetapan → Mail → Tandatangan → tampal. Apl Gmail pada telefon hanya menerima teks: gunakan “Salin sebagai teks”.</string>
 </resources>

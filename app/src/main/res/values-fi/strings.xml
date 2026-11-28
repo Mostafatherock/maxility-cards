@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Yksi vaihtoehto</string>
     <string name="field_type_yesno">Kyllä / Ei</string>
     <string name="field_type_multi">Useita vaihtoehtoja</string>
+    <string name="email_signature">Sähköpostin allekirjoitus</string>
+    <string name="signature_copy_html">Kopioi allekirjoitus (linkeillä)</string>
+    <string name="signature_copy_image">Kopioi kuvana</string>
+    <string name="signature_copy_text">Kopioi tekstinä</string>
+    <string name="signature_how_title">Näin lisäät sen</string>
+    <string name="signature_how">Gmail (tietokone): Asetukset → Näytä kaikki asetukset → Allekirjoitus → liitä. Outlook: Asetukset → Sähköposti → Kirjoita ja vastaa → Allekirjoitus → liitä. Apple Mail (iPhone): Asetukset → Mail → Allekirjoitus → liitä. Puhelimen Gmail-sovellus ottaa vain tekstiä: käytä ”Kopioi tekstinä”.</string>
 </resources>

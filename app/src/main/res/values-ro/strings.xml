@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">O singură opțiune</string>
     <string name="field_type_yesno">Da / Nu</string>
     <string name="field_type_multi">Mai multe opțiuni</string>
+    <string name="email_signature">Semnătură e-mail</string>
+    <string name="signature_copy_html">Copiază semnătura (cu linkuri)</string>
+    <string name="signature_copy_image">Copiază ca imagine</string>
+    <string name="signature_copy_text">Copiază ca text</string>
+    <string name="signature_how_title">Cum o adaugi</string>
+    <string name="signature_how">Gmail (calculator): Setări → Vezi toate setările → Semnătură → lipește. Outlook: Setări → E-mail → Compunere și răspuns → Semnătură → lipește. Apple Mail (iPhone): Configurări → Mail → Semnătură → lipește. Aplicația Gmail de pe telefon acceptă doar text: folosește „Copiază ca text”.</string>
 </resources>

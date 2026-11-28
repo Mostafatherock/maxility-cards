@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Ét valg</string>
     <string name="field_type_yesno">Ja / Nej</string>
     <string name="field_type_multi">Flere valg</string>
+    <string name="email_signature">E-mailsignatur</string>
+    <string name="signature_copy_html">Kopiér signatur (med links)</string>
+    <string name="signature_copy_image">Kopiér som billede</string>
+    <string name="signature_copy_text">Kopiér som tekst</string>
+    <string name="signature_how_title">Sådan tilføjer du den</string>
+    <string name="signature_how">Gmail (computer): Indstillinger → Se alle indstillinger → Signatur → indsæt. Outlook: Indstillinger → Mail → Skriv og besvar → Signatur → indsæt. Apple Mail (iPhone): Indstillinger → Mail → Signatur → indsæt. Gmail-appen på telefonen tager kun tekst: brug ”Kopiér som tekst”.</string>
 </resources>

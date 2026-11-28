@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Один вариант</string>
     <string name="field_type_yesno">Да / Нет</string>
     <string name="field_type_multi">Несколько вариантов</string>
+    <string name="email_signature">Подпись для писем</string>
+    <string name="signature_copy_html">Копировать подпись (со ссылками)</string>
+    <string name="signature_copy_image">Копировать картинкой</string>
+    <string name="signature_copy_text">Копировать текстом</string>
+    <string name="signature_how_title">Как добавить</string>
+    <string name="signature_how">Gmail (компьютер): Настройки → Все настройки → Подпись → вставить. Outlook: Параметры → Почта → Создание и ответ → Подпись → вставить. Apple Mail (iPhone): Настройки → Почта → Подпись → вставить. Приложение Gmail на телефоне принимает только текст: используйте «Копировать текстом».</string>
 </resources>

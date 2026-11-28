@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Egy választás</string>
     <string name="field_type_yesno">Igen / Nem</string>
     <string name="field_type_multi">Több választás</string>
+    <string name="email_signature">E-mail-aláírás</string>
+    <string name="signature_copy_html">Aláírás másolása (linkekkel)</string>
+    <string name="signature_copy_image">Másolás képként</string>
+    <string name="signature_copy_text">Másolás szövegként</string>
+    <string name="signature_how_title">Hogyan adja hozzá</string>
+    <string name="signature_how">Gmail (számítógép): Beállítások → Az összes beállítás → Aláírás → beillesztés. Outlook: Beállítások → Levelezés → Írás és válasz → Aláírás → beillesztés. Apple Mail (iPhone): Beállítások → Mail → Aláírás → beillesztés. A telefonos Gmail csak szöveget fogad: használja a „Másolás szövegként” lehetőséget.</string>
 </resources>

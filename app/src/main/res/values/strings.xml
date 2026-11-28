@@ -566,4 +566,10 @@
     <string name="field_type_dropdown">One choice</string>
     <string name="field_type_yesno">Yes / No</string>
     <string name="field_type_multi">Several choices</string>
+    <string name="email_signature">Email signature</string>
+    <string name="signature_copy_html">Copy signature (with links)</string>
+    <string name="signature_copy_image">Copy as picture</string>
+    <string name="signature_copy_text">Copy as plain text</string>
+    <string name="signature_how_title">How to add it</string>
+    <string name="signature_how">Gmail (computer): Settings → See all settings → Signature → paste. Outlook: Settings → Mail → Compose and reply → Email signature → paste. Apple Mail (iPhone): Settings → Mail → Signature → paste. The Gmail phone app only takes plain text: use \"Copy as plain text\".</string>
 </resources>

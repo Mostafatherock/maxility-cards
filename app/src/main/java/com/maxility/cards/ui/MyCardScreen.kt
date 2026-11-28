@@ -127,6 +127,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
     var editing by remember { mutableStateOf(store.card.isEmpty) }
     var fullScreenQr by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
+    var signature by remember { mutableStateOf(false) }
     val card = store.card
 
     Scaffold(
@@ -177,8 +178,12 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                 OutlinedButton(onClick = { sharing = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp)) {
                     Icon(Icons.Filled.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share_my_card))
                 }
+                TextButton(onClick = { signature = true }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Email, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.email_signature))
+                }
             }
             if (sharing) ShareMyCardScreen(card) { sharing = false }
+            if (signature) EmailSignatureScreen(card) { signature = false }
             if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
         }
     }

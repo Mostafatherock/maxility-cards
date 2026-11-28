@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Один варіант</string>
     <string name="field_type_yesno">Так / Ні</string>
     <string name="field_type_multi">Кілька варіантів</string>
+    <string name="email_signature">Підпис для листів</string>
+    <string name="signature_copy_html">Копіювати підпис (з посиланнями)</string>
+    <string name="signature_copy_image">Копіювати як зображення</string>
+    <string name="signature_copy_text">Копіювати як текст</string>
+    <string name="signature_how_title">Як додати</string>
+    <string name="signature_how">Gmail (комп’ютер): Налаштування → Усі налаштування → Підпис → вставити. Outlook: Параметри → Пошта → Створення й відповідь → Підпис → вставити. Apple Mail (iPhone): Параметри → Пошта → Підпис → вставити. Застосунок Gmail на телефоні приймає лише текст: використайте «Копіювати як текст».</string>
 </resources>

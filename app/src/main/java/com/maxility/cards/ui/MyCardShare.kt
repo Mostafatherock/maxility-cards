@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -318,4 +319,95 @@ private suspend fun shareMyCardBitmap(context: Context, card: MyCard, bmp: Bitma
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, context.getString(R.string.share_my_card)))
+}
+
+/** Email signature as HTML (inline styles, clickable phone / email / website / social links). */
+fun signatureHtml(card: MyCard): String {
+    fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+    val main = String.format("#%06X", card.mainColor().toArgb() and 0xFFFFFF)
+    val lines = buildList {
+        if (card.mobile.isNotBlank()) add("<a href=\"tel:${esc(card.mobile.filter { it.isDigit() || it == '+' })}\" style=\"color:#14161C;text-decoration:none\">${esc(card.mobile)}</a>")
+        card.fields(MyFieldType.PHONE).forEach { add("<a href=\"tel:${esc(it.value.filter { c -> c.isDigit() || c == '+' })}\" style=\"color:#14161C;text-decoration:none\">${esc(it.value)}</a>") }
+        if (card.email.isNotBlank()) add("<a href=\"mailto:${esc(card.email)}\" style=\"color:#14161C;text-decoration:none\">${esc(card.email)}</a>")
+        if (card.website.isNotBlank()) add("<a href=\"${esc(if (card.website.startsWith("http")) card.website else "https://" + card.website)}\" style=\"color:$main;text-decoration:none\">${esc(card.website.removePrefix("https://").removePrefix("http://"))}</a>")
+        card.fields(MyFieldType.ADDRESS).forEach { add(esc(it.value.replace("\n", ", "))) }
+    }
+    val socials = card.extra.filter { it.type.isSocial && it.value.isNotBlank() }
+        .joinToString(" &middot; ") { "<a href=\"${esc(MyCard.socialUrl(it.value, it.type))}\" style=\"color:$main;text-decoration:none\">${esc(it.type.vcardType)}</a>" }
+    return buildString {
+        append("<table cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#14161C;border-left:4px solid $main;padding-left:12px\"><tr><td>")
+        append("<div style=\"font-size:16px;font-weight:bold\">${esc(card.name)}</div>")
+        if (card.title.isNotBlank()) append("<div style=\"color:#3C4250\">${esc(card.title)}</div>")
+        if (card.company.isNotBlank()) append("<div style=\"color:$main;font-weight:bold\">${esc(card.company)}</div>")
+        if (lines.isNotEmpty()) append("<div style=\"margin-top:6px;line-height:1.5\">${lines.joinToString("<br>")}</div>")
+        if (socials.isNotEmpty()) append("<div style=\"margin-top:6px\">$socials</div>")
+        append("</td></tr></table>")
+    }
+}
+
+/** Plain-text signature, for apps that don't accept formatting (e.g. the Gmail phone app). */
+fun signatureText(card: MyCard): String = (listOf(card.name, card.title, card.company, card.mobile) +
+    card.fields(MyFieldType.PHONE).map { it.value } + listOf(card.email, card.website) +
+    card.fields(MyFieldType.ADDRESS).map { it.value.replace("\n", ", ") } +
+    card.extra.filter { it.type.isSocial && it.value.isNotBlank() }.map { "${it.type.vcardType}: ${MyCard.socialUrl(it.value, it.type)}" })
+    .filter { it.isNotBlank() }.joinToString("\n")
+
+
+/**
+ * Email signature from My card: the horizontal card as a picture, or a formatted signature with clickable
+ * links, to paste into Gmail, Outlook or Apple Mail settings.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EmailSignatureScreen(card: MyCard, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val layer = rememberGraphicsLayer()
+    val clipboard = remember { context.getSystemService(android.content.ClipboardManager::class.java) }
+    fun copied() = android.widget.Toast.makeText(context, R.string.copied, android.widget.Toast.LENGTH_SHORT).show()
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.email_signature)) },
+                    navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
+                )
+            },
+        ) { padding ->
+            Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.scaledToFit(520.dp)) {
+                    HorizontalCard(card, Modifier.drawWithContent { layer.record { this@drawWithContent.drawContent() }; drawLayer(layer) })
+                }
+                Spacer(Modifier.height(20.dp))
+                Button(onClick = {
+                    clipboard?.setPrimaryClip(android.content.ClipData.newHtmlText("signature", signatureText(card), signatureHtml(card))); copied()
+                }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.signature_copy_html)) }
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.OutlinedButton(onClick = {
+                    scope.launch {
+                        runCatching {
+                            val bmp = layer.toImageBitmap().asAndroidBitmap()
+                            val file = withContext(Dispatchers.IO) {
+                                File(File(context.cacheDir, "exports").apply { mkdirs() }, "signature.png").also { f -> f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+                            }
+                            clipboard?.setPrimaryClip(android.content.ClipData.newUri(context.contentResolver, "signature", Exporters.fileUri(context, file)))
+                            copied()
+                        }
+                    }
+                }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.signature_copy_image)) }
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.TextButton(onClick = {
+                    clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("signature", signatureText(card))); copied()
+                }) { Text(stringResource(R.string.signature_copy_text)) }
+                Spacer(Modifier.height(12.dp))
+                SectionBox {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(stringResource(R.string.signature_how_title), style = MaterialTheme.typography.titleSmall)
+                        Spacer(Modifier.height(6.dp))
+                        Text(stringResource(R.string.signature_how), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
 }

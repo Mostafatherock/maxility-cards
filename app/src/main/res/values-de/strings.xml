@@ -540,4 +540,10 @@
     <string name="field_type_dropdown">Eine Auswahl</string>
     <string name="field_type_yesno">Ja / Nein</string>
     <string name="field_type_multi">Mehrfachauswahl</string>
+    <string name="email_signature">E-Mail-Signatur</string>
+    <string name="signature_copy_html">Signatur kopieren (mit Links)</string>
+    <string name="signature_copy_image">Als Bild kopieren</string>
+    <string name="signature_copy_text">Als reinen Text kopieren</string>
+    <string name="signature_how_title">So fügst du sie hinzu</string>
+    <string name="signature_how">Gmail (Computer): Einstellungen → Alle Einstellungen → Signatur → einfügen. Outlook: Einstellungen → E-Mail → Verfassen und Antworten → E-Mail-Signatur → einfügen. Apple Mail (iPhone): Einstellungen → Mail → Signatur → einfügen. Die Gmail-App am Handy nimmt nur Text: „Als reinen Text kopieren“ nutzen.</string>
 </resources>

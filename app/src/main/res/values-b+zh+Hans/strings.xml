@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">单选</string>
     <string name="field_type_yesno">是 / 否</string>
     <string name="field_type_multi">多选</string>
+    <string name="email_signature">邮件签名</string>
+    <string name="signature_copy_html">复制签名（含链接）</string>
+    <string name="signature_copy_image">复制为图片</string>
+    <string name="signature_copy_text">复制为纯文本</string>
+    <string name="signature_how_title">如何添加</string>
+    <string name="signature_how">Gmail（电脑）：设置 → 查看所有设置 → 签名 → 粘贴。Outlook：设置 → 邮件 → 撰写和答复 → 签名 → 粘贴。Apple 邮件（iPhone）：设置 → 邮件 → 签名 → 粘贴。手机上的 Gmail 应用只支持纯文本：请用“复制为纯文本”。</string>
 </resources>

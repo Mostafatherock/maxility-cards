@@ -540,4 +540,10 @@
     <string name="field_type_dropdown">Scelta singola</string>
     <string name="field_type_yesno">Sì / No</string>
     <string name="field_type_multi">Scelta multipla</string>
+    <string name="email_signature">Firma e-mail</string>
+    <string name="signature_copy_html">Copia firma (con link)</string>
+    <string name="signature_copy_image">Copia come immagine</string>
+    <string name="signature_copy_text">Copia come testo</string>
+    <string name="signature_how_title">Come aggiungerla</string>
+    <string name="signature_how">Gmail (computer): Impostazioni → Visualizza tutte le impostazioni → Firma → incolla. Outlook: Impostazioni → Posta → Composizione e risposta → Firma → incolla. Apple Mail (iPhone): Impostazioni → Mail → Firma → incolla. L’app Gmail sul telefono accetta solo testo: usa «Copia come testo».</string>
 </resources>

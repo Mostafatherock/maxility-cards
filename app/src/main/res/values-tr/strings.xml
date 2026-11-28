@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Tek seçim</string>
     <string name="field_type_yesno">Evet / Hayır</string>
     <string name="field_type_multi">Çoklu seçim</string>
+    <string name="email_signature">E-posta imzası</string>
+    <string name="signature_copy_html">İmzayı kopyala (bağlantılı)</string>
+    <string name="signature_copy_image">Resim olarak kopyala</string>
+    <string name="signature_copy_text">Düz metin olarak kopyala</string>
+    <string name="signature_how_title">Nasıl eklenir</string>
+    <string name="signature_how">Gmail (bilgisayar): Ayarlar → Tüm ayarları gör → İmza → yapıştır. Outlook: Ayarlar → Posta → Oluştur ve yanıtla → İmza → yapıştır. Apple Mail (iPhone): Ayarlar → Mail → İmza → yapıştır. Telefondaki Gmail uygulaması yalnızca metin kabul eder: “Düz metin olarak kopyala”yı kullanın.</string>
 </resources>

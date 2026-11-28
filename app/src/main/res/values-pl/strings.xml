@@ -539,4 +539,10 @@
     <string name="field_type_dropdown">Jedna opcja</string>
     <string name="field_type_yesno">Tak / Nie</string>
     <string name="field_type_multi">Wiele opcji</string>
+    <string name="email_signature">Podpis e-mail</string>
+    <string name="signature_copy_html">Kopiuj podpis (z linkami)</string>
+    <string name="signature_copy_image">Kopiuj jako obraz</string>
+    <string name="signature_copy_text">Kopiuj jako tekst</string>
+    <string name="signature_how_title">Jak go dodać</string>
+    <string name="signature_how">Gmail (komputer): Ustawienia → Zobacz wszystkie ustawienia → Podpis → wklej. Outlook: Ustawienia → Poczta → Tworzenie i odpowiadanie → Podpis → wklej. Apple Mail (iPhone): Ustawienia → Mail → Podpis → wklej. Aplikacja Gmail na telefonie przyjmuje tylko tekst: użyj „Kopiuj jako tekst”.</string>
 </resources>
