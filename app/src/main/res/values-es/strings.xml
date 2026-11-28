@@ -342,7 +342,7 @@
     <string name="ai_balance_title">Investigaciones y notas de voz de IA</string>
     <string name="ai_buy">Comprar paquete de IA</string>
     <string name="ai_pack_researches">Investigaciones</string>
-    <string name="ai_pack_voice">Notas de voz (hasta 2 min cada una)</string>
+    <string name="ai_pack_voice">Notas de voz (hasta 1 min cada una)</string>
     <string name="ai_pack_packs">Paquetes: %1$d</string>
     <string name="ai_pack_extra">+%1$d notas de voz extra para completar el último paquete</string>
     <string name="ai_pack_rule">1 investigación = 5 notas de voz · un paquete tiene 30 investigaciones o 150 notas de voz</string>
@@ -424,4 +424,15 @@
     <string name="scan_back_now">Ahora escanea el reverso, si lo hay</string>
     <string name="scan_back_or_skip">Da la vuelta a la tarjeta y haz una foto, o toca «Sin reverso»</string>
     <string name="nfc_waiting">Esperando un toque…</string>
+    <string name="info_more">Más información: %1$s</string>
+    <string name="info_cards_free">El plan gratuito guarda 25 tarjetas nuevas el primer mes y después 20 al mes. Las tarjetas ya guardadas siempre siguen en tu móvil: puedes abrirlas, editarlas y compartirlas.</string>
+    <string name="info_cards_unlimited">Escanea y guarda todas las tarjetas que quieras mientras el plan esté activo. Si termina, todas las tarjetas guardadas siguen en tu móvil.</string>
+    <string name="info_export">Exporta las tarjetas elegidas o todas como hoja de cálculo (CSV), ZIP con fotos y notas de voz, archivo de contactos (.vcf), directamente a los contactos del móvil, archivo de calendario (.ics) o CSV listos para HubSpot, Salesforce, Zoho CRM y Pipedrive.</string>
+    <string name="info_share">Los planes de pago comparten todos los datos de la tarjeta como texto (teléfonos, correos, webs, redes sociales, dirección, servicios, notas), junto con las fotos. El plan gratuito comparte la foto de la tarjeta y el nombre.</string>
+    <string name="info_gallery">Los planes de pago muestran las fotos de las tarjetas a tamaño completo en la galería y el visor, con nitidez para leer cada detalle. El plan gratuito muestra fotos de tamaño medio y bloquea las capturas de pantalla.</string>
+    <string name="info_ai_starter">Cada compra de Event Pass, Pro Yearly o Lifetime incluye 3 investigaciones con IA y 3 transcripciones de notas de voz para probar. Inicia sesión con tu correo para recibirlas. Valen 30 días, una vez por compra.</string>
+    <string name="info_research">Una investigación busca a la persona y su empresa en fuentes públicas con Google Search: su cargo y trayectoria, a qué se dedica la empresa, su tamaño y noticias recientes, por qué importa para lo que vendes, temas de conversación, una etiqueta sugerida y un mensaje de seguimiento listo, con enlaces a las fuentes. No lee perfiles de LinkedIn.</string>
+    <string name="info_voice">Una nota de voz es una grabación de hasta 1 minuto. Se transcribe a texto, con un breve resumen, etiquetas sugeridas y una fecha de seguimiento. Una grabación más larga cuenta como una nota de voz por cada minuto empezado.</string>
+    <string name="info_expiry">Las investigaciones y notas de voz de un pack se pueden usar durante 12 meses desde la compra. Puedes comprar más packs cuando quieras; se usan primero los que caducan antes.</string>
+    <string name="info_pack_rule">Un pack incluye 30 investigaciones, o 150 notas de voz, o cualquier combinación (1 investigación = 5 notas de voz). Elige hasta 100 de cada con los controles; el precio indica cuántos packs hacen falta (hasta 10 por compra).</string>
 </resources>

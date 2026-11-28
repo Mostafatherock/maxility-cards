@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Cercetări și note vocale AI</string>
     <string name="ai_buy">Cumpără pachet AI</string>
     <string name="ai_pack_researches">Cercetări</string>
-    <string name="ai_pack_voice">Note vocale (până la 2 min fiecare)</string>
+    <string name="ai_pack_voice">Note vocale (până la 1 min fiecare)</string>
     <string name="ai_pack_packs">Pachete: %1$d</string>
     <string name="ai_pack_extra">+%1$d note vocale în plus completează ultimul pachet</string>
     <string name="ai_pack_rule">1 cercetare = 5 note vocale · un pachet are 30 cercetări sau 150 note vocale</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Acum scanează spatele, dacă există</string>
     <string name="scan_back_or_skip">Întoarce cartea și fă o poză sau atinge „Fără verso”</string>
     <string name="nfc_waiting">Se așteaptă o atingere…</string>
+    <string name="info_more">Mai multe despre: %1$s</string>
+    <string name="info_cards_free">Planul gratuit salvează 25 de cărți noi în prima lună, apoi 20 pe lună. Cărțile deja salvate rămân mereu pe telefon: le poți deschide, edita și distribui în continuare.</string>
+    <string name="info_cards_unlimited">Scanează și salvează câte cărți vrei cât timp planul este activ. Dacă se încheie, toate cărțile salvate rămân pe telefon.</string>
+    <string name="info_export">Exportă cărțile alese sau toate ca tabel (CSV), ZIP cu fotografii și note vocale, fișier de contacte (.vcf), direct în contactele telefonului, fișier de calendar (.ics) sau CSV-uri gata pentru HubSpot, Salesforce, Zoho CRM și Pipedrive.</string>
+    <string name="info_share">Planurile plătite trimit toate datele cărții ca text (telefoane, e-mailuri, site-uri, rețele sociale, adresă, servicii, notițe), împreună cu fotografiile. Planul gratuit trimite fotografia cărții și numele.</string>
+    <string name="info_gallery">Planurile plătite afișează fotografiile cărților la dimensiune completă în galerie și în vizualizator, destul de clare pentru orice detaliu. Planul gratuit afișează fotografii de mărime medie și blochează capturile de ecran.</string>
+    <string name="info_ai_starter">Fiecare cumpărare Event Pass, Pro Yearly sau Lifetime include 3 cercetări AI și 3 transcrieri de note vocale de încercat. Conectează-te cu e-mailul ca să le primești. Sunt valabile 30 de zile, o dată pe cumpărare.</string>
+    <string name="info_research">O cercetare caută persoana și compania ei în surse publice cu Google Search: rolul și experiența, ce face compania, mărimea și știrile recente, de ce contează pentru ce vinzi, subiecte de discuție, o etichetă sugerată și un mesaj de follow-up gata scris, cu linkuri spre surse. Nu citește profiluri LinkedIn.</string>
+    <string name="info_voice">O notă vocală este o înregistrare de până la 1 minut. Este transcrisă în text, cu un scurt rezumat, etichete sugerate și o dată de follow-up. O înregistrare mai lungă contează ca o notă vocală pentru fiecare minut început.</string>
+    <string name="info_expiry">Cercetările și notele vocale dintr-un pachet pot fi folosite 12 luni de la cumpărare. Poți cumpăra oricând mai multe pachete; se folosesc întâi cele care expiră primele.</string>
+    <string name="info_pack_rule">Un pachet conține 30 de cercetări, sau 150 de note vocale, sau orice combinație (1 cercetare = 5 note vocale). Alege până la 100 din fiecare cu glisoarele; prețul arată câte pachete sunt necesare (până la 10 într-o cumpărare).</string>
 </resources>

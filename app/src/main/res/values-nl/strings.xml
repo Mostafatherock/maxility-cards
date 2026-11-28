@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AI-onderzoeken en spraaknotities</string>
     <string name="ai_buy">AI-pakket kopen</string>
     <string name="ai_pack_researches">Onderzoeken</string>
-    <string name="ai_pack_voice">Spraaknotities (elk tot 2 min)</string>
+    <string name="ai_pack_voice">Spraaknotities (elk tot 1 min)</string>
     <string name="ai_pack_packs">Pakketten: %1$d</string>
     <string name="ai_pack_extra">+%1$d extra spraaknotities om het laatste pakket te vullen</string>
     <string name="ai_pack_rule">1 onderzoek = 5 spraaknotities · een pakket bevat 30 onderzoeken of 150 spraaknotities</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Scan nu de achterkant, als die er is</string>
     <string name="scan_back_or_skip">Draai de kaart om en maak een foto, of tik op ‘Geen achterkant’</string>
     <string name="nfc_waiting">Wachten op een tik…</string>
+    <string name="info_more">Meer over: %1$s</string>
+    <string name="info_cards_free">Het gratis abonnement bewaart de eerste maand 25 nieuwe kaarten en daarna 20 per maand. Opgeslagen kaarten blijven altijd op je telefoon: je kunt ze blijven openen, bewerken en delen.</string>
+    <string name="info_cards_unlimited">Scan en bewaar zoveel kaarten als je wilt zolang het abonnement actief is. Stopt het, dan blijven alle opgeslagen kaarten op je telefoon.</string>
+    <string name="info_export">Exporteer gekozen of alle kaarten als spreadsheet (CSV), ZIP met foto’s en spraaknotities, contactbestand (.vcf), direct naar je telefooncontacten, agendabestand (.ics) of kant-en-klare CSV’s voor HubSpot, Salesforce, Zoho CRM en Pipedrive.</string>
+    <string name="info_share">Betaalde abonnementen delen alle gegevens van een kaart als tekst (telefoon, e-mail, websites, social media, adres, diensten, notities), samen met de kaartfoto’s. Het gratis abonnement deelt de kaartfoto en de naam.</string>
+    <string name="info_gallery">Betaalde abonnementen tonen kaartfoto’s op volle grootte in de galerij en de fotoviewer, scherp genoeg om elk detail te lezen. Het gratis abonnement toont middelgrote foto’s en blokkeert schermafbeeldingen.</string>
+    <string name="info_ai_starter">Elke aankoop van Event Pass, Pro Yearly of Lifetime bevat 3 AI-onderzoeken en 3 transcripties van spraaknotities om te proberen. Log in met je e-mail om ze te krijgen. Ze zijn 30 dagen geldig, één keer per aankoop.</string>
+    <string name="info_research">Een onderzoek zoekt de persoon en het bedrijf op in openbare bronnen via Google Search: rol en achtergrond, wat het bedrijf doet, grootte en recent nieuws, waarom ze belangrijk zijn voor wat je verkoopt, gespreksonderwerpen, een voorgestelde tag en een kant-en-klaar vervolgbericht, met links naar de bronnen. LinkedIn-profielen worden niet gelezen.</string>
+    <string name="info_voice">Een spraaknotitie is een opname van maximaal 1 minuut. Die wordt uitgeschreven als tekst, met een korte samenvatting, voorgestelde tags en een vervolgdatum. Een langere opname telt als één spraaknotitie per begonnen minuut.</string>
+    <string name="info_expiry">Onderzoeken en spraaknotities uit een pakket zijn 12 maanden na aankoop bruikbaar. Je kunt altijd meer pakketten kopen; de pakketten die het eerst verlopen, worden eerst gebruikt.</string>
+    <string name="info_pack_rule">Een pakket bevat 30 onderzoeken, of 150 spraaknotities, of elke mix (1 onderzoek = 5 spraaknotities). Kies met de schuifjes tot 100 van elk; de prijs toont hoeveel pakketten dat zijn (tot 10 per aankoop).</string>
 </resources>

@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Penyelidikan &amp; nota suara AI</string>
     <string name="ai_buy">Beli Pek AI</string>
     <string name="ai_pack_researches">Penyelidikan</string>
-    <string name="ai_pack_voice">Nota suara (sehingga 2 min setiap satu)</string>
+    <string name="ai_pack_voice">Nota suara (sehingga 1 min setiap satu)</string>
     <string name="ai_pack_packs">Pek: %1$d</string>
     <string name="ai_pack_extra">+%1$d nota suara tambahan untuk memenuhkan pek terakhir</string>
     <string name="ai_pack_rule">1 penyelidikan = 5 nota suara · satu pek ada 30 penyelidikan atau 150 nota suara</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Sekarang imbas bahagian belakang, jika ada</string>
     <string name="scan_back_or_skip">Terbalikkan kad dan ambil gambar, atau ketik “Tiada belakang”</string>
     <string name="nfc_waiting">Menunggu sentuhan…</string>
+    <string name="info_more">Maklumat lanjut: %1$s</string>
+    <string name="info_cards_free">Pelan percuma menyimpan 25 kad baharu pada bulan pertama, kemudian 20 setiap bulan. Kad yang sudah disimpan sentiasa kekal dalam telefon anda: anda masih boleh membuka, mengedit dan berkongsinya.</string>
+    <string name="info_cards_unlimited">Imbas dan simpan seberapa banyak kad yang anda mahu selagi pelan aktif. Jika tamat, semua kad yang disimpan kekal dalam telefon anda.</string>
+    <string name="info_export">Eksport kad terpilih atau semua kad sebagai hamparan (CSV), ZIP dengan foto dan nota suara, fail kenalan (.vcf), terus ke kenalan telefon, fail kalendar (.ics) atau CSV sedia untuk HubSpot, Salesforce, Zoho CRM dan Pipedrive.</string>
+    <string name="info_share">Pelan berbayar berkongsi semua butiran kad sebagai teks (telefon, e-mel, laman web, media sosial, alamat, perkhidmatan, nota) bersama foto kad. Pelan percuma berkongsi foto kad dan nama.</string>
+    <string name="info_gallery">Pelan berbayar menunjukkan foto kad dalam saiz penuh dalam galeri dan pemapar foto, cukup jelas untuk membaca setiap butiran. Pelan percuma menunjukkan foto saiz sederhana dan menyekat tangkapan skrin.</string>
+    <string name="info_ai_starter">Setiap pembelian Event Pass, Pro Yearly atau Lifetime termasuk 3 kajian AI dan 3 transkripsi nota suara untuk dicuba. Log masuk dengan e-mel untuk menuntutnya. Sah selama 30 hari, sekali bagi setiap pembelian.</string>
+    <string name="info_research">Kajian mencari orang itu dan syarikatnya dalam sumber awam dengan Google Search: peranan dan latar belakang, apa yang syarikat lakukan, saiz dan berita terkini, sebab mereka penting untuk apa yang anda jual, topik perbualan, tag dicadangkan dan mesej susulan sedia, dengan pautan ke sumber. Ia tidak membaca profil LinkedIn.</string>
+    <string name="info_voice">Nota suara ialah rakaman sehingga 1 minit. Ia ditulis sebagai teks, dengan ringkasan pendek, tag dicadangkan dan tarikh susulan. Rakaman yang lebih panjang dikira sebagai satu nota suara bagi setiap minit yang dimulakan.</string>
+    <string name="info_expiry">Kajian dan nota suara daripada pek boleh digunakan selama 12 bulan dari tarikh pembelian. Anda boleh membeli lebih banyak pek pada bila-bila masa; yang paling awal tamat digunakan dahulu.</string>
+    <string name="info_pack_rule">Satu pek mengandungi 30 kajian, atau 150 nota suara, atau sebarang gabungan (1 kajian = 5 nota suara). Pilih sehingga 100 setiap satu dengan peluncur; harga menunjukkan bilangan pek yang diperlukan (sehingga 10 bagi satu pembelian).</string>
 </resources>

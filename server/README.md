@@ -32,7 +32,7 @@ Any field you leave out uses the default.
 | `starterDays` / `starterResearches` / `starterVoiceNotes` | 30 / 3 / 3 | Premium starter allowance |
 | `researchesPerPack` / `voicePerResearch` | 30 / 5 | Pack size and slider rule |
 | `maxPacksPerPurchase` | 10 | Limit per purchase |
-| `voiceNoteSeconds` | 120 | Length of one voice note |
+| `voiceNoteSeconds` | 60 | Length of one voice note (a longer recording counts one note per started minute) |
 | `dailyResearchLimit` / `dailyVoiceLimit` | 40 / 120 | Per user per day |
 | `voiceModels` / `researchModels` | `["gemini-2.5-flash", "gemini-2.5-flash-lite"]` | Tried in order |
 | `aiPaused` | false | Kill switch: `true` pauses all AI |

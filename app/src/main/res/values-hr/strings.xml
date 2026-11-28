@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AI istraživanja i glasovne bilješke</string>
     <string name="ai_buy">Kupi AI paket</string>
     <string name="ai_pack_researches">Istraživanja</string>
-    <string name="ai_pack_voice">Glasovne bilješke (svaka do 2 min)</string>
+    <string name="ai_pack_voice">Glasovne bilješke (svaka do 1 min)</string>
     <string name="ai_pack_packs">Paketi: %1$d</string>
     <string name="ai_pack_extra">+%1$d dodatnih glasovnih bilješki popunjava zadnji paket</string>
     <string name="ai_pack_rule">1 istraživanje = 5 glasovnih bilješki · paket ima 30 istraživanja ili 150 bilješki</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Sada skenirajte stražnju stranu, ako postoji</string>
     <string name="scan_back_or_skip">Okrenite posjetnicu i fotografirajte je ili dodirnite „Bez stražnje strane”</string>
     <string name="nfc_waiting">Čekam dodir…</string>
+    <string name="info_more">Više o: %1$s</string>
+    <string name="info_cards_free">Besplatni plan sprema 25 novih posjetnica u prvom mjesecu, a zatim 20 svaki mjesec. Spremljene posjetnice uvijek ostaju na telefonu: i dalje ih možete otvarati, uređivati i dijeliti.</string>
+    <string name="info_cards_unlimited">Skenirajte i spremajte koliko god posjetnica želite dok je plan aktivan. Kad istekne, sve spremljene posjetnice ostaju na telefonu.</string>
+    <string name="info_export">Izvezite odabrane ili sve posjetnice kao tablicu (CSV), ZIP s fotografijama i glasovnim bilješkama, datoteku kontakata (.vcf), izravno u kontakte telefona, datoteku kalendara (.ics) ili gotove CSV-ove za HubSpot, Salesforce, Zoho CRM i Pipedrive.</string>
+    <string name="info_share">Plaćeni planovi dijele sve podatke posjetnice kao tekst (telefone, e-poštu, web-stranice, društvene mreže, adresu, usluge, bilješke) zajedno s fotografijama. Besplatni plan dijeli fotografiju posjetnice i ime.</string>
+    <string name="info_gallery">Plaćeni planovi prikazuju fotografije posjetnica u punoj veličini u galeriji i pregledniku, dovoljno oštre za svaki detalj. Besplatni plan prikazuje fotografije srednje veličine i blokira snimke zaslona.</string>
+    <string name="info_ai_starter">Svaka kupnja Event Passa, Pro Yearlyja ili Lifetimea uključuje 3 AI istraživanja i 3 prijepisa glasovnih bilješki za isprobavanje. Prijavite se e-poštom da ih preuzmete. Vrijede 30 dana, jednom po kupnji.</string>
+    <string name="info_research">Istraživanje traži osobu i njezinu tvrtku u javnim izvorima putem Google Searcha: ulogu i iskustvo, čime se tvrtka bavi, veličinu i nedavne vijesti, zašto je važna za ono što prodajete, teme za razgovor, predloženu oznaku i spremnu poruku za nastavak, s poveznicama na izvore. Ne čita LinkedIn profile.</string>
+    <string name="info_voice">Glasovna bilješka je snimka do 1 minute. Zapisuje se kao tekst, s kratkim sažetkom, predloženim oznakama i datumom nastavka. Dulja snimka broji se kao jedna bilješka za svaku započetu minutu.</string>
+    <string name="info_expiry">Istraživanja i glasovne bilješke iz paketa mogu se koristiti 12 mjeseci od kupnje. Više paketa možete kupiti bilo kada; prvo se troše oni koji najprije istječu.</string>
+    <string name="info_pack_rule">Jedan paket sadrži 30 istraživanja ili 150 glasovnih bilješki ili bilo koju kombinaciju (1 istraživanje = 5 bilješki). Klizačima odaberite do 100 svakog; cijena pokazuje koliko je to paketa (do 10 u jednoj kupnji).</string>
 </resources>

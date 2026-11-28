@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AI-researcher och röstanteckningar</string>
     <string name="ai_buy">Köp AI-paket</string>
     <string name="ai_pack_researches">Researcher</string>
-    <string name="ai_pack_voice">Röstanteckningar (upp till 2 min vardera)</string>
+    <string name="ai_pack_voice">Röstanteckningar (upp till 1 min vardera)</string>
     <string name="ai_pack_packs">Paket: %1$d</string>
     <string name="ai_pack_extra">+%1$d extra röstanteckningar fyller det sista paketet</string>
     <string name="ai_pack_rule">1 research = 5 röstanteckningar · ett paket rymmer 30 researcher eller 150 röstanteckningar</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Skanna nu baksidan, om det finns en</string>
     <string name="scan_back_or_skip">Vänd kortet och ta ett foto, eller tryck på ”Ingen baksida”</string>
     <string name="nfc_waiting">Väntar på en beröring…</string>
+    <string name="info_more">Mer om: %1$s</string>
+    <string name="info_cards_free">Gratisplanen sparar 25 nya kort första månaden och sedan 20 varje månad. Kort du redan har sparat finns alltid kvar i telefonen: du kan fortfarande öppna, redigera och dela dem.</string>
+    <string name="info_cards_unlimited">Skanna och spara hur många kort du vill medan planen är aktiv. Om den upphör finns alla sparade kort kvar i telefonen.</string>
+    <string name="info_export">Exportera valda eller alla kort som kalkylark (CSV), ZIP med foton och röstanteckningar, kontaktfil (.vcf), direkt till telefonens kontakter, kalenderfil (.ics) eller färdiga CSV-filer för HubSpot, Salesforce, Zoho CRM och Pipedrive.</string>
+    <string name="info_share">Betalplaner delar alla uppgifter på kortet som text (telefon, e-post, webbplatser, sociala medier, adress, tjänster, anteckningar) tillsammans med kortfotona. Gratisplanen delar kortfotot och namnet.</string>
+    <string name="info_gallery">Betalplaner visar kortfoton i full storlek i galleriet och bildvisaren, skarpa nog att läsa varje detalj. Gratisplanen visar mellanstora foton och blockerar skärmbilder.</string>
+    <string name="info_ai_starter">Varje köp av Event Pass, Pro Yearly eller Lifetime ger 3 AI-researcher och 3 transkriberingar av röstanteckningar att prova. Logga in med din e-post för att få dem. De gäller i 30 dagar, en gång per köp.</string>
+    <string name="info_research">En research slår upp personen och företaget i offentliga källor med Google Sök: roll och bakgrund, vad företaget gör, storlek och senaste nytt, varför de är viktiga för det du säljer, samtalsämnen, en föreslagen tagg och ett färdigt uppföljningsmeddelande, med länkar till källorna. LinkedIn-profiler läses inte.</string>
+    <string name="info_voice">En röstanteckning är en inspelning på upp till 1 minut. Den skrivs ut som text, med en kort sammanfattning, föreslagna taggar och ett uppföljningsdatum. En längre inspelning räknas som en röstanteckning per påbörjad minut.</string>
+    <string name="info_expiry">Researcher och röstanteckningar från ett paket kan användas i 12 månader från köpet. Du kan köpa fler paket när som helst; de som går ut först används först.</string>
+    <string name="info_pack_rule">Ett paket innehåller 30 researcher, eller 150 röstanteckningar, eller valfri blandning (1 research = 5 röstanteckningar). Välj upp till 100 av varje med reglagen; priset visar hur många paket det blir (upp till 10 per köp).</string>
 </resources>

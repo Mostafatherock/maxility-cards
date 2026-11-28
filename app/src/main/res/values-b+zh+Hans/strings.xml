@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AI 调研与语音备注</string>
     <string name="ai_buy">购买 AI 套餐包</string>
     <string name="ai_pack_researches">调研</string>
-    <string name="ai_pack_voice">语音备注（每条最长 2 分钟）</string>
+    <string name="ai_pack_voice">语音备注（每条最长 1 分钟）</string>
     <string name="ai_pack_packs">套餐包：%1$d</string>
     <string name="ai_pack_extra">额外 +%1$d 条语音备注，填满最后一个套餐包</string>
     <string name="ai_pack_rule">1 次调研 = 5 条语音备注 · 每个套餐包含 30 次调研或 150 条语音备注</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">如有背面，请继续扫描背面</string>
     <string name="scan_back_or_skip">翻转名片拍照，或点按“无背面”</string>
     <string name="nfc_waiting">等待靠近…</string>
+    <string name="info_more">了解更多：%1$s</string>
+    <string name="info_cards_free">免费版第一个月可保存 25 张新名片，之后每月 20 张。已保存的名片会一直留在手机上，仍可打开、编辑和分享。</string>
+    <string name="info_cards_unlimited">方案有效期间，可随意扫描并保存任意数量的名片。方案结束后，已保存的名片都会留在手机上。</string>
+    <string name="info_export">可将所选或全部名片导出为表格（CSV）、含照片和语音备注的 ZIP、联系人文件（.vcf）、直接存入手机通讯录、日历文件（.ics），或可直接导入 HubSpot、Salesforce、Zoho CRM 和 Pipedrive 的 CSV。</string>
+    <string name="info_share">付费方案可将名片的全部信息（电话、邮箱、网站、社交账号、地址、服务、备注）以文字连同名片照片一起分享。免费版分享名片照片和姓名。</string>
+    <string name="info_gallery">付费方案在图库和照片查看器中以原尺寸显示名片照片，清晰到每个细节。免费版显示中等尺寸照片并禁止截屏。</string>
+    <string name="info_ai_starter">每次购买 Event Pass、Pro Yearly 或 Lifetime，都附赠 3 次 AI 调研和 3 次语音备注转写供试用。用邮箱登录即可领取。有效期 30 天，每次购买一次。</string>
+    <string name="info_research">调研会通过 Google 搜索在公开来源中查找此人及其公司：职位和背景、公司业务、规模和近期新闻、与你所售产品的关联、交谈要点、建议标签和一条现成的跟进消息，并附来源链接。不读取 LinkedIn 个人资料。</string>
+    <string name="info_voice">一条语音备注为最长 1 分钟的录音，会转写成文字，并附简短摘要、建议标签和跟进日期。更长的录音按每开始的一分钟计一条。</string>
+    <string name="info_expiry">资源包中的调研和语音备注自购买起 12 个月内可用。可随时再购买资源包，系统优先使用最早到期的部分。</string>
+    <string name="info_pack_rule">一个资源包含 30 次调研，或 150 条语音备注，或两者任意组合（1 次调研 = 5 条语音备注）。用滑块各选最多 100；价格会显示所需的资源包数量（单次最多 10 个）。</string>
 </resources>

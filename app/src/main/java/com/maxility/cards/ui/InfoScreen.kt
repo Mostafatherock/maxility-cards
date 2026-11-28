@@ -113,7 +113,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "## AI Pack",
         "AI features (voice-note transcription and lead research) use an online service and need a free account (sign-in by email). " +
             "They are paid with AI Packs: each pack gives a number of researches and voice notes, valid for 12 months from purchase. " +
-            "Unused researches and voice notes expire after that. A voice note is up to 2 minutes; a longer one counts as two. " +
+            "Unused researches and voice notes expire after that. A voice note is up to 1 minute; a longer one counts as one voice note per started minute. " +
             "Premium plans include a small starter allowance valid for 30 days. AI results can be wrong; check them before relying on them.",
         "## Your responsibilities",
         "Business cards contain other people's contact details. Use them in line with the laws that apply to you, " +

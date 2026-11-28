@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Raziskave in glasovni zapiski UI</string>
     <string name="ai_buy">Kupi paket UI</string>
     <string name="ai_pack_researches">Raziskave</string>
-    <string name="ai_pack_voice">Glasovni zapiski (vsak do 2 min)</string>
+    <string name="ai_pack_voice">Glasovni zapiski (vsak do 1 min)</string>
     <string name="ai_pack_packs">Paketi: %1$d</string>
     <string name="ai_pack_extra">+%1$d dodatnih glasovnih zapiskov zapolni zadnji paket</string>
     <string name="ai_pack_rule">1 raziskava = 5 glasovnih zapiskov · paket ima 30 raziskav ali 150 zapiskov</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Zdaj skenirajte zadnjo stran, če obstaja</string>
     <string name="scan_back_or_skip">Obrnite vizitko in jo fotografirajte ali tapnite »Brez zadnje strani«</string>
     <string name="nfc_waiting">Čakam na dotik…</string>
+    <string name="info_more">Več o: %1$s</string>
+    <string name="info_cards_free">Brezplačni paket v prvem mesecu shrani 25 novih vizitk, nato 20 vsak mesec. Shranjene vizitke vedno ostanejo v telefonu: še vedno jih lahko odprete, urejate in delite.</string>
+    <string name="info_cards_unlimited">Skenirajte in shranite poljubno število vizitk, dokler je paket aktiven. Ko se izteče, vse shranjene vizitke ostanejo v telefonu.</string>
+    <string name="info_export">Izvozite izbrane ali vse vizitke kot preglednico (CSV), ZIP s fotografijami in glasovnimi zapiski, datoteko stikov (.vcf), neposredno v stike telefona, datoteko koledarja (.ics) ali pripravljene CSV za HubSpot, Salesforce, Zoho CRM in Pipedrive.</string>
+    <string name="info_share">Plačljivi paketi delijo vse podatke vizitke kot besedilo (telefone, e-pošto, spletna mesta, družbena omrežja, naslov, storitve, zapiske) skupaj s fotografijami. Brezplačni paket deli fotografijo vizitke in ime.</string>
+    <string name="info_gallery">Plačljivi paketi prikažejo fotografije vizitk v polni velikosti v galeriji in pregledovalniku, dovolj ostre za vsako podrobnost. Brezplačni paket prikaže srednje velike fotografije in prepreči posnetke zaslona.</string>
+    <string name="info_ai_starter">Vsak nakup paketa Event Pass, Pro Yearly ali Lifetime vključuje 3 raziskave z UI in 3 prepise glasovnih zapiskov za preizkus. Prijavite se z e-pošto, da jih prejmete. Veljajo 30 dni, enkrat na nakup.</string>
+    <string name="info_research">Raziskava poišče osebo in njeno podjetje v javnih virih z Google Search: vlogo in ozadje, s čim se podjetje ukvarja, velikost in novice, zakaj je pomembna za to, kar prodajate, teme za pogovor, predlagano oznako in pripravljeno sporočilo za nadaljevanje, s povezavami do virov. Profilov LinkedIn ne bere.</string>
+    <string name="info_voice">Glasovni zapisek je posnetek do 1 minute. Prepiše se v besedilo, s kratkim povzetkom, predlaganimi oznakami in datumom nadaljevanja. Daljši posnetek šteje kot en zapisek za vsako začeto minuto.</string>
+    <string name="info_expiry">Raziskave in glasovne zapiske iz paketa lahko uporabite 12 mesecev od nakupa. Več paketov lahko kupite kadar koli; najprej se porabijo tisti, ki prej potečejo.</string>
+    <string name="info_pack_rule">En paket vsebuje 30 raziskav ali 150 glasovnih zapiskov ali poljubno kombinacijo (1 raziskava = 5 zapiskov). Z drsniki izberite do 100 vsakega; cena pokaže, koliko paketov je to (do 10 v enem nakupu).</string>
 </resources>

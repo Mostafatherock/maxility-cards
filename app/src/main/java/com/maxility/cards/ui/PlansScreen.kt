@@ -55,11 +55,11 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
     fun buy(p: Product) { context.findActivity()?.let { billing?.purchase(it, p) } }
 
     val paidFeatures = listOf(
-        stringResource(R.string.feat_cards_unlimited) to true,
-        stringResource(R.string.feat_export) to true,
-        stringResource(R.string.feat_share_full) to true,
-        stringResource(R.string.feat_gallery_full) to true,
-        stringResource(R.string.feat_ai_starter) to true,
+        Feature(stringResource(R.string.feat_cards_unlimited), true, stringResource(R.string.info_cards_unlimited)),
+        Feature(stringResource(R.string.feat_export), true, stringResource(R.string.info_export)),
+        Feature(stringResource(R.string.feat_share_full), true, stringResource(R.string.info_share)),
+        Feature(stringResource(R.string.feat_gallery_full), true, stringResource(R.string.info_gallery)),
+        Feature(stringResource(R.string.feat_ai_starter), true, stringResource(R.string.info_ai_starter)),
     )
     Scaffold(
         topBar = {
@@ -77,10 +77,10 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
             PlanCard(
                 title = stringResource(R.string.plan_free), price = "$0", detail = null,
                 features = listOf(
-                    stringResource(R.string.feat_cards_free) to true,
-                    stringResource(R.string.feat_export) to false,
-                    stringResource(R.string.feat_share_basic) to true,
-                    stringResource(R.string.feat_gallery_basic) to true,
+                    Feature(stringResource(R.string.feat_cards_free), true, stringResource(R.string.info_cards_free)),
+                    Feature(stringResource(R.string.feat_export), false, stringResource(R.string.info_export)),
+                    Feature(stringResource(R.string.feat_share_basic), true, stringResource(R.string.info_share)),
+                    Feature(stringResource(R.string.feat_gallery_basic), true, stringResource(R.string.info_gallery)),
                 ),
                 isCurrent = current == Plan.Free, highlighted = false, onBuy = null,
             )
@@ -106,7 +106,10 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
                 SectionBox {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.ai_pack_title), style = MaterialTheme.typography.titleMedium)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(stringResource(R.string.ai_pack_title), style = MaterialTheme.typography.titleMedium)
+                                InfoButton(stringResource(R.string.ai_pack_title), stringResource(R.string.info_pack_rule))
+                            }
                             Text(stringResource(R.string.ai_pack_detail), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(Modifier.width(8.dp))
@@ -123,12 +126,15 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
     }
 }
 
+/** One line of a plan: its text, whether the plan includes it, and the (?) explanation. */
+private data class Feature(val text: String, val included: Boolean, val info: String? = null)
+
 @Composable
 private fun PlanCard(
     title: String,
     price: String,
     detail: String?,
-    features: List<Pair<String, Boolean>>,
+    features: List<Feature>,
     isCurrent: Boolean,
     highlighted: Boolean,
     onBuy: (() -> Unit)?,
@@ -161,7 +167,7 @@ private fun PlanCard(
                 }
                 Text(price, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
-            features.forEach { (text, included) ->
+            features.forEach { (text, included, info) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         if (included) Icons.Filled.Check else Icons.Filled.Remove, null, Modifier.size(18.dp),
@@ -169,9 +175,10 @@ private fun PlanCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text, style = MaterialTheme.typography.bodyMedium,
+                        text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
                         color = if (included) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
                     )
+                    if (info != null) InfoButton(text, info)
                 }
             }
             if (onBuy != null) {

@@ -51,10 +51,11 @@ describe("fitToQuantity (user changed the quantity in Google Play's sheet)", () 
 });
 
 describe("voice notes per recording", () => {
-  it("up to 2 minutes is one note; longer counts as more", () => {
+  it("up to 1 minute is one note; each started minute counts as one more", () => {
     expect(voiceNotesFor(30, cfg)).toBe(1);
-    expect(voiceNotesFor(120, cfg)).toBe(1);
-    expect(voiceNotesFor(121, cfg)).toBe(2);
+    expect(voiceNotesFor(60, cfg)).toBe(1);
+    expect(voiceNotesFor(61, cfg)).toBe(2);
+    expect(voiceNotesFor(150, cfg)).toBe(3);
     expect(voiceNotesFor(0, cfg)).toBe(1);
   });
 });

@@ -368,7 +368,7 @@
     <string name="ai_balance_title">AI researches and voice notes</string>
     <string name="ai_buy">Buy AI Pack</string>
     <string name="ai_pack_researches">Researches</string>
-    <string name="ai_pack_voice">Voice notes (up to 2 min each)</string>
+    <string name="ai_pack_voice">Voice notes (up to 1 min each)</string>
     <string name="ai_pack_packs">Packs: %1$d</string>
     <string name="ai_pack_extra">+%1$d extra voice notes to fill the last pack</string>
     <string name="ai_pack_rule">1 research = 5 voice notes · a pack holds 30 researches or 150 voice notes</string>
@@ -450,4 +450,15 @@
     <string name="scan_back_now">Now scan the back, if there is one</string>
     <string name="scan_back_or_skip">Flip the card and take a photo, or tap “No back”</string>
     <string name="nfc_waiting">Waiting for a tap…</string>
+    <string name="info_more">More about: %1$s</string>
+    <string name="info_cards_free">The free plan saves 25 new cards in your first month and 20 new cards every month after that. Cards you have already saved always stay on your phone: you can still open, edit and share them.</string>
+    <string name="info_cards_unlimited">Scan and save as many cards as you like while the plan is active. If it ends, every card you saved stays on your phone.</string>
+    <string name="info_export">Export selected or all cards as a spreadsheet (CSV), a ZIP with photos and voice notes, a contacts file (.vcf), straight to your phone contacts, a calendar file (.ics), or CSVs ready to import into HubSpot, Salesforce, Zoho CRM and Pipedrive.</string>
+    <string name="info_share">Paid plans share all of a card’s details as text (phones, emails, websites, social, address, services, notes), together with the card photos. The free plan shares the card photo and the name.</string>
+    <string name="info_gallery">Paid plans show card photos in full size in Gallery view and in the photo viewer, sharp enough to read every detail. The free plan shows medium-size photos and blocks screenshots of them.</string>
+    <string name="info_ai_starter">Every Event Pass, Pro Yearly or Lifetime purchase includes 3 AI researches and 3 voice-note transcriptions to try. Sign in with your email to claim them. They are valid for 30 days, once per purchase.</string>
+    <string name="info_research">A research looks up the person and their company in public sources with Google Search: their role and background, what the company does, its size and recent news, why they matter to what you sell, talking points, a suggested tag and a ready follow-up message, with links to the sources. It doesn’t read LinkedIn profiles.</string>
+    <string name="info_voice">A voice note is up to 1 minute of recording. It is written out as text, with a short summary, suggested tags and a follow-up date. A longer recording counts as one voice note per started minute.</string>
+    <string name="info_expiry">Researches and voice notes from a pack can be used for 12 months from the purchase. You can buy more packs at any time; the ones that expire soonest are used first.</string>
+    <string name="info_pack_rule">One pack holds 30 researches, or 150 voice notes, or any mix of the two (1 research = 5 voice notes). Choose up to 100 of each with the sliders; the price shows how many packs that takes (up to 10 in one purchase).</string>
 </resources>

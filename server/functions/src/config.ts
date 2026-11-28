@@ -43,7 +43,7 @@ export const DEFAULTS: AppConfig = {
   researchesPerPack: 30,
   voicePerResearch: 5,
   maxPacksPerPurchase: 10,
-  voiceNoteSeconds: 120,
+  voiceNoteSeconds: 60,
   dailyResearchLimit: 40,
   dailyVoiceLimit: 120,
   voiceModels: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],

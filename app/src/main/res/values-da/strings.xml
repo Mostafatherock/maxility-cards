@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AI-research og talenoter</string>
     <string name="ai_buy">Køb AI-pakke</string>
     <string name="ai_pack_researches">Research</string>
-    <string name="ai_pack_voice">Talenoter (op til 2 min hver)</string>
+    <string name="ai_pack_voice">Talenoter (op til 1 min hver)</string>
     <string name="ai_pack_packs">Pakker: %1$d</string>
     <string name="ai_pack_extra">+%1$d ekstra talenoter fylder den sidste pakke</string>
     <string name="ai_pack_rule">1 research = 5 talenoter · en pakke rummer 30 research eller 150 talenoter</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Scan nu bagsiden, hvis der er en</string>
     <string name="scan_back_or_skip">Vend kortet og tag et billede, eller tryk på ”Ingen bagside”</string>
     <string name="nfc_waiting">Venter på berøring…</string>
+    <string name="info_more">Mere om: %1$s</string>
+    <string name="info_cards_free">Gratisplanen gemmer 25 nye kort den første måned og derefter 20 hver måned. Kort, du allerede har gemt, bliver altid på telefonen: du kan stadig åbne, redigere og dele dem.</string>
+    <string name="info_cards_unlimited">Scan og gem så mange kort, du vil, mens planen er aktiv. Hvis den udløber, bliver alle gemte kort på telefonen.</string>
+    <string name="info_export">Eksportér valgte eller alle kort som regneark (CSV), ZIP med fotos og talenoter, kontaktfil (.vcf), direkte til telefonens kontakter, kalenderfil (.ics) eller færdige CSV-filer til HubSpot, Salesforce, Zoho CRM og Pipedrive.</string>
+    <string name="info_share">Betalte planer deler alle kortets oplysninger som tekst (telefon, e-mail, websites, sociale medier, adresse, ydelser, noter) sammen med billederne. Gratisplanen deler kortets billede og navnet.</string>
+    <string name="info_gallery">Betalte planer viser kortbilleder i fuld størrelse i galleriet og billedviseren, skarpe nok til at læse hver detalje. Gratisplanen viser mellemstore billeder og blokerer skærmbilleder.</string>
+    <string name="info_ai_starter">Hvert køb af Event Pass, Pro Yearly eller Lifetime giver 3 AI-research og 3 transskriptioner af talenoter at prøve. Log ind med din e-mail for at få dem. De gælder i 30 dage, én gang pr. køb.</string>
+    <string name="info_research">En research slår personen og virksomheden op i offentlige kilder med Google Søgning: rolle og baggrund, hvad virksomheden laver, størrelse og seneste nyt, hvorfor de er vigtige for det, du sælger, samtaleemner, et foreslået tag og en færdig opfølgningsbesked, med links til kilderne. LinkedIn-profiler læses ikke.</string>
+    <string name="info_voice">En talenote er en optagelse på op til 1 minut. Den skrives ud som tekst med et kort resumé, foreslåede tags og en opfølgningsdato. En længere optagelse tæller som én talenote pr. påbegyndt minut.</string>
+    <string name="info_expiry">Research og talenoter fra en pakke kan bruges i 12 måneder fra købet. Du kan altid købe flere pakker; dem, der udløber først, bruges først.</string>
+    <string name="info_pack_rule">En pakke indeholder 30 research, eller 150 talenoter, eller en hvilken som helst blanding (1 research = 5 talenoter). Vælg op til 100 af hver med skyderne; prisen viser, hvor mange pakker det kræver (op til 10 pr. køb).</string>
 </resources>

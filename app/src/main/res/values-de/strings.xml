@@ -342,7 +342,7 @@
     <string name="ai_balance_title">KI-Recherchen und Sprachnotizen</string>
     <string name="ai_buy">KI-Paket kaufen</string>
     <string name="ai_pack_researches">Recherchen</string>
-    <string name="ai_pack_voice">Sprachnotizen (je bis 2 Min.)</string>
+    <string name="ai_pack_voice">Sprachnotizen (je bis 1 Min.)</string>
     <string name="ai_pack_packs">Pakete: %1$d</string>
     <string name="ai_pack_extra">+%1$d zusätzliche Sprachnotizen füllen das letzte Paket</string>
     <string name="ai_pack_rule">1 Recherche = 5 Sprachnotizen · ein Paket fasst 30 Recherchen oder 150 Sprachnotizen</string>
@@ -424,4 +424,15 @@
     <string name="scan_back_now">Jetzt die Rückseite scannen, falls vorhanden</string>
     <string name="scan_back_or_skip">Karte umdrehen und fotografieren oder „Keine Rückseite“ tippen</string>
     <string name="nfc_waiting">Warte auf Berührung…</string>
+    <string name="info_more">Mehr dazu: %1$s</string>
+    <string name="info_cards_free">Der kostenlose Plan speichert im ersten Monat 25 neue Karten und danach jeden Monat 20. Bereits gespeicherte Karten bleiben immer auf deinem Handy: Du kannst sie weiterhin öffnen, bearbeiten und teilen.</string>
+    <string name="info_cards_unlimited">Scanne und speichere so viele Karten, wie du willst, solange der Plan aktiv ist. Endet er, bleiben alle gespeicherten Karten auf deinem Handy.</string>
+    <string name="info_export">Exportiere ausgewählte oder alle Karten als Tabelle (CSV), als ZIP mit Fotos und Sprachnotizen, als Kontaktdatei (.vcf), direkt in die Handy-Kontakte, als Kalenderdatei (.ics) oder als fertige CSVs für HubSpot, Salesforce, Zoho CRM und Pipedrive.</string>
+    <string name="info_share">Bezahlte Pläne teilen alle Angaben einer Karte als Text (Telefon, E-Mail, Websites, Social Media, Adresse, Leistungen, Notizen), zusammen mit den Kartenfotos. Der kostenlose Plan teilt das Kartenfoto und den Namen.</string>
+    <string name="info_gallery">Bezahlte Pläne zeigen Kartenfotos in der Galerie und im Fotobetrachter in voller Größe, scharf genug für jedes Detail. Der kostenlose Plan zeigt mittelgroße Fotos und sperrt Bildschirmfotos davon.</string>
+    <string name="info_ai_starter">Jeder Kauf von Event Pass, Pro Yearly oder Lifetime enthält 3 KI-Recherchen und 3 Sprachnotiz-Transkriptionen zum Ausprobieren. Melde dich mit deiner E-Mail an, um sie zu erhalten. Sie gelten 30 Tage, einmal pro Kauf.</string>
+    <string name="info_research">Eine Recherche sucht die Person und ihre Firma in öffentlichen Quellen per Google-Suche: Rolle und Werdegang, was die Firma macht, Größe und aktuelle News, warum sie für dein Angebot wichtig ist, Gesprächspunkte, ein Tag-Vorschlag und eine fertige Follow-up-Nachricht, mit Links zu den Quellen. LinkedIn-Profile werden nicht gelesen.</string>
+    <string name="info_voice">Eine Sprachnotiz ist eine Aufnahme von bis zu 1 Minute. Sie wird als Text ausgeschrieben, mit kurzer Zusammenfassung, Tag-Vorschlägen und einem Follow-up-Datum. Eine längere Aufnahme zählt als eine Sprachnotiz pro angefangener Minute.</string>
+    <string name="info_expiry">Recherchen und Sprachnotizen aus einem Pack sind 12 Monate ab Kauf nutzbar. Du kannst jederzeit weitere Packs kaufen; die zuerst ablaufenden werden zuerst verbraucht.</string>
+    <string name="info_pack_rule">Ein Pack enthält 30 Recherchen oder 150 Sprachnotizen oder eine beliebige Mischung (1 Recherche = 5 Sprachnotizen). Wähle mit den Reglern bis zu 100 von jedem; der Preis zeigt, wie viele Packs das sind (bis zu 10 pro Kauf).</string>
 </resources>

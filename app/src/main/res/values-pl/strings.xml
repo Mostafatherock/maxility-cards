@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Wyszukiwania i notatki głosowe AI</string>
     <string name="ai_buy">Kup pakiet AI</string>
     <string name="ai_pack_researches">Wyszukiwania</string>
-    <string name="ai_pack_voice">Notatki głosowe (do 2 min każda)</string>
+    <string name="ai_pack_voice">Notatki głosowe (do 1 min każda)</string>
     <string name="ai_pack_packs">Pakiety: %1$d</string>
     <string name="ai_pack_extra">+%1$d dodatkowych notatek głosowych dopełnia ostatni pakiet</string>
     <string name="ai_pack_rule">1 wyszukiwanie = 5 notatek głosowych · pakiet to 30 wyszukiwań lub 150 notatek</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Teraz zeskanuj tył, jeśli jest</string>
     <string name="scan_back_or_skip">Odwróć wizytówkę i zrób zdjęcie albo dotknij „Bez tyłu”</string>
     <string name="nfc_waiting">Czekam na zbliżenie…</string>
+    <string name="info_more">Więcej: %1$s</string>
+    <string name="info_cards_free">Plan darmowy zapisuje 25 nowych wizytówek w pierwszym miesiącu, a potem 20 miesięcznie. Zapisane wizytówki zawsze zostają w telefonie: nadal możesz je otwierać, edytować i udostępniać.</string>
+    <string name="info_cards_unlimited">Skanuj i zapisuj dowolnie wiele wizytówek, dopóki plan jest aktywny. Gdy się skończy, wszystkie zapisane wizytówki zostają w telefonie.</string>
+    <string name="info_export">Eksportuj wybrane lub wszystkie wizytówki jako arkusz (CSV), ZIP ze zdjęciami i notatkami głosowymi, plik kontaktów (.vcf), bezpośrednio do kontaktów w telefonie, plik kalendarza (.ics) lub gotowe pliki CSV dla HubSpot, Salesforce, Zoho CRM i Pipedrive.</string>
+    <string name="info_share">Płatne plany udostępniają wszystkie dane wizytówki jako tekst (telefony, e-maile, strony, media społecznościowe, adres, usługi, notatki) razem ze zdjęciami. Plan darmowy udostępnia zdjęcie wizytówki i nazwisko.</string>
+    <string name="info_gallery">Płatne plany pokazują zdjęcia wizytówek w pełnym rozmiarze w galerii i przeglądarce, na tyle ostre, by odczytać każdy szczegół. Plan darmowy pokazuje zdjęcia średniej wielkości i blokuje zrzuty ekranu.</string>
+    <string name="info_ai_starter">Każdy zakup Event Pass, Pro Yearly lub Lifetime zawiera 3 wyszukiwania AI i 3 transkrypcje notatek głosowych na próbę. Zaloguj się e-mailem, aby je odebrać. Ważne 30 dni, raz na zakup.</string>
+    <string name="info_research">Wyszukiwanie sprawdza osobę i jej firmę w publicznych źródłach przez Google Search: stanowisko i doświadczenie, czym zajmuje się firma, jej wielkość i najnowsze wiadomości, dlaczego jest ważna dla tego, co sprzedajesz, tematy do rozmowy, sugerowany tag i gotową wiadomość follow-up, z linkami do źródeł. Nie czyta profili LinkedIn.</string>
+    <string name="info_voice">Notatka głosowa to nagranie do 1 minuty. Zostaje zapisana jako tekst, z krótkim podsumowaniem, sugerowanymi tagami i datą kontaktu. Dłuższe nagranie liczy się jako jedna notatka za każdą rozpoczętą minutę.</string>
+    <string name="info_expiry">Wyszukiwania i notatki głosowe z pakietu można wykorzystać przez 12 miesięcy od zakupu. Możesz w każdej chwili dokupić pakiety; najpierw zużywane są te, które wygasają najwcześniej.</string>
+    <string name="info_pack_rule">Pakiet zawiera 30 wyszukiwań albo 150 notatek głosowych, albo dowolne połączenie (1 wyszukiwanie = 5 notatek). Suwakami wybierz do 100 każdego; cena pokazuje, ile pakietów to wymaga (do 10 w jednym zakupie).</string>
 </resources>

@@ -21,6 +21,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.maxility.cards.R
 
 /*
  * Shared building blocks (design-system/README.md): every screen uses these so the same thing looks the
@@ -127,5 +143,28 @@ fun SmallChip(text: String, color: Color = MaterialTheme.colorScheme.secondaryCo
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
         )
+    }
+}
+
+/**
+ * Small (?) button next to a line on the plans / AI Pack screens. Opens a short sheet explaining what the line
+ * means (works offline and keeps the user on the purchase screen).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun InfoButton(title: String, body: String, modifier: Modifier = Modifier) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    IconButton(onClick = { open = true }, modifier = modifier.size(32.dp)) {
+        Icon(
+            Icons.AutoMirrored.Filled.HelpOutline, stringResource(R.string.info_more, title),
+            Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    if (open) ModalBottomSheet(onDismissRequest = { open = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.heightIn(min = 8.dp))
+            Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

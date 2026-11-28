@@ -342,7 +342,7 @@
     <string name="ai_balance_title">Recherches et notes vocales IA</string>
     <string name="ai_buy">Acheter un pack IA</string>
     <string name="ai_pack_researches">Recherches</string>
-    <string name="ai_pack_voice">Notes vocales (jusqu’à 2 min chacune)</string>
+    <string name="ai_pack_voice">Notes vocales (jusqu’à 1 min chacune)</string>
     <string name="ai_pack_packs">Packs : %1$d</string>
     <string name="ai_pack_extra">+%1$d notes vocales en plus pour compléter le dernier pack</string>
     <string name="ai_pack_rule">1 recherche = 5 notes vocales · un pack contient 30 recherches ou 150 notes vocales</string>
@@ -424,4 +424,15 @@
     <string name="scan_back_now">Scannez maintenant le verso, s’il y en a un</string>
     <string name="scan_back_or_skip">Retournez la carte et prenez une photo, ou touchez « Pas de verso »</string>
     <string name="nfc_waiting">En attente d’un contact…</string>
+    <string name="info_more">En savoir plus : %1$s</string>
+    <string name="info_cards_free">Le forfait gratuit enregistre 25 nouvelles cartes le premier mois, puis 20 par mois. Les cartes déjà enregistrées restent toujours sur votre téléphone : vous pouvez toujours les ouvrir, les modifier et les partager.</string>
+    <string name="info_cards_unlimited">Scannez et enregistrez autant de cartes que vous voulez tant que le forfait est actif. S’il prend fin, toutes vos cartes restent sur votre téléphone.</string>
+    <string name="info_export">Exportez les cartes choisies ou toutes vos cartes en tableau (CSV), en ZIP avec photos et notes vocales, en fichier de contacts (.vcf), directement dans les contacts du téléphone, en fichier d’agenda (.ics) ou en CSV prêts pour HubSpot, Salesforce, Zoho CRM et Pipedrive.</string>
+    <string name="info_share">Les forfaits payants partagent toutes les informations de la carte en texte (téléphones, e-mails, sites, réseaux sociaux, adresse, services, notes), avec les photos de la carte. Le forfait gratuit partage la photo de la carte et le nom.</string>
+    <string name="info_gallery">Les forfaits payants affichent les photos des cartes en taille réelle dans la galerie et la visionneuse, assez nettes pour lire chaque détail. Le forfait gratuit affiche des photos de taille moyenne et bloque les captures d’écran.</string>
+    <string name="info_ai_starter">Chaque achat d’Event Pass, Pro Yearly ou Lifetime inclut 3 recherches IA et 3 transcriptions de notes vocales à essayer. Connectez-vous avec votre e-mail pour les obtenir. Valables 30 jours, une fois par achat.</string>
+    <string name="info_research">Une recherche trouve la personne et son entreprise dans des sources publiques avec Google Search : son poste et son parcours, l’activité de l’entreprise, sa taille et son actualité, pourquoi elle compte pour ce que vous vendez, des sujets de conversation, une étiquette suggérée et un message de suivi prêt, avec les liens des sources. Les profils LinkedIn ne sont pas lus.</string>
+    <string name="info_voice">Une note vocale correspond à un enregistrement de 1 minute maximum. Elle est transcrite en texte, avec un court résumé, des étiquettes suggérées et une date de relance. Un enregistrement plus long compte une note vocale par minute entamée.</string>
+    <string name="info_expiry">Les recherches et notes vocales d’un pack sont utilisables pendant 12 mois après l’achat. Vous pouvez acheter d’autres packs à tout moment ; ceux qui expirent le plus tôt sont utilisés en premier.</string>
+    <string name="info_pack_rule">Un pack contient 30 recherches, ou 150 notes vocales, ou n’importe quel mélange (1 recherche = 5 notes vocales). Choisissez jusqu’à 100 de chaque avec les curseurs ; le prix indique le nombre de packs nécessaires (jusqu’à 10 par achat).</string>
 </resources>

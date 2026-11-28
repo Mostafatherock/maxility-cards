@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Tekoälyhaut ja äänimuistiinpanot</string>
     <string name="ai_buy">Osta tekoälypaketti</string>
     <string name="ai_pack_researches">Haut</string>
-    <string name="ai_pack_voice">Äänimuistiinpanot (enintään 2 min)</string>
+    <string name="ai_pack_voice">Äänimuistiinpanot (enintään 1 min)</string>
     <string name="ai_pack_packs">Paketteja: %1$d</string>
     <string name="ai_pack_extra">+%1$d ylimääräistä äänimuistiinpanoa täyttää viimeisen paketin</string>
     <string name="ai_pack_rule">1 haku = 5 äänimuistiinpanoa · paketissa on 30 hakua tai 150 äänimuistiinpanoa</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Skannaa nyt kääntöpuoli, jos sellainen on</string>
     <string name="scan_back_or_skip">Käännä kortti ja ota kuva tai napauta ”Ei takapuolta”</string>
     <string name="nfc_waiting">Odotetaan kosketusta…</string>
+    <string name="info_more">Lisätietoja: %1$s</string>
+    <string name="info_cards_free">Ilmaisversio tallentaa ensimmäisenä kuukautena 25 uutta korttia ja sen jälkeen 20 kuukaudessa. Jo tallennetut kortit pysyvät aina puhelimessa: voit edelleen avata, muokata ja jakaa niitä.</string>
+    <string name="info_cards_unlimited">Skannaa ja tallenna niin monta korttia kuin haluat, kun tilaus on voimassa. Kun se päättyy, kaikki tallennetut kortit jäävät puhelimeen.</string>
+    <string name="info_export">Vie valitut tai kaikki kortit taulukkona (CSV), ZIP-tiedostona kuvien ja äänimuistiinpanojen kanssa, yhteystietotiedostona (.vcf), suoraan puhelimen yhteystietoihin, kalenteritiedostona (.ics) tai valmiina CSV-tiedostoina HubSpotiin, Salesforceen, Zoho CRM:ään ja Pipedriveen.</string>
+    <string name="info_share">Maksulliset versiot jakavat kaikki kortin tiedot tekstinä (puhelin, sähköposti, verkkosivut, some, osoite, palvelut, muistiinpanot) korttikuvien kanssa. Ilmaisversio jakaa korttikuvan ja nimen.</string>
+    <string name="info_gallery">Maksulliset versiot näyttävät korttikuvat täysikokoisina galleriassa ja kuvanäkymässä, niin tarkkoina, että jokainen yksityiskohta erottuu. Ilmaisversio näyttää keskikokoiset kuvat ja estää kuvakaappaukset.</string>
+    <string name="info_ai_starter">Jokainen Event Pass-, Pro Yearly- tai Lifetime-osto sisältää kokeiltavaksi 3 tekoälyhakua ja 3 äänimuistiinpanon litterointia. Kirjaudu sähköpostilla saadaksesi ne. Ne ovat voimassa 30 päivää, kerran ostoa kohden.</string>
+    <string name="info_research">Haku etsii henkilön ja yrityksen julkisista lähteistä Google-haulla: rooli ja tausta, mitä yritys tekee, sen koko ja tuoreet uutiset, miksi se on tärkeä sille, mitä myyt, keskusteluaiheet, ehdotettu tunniste ja valmis jatkoviesti, lähdelinkkeineen. LinkedIn-profiileja ei lueta.</string>
+    <string name="info_voice">Äänimuistiinpano on enintään 1 minuutin tallenne. Se kirjoitetaan tekstiksi lyhyen yhteenvedon, ehdotettujen tunnisteiden ja jatkopäivän kanssa. Pidempi tallenne lasketaan yhdeksi muistiinpanoksi jokaista alkanutta minuuttia kohden.</string>
+    <string name="info_expiry">Paketin haut ja äänimuistiinpanot ovat käytettävissä 12 kuukautta ostosta. Voit ostaa lisää paketteja milloin tahansa; ensin käytetään ne, jotka vanhenevat ensimmäisinä.</string>
+    <string name="info_pack_rule">Yksi paketti sisältää 30 hakua tai 150 äänimuistiinpanoa tai minkä tahansa yhdistelmän (1 haku = 5 äänimuistiinpanoa). Valitse liukusäätimillä enintään 100 kumpaakin; hinta näyttää, montako pakettia siihen tarvitaan (enintään 10 kerralla).</string>
 </resources>

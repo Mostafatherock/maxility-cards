@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Prieskumy a hlasové poznámky AI</string>
     <string name="ai_buy">Kúpiť balík AI</string>
     <string name="ai_pack_researches">Prieskumy</string>
-    <string name="ai_pack_voice">Hlasové poznámky (každá do 2 min)</string>
+    <string name="ai_pack_voice">Hlasové poznámky (každá do 1 min)</string>
     <string name="ai_pack_packs">Balíky: %1$d</string>
     <string name="ai_pack_extra">+%1$d hlasových poznámok navyše doplní posledný balík</string>
     <string name="ai_pack_rule">1 prieskum = 5 hlasových poznámok · balík má 30 prieskumov alebo 150 poznámok</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Teraz naskenujte zadnú stranu, ak ju má</string>
     <string name="scan_back_or_skip">Otočte vizitku a odfoťte ju, alebo ťuknite na „Bez zadnej strany“</string>
     <string name="nfc_waiting">Čakám na priloženie…</string>
+    <string name="info_more">Viac o: %1$s</string>
+    <string name="info_cards_free">Bezplatný plán uloží v prvom mesiaci 25 nových vizitiek a potom 20 každý mesiac. Uložené vizitky vždy zostanú v telefóne: môžete ich ďalej otvárať, upravovať a zdieľať.</string>
+    <string name="info_cards_unlimited">Skenujte a ukladajte ľubovoľne veľa vizitiek, kým je plán aktívny. Keď skončí, všetky uložené vizitky zostanú v telefóne.</string>
+    <string name="info_export">Exportujte vybrané alebo všetky vizitky ako tabuľku (CSV), ZIP s fotkami a hlasovými poznámkami, súbor kontaktov (.vcf), priamo do kontaktov v telefóne, súbor kalendára (.ics) alebo pripravené CSV pre HubSpot, Salesforce, Zoho CRM a Pipedrive.</string>
+    <string name="info_share">Platené plány zdieľajú všetky údaje vizitky ako text (telefóny, e-maily, weby, sociálne siete, adresu, služby, poznámky) spolu s fotkami. Bezplatný plán zdieľa fotku vizitky a meno.</string>
+    <string name="info_gallery">Platené plány zobrazujú fotky vizitiek v plnej veľkosti v galérii a prehliadači, dosť ostré na každý detail. Bezplatný plán zobrazuje stredne veľké fotky a blokuje snímky obrazovky.</string>
+    <string name="info_ai_starter">Každý nákup Event Pass, Pro Yearly alebo Lifetime obsahuje 3 AI prieskumy a 3 prepisy hlasových poznámok na vyskúšanie. Prihláste sa e-mailom a získajte ich. Platia 30 dní, raz za nákup.</string>
+    <string name="info_research">Prieskum vyhľadá osobu a jej firmu vo verejných zdrojoch cez Google Search: pozíciu a skúsenosti, čím sa firma zaoberá, veľkosť a novinky, prečo je dôležitá pre to, čo predávate, témy na rozhovor, navrhnutý štítok a pripravenú správu na nadviazanie, s odkazmi na zdroje. Profily LinkedIn nečíta.</string>
+    <string name="info_voice">Hlasová poznámka je nahrávka do 1 minúty. Prepíše sa na text s krátkym zhrnutím, navrhnutými štítkami a dátumom nadviazania. Dlhšia nahrávka sa počíta ako jedna poznámka za každú začatú minútu.</string>
+    <string name="info_expiry">Prieskumy a hlasové poznámky z balíka môžete využiť 12 mesiacov od nákupu. Ďalšie balíky môžete kúpiť kedykoľvek; najprv sa minú tie, ktoré vypršia najskôr.</string>
+    <string name="info_pack_rule">Balík obsahuje 30 prieskumov, alebo 150 hlasových poznámok, alebo ľubovoľnú kombináciu (1 prieskum = 5 poznámok). Posuvníkmi vyberte až 100 z každého; cena ukazuje, koľko balíkov to je (až 10 v jednom nákupe).</string>
 </resources>

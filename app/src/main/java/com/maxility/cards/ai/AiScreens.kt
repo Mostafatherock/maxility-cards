@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import com.maxility.cards.R
 import com.maxility.cards.billing.PlayBilling
 import com.maxility.cards.ui.SectionBox
+import com.maxility.cards.ui.InfoButton
 import com.maxility.cards.ui.SmallChip
 import com.maxility.cards.ui.findActivity
 import kotlinx.coroutines.launch
@@ -230,16 +231,23 @@ fun AiPackScreen(ai: AiService, billing: PlayBilling?, onBack: () -> Unit) {
             SectionBox {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.ai_pack_researches), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.ai_pack_researches), style = MaterialTheme.typography.titleSmall)
+                        InfoButton(stringResource(R.string.ai_pack_researches), stringResource(R.string.info_research))
+                        Spacer(Modifier.weight(1f))
                         Text("$researches", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Slider(value = researches.toFloat(), onValueChange = { researches = it.toInt() }, valueRange = 0f..100f, steps = 99)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.ai_pack_voice), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.ai_pack_voice), style = MaterialTheme.typography.titleSmall)
+                        InfoButton(stringResource(R.string.ai_pack_voice), stringResource(R.string.info_voice))
+                        Spacer(Modifier.weight(1f))
                         Text("$voice", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
                     Slider(value = voice.toFloat(), onValueChange = { voice = it.toInt() }, valueRange = 0f..100f, steps = 99)
-                    Text(stringResource(R.string.ai_pack_rule), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.ai_pack_rule), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        InfoButton(stringResource(R.string.ai_pack_title), stringResource(R.string.info_pack_rule))
+                    }
                     TextButton(onClick = { researches = 20; voice = 50 }) { Text(stringResource(R.string.ai_pack_reset)) }
                 }
             }
@@ -248,7 +256,10 @@ fun AiPackScreen(ai: AiService, billing: PlayBilling?, onBack: () -> Unit) {
                     Text(stringResource(R.string.ai_pack_packs, packs), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(stringResource(R.string.ai_balance, researches, voice + extraVoice), style = MaterialTheme.typography.titleMedium)
                     if (extraVoice > 0) Text(stringResource(R.string.ai_pack_extra, extraVoice), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.ai_pack_expiry), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.ai_pack_expiry), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        InfoButton(stringResource(R.string.ai_pack_expiry), stringResource(R.string.info_expiry))
+                    }
                 }
             }
             Button(

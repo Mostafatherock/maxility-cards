@@ -341,7 +341,7 @@
     <string name="ai_balance_title">MI-keresések és hangjegyzetek</string>
     <string name="ai_buy">MI-csomag vásárlása</string>
     <string name="ai_pack_researches">Keresések</string>
-    <string name="ai_pack_voice">Hangjegyzetek (egyenként max. 2 perc)</string>
+    <string name="ai_pack_voice">Hangjegyzetek (egyenként max. 1 perc)</string>
     <string name="ai_pack_packs">Csomagok: %1$d</string>
     <string name="ai_pack_extra">+%1$d extra hangjegyzet tölti ki az utolsó csomagot</string>
     <string name="ai_pack_rule">1 keresés = 5 hangjegyzet · egy csomag 30 keresés vagy 150 hangjegyzet</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Most olvassa be a hátoldalt, ha van</string>
     <string name="scan_back_or_skip">Fordítsa meg a kártyát és fotózza le, vagy koppintson a „Nincs hátlap” gombra</string>
     <string name="nfc_waiting">Várakozás az érintésre…</string>
+    <string name="info_more">Bővebben: %1$s</string>
+    <string name="info_cards_free">Az ingyenes csomag az első hónapban 25, utána havonta 20 új kártyát ment. A már mentett kártyák mindig a telefonon maradnak: továbbra is megnyithatók, szerkeszthetők és megoszthatók.</string>
+    <string name="info_cards_unlimited">Amíg a csomag aktív, annyi kártyát olvashat be és menthet, amennyit csak szeretne. Ha lejár, minden mentett kártya a telefonon marad.</string>
+    <string name="info_export">A kiválasztott vagy az összes kártya exportálható táblázatként (CSV), fotókat és hangjegyzeteket tartalmazó ZIP-ként, névjegyfájlként (.vcf), közvetlenül a telefon névjegyei közé, naptárfájlként (.ics), vagy HubSpot, Salesforce, Zoho CRM és Pipedrive importra kész CSV-ként.</string>
+    <string name="info_share">A fizetős csomagok a kártya minden adatát szövegként osztják meg (telefon, e-mail, weboldal, közösségi oldalak, cím, szolgáltatások, jegyzetek), a kártya fotóival együtt. Az ingyenes csomag a kártya fotóját és a nevet osztja meg.</string>
+    <string name="info_gallery">A fizetős csomagok teljes méretben mutatják a kártyák fotóit a galériában és a képnézőben, minden részlet olvasható. Az ingyenes csomag közepes méretű fotókat mutat, és tiltja róluk a képernyőképet.</string>
+    <string name="info_ai_starter">Minden Event Pass, Pro Yearly vagy Lifetime vásárlás 3 MI-kutatást és 3 hangjegyzet-átiratot tartalmaz kipróbálásra. Jelentkezzen be e-maillel az igényléshez. 30 napig érvényesek, vásárlásonként egyszer.</string>
+    <string name="info_research">A kutatás nyilvános forrásokban keresi meg a személyt és a cégét a Google Kereséssel: szerepkör és háttér, a cég tevékenysége, mérete és friss hírei, miért fontos ahhoz, amit Ön árul, beszélgetési témák, javasolt címke és kész utókövető üzenet, a források linkjeivel. LinkedIn-profilokat nem olvas.</string>
+    <string name="info_voice">Egy hangjegyzet legfeljebb 1 perces felvétel. Szöveggé alakul rövid összefoglalóval, javasolt címkékkel és utókövetési dátummal. A hosszabb felvétel minden megkezdett perce egy hangjegyzetnek számít.</string>
+    <string name="info_expiry">A csomag kutatásai és hangjegyzetei a vásárlástól számított 12 hónapig használhatók. Bármikor vehet további csomagokat; először a hamarabb lejárók fogynak.</string>
+    <string name="info_pack_rule">Egy csomag 30 kutatást vagy 150 hangjegyzetet vagy ezek tetszőleges keverékét tartalmazza (1 kutatás = 5 hangjegyzet). A csúszkákkal mindegyikből 100-ig választhat; az ár mutatja, hány csomag kell hozzá (egy vásárlásban legfeljebb 10).</string>
 </resources>

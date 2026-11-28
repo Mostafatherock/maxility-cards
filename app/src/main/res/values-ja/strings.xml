@@ -341,7 +341,7 @@
     <string name="ai_balance_title">AIリサーチとボイスメモ</string>
     <string name="ai_buy">AIパックを購入</string>
     <string name="ai_pack_researches">リサーチ</string>
-    <string name="ai_pack_voice">ボイスメモ（各2分まで）</string>
+    <string name="ai_pack_voice">ボイスメモ（各1分まで）</string>
     <string name="ai_pack_packs">パック数：%1$d</string>
     <string name="ai_pack_extra">最後のパックを埋めるボイスメモ +%1$d 件</string>
     <string name="ai_pack_rule">リサーチ1回＝ボイスメモ5件 · 1パック＝リサーチ30回またはボイスメモ150件</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">裏面があれば、続けて撮影してください</string>
     <string name="scan_back_or_skip">名刺を裏返して撮影するか、「裏面なし」をタップ</string>
     <string name="nfc_waiting">かざすのを待っています…</string>
+    <string name="info_more">詳細：%1$s</string>
+    <string name="info_cards_free">無料プランでは、最初の1か月は25枚、その後は毎月20枚の新しい名刺を保存できます。保存済みの名刺はいつまでもスマホに残り、開く・編集する・共有することができます。</string>
+    <string name="info_cards_unlimited">プランが有効な間は、名刺を何枚でもスキャンして保存できます。終了しても、保存した名刺はすべてスマホに残ります。</string>
+    <string name="info_export">選んだ名刺またはすべての名刺を、表（CSV）、写真とボイスメモ入りのZIP、連絡先ファイル（.vcf）、スマホの連絡先へ直接、カレンダーファイル（.ics）、またはHubSpot・Salesforce・Zoho CRM・Pipedrive用のCSVとして書き出せます。</string>
+    <string name="info_share">有料プランでは、名刺の全情報（電話・メール・Web・SNS・住所・サービス・メモ）をテキストで、名刺の写真と一緒に共有できます。無料プランでは名刺の写真と名前を共有します。</string>
+    <string name="info_gallery">有料プランでは、ギャラリーと写真ビューアで名刺の写真をフルサイズで表示し、細部まで読み取れます。無料プランは中サイズの写真を表示し、スクリーンショットを禁止します。</string>
+    <string name="info_ai_starter">Event Pass・Pro Yearly・Lifetimeを購入するたびに、お試し用のAIリサーチ3回とボイスメモの文字起こし3回が付きます。メールでサインインすると受け取れます。有効期間は30日、1回の購入につき1回です。</string>
+    <string name="info_research">リサーチでは、Google検索で公開情報から相手と会社を調べます。役職と経歴、会社の事業内容・規模・最新ニュース、あなたの商材にとっての重要性、話題のヒント、おすすめタグ、すぐ送れるフォローアップメッセージを、情報源のリンク付きで表示します。LinkedInのプロフィールは読みません。</string>
+    <string name="info_voice">ボイスメモ1件は最大1分の録音です。要約・おすすめタグ・フォローアップ日付きでテキストに書き起こします。1分を超える録音は、始まった1分ごとに1件として数えます。</string>
+    <string name="info_expiry">パックのリサーチとボイスメモは、購入から12か月間使えます。追加のパックはいつでも購入でき、期限が早いものから先に使われます。</string>
+    <string name="info_pack_rule">1パックはリサーチ30回、またはボイスメモ150件、またはその組み合わせです（リサーチ1回＝ボイスメモ5件）。スライダーでそれぞれ最大100まで選べ、必要なパック数が価格に表示されます（1回の購入で最大10パック）。</string>
 </resources>

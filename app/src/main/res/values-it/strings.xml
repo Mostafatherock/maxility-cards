@@ -342,7 +342,7 @@
     <string name="ai_balance_title">Ricerche e note vocali IA</string>
     <string name="ai_buy">Acquista pacchetto IA</string>
     <string name="ai_pack_researches">Ricerche</string>
-    <string name="ai_pack_voice">Note vocali (fino a 2 min ciascuna)</string>
+    <string name="ai_pack_voice">Note vocali (fino a 1 min ciascuna)</string>
     <string name="ai_pack_packs">Pacchetti: %1$d</string>
     <string name="ai_pack_extra">+%1$d note vocali extra per completare l’ultimo pacchetto</string>
     <string name="ai_pack_rule">1 ricerca = 5 note vocali · un pacchetto contiene 30 ricerche o 150 note vocali</string>
@@ -424,4 +424,15 @@
     <string name="scan_back_now">Ora scansiona il retro, se c’è</string>
     <string name="scan_back_or_skip">Gira il biglietto e scatta una foto, oppure tocca «Niente retro»</string>
     <string name="nfc_waiting">In attesa di un tocco…</string>
+    <string name="info_more">Maggiori informazioni: %1$s</string>
+    <string name="info_cards_free">Il piano gratuito salva 25 nuovi biglietti il primo mese e poi 20 al mese. I biglietti già salvati restano sempre sul telefono: puoi continuare ad aprirli, modificarli e condividerli.</string>
+    <string name="info_cards_unlimited">Scansiona e salva tutti i biglietti che vuoi finché il piano è attivo. Se termina, tutti i biglietti salvati restano sul telefono.</string>
+    <string name="info_export">Esporta i biglietti scelti o tutti come foglio di calcolo (CSV), ZIP con foto e note vocali, file contatti (.vcf), direttamente nei contatti del telefono, file calendario (.ics) o CSV pronti per HubSpot, Salesforce, Zoho CRM e Pipedrive.</string>
+    <string name="info_share">I piani a pagamento condividono tutti i dati del biglietto come testo (telefoni, e-mail, siti, social, indirizzo, servizi, note), insieme alle foto. Il piano gratuito condivide la foto del biglietto e il nome.</string>
+    <string name="info_gallery">I piani a pagamento mostrano le foto dei biglietti a grandezza piena nella galleria e nel visualizzatore, abbastanza nitide da leggere ogni dettaglio. Il piano gratuito mostra foto di medie dimensioni e blocca gli screenshot.</string>
+    <string name="info_ai_starter">Ogni acquisto di Event Pass, Pro Yearly o Lifetime include 3 ricerche IA e 3 trascrizioni di note vocali da provare. Accedi con la tua e-mail per riceverle. Valide 30 giorni, una volta per acquisto.</string>
+    <string name="info_research">Una ricerca cerca la persona e la sua azienda in fonti pubbliche con Google Search: ruolo e percorso, di cosa si occupa l’azienda, dimensioni e notizie recenti, perché conta per ciò che vendi, spunti di conversazione, un’etichetta suggerita e un messaggio di follow-up pronto, con i link alle fonti. Non legge i profili LinkedIn.</string>
+    <string name="info_voice">Una nota vocale è una registrazione fino a 1 minuto. Viene trascritta in testo, con un breve riassunto, etichette suggerite e una data di follow-up. Una registrazione più lunga conta una nota vocale per ogni minuto iniziato.</string>
+    <string name="info_expiry">Ricerche e note vocali di un pacchetto si possono usare per 12 mesi dall’acquisto. Puoi comprare altri pacchetti quando vuoi; quelli che scadono prima vengono usati per primi.</string>
+    <string name="info_pack_rule">Un pacchetto contiene 30 ricerche, o 150 note vocali, o qualsiasi combinazione (1 ricerca = 5 note vocali). Scegli fino a 100 di ciascuna con i cursori; il prezzo mostra quanti pacchetti servono (fino a 10 per acquisto).</string>
 </resources>

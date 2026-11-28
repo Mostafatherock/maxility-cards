@@ -341,7 +341,7 @@
     <string name="ai_balance_title">Yapay zekâ araştırmaları ve sesli notlar</string>
     <string name="ai_buy">Yapay Zekâ Paketi al</string>
     <string name="ai_pack_researches">Araştırmalar</string>
-    <string name="ai_pack_voice">Sesli notlar (her biri en fazla 2 dk)</string>
+    <string name="ai_pack_voice">Sesli notlar (her biri en fazla 1 dk)</string>
     <string name="ai_pack_packs">Paket: %1$d</string>
     <string name="ai_pack_extra">Son paketi doldurmak için +%1$d ek sesli not</string>
     <string name="ai_pack_rule">1 araştırma = 5 sesli not · bir pakette 30 araştırma veya 150 sesli not var</string>
@@ -423,4 +423,15 @@
     <string name="scan_back_now">Şimdi varsa arka yüzü tarayın</string>
     <string name="scan_back_or_skip">Kartı çevirip fotoğrafını çekin veya “Arka yok”a dokunun</string>
     <string name="nfc_waiting">Dokunma bekleniyor…</string>
+    <string name="info_more">Ayrıntılar: %1$s</string>
+    <string name="info_cards_free">Ücretsiz plan ilk ay 25, sonra her ay 20 yeni kart kaydeder. Kaydettiğiniz kartlar her zaman telefonunuzda kalır: açmaya, düzenlemeye ve paylaşmaya devam edebilirsiniz.</string>
+    <string name="info_cards_unlimited">Plan etkin olduğu sürece istediğiniz kadar kart tarayıp kaydedin. Sona erdiğinde kaydettiğiniz tüm kartlar telefonunuzda kalır.</string>
+    <string name="info_export">Seçili veya tüm kartları tablo (CSV), fotoğraf ve sesli notlarla ZIP, kişi dosyası (.vcf), doğrudan telefon kişilerine, takvim dosyası (.ics) ya da HubSpot, Salesforce, Zoho CRM ve Pipedrive için hazır CSV olarak dışa aktarın.</string>
+    <string name="info_share">Ücretli planlar kartın tüm bilgilerini metin olarak (telefon, e-posta, web sitesi, sosyal medya, adres, hizmetler, notlar) kart fotoğraflarıyla birlikte paylaşır. Ücretsiz plan kart fotoğrafını ve adı paylaşır.</string>
+    <string name="info_gallery">Ücretli planlar kart fotoğraflarını galeride ve görüntüleyicide tam boyutta, her ayrıntıyı okuyacak netlikte gösterir. Ücretsiz plan orta boy fotoğraf gösterir ve ekran görüntüsünü engeller.</string>
+    <string name="info_ai_starter">Her Event Pass, Pro Yearly veya Lifetime satın alımı denemeniz için 3 yapay zekâ araştırması ve 3 sesli not dökümü içerir. Almak için e-postanızla giriş yapın. 30 gün geçerlidir, her satın alımda bir kez.</string>
+    <string name="info_research">Araştırma, kişiyi ve şirketini Google Arama ile herkese açık kaynaklarda bulur: görevi ve geçmişi, şirketin ne yaptığı, büyüklüğü ve son haberleri, sattığınız şey için neden önemli olduğu, konuşma konuları, önerilen etiket ve hazır takip mesajı, kaynak bağlantılarıyla. LinkedIn profillerini okumaz.</string>
+    <string name="info_voice">Bir sesli not en fazla 1 dakikalık kayıttır. Kısa özet, önerilen etiketler ve takip tarihiyle metne dökülür. Daha uzun bir kayıt, başlayan her dakika için bir sesli not sayılır.</string>
+    <string name="info_expiry">Bir paketteki araştırmalar ve sesli notlar satın alımdan itibaren 12 ay kullanılabilir. İstediğiniz zaman paket ekleyebilirsiniz; önce süresi en erken dolanlar kullanılır.</string>
+    <string name="info_pack_rule">Bir paket 30 araştırma ya da 150 sesli not ya da ikisinin herhangi bir karışımını içerir (1 araştırma = 5 sesli not). Kaydırıcılarla her birinden 100’e kadar seçin; fiyat kaç paket gerektiğini gösterir (tek alımda en fazla 10).</string>
 </resources>
