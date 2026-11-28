@@ -16,6 +16,9 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Pick tags right after scanning](#tags-after-scan) | Done (to test on phone) | ~0.08–0.15M |
 | [Settings: light / dark theme](#theme) | Done (to test on phone) | ~0.03–0.05M |
 | [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | Done: all screens restyled (to test on phone) | ~0.35–0.65M |
+| [Scan window: "now scan the back" message; NFC mode without the camera](#scan-window) | Done (to test on phone) | ~0.02–0.04M |
+| [More than 5 numbers on a card](#more-phones) | To do: waiting for an example card | ~0.04–0.08M |
+| Arabic card reading | Postponed (owner, 28 Nov) | ~0.1–0.2M |
 
 **Next features**
 
@@ -36,6 +39,8 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Chinese + Japanese card reading built in (no checkboxes), +~8 MB](#card-languages-bundled) | Done | ~0.03–0.06M |
 | [Export for Pro: CSV, separate phone contacts (+ .vcf), CRM-ready CSVs; direct CRM sync later](#pro-export) | Done; direct CRM sync later | ~0.12–0.25M (+0.3–0.6M direct CRM) |
 | [PRO button + plans screen (Free / $1.99 / $9.99 / $25, AI Pack $4.99)](#pro-button) | Done | ~0.08–0.15M |
+| [My card fields: address, default fields + Add field, platform icons, services text, photo size](#mycard-fields) | Done (to test on phone) | ~0.1–0.18M |
+| [Cards with several sites: one contact + named Locations](#ai-multi-contact) | Done offline (to test on real cards); AI part later | ~0.15–0.25M |
 
 **Launch & housekeeping**
 
@@ -69,6 +74,8 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | Built (with the AI server) | included in AI server |
 | [AI transcription of voice notes](#ai-transcription) | Built (to test live) | ~0.2–0.4M |
 | [Research this lead](#research-lead) | Built (to test live) | ~0.3–0.5M |
+| [Admin access for the owner's account](#admin-access) | Built (to test live); add your user ID to `admins` | ~0.05–0.1M |
+| [Card translation in the AI Pack (third slider, 5 in the default pack)](#ai-translate-card) | Planned; voice note = 1 min and (?) info sheets done; slider rate to confirm | ~0.05–0.1M |
 
 **Already built (kept for reference)**
 
@@ -798,3 +805,57 @@ and sign every build with it.
 ## Other ideas
 
 - Save a copy of each card photo to the phone's Gallery (a "Maxility" album).
+
+<a id="scan-window"></a>
+
+## Scan window
+
+- After the front photo: "Now scan the back, if there is one", with the No back button.
+- NFC mode: the camera is off; a large NFC symbol with pulsing rings and "Waiting for a tap".
+
+<a id="more-phones"></a>
+
+## More than 5 numbers on a card
+
+Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g. the mobile). The owner will send an example card.
+
+<a id="mycard-fields"></a>
+
+## My card fields
+
+- Default fields: Name, Title, Company, Phone, Email, Website; "+ Add field" for more phones / emails, address,
+  LinkedIn, Instagram, X, Facebook, YouTube, TikTok, WhatsApp, Telegram, Snapchat and other links.
+- Each field shows its platform logo (Font Awesome Free, CC BY 4.0); Settings → My card → Icon colours: the card's
+  colours or each platform's own colours.
+- Address is on the card, the shared image and in the QR vCard; Services is a multi-line text; photo size slider.
+
+<a id="ai-multi-contact"></a>
+
+## Cards with several sites (Locations)
+
+- The card stays one contact (the person); each site is a named Location with its own address, phone and fax
+  (e.g. "Plastics Factory (Dubai)"). Cards with one address look as before.
+- Offline reading: a block starts at a site heading (Factory, Plant, Showroom, Office, Branch, Warehouse… in 10
+  languages; the city in capitals before it) and collects the address and T / F numbers until the next heading.
+- Card page: Locations section; edit form: "+ Add location". vCard and phone contacts label every address and
+  number with the site; CSV: Address = first site plus an "Other locations" column; search and backups include them.
+- Later (App server chat): the AI card check returns the sites as structured locations for complex cards.
+
+<a id="admin-access"></a>
+
+## Admin access
+
+- Server setting `config/app.admins`: Firebase user IDs (not emails). Admins use AI without packs (daily limits,
+  kill switch and budget guard still apply) and the app unlocks every paid feature and shows "Admin".
+- To add yourself: sign in once in the app, copy your User UID in Firebase → Authentication, add it to `admins`.
+
+<a id="ai-translate-card"></a>
+
+## Card translation (AI Pack)
+
+- Decided: a third slider "Translations" in the AI Pack; the default pack includes 5 on top (20 researches +
+  50 voice notes + 5 translations, $4.99); premium purchases include 3 translations with the starter.
+- Suggested rate, to confirm: 1 voice note = 2 translations (1 research = 5 voice notes = 10 translations).
+- Done already: a voice note is up to 1 minute (a longer one counts per started minute); (?) info sheets on the
+  plans and AI Pack screens.
+
