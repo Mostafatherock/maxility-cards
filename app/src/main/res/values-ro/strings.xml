@@ -434,4 +434,6 @@
     <string name="info_voice">O notă vocală este o înregistrare de până la 1 minut. Este transcrisă în text, cu un scurt rezumat, etichete sugerate și o dată de follow-up. O înregistrare mai lungă contează ca o notă vocală pentru fiecare minut început.</string>
     <string name="info_expiry">Cercetările și notele vocale dintr-un pachet pot fi folosite 12 luni de la cumpărare. Poți cumpăra oricând mai multe pachete; se folosesc întâi cele care expiră primele.</string>
     <string name="info_pack_rule">Un pachet conține 30 de cercetări, sau 150 de note vocale, sau orice combinație (1 cercetare = 5 note vocale). Alege până la 100 din fiecare cu glisoarele; prețul arată câte pachete sunt necesare (până la 10 într-o cumpărare).</string>
+    <string name="plan_admin">Administrator</string>
+    <string name="ai_balance_admin">Administrator: nelimitat (se aplică limitele zilnice)</string>
 </resources>

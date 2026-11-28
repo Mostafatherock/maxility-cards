@@ -434,4 +434,6 @@
     <string name="info_voice">Een spraaknotitie is een opname van maximaal 1 minuut. Die wordt uitgeschreven als tekst, met een korte samenvatting, voorgestelde tags en een vervolgdatum. Een langere opname telt als één spraaknotitie per begonnen minuut.</string>
     <string name="info_expiry">Onderzoeken en spraaknotities uit een pakket zijn 12 maanden na aankoop bruikbaar. Je kunt altijd meer pakketten kopen; de pakketten die het eerst verlopen, worden eerst gebruikt.</string>
     <string name="info_pack_rule">Een pakket bevat 30 onderzoeken, of 150 spraaknotities, of elke mix (1 onderzoek = 5 spraaknotities). Kies met de schuifjes tot 100 van elk; de prijs toont hoeveel pakketten dat zijn (tot 10 per aankoop).</string>
+    <string name="plan_admin">Beheerder</string>
+    <string name="ai_balance_admin">Beheerder: onbeperkt (daglimieten gelden)</string>
 </resources>

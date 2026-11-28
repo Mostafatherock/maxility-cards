@@ -434,4 +434,6 @@
     <string name="info_voice">一則語音備註為最長 1 分鐘的錄音，會轉寫成文字，並附簡短摘要、建議標籤和跟進日期。更長的錄音按每開始的一分鐘計一則。</string>
     <string name="info_expiry">資源包中的調查和語音備註自購買起 12 個月內可用。可隨時再購買資源包，系統優先使用最早到期的部分。</string>
     <string name="info_pack_rule">一個資源包含 30 次調查，或 150 則語音備註，或兩者任意組合（1 次調查 = 5 則語音備註）。用滑桿各選最多 100；價格會顯示所需的資源包數量（單次最多 10 個）。</string>
+    <string name="plan_admin">管理員</string>
+    <string name="ai_balance_admin">管理員：不限量（受每日上限約束）</string>
 </resources>

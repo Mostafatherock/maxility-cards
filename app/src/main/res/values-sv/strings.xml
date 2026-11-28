@@ -434,4 +434,6 @@
     <string name="info_voice">En röstanteckning är en inspelning på upp till 1 minut. Den skrivs ut som text, med en kort sammanfattning, föreslagna taggar och ett uppföljningsdatum. En längre inspelning räknas som en röstanteckning per påbörjad minut.</string>
     <string name="info_expiry">Researcher och röstanteckningar från ett paket kan användas i 12 månader från köpet. Du kan köpa fler paket när som helst; de som går ut först används först.</string>
     <string name="info_pack_rule">Ett paket innehåller 30 researcher, eller 150 röstanteckningar, eller valfri blandning (1 research = 5 röstanteckningar). Välj upp till 100 av varje med reglagen; priset visar hur många paket det blir (upp till 10 per köp).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: obegränsat (dagliga gränser gäller)</string>
 </resources>

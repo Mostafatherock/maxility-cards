@@ -434,4 +434,6 @@
     <string name="info_voice">Bir sesli not en fazla 1 dakikalık kayıttır. Kısa özet, önerilen etiketler ve takip tarihiyle metne dökülür. Daha uzun bir kayıt, başlayan her dakika için bir sesli not sayılır.</string>
     <string name="info_expiry">Bir paketteki araştırmalar ve sesli notlar satın alımdan itibaren 12 ay kullanılabilir. İstediğiniz zaman paket ekleyebilirsiniz; önce süresi en erken dolanlar kullanılır.</string>
     <string name="info_pack_rule">Bir paket 30 araştırma ya da 150 sesli not ya da ikisinin herhangi bir karışımını içerir (1 araştırma = 5 sesli not). Kaydırıcılarla her birinden 100’e kadar seçin; fiyat kaç paket gerektiğini gösterir (tek alımda en fazla 10).</string>
+    <string name="plan_admin">Yönetici</string>
+    <string name="ai_balance_admin">Yönetici: sınırsız (günlük sınırlar geçerli)</string>
 </resources>

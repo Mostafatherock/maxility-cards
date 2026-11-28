@@ -25,6 +25,6 @@ class MaxilityApp : Application() {
     val settings: AppSettings by lazy { AppSettings(this) }
     val monetization: Monetization by lazy { Monetization(this) }
     val myCard: MyCardStore by lazy { MyCardStore(this) }
-    val ai: AiService by lazy { AiService(this, monetization.billing) }
+    val ai: AiService by lazy { AiService(this, monetization.billing) { monetization.updateAdmin(it) } }
     val cloudSync: CloudSync by lazy { CloudSync(this) }
 }

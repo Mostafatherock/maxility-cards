@@ -434,4 +434,6 @@
     <string name="info_voice">Et talenotat er et opptak på opptil 1 minutt. Det skrives ut som tekst, med et kort sammendrag, foreslåtte etiketter og en oppfølgingsdato. Et lengre opptak teller som ett talenotat per påbegynte minutt.</string>
     <string name="info_expiry">Research og talenotater fra en pakke kan brukes i 12 måneder fra kjøpet. Du kan når som helst kjøpe flere pakker; de som utløper først, brukes først.</string>
     <string name="info_pack_rule">En pakke inneholder 30 research, eller 150 talenotater, eller en hvilken som helst blanding (1 research = 5 talenotater). Velg opptil 100 av hver med glidebryterne; prisen viser hvor mange pakker det blir (opptil 10 per kjøp).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: ubegrenset (daglige grenser gjelder)</string>
 </resources>

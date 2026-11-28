@@ -435,4 +435,6 @@
     <string name="info_voice">Eine Sprachnotiz ist eine Aufnahme von bis zu 1 Minute. Sie wird als Text ausgeschrieben, mit kurzer Zusammenfassung, Tag-Vorschlägen und einem Follow-up-Datum. Eine längere Aufnahme zählt als eine Sprachnotiz pro angefangener Minute.</string>
     <string name="info_expiry">Recherchen und Sprachnotizen aus einem Pack sind 12 Monate ab Kauf nutzbar. Du kannst jederzeit weitere Packs kaufen; die zuerst ablaufenden werden zuerst verbraucht.</string>
     <string name="info_pack_rule">Ein Pack enthält 30 Recherchen oder 150 Sprachnotizen oder eine beliebige Mischung (1 Recherche = 5 Sprachnotizen). Wähle mit den Reglern bis zu 100 von jedem; der Preis zeigt, wie viele Packs das sind (bis zu 10 pro Kauf).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: unbegrenzt (Tageslimits gelten)</string>
 </resources>

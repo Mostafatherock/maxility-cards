@@ -38,6 +38,11 @@ Any field you leave out uses the default.
 | `aiPaused` | false | Kill switch: `true` pauses all AI |
 | `monthlyBudget` | 50 | Budget guard limit (billing currency) |
 | `aiPackProductPrefix` | `ai_pack_` | Google Play products `ai_pack_1` … `ai_pack_10` |
+| `admins` | `[]` | Admin accounts (user IDs): AI without packs, all paid features unlocked in the app; daily limits and the budget guard still apply |
+
+**Making yourself admin:** sign in once in the app with your email. Then Firebase console → Authentication →
+Users, copy the **User UID** next to your email, and add it to `admins` (type *array*, one *string* per admin).
+Reopen the app (or Settings) and it shows **Admin**. To remove someone, delete their UID from the list.
 
 ## One-time setup (owner)
 

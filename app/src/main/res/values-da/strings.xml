@@ -434,4 +434,6 @@
     <string name="info_voice">En talenote er en optagelse på op til 1 minut. Den skrives ud som tekst med et kort resumé, foreslåede tags og en opfølgningsdato. En længere optagelse tæller som én talenote pr. påbegyndt minut.</string>
     <string name="info_expiry">Research og talenoter fra en pakke kan bruges i 12 måneder fra købet. Du kan altid købe flere pakker; dem, der udløber først, bruges først.</string>
     <string name="info_pack_rule">En pakke indeholder 30 research, eller 150 talenoter, eller en hvilken som helst blanding (1 research = 5 talenoter). Vælg op til 100 af hver med skyderne; prisen viser, hvor mange pakker det kræver (op til 10 pr. køb).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: ubegrænset (daglige grænser gælder)</string>
 </resources>

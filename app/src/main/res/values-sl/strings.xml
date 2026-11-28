@@ -434,4 +434,6 @@
     <string name="info_voice">Glasovni zapisek je posnetek do 1 minute. Prepiše se v besedilo, s kratkim povzetkom, predlaganimi oznakami in datumom nadaljevanja. Daljši posnetek šteje kot en zapisek za vsako začeto minuto.</string>
     <string name="info_expiry">Raziskave in glasovne zapiske iz paketa lahko uporabite 12 mesecev od nakupa. Več paketov lahko kupite kadar koli; najprej se porabijo tisti, ki prej potečejo.</string>
     <string name="info_pack_rule">En paket vsebuje 30 raziskav ali 150 glasovnih zapiskov ali poljubno kombinacijo (1 raziskava = 5 zapiskov). Z drsniki izberite do 100 vsakega; cena pokaže, koliko paketov je to (do 10 v enem nakupu).</string>
+    <string name="plan_admin">Skrbnik</string>
+    <string name="ai_balance_admin">Skrbnik: neomejeno (veljajo dnevne omejitve)</string>
 </resources>

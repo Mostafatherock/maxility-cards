@@ -169,14 +169,19 @@ fun SettingsScreen(
             // Plan
             SectionTitle(stringResource(R.string.settings_section_plan))
             SectionBox {
-                SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan), stringResource(planLabel(monetization.plan)),
+                SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan),
+                    if (monetization.admin) stringResource(R.string.plan_admin) else stringResource(planLabel(monetization.plan)),
                     onClick = onPlans, trailing = { TextButton(onClick = onPlans) { Text(stringResource(R.string.see_plans)) } })
                 if (ai != null && ai.available) {
                     LaunchedEffect(ai.signedIn) { ai.refreshBalance() }
                     val b = ai.balance
                     SettingsRow(
                         Icons.Filled.AutoAwesome, stringResource(R.string.ai_balance_title),
-                        if (b != null) stringResource(R.string.ai_balance, b.researches, b.voiceNotes) else null,
+                        when {
+                            b?.admin == true -> stringResource(R.string.ai_balance_admin)
+                            b != null -> stringResource(R.string.ai_balance, b.researches, b.voiceNotes)
+                            else -> null
+                        },
                         divider = true, onClick = onAiPack,
                         trailing = { TextButton(onClick = onAiPack) { Text(stringResource(R.string.ai_buy)) } },
                     )

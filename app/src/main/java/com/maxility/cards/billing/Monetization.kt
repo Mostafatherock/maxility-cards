@@ -76,7 +76,22 @@ class Monetization(context: Context) {
     val quota = ScanQuota(context)
     val billing: PlayBilling? = if (storeEdition) PlayBilling(context).also { it.start() } else null
 
-    val plan: Plan get() = if (!storeEdition) Plan.Lifetime else billing?.plan ?: Plan.Free
+    private val prefs = context.getSharedPreferences("billing", Context.MODE_PRIVATE)
+
+    /**
+     * Signed in with an admin account (server setting `admins`): every paid feature is unlocked without buying.
+     * Remembered so it also works offline; cleared on sign-out.
+     */
+    var admin by mutableStateOf(prefs.getBoolean("admin", false))
+        private set
+
+    fun updateAdmin(value: Boolean) {
+        if (admin == value) return
+        admin = value
+        prefs.edit().putBoolean("admin", value).apply()
+    }
+
+    val plan: Plan get() = if (!storeEdition || admin) Plan.Lifetime else billing?.plan ?: Plan.Free
 
     /** Unlimited cards + export + full sharing. */
     val unlimited: Boolean get() = plan != Plan.Free

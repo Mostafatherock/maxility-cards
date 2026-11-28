@@ -37,6 +37,8 @@ export interface Balance {
   nextExpiry: number | null;
   packs: { id: string; kind: string; researchesLeft: number; voiceLeft: number; expiresAt: number }[];
   aiPaused: boolean;
+  /** Admin account: AI isn't taken from packs, and the app unlocks every paid feature. */
+  admin: boolean;
 }
 
 export class Server {
@@ -56,6 +58,10 @@ export class Server {
     if (cfg.aiPaused) return true;
     const b = await this.db.doc("config/budget").get();
     return b.exists && b.get("paused") === true;
+  }
+
+  private isAdmin(uid: string, cfg: AppConfig): boolean {
+    return cfg.admins.includes(uid);
   }
 
   private packsRef(uid: string) {
@@ -80,6 +86,7 @@ export class Server {
       nextExpiry: t.nextExpiry,
       packs: packs.filter((p) => p.expiresAt > now && (p.researchesLeft > 0 || p.voiceLeft > 0)).sort((a, b) => a.expiresAt - b.expiresAt),
       aiPaused: await this.paused(cfg),
+      admin: this.isAdmin(uid, cfg),
     };
   }
 
@@ -174,6 +181,11 @@ export class Server {
       const used = (usage.exists ? (usage.get(kind) as number) : 0) ?? 0;
       const limit = kind === "research" ? cfg.dailyResearchLimit : cfg.dailyVoiceLimit;
       if (used + count > limit) throw new AppError("resource-exhausted", "Daily limit reached. Please try again tomorrow.");
+      // Admins: counted for the daily limit, but nothing is taken from packs.
+      if (this.isAdmin(uid, cfg)) {
+        tx.set(usageRef, { [kind]: FieldValue.increment(count) }, { merge: true });
+        return new Map<string, number>();
+      }
       const snap = await tx.get(this.packsRef(uid));
       const packs: PackBalance[] = snap.docs.map((d) => ({
         id: d.id, researchesLeft: d.get("researchesLeft") ?? 0, voiceLeft: d.get("voiceLeft") ?? 0,
@@ -188,13 +200,12 @@ export class Server {
   }
 
   /** Gives back what [take] took when the AI call failed, so failures cost the user nothing. */
-  private async giveBack(uid: string, kind: "research" | "voice", plan: Map<string, number>): Promise<void> {
+  private async giveBack(uid: string, kind: "research" | "voice", plan: Map<string, number>, count: number): Promise<void> {
     const field = kind === "research" ? "researchesLeft" : "voiceLeft";
     const now = this.now();
     const batch = this.db.batch();
-    let total = 0;
-    for (const [id, n] of plan) { batch.update(this.packsRef(uid).doc(id), { [field]: FieldValue.increment(n) }); total += n; }
-    batch.set(this.db.doc(`users/${uid}/usage/${dayKey(now)}`), { [kind]: FieldValue.increment(-total) }, { merge: true });
+    for (const [id, n] of plan) batch.update(this.packsRef(uid).doc(id), { [field]: FieldValue.increment(n) });
+    batch.set(this.db.doc(`users/${uid}/usage/${dayKey(now)}`), { [kind]: FieldValue.increment(-count) }, { merge: true });
     await batch.commit();
   }
 
@@ -209,7 +220,7 @@ export class Server {
         [{ audio: { mimeType: req.mimeType, base64: req.audioBase64 } }, { text: transcribePrompt(req) }], { search: false });
       return { ...readTranscribe(reply), voiceNotesUsed: count };
     } catch (e) {
-      await this.giveBack(uid, "voice", plan);
+      await this.giveBack(uid, "voice", plan, count);
       throw new AppError("unavailable", "Transcription didn't work this time. Nothing was used; please try again.");
     }
   }
@@ -222,7 +233,7 @@ export class Server {
       const reply = await generateWithFallback(this.ai(), cfg.researchModels, [{ text: researchPrompt(req) }], { search: true });
       return readResearch(reply, req);
     } catch (e) {
-      await this.giveBack(uid, "research", plan);
+      await this.giveBack(uid, "research", plan, 1);
       throw new AppError("unavailable", "Research didn't work this time. Nothing was used; please try again.");
     }
   }

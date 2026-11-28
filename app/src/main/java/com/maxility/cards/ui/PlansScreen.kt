@@ -198,7 +198,11 @@ fun ProButton(monetization: Monetization, onClick: () -> Unit) {
         Icon(Icons.Filled.WorkspacePremium, null, Modifier.size(18.dp))
         Spacer(Modifier.width(4.dp))
         Text(
-            if (paid) stringResource(planLabel(monetization.plan)) else stringResource(R.string.pro_button),
+            when {
+                monetization.admin -> stringResource(R.string.plan_admin)
+                paid -> stringResource(planLabel(monetization.plan))
+                else -> stringResource(R.string.pro_button)
+            },
             fontWeight = FontWeight.Bold,
         )
     }

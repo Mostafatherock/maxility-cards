@@ -434,4 +434,6 @@
     <string name="info_voice">一条语音备注为最长 1 分钟的录音，会转写成文字，并附简短摘要、建议标签和跟进日期。更长的录音按每开始的一分钟计一条。</string>
     <string name="info_expiry">资源包中的调研和语音备注自购买起 12 个月内可用。可随时再购买资源包，系统优先使用最早到期的部分。</string>
     <string name="info_pack_rule">一个资源包含 30 次调研，或 150 条语音备注，或两者任意组合（1 次调研 = 5 条语音备注）。用滑块各选最多 100；价格会显示所需的资源包数量（单次最多 10 个）。</string>
+    <string name="plan_admin">管理员</string>
+    <string name="ai_balance_admin">管理员：不限量（受每日上限约束）</string>
 </resources>

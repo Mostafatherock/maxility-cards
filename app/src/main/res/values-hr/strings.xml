@@ -434,4 +434,6 @@
     <string name="info_voice">Glasovna bilješka je snimka do 1 minute. Zapisuje se kao tekst, s kratkim sažetkom, predloženim oznakama i datumom nastavka. Dulja snimka broji se kao jedna bilješka za svaku započetu minutu.</string>
     <string name="info_expiry">Istraživanja i glasovne bilješke iz paketa mogu se koristiti 12 mjeseci od kupnje. Više paketa možete kupiti bilo kada; prvo se troše oni koji najprije istječu.</string>
     <string name="info_pack_rule">Jedan paket sadrži 30 istraživanja ili 150 glasovnih bilješki ili bilo koju kombinaciju (1 istraživanje = 5 bilješki). Klizačima odaberite do 100 svakog; cijena pokazuje koliko je to paketa (do 10 u jednoj kupnji).</string>
+    <string name="plan_admin">Administrator</string>
+    <string name="ai_balance_admin">Administrator: neograničeno (vrijede dnevna ograničenja)</string>
 </resources>

@@ -144,8 +144,8 @@ describe("using researches and voice notes", () => {
   it("a long voice note counts as more than one", async () => {
     await buy("u1", 0, 10, "tok-6");
     const t = await server.transcribe("u1", { audioBase64: "AAAA", mimeType: "audio/mp4", durationSeconds: 250, name: "Jordan" });
-    expect(t.voiceNotesUsed).toBe(3);
-    expect((await server.balance("u1")).voiceNotes).toBe(150 - 3);
+    expect(t.voiceNotesUsed).toBe(5); // 250 s = 5 started minutes
+    expect((await server.balance("u1")).voiceNotes).toBe(150 - 5);
   });
 
   it("nothing is used when the AI fails", async () => {
@@ -195,6 +195,29 @@ describe("using researches and voice notes", () => {
     };
     const r = await server.research("u1", { name: "A" });
     expect(r.model).toBe("gemini-2.5-flash-lite");
+  });
+
+  it("admins use AI without packs, still within the daily limit", async () => {
+    await db.doc("config/app").set({ admins: ["owner"], dailyResearchLimit: 2 });
+    expect((await server.balance("owner")).admin).toBe(true);
+    expect((await server.balance("u1")).admin).toBe(false);
+    await server.research("owner", { name: "A" });
+    await server.transcribe("owner", { audioBase64: "AAAA", mimeType: "audio/mp4", durationSeconds: 30 });
+    await server.research("owner", { name: "B" });
+    await expect(server.research("owner", { name: "C" })).rejects.toThrow(/Daily limit/);
+    // A failed call gives the daily count back for admins too.
+    clock = NOW + DAY;
+    ai.fail = true;
+    await expect(server.research("owner", { name: "D" })).rejects.toThrow(/Nothing was used/);
+    ai.fail = false;
+    await server.research("owner", { name: "E" });
+    await server.research("owner", { name: "F" });
+    await expect(server.research("u1", { name: "A" })).rejects.toThrow(/No researches left/);
+  });
+
+  it("admins are paused by the kill switch like everyone", async () => {
+    await db.doc("config/app").set({ admins: ["owner"], aiPaused: true });
+    await expect(server.research("owner", { name: "A" })).rejects.toThrow(/paused/);
   });
 
   it("rejects bad audio", async () => {

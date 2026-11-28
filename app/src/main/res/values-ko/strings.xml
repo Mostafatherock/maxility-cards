@@ -434,4 +434,6 @@
     <string name="info_voice">음성 메모 1개는 최대 1분 녹음입니다. 짧은 요약, 추천 태그, 후속 연락 날짜와 함께 텍스트로 받아씁니다. 더 긴 녹음은 시작된 1분마다 음성 메모 1개로 계산됩니다.</string>
     <string name="info_expiry">팩의 리서치와 음성 메모는 구매일로부터 12개월간 사용할 수 있습니다. 팩은 언제든 추가로 구매할 수 있으며, 먼저 만료되는 것부터 사용됩니다.</string>
     <string name="info_pack_rule">1팩은 리서치 30회 또는 음성 메모 150개, 또는 그 조합입니다(리서치 1회 = 음성 메모 5개). 슬라이더로 각각 최대 100까지 고르면 필요한 팩 수가 가격에 표시됩니다(1회 구매당 최대 10팩).</string>
+    <string name="plan_admin">관리자</string>
+    <string name="ai_balance_admin">관리자: 무제한(일일 한도 적용)</string>
 </resources>

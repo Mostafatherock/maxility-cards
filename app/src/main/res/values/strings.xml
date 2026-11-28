@@ -461,4 +461,6 @@
     <string name="info_voice">A voice note is up to 1 minute of recording. It is written out as text, with a short summary, suggested tags and a follow-up date. A longer recording counts as one voice note per started minute.</string>
     <string name="info_expiry">Researches and voice notes from a pack can be used for 12 months from the purchase. You can buy more packs at any time; the ones that expire soonest are used first.</string>
     <string name="info_pack_rule">One pack holds 30 researches, or 150 voice notes, or any mix of the two (1 research = 5 voice notes). Choose up to 100 of each with the sliders; the price shows how many packs that takes (up to 10 in one purchase).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: unlimited (daily limits apply)</string>
 </resources>

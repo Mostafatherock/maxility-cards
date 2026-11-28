@@ -31,7 +31,7 @@ import kotlinx.coroutines.tasks.await
 import java.io.File
 
 /** Researches and voice notes left (from the server). */
-data class AiBalance(val researches: Int, val voiceNotes: Int, val nextExpiry: Long?, val paused: Boolean)
+data class AiBalance(val researches: Int, val voiceNotes: Int, val nextExpiry: Long?, val paused: Boolean, val admin: Boolean = false)
 
 /** An error to show as is: the server's message is already written for users. */
 class AiException(val code: String, message: String) : Exception(message)
@@ -41,7 +41,12 @@ class AiException(val code: String, message: String) : Exception(message)
  * transcription and research. Everything goes through the Maxility server (server/README.md);
  * no AI key is in the app. [available] is false in builds without Firebase settings (google-services.json).
  */
-class AiService(private val app: Application, private val billing: PlayBilling?) {
+class AiService(
+    private val app: Application,
+    private val billing: PlayBilling?,
+    /** Told whether the signed-in account is an admin (server setting `admins`), so the app can unlock paid features. */
+    private val onAdmin: (Boolean) -> Unit = {},
+) {
     private val prefs = app.getSharedPreferences("ai", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -69,7 +74,7 @@ class AiService(private val app: Application, private val billing: PlayBilling?)
             auth?.addAuthStateListener { a ->
                 email = a.currentUser?.let { it.email ?: "" }
                 if (a.currentUser != null) scope.launch { refreshBalance(); claimPendingPurchases() }
-                else balance = null
+                else { balance = null; onAdmin(false) }
             }
             billing?.onAiPackPurchase = { p -> scope.launch { confirmAiPack(p) } }
             billing?.onPlanPurchase = { product, token -> rememberPlanPurchase(product, token) }
@@ -135,7 +140,7 @@ class AiService(private val app: Application, private val billing: PlayBilling?)
 
     suspend fun refreshBalance() {
         if (!signedIn) return
-        runCatching { balance = readBalance(call("getBalance", emptyMap())) }
+        runCatching { balance = readBalance(call("getBalance", emptyMap())).also { onAdmin(it.admin) } }
     }
 
     /** Pack count and the final split (room left in the last pack becomes voice notes), as the server will grant it. */
@@ -242,6 +247,7 @@ class AiService(private val app: Application, private val billing: PlayBilling?)
         voiceNotes = (r["voiceNotes"] as? Number)?.toInt() ?: 0,
         nextExpiry = (r["nextExpiry"] as? Number)?.toLong(),
         paused = r["aiPaused"] == true,
+        admin = r["admin"] == true,
     )
 
     private fun mimeOf(f: File) = when (f.extension.lowercase()) {

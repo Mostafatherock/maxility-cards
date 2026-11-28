@@ -435,4 +435,6 @@
     <string name="info_voice">Une note vocale correspond à un enregistrement de 1 minute maximum. Elle est transcrite en texte, avec un court résumé, des étiquettes suggérées et une date de relance. Un enregistrement plus long compte une note vocale par minute entamée.</string>
     <string name="info_expiry">Les recherches et notes vocales d’un pack sont utilisables pendant 12 mois après l’achat. Vous pouvez acheter d’autres packs à tout moment ; ceux qui expirent le plus tôt sont utilisés en premier.</string>
     <string name="info_pack_rule">Un pack contient 30 recherches, ou 150 notes vocales, ou n’importe quel mélange (1 recherche = 5 notes vocales). Choisissez jusqu’à 100 de chaque avec les curseurs ; le prix indique le nombre de packs nécessaires (jusqu’à 10 par achat).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin : illimité (limites quotidiennes appliquées)</string>
 </resources>

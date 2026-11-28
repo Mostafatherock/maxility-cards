@@ -434,4 +434,6 @@
     <string name="info_voice">Notatka głosowa to nagranie do 1 minuty. Zostaje zapisana jako tekst, z krótkim podsumowaniem, sugerowanymi tagami i datą kontaktu. Dłuższe nagranie liczy się jako jedna notatka za każdą rozpoczętą minutę.</string>
     <string name="info_expiry">Wyszukiwania i notatki głosowe z pakietu można wykorzystać przez 12 miesięcy od zakupu. Możesz w każdej chwili dokupić pakiety; najpierw zużywane są te, które wygasają najwcześniej.</string>
     <string name="info_pack_rule">Pakiet zawiera 30 wyszukiwań albo 150 notatek głosowych, albo dowolne połączenie (1 wyszukiwanie = 5 notatek). Suwakami wybierz do 100 każdego; cena pokazuje, ile pakietów to wymaga (do 10 w jednym zakupie).</string>
+    <string name="plan_admin">Administrator</string>
+    <string name="ai_balance_admin">Administrator: bez limitu (obowiązują limity dzienne)</string>
 </resources>

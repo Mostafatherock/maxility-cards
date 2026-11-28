@@ -434,4 +434,6 @@
     <string name="info_voice">Nota suara ialah rakaman sehingga 1 minit. Ia ditulis sebagai teks, dengan ringkasan pendek, tag dicadangkan dan tarikh susulan. Rakaman yang lebih panjang dikira sebagai satu nota suara bagi setiap minit yang dimulakan.</string>
     <string name="info_expiry">Kajian dan nota suara daripada pek boleh digunakan selama 12 bulan dari tarikh pembelian. Anda boleh membeli lebih banyak pek pada bila-bila masa; yang paling awal tamat digunakan dahulu.</string>
     <string name="info_pack_rule">Satu pek mengandungi 30 kajian, atau 150 nota suara, atau sebarang gabungan (1 kajian = 5 nota suara). Pilih sehingga 100 setiap satu dengan peluncur; harga menunjukkan bilangan pek yang diperlukan (sehingga 10 bagi satu pembelian).</string>
+    <string name="plan_admin">Pentadbir</string>
+    <string name="ai_balance_admin">Pentadbir: tanpa had (had harian dikenakan)</string>
 </resources>

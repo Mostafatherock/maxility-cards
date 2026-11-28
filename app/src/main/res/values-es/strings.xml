@@ -435,4 +435,6 @@
     <string name="info_voice">Una nota de voz es una grabación de hasta 1 minuto. Se transcribe a texto, con un breve resumen, etiquetas sugeridas y una fecha de seguimiento. Una grabación más larga cuenta como una nota de voz por cada minuto empezado.</string>
     <string name="info_expiry">Las investigaciones y notas de voz de un pack se pueden usar durante 12 meses desde la compra. Puedes comprar más packs cuando quieras; se usan primero los que caducan antes.</string>
     <string name="info_pack_rule">Un pack incluye 30 investigaciones, o 150 notas de voz, o cualquier combinación (1 investigación = 5 notas de voz). Elige hasta 100 de cada con los controles; el precio indica cuántos packs hacen falta (hasta 10 por compra).</string>
+    <string name="plan_admin">Admin</string>
+    <string name="ai_balance_admin">Admin: ilimitado (con límites diarios)</string>
 </resources>

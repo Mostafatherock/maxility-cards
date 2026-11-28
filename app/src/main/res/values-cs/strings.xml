@@ -434,4 +434,6 @@
     <string name="info_voice">Hlasová poznámka je nahrávka do 1 minuty. Přepíše se na text s krátkým shrnutím, navrženými štítky a datem navázání. Delší nahrávka se počítá jako jedna poznámka za každou započatou minutu.</string>
     <string name="info_expiry">Průzkumy a hlasové poznámky z balíčku lze využít 12 měsíců od nákupu. Další balíčky můžete koupit kdykoli; nejdřív se spotřebují ty, které vyprší nejdříve.</string>
     <string name="info_pack_rule">Balíček obsahuje 30 průzkumů, nebo 150 hlasových poznámek, nebo libovolnou kombinaci (1 průzkum = 5 poznámek). Posuvníky vyberte až 100 od každého; cena ukazuje, kolik balíčků to je (až 10 v jednom nákupu).</string>
+    <string name="plan_admin">Správce</string>
+    <string name="ai_balance_admin">Správce: neomezeně (platí denní limity)</string>
 </resources>

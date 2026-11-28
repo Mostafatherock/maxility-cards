@@ -434,4 +434,6 @@
     <string name="info_voice">Egy hangjegyzet legfeljebb 1 perces felvétel. Szöveggé alakul rövid összefoglalóval, javasolt címkékkel és utókövetési dátummal. A hosszabb felvétel minden megkezdett perce egy hangjegyzetnek számít.</string>
     <string name="info_expiry">A csomag kutatásai és hangjegyzetei a vásárlástól számított 12 hónapig használhatók. Bármikor vehet további csomagokat; először a hamarabb lejárók fogynak.</string>
     <string name="info_pack_rule">Egy csomag 30 kutatást vagy 150 hangjegyzetet vagy ezek tetszőleges keverékét tartalmazza (1 kutatás = 5 hangjegyzet). A csúszkákkal mindegyikből 100-ig választhat; az ár mutatja, hány csomag kell hozzá (egy vásárlásban legfeljebb 10).</string>
+    <string name="plan_admin">Adminisztrátor</string>
+    <string name="ai_balance_admin">Adminisztrátor: korlátlan (napi korlátokkal)</string>
 </resources>

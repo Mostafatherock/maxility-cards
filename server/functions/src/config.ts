@@ -33,6 +33,11 @@ export interface AppConfig {
   aiPackProductPrefix: string;
   /** Plans that come with the starter allowance. */
   starterProducts: string[];
+  /**
+   * Admin accounts (Firebase Authentication user IDs, not emails): AI is not taken from packs and the app
+   * unlocks every paid feature. The daily limits, the kill switch and the budget guard still apply.
+   */
+  admins: string[];
 }
 
 export const DEFAULTS: AppConfig = {
@@ -52,6 +57,7 @@ export const DEFAULTS: AppConfig = {
   monthlyBudget: 50,
   aiPackProductPrefix: "ai_pack_",
   starterProducts: ["event_pass", "pro_yearly", "lifetime"],
+  admins: [],
 };
 
 export const PACKAGE_NAME = "com.maxility.cards";
@@ -65,6 +71,7 @@ export function withDefaults(stored: Partial<AppConfig> | undefined): AppConfig 
   if (!(c.voicePerResearch >= 1)) c.voicePerResearch = DEFAULTS.voicePerResearch;
   if (!(c.maxPacksPerPurchase >= 1)) c.maxPacksPerPurchase = DEFAULTS.maxPacksPerPurchase;
   if (!(c.voiceNoteSeconds >= 30)) c.voiceNoteSeconds = DEFAULTS.voiceNoteSeconds;
+  if (!Array.isArray(c.admins)) c.admins = [];
   if (!Array.isArray(c.voiceModels) || c.voiceModels.length === 0) c.voiceModels = DEFAULTS.voiceModels;
   if (!Array.isArray(c.researchModels) || c.researchModels.length === 0) c.researchModels = DEFAULTS.researchModels;
   return c;
