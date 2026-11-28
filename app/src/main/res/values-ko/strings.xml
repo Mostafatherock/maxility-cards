@@ -520,4 +520,15 @@
     <string name="event_report_share">PDF로 공유</string>
     <string name="event_report_leads">리드 %1$d건</string>
     <string name="event_report_list">리드(핫 리드 먼저)</string>
+    <string name="activity_history">활동</string>
+    <string name="activity_add">추가</string>
+    <string name="activity_note">메모</string>
+    <string name="activity_call">통화</string>
+    <string name="activity_meeting">미팅</string>
+    <string name="activity_email">이메일</string>
+    <string name="activity_deal">거래</string>
+    <string name="activity_scanned">명함 스캔</string>
+    <string name="activity_what">내용</string>
+    <string name="activity_today">오늘</string>
+    <string name="activity_yesterday">어제</string>
 </resources>

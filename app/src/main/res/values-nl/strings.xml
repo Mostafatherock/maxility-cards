@@ -520,4 +520,15 @@
     <string name="event_report_share">Delen als pdf</string>
     <string name="event_report_leads">%1$d leads</string>
     <string name="event_report_list">Leads (hete eerst)</string>
+    <string name="activity_history">Activiteit</string>
+    <string name="activity_add">Toevoegen</string>
+    <string name="activity_note">Notitie</string>
+    <string name="activity_call">Gesprek</string>
+    <string name="activity_meeting">Afspraak</string>
+    <string name="activity_email">E-mail</string>
+    <string name="activity_deal">Deal</string>
+    <string name="activity_scanned">Kaart gescand</string>
+    <string name="activity_what">Wat is er gebeurd?</string>
+    <string name="activity_today">Vandaag</string>
+    <string name="activity_yesterday">Gisteren</string>
 </resources>

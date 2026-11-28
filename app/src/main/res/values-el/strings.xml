@@ -520,4 +520,15 @@
     <string name="event_report_share">Κοινοποίηση ως PDF</string>
     <string name="event_report_leads">%1$d επαφές</string>
     <string name="event_report_list">Επαφές (θερμές πρώτα)</string>
+    <string name="activity_history">Δραστηριότητα</string>
+    <string name="activity_add">Προσθήκη</string>
+    <string name="activity_note">Σημείωση</string>
+    <string name="activity_call">Κλήση</string>
+    <string name="activity_meeting">Συνάντηση</string>
+    <string name="activity_email">Email</string>
+    <string name="activity_deal">Συμφωνία</string>
+    <string name="activity_scanned">Σαρώθηκε</string>
+    <string name="activity_what">Τι έγινε;</string>
+    <string name="activity_today">Σήμερα</string>
+    <string name="activity_yesterday">Χθες</string>
 </resources>

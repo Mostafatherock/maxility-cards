@@ -521,4 +521,15 @@
     <string name="event_report_share">Compartir en PDF</string>
     <string name="event_report_leads">%1$d contactos</string>
     <string name="event_report_list">Contactos (calientes primero)</string>
+    <string name="activity_history">Actividad</string>
+    <string name="activity_add">Añadir</string>
+    <string name="activity_note">Nota</string>
+    <string name="activity_call">Llamada</string>
+    <string name="activity_meeting">Reunión</string>
+    <string name="activity_email">Correo</string>
+    <string name="activity_deal">Acuerdo</string>
+    <string name="activity_scanned">Tarjeta escaneada</string>
+    <string name="activity_what">¿Qué pasó?</string>
+    <string name="activity_today">Hoy</string>
+    <string name="activity_yesterday">Ayer</string>
 </resources>

@@ -520,4 +520,15 @@
     <string name="event_report_share">Dela som PDF</string>
     <string name="event_report_leads">%1$d leads</string>
     <string name="event_report_list">Leads (heta först)</string>
+    <string name="activity_history">Aktivitet</string>
+    <string name="activity_add">Lägg till</string>
+    <string name="activity_note">Anteckning</string>
+    <string name="activity_call">Samtal</string>
+    <string name="activity_meeting">Möte</string>
+    <string name="activity_email">E-post</string>
+    <string name="activity_deal">Affär</string>
+    <string name="activity_scanned">Kort skannat</string>
+    <string name="activity_what">Vad hände?</string>
+    <string name="activity_today">I dag</string>
+    <string name="activity_yesterday">I går</string>
 </resources>

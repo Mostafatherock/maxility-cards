@@ -520,4 +520,15 @@
     <string name="event_report_share">Podijeli kao PDF</string>
     <string name="event_report_leads">Kontakti: %1$d</string>
     <string name="event_report_list">Kontakti (vrući prvi)</string>
+    <string name="activity_history">Aktivnost</string>
+    <string name="activity_add">Dodaj</string>
+    <string name="activity_note">Bilješka</string>
+    <string name="activity_call">Poziv</string>
+    <string name="activity_meeting">Sastanak</string>
+    <string name="activity_email">E-pošta</string>
+    <string name="activity_deal">Posao</string>
+    <string name="activity_scanned">Skenirano</string>
+    <string name="activity_what">Što se dogodilo?</string>
+    <string name="activity_today">Danas</string>
+    <string name="activity_yesterday">Jučer</string>
 </resources>

@@ -520,4 +520,15 @@
     <string name="event_report_share">PDF olarak paylaş</string>
     <string name="event_report_leads">%1$d kişi</string>
     <string name="event_report_list">Kişiler (sıcaklar önce)</string>
+    <string name="activity_history">Etkinlik</string>
+    <string name="activity_add">Ekle</string>
+    <string name="activity_note">Not</string>
+    <string name="activity_call">Arama</string>
+    <string name="activity_meeting">Toplantı</string>
+    <string name="activity_email">E-posta</string>
+    <string name="activity_deal">Anlaşma</string>
+    <string name="activity_scanned">Kart tarandı</string>
+    <string name="activity_what">Ne oldu?</string>
+    <string name="activity_today">Bugün</string>
+    <string name="activity_yesterday">Dün</string>
 </resources>

@@ -520,4 +520,15 @@
     <string name="event_report_share">Deli kot PDF</string>
     <string name="event_report_leads">Stiki: %1$d</string>
     <string name="event_report_list">Stiki (vroči najprej)</string>
+    <string name="activity_history">Dejavnost</string>
+    <string name="activity_add">Dodaj</string>
+    <string name="activity_note">Zapisek</string>
+    <string name="activity_call">Klic</string>
+    <string name="activity_meeting">Sestanek</string>
+    <string name="activity_email">E-pošta</string>
+    <string name="activity_deal">Posel</string>
+    <string name="activity_scanned">Skenirano</string>
+    <string name="activity_what">Kaj se je zgodilo?</string>
+    <string name="activity_today">Danes</string>
+    <string name="activity_yesterday">Včeraj</string>
 </resources>

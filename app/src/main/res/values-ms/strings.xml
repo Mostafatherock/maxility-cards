@@ -520,4 +520,15 @@
     <string name="event_report_share">Kongsi sebagai PDF</string>
     <string name="event_report_leads">%1$d prospek</string>
     <string name="event_report_list">Prospek (panas dahulu)</string>
+    <string name="activity_history">Aktiviti</string>
+    <string name="activity_add">Tambah</string>
+    <string name="activity_note">Nota</string>
+    <string name="activity_call">Panggilan</string>
+    <string name="activity_meeting">Mesyuarat</string>
+    <string name="activity_email">E-mel</string>
+    <string name="activity_deal">Urus niaga</string>
+    <string name="activity_scanned">Kad diimbas</string>
+    <string name="activity_what">Apa yang berlaku?</string>
+    <string name="activity_today">Hari ini</string>
+    <string name="activity_yesterday">Semalam</string>
 </resources>

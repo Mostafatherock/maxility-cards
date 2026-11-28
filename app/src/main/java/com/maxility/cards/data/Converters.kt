@@ -52,6 +52,20 @@ class Converters {
         }
     }.getOrDefault(emptyList())
 
+    @TypeConverter
+    fun fromActivities(list: List<Activity>): String = if (list.isEmpty()) "" else org.json.JSONArray(list.map {
+        org.json.JSONObject().put("type", it.type.name).put("text", it.text).put("at", it.at)
+    }).toString()
+
+    @TypeConverter
+    fun toActivities(value: String): List<Activity> = if (value.isBlank()) emptyList() else runCatching {
+        val a = org.json.JSONArray(value)
+        (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            Activity(ActivityType.entries.firstOrNull { it.name == o.optString("type") } ?: ActivityType.Note, o.optString("text"), o.optLong("at"))
+        }
+    }.getOrDefault(emptyList())
+
     private companion object {
         const val ITEM = "\u001E"
         const val FIELD = "\u001F"

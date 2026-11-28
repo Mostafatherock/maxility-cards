@@ -21,6 +21,12 @@ data class Location(val name: String, val address: String = "", val phones: List
     ).joinToString(" · ").let { if (name.isBlank()) it else "$name: $it" }
 }
 
+/** Kinds of entry in a card's activity history. */
+enum class ActivityType { Note, Call, Meeting, Email, Deal }
+
+/** One dated entry in a card's activity history ("Called on 3 Dec: send price list"). */
+data class Activity(val type: ActivityType, val text: String, val at: Long)
+
 @Entity(tableName = "cards")
 data class CardEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -66,6 +72,8 @@ data class CardEntity(
     @ColumnInfo(defaultValue = "") val locations: List<Location> = emptyList(),
     /** Follow-up reminder time (epoch ms); 0 = none. */
     @ColumnInfo(defaultValue = "0") val remindAt: Long = 0,
+    /** Activity history, newest first when shown. */
+    @ColumnInfo(defaultValue = "") val activities: List<Activity> = emptyList(),
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

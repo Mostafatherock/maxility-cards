@@ -520,4 +520,15 @@
     <string name="event_report_share">以 PDF 分享</string>
     <string name="event_report_leads">%1$d 位潛在客戶</string>
     <string name="event_report_list">潛在客戶（熱門優先）</string>
+    <string name="activity_history">動態</string>
+    <string name="activity_add">新增</string>
+    <string name="activity_note">備註</string>
+    <string name="activity_call">通話</string>
+    <string name="activity_meeting">會面</string>
+    <string name="activity_email">郵件</string>
+    <string name="activity_deal">交易</string>
+    <string name="activity_scanned">已掃描名片</string>
+    <string name="activity_what">發生了什麼？</string>
+    <string name="activity_today">今天</string>
+    <string name="activity_yesterday">昨天</string>
 </resources>

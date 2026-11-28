@@ -520,4 +520,15 @@
     <string name="event_report_share">Jaa PDF-tiedostona</string>
     <string name="event_report_leads">%1$d liidiä</string>
     <string name="event_report_list">Liidit (kuumat ensin)</string>
+    <string name="activity_history">Toiminta</string>
+    <string name="activity_add">Lisää</string>
+    <string name="activity_note">Muistiinpano</string>
+    <string name="activity_call">Puhelu</string>
+    <string name="activity_meeting">Tapaaminen</string>
+    <string name="activity_email">Sähköposti</string>
+    <string name="activity_deal">Kauppa</string>
+    <string name="activity_scanned">Kortti skannattu</string>
+    <string name="activity_what">Mitä tapahtui?</string>
+    <string name="activity_today">Tänään</string>
+    <string name="activity_yesterday">Eilen</string>
 </resources>

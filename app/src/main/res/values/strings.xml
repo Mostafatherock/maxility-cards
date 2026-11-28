@@ -547,4 +547,15 @@
     <string name="event_report_share">Share as PDF</string>
     <string name="event_report_leads">%1$d leads</string>
     <string name="event_report_list">Leads (hot first)</string>
+    <string name="activity_history">Activity</string>
+    <string name="activity_add">Add</string>
+    <string name="activity_note">Note</string>
+    <string name="activity_call">Call</string>
+    <string name="activity_meeting">Meeting</string>
+    <string name="activity_email">Email</string>
+    <string name="activity_deal">Deal</string>
+    <string name="activity_scanned">Card scanned</string>
+    <string name="activity_what">What happened?</string>
+    <string name="activity_today">Today</string>
+    <string name="activity_yesterday">Yesterday</string>
 </resources>

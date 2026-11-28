@@ -520,4 +520,15 @@
     <string name="event_report_share">Trimite ca PDF</string>
     <string name="event_report_leads">%1$d contacte</string>
     <string name="event_report_list">Contacte (cele fierbinți întâi)</string>
+    <string name="activity_history">Activitate</string>
+    <string name="activity_add">Adaugă</string>
+    <string name="activity_note">Notă</string>
+    <string name="activity_call">Apel</string>
+    <string name="activity_meeting">Întâlnire</string>
+    <string name="activity_email">E-mail</string>
+    <string name="activity_deal">Afacere</string>
+    <string name="activity_scanned">Carte scanată</string>
+    <string name="activity_what">Ce s-a întâmplat?</string>
+    <string name="activity_today">Azi</string>
+    <string name="activity_yesterday">Ieri</string>
 </resources>

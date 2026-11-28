@@ -520,4 +520,15 @@
     <string name="event_report_share">Отправить PDF</string>
     <string name="event_report_leads">Контактов: %1$d</string>
     <string name="event_report_list">Контакты (горячие сначала)</string>
+    <string name="activity_history">История</string>
+    <string name="activity_add">Добавить</string>
+    <string name="activity_note">Заметка</string>
+    <string name="activity_call">Звонок</string>
+    <string name="activity_meeting">Встреча</string>
+    <string name="activity_email">Письмо</string>
+    <string name="activity_deal">Сделка</string>
+    <string name="activity_scanned">Визитка отсканирована</string>
+    <string name="activity_what">Что было?</string>
+    <string name="activity_today">Сегодня</string>
+    <string name="activity_yesterday">Вчера</string>
 </resources>

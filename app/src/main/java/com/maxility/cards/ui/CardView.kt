@@ -90,6 +90,9 @@ fun CardViewContent(
     aiRow: (@Composable () -> Unit)? = null,
     /** Shown next to the voice note, e.g. "Transcribe". */
     voiceExtra: (@Composable () -> Unit)? = null,
+    /** Activity history entries added / removed on the card page. */
+    onAddActivity: (com.maxility.cards.data.Activity) -> Unit = {},
+    onDeleteActivity: (com.maxility.cards.data.Activity) -> Unit = {},
 ) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -207,6 +210,9 @@ fun CardViewContent(
             SectionTitle(stringResource(R.string.locations))
             sites.forEach { loc -> LocationBox(loc, phoneRegion) }
         }
+
+        // ---- Activity history ----
+        Column { ActivityTimeline(card, onAddActivity, onDeleteActivity) }
 
         // ---- Work details ----
         val customs = customFields.mapNotNull { f -> card.customValues[f.id]?.takeIf { it.isNotBlank() }?.let { f.name to it } }

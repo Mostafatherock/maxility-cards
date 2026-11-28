@@ -397,6 +397,8 @@ fun CardDetailScreen(
                     audioPlayer = { AudioPlayer(it) },
                     aiRow = aiRow,
                     voiceExtra = voiceExtra,
+                    onAddActivity = { a -> scope.launch { val u = card.copy(activities = card.activities + a); repo.update(u); original = u } },
+                    onDeleteActivity = { a -> scope.launch { val u = card.copy(activities = card.activities - a); repo.update(u); original = u } },
                 )
                 return@Column
             }

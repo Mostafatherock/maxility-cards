@@ -520,4 +520,15 @@
     <string name="event_report_share">Megosztás PDF-ként</string>
     <string name="event_report_leads">%1$d kapcsolat</string>
     <string name="event_report_list">Kapcsolatok (forrók elöl)</string>
+    <string name="activity_history">Tevékenység</string>
+    <string name="activity_add">Hozzáadás</string>
+    <string name="activity_note">Jegyzet</string>
+    <string name="activity_call">Hívás</string>
+    <string name="activity_meeting">Találkozó</string>
+    <string name="activity_email">E-mail</string>
+    <string name="activity_deal">Üzlet</string>
+    <string name="activity_scanned">Beolvasva</string>
+    <string name="activity_what">Mi történt?</string>
+    <string name="activity_today">Ma</string>
+    <string name="activity_yesterday">Tegnap</string>
 </resources>

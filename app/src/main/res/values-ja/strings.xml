@@ -520,4 +520,15 @@
     <string name="event_report_share">PDFで共有</string>
     <string name="event_report_leads">リード %1$d件</string>
     <string name="event_report_list">リード（ホットから順に）</string>
+    <string name="activity_history">履歴</string>
+    <string name="activity_add">追加</string>
+    <string name="activity_note">メモ</string>
+    <string name="activity_call">電話</string>
+    <string name="activity_meeting">打ち合わせ</string>
+    <string name="activity_email">メール</string>
+    <string name="activity_deal">商談</string>
+    <string name="activity_scanned">名刺をスキャン</string>
+    <string name="activity_what">内容</string>
+    <string name="activity_today">今日</string>
+    <string name="activity_yesterday">昨日</string>
 </resources>
