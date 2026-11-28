@@ -39,7 +39,8 @@ Chinese and Japanese are read built in; Korean and Hindi can be switched on in S
 
 ## Install
 
-- Download the APK from the latest run under **Actions → Build APK → Artifacts**, or build it yourself (below).
+- Download the APK from the latest run under **Actions → Build APK → Artifacts**: `maxility-cards-personal` (your own copy,
+  everything unlocked) or `maxility-cards-google-play` (the store version with plans), or build it yourself (below).
 - On the phone, allow "Install unknown apps" for your browser/file manager, then open the APK.
 - Requires Android 8.0+.
 

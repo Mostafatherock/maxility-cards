@@ -65,7 +65,12 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: ./gradlew :app:assemblePersonalRelease :app:assembleStoreRelease
+      # Two separate downloads: your own copy (everything unlocked) and the Google Play version.
       - uses: actions/upload-artifact@v6
         with:
-          name: maxility-cards-apk
-          path: app/build/outputs/apk/*/release/*.apk
+          name: maxility-cards-personal
+          path: app/build/outputs/apk/personal/release/*.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: maxility-cards-google-play
+          path: app/build/outputs/apk/store/release/*.apk
