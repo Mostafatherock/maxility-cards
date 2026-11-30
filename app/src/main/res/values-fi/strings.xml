@@ -471,7 +471,7 @@
     <string name="help_sync">Säilyttää kopion korteistasi omassa Google Drivessasi: kuvat, äänimuistiinpanot ja taulukon projektia kohden, päivittyy automaattisesti. Vain sovelluksen oma kansio on käytössä.</string>
     <string name="help_backup">Tallentaa kaiken (kortit, kuvat, äänimuistiinpanot, projektit) yhteen ZIP-tiedostoon ja palauttaa sen tähän tai uuteen puhelimeen. Myös vanhoja vientejä ja CSV-tiedostoja voi tuoda.</string>
     <string name="help_info">Tietoja sovelluksesta, oikeudelliset tiedot, käyttöehdot ja tietosuojakäytäntö. Toimivat ilman verkkoa.</string>
-    <string name="mode_batch">Useita</string>
+    <string name="mode_batch">Erä</string>
     <string name="batch_counter">%1$d korttia · Tarkista</string>
     <string name="batch_review_title">Tarkista %1$d korttia</string>
     <string name="batch_save_selected">Tallenna valitut (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopioi tekstinä</string>
     <string name="signature_how_title">Näin lisäät sen</string>
     <string name="signature_how">Gmail (tietokone): Asetukset → Näytä kaikki asetukset → Allekirjoitus → liitä. Outlook: Asetukset → Sähköposti → Kirjoita ja vastaa → Allekirjoitus → liitä. Apple Mail (iPhone): Asetukset → Mail → Allekirjoitus → liitä. Puhelimen Gmail-sovellus ottaa vain tekstiä: käytä ”Kopioi tekstinä”.</string>
+    <string name="batch_discard_title">Hylätäänkö %1$d skannattua korttia?</string>
+    <string name="batch_discard_text">Niitä ei ole vielä tallennettu kortteihisi.</string>
+    <string name="batch_keep">Säilytä</string>
+    <string name="batch_discard">Hylkää</string>
 </resources>

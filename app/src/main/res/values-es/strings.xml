@@ -472,7 +472,7 @@
     <string name="help_sync">Guarda una copia de tus tarjetas en tu propio Google Drive: fotos, notas de voz y una hoja por proyecto, actualizadas automáticamente. Solo se usa la carpeta de la app.</string>
     <string name="help_backup">Guarda todo (tarjetas, fotos, notas de voz, proyectos) en un archivo ZIP que conservas, y lo restaura en este móvil o en uno nuevo. También se pueden importar exportaciones antiguas y CSV.</string>
     <string name="help_info">Acerca de la app, aviso legal, términos de uso y política de privacidad. Funcionan sin conexión.</string>
-    <string name="mode_batch">Varias</string>
+    <string name="mode_batch">Lote</string>
     <string name="batch_counter">%1$d tarjetas · Revisar</string>
     <string name="batch_review_title">Revisar %1$d tarjetas</string>
     <string name="batch_save_selected">Guardar seleccionadas (%1$d)</string>
@@ -546,4 +546,8 @@
     <string name="signature_copy_text">Copiar como texto</string>
     <string name="signature_how_title">Cómo añadirla</string>
     <string name="signature_how">Gmail (ordenador): Ajustes → Ver todos los ajustes → Firma → pegar. Outlook: Configuración → Correo → Redactar y responder → Firma → pegar. Apple Mail (iPhone): Ajustes → Mail → Firma → pegar. La app de Gmail del móvil solo acepta texto: usa «Copiar como texto».</string>
+    <string name="batch_discard_title">¿Descartar %1$d tarjetas escaneadas?</string>
+    <string name="batch_discard_text">Aún no se han guardado en tus tarjetas.</string>
+    <string name="batch_keep">Conservar</string>
+    <string name="batch_discard">Descartar</string>
 </resources>

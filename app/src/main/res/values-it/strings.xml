@@ -472,7 +472,7 @@
     <string name="help_sync">Tiene una copia dei tuoi biglietti nel tuo Google Drive: foto, note vocali e un foglio per progetto, aggiornati in automatico. Si usa solo la cartella dell’app.</string>
     <string name="help_backup">Salva tutto (biglietti, foto, note vocali, progetti) in un file ZIP che conservi e lo ripristina su questo o su un nuovo telefono. Si possono importare anche vecchie esportazioni e file CSV.</string>
     <string name="help_info">Informazioni sull’app, note legali, termini d’uso e informativa sulla privacy. Funzionano offline.</string>
-    <string name="mode_batch">Più biglietti</string>
+    <string name="mode_batch">Serie</string>
     <string name="batch_counter">%1$d biglietti · Controlla</string>
     <string name="batch_review_title">Controlla %1$d biglietti</string>
     <string name="batch_save_selected">Salva selezionati (%1$d)</string>
@@ -546,4 +546,8 @@
     <string name="signature_copy_text">Copia come testo</string>
     <string name="signature_how_title">Come aggiungerla</string>
     <string name="signature_how">Gmail (computer): Impostazioni → Visualizza tutte le impostazioni → Firma → incolla. Outlook: Impostazioni → Posta → Composizione e risposta → Firma → incolla. Apple Mail (iPhone): Impostazioni → Mail → Firma → incolla. L’app Gmail sul telefono accetta solo testo: usa «Copia come testo».</string>
+    <string name="batch_discard_title">Scartare %1$d biglietti scansionati?</string>
+    <string name="batch_discard_text">Non sono ancora stati salvati tra i tuoi biglietti.</string>
+    <string name="batch_keep">Tieni</string>
+    <string name="batch_discard">Scarta</string>
 </resources>

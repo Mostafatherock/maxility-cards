@@ -471,7 +471,7 @@
     <string name="help_sync">Uchováva kópiu vizitiek na vašom Disku Google: fotky, hlasové poznámky a tabuľku pre každý projekt, automaticky aktualizované. Používa sa len priečinok aplikácie.</string>
     <string name="help_backup">Uloží všetko (vizitky, fotky, hlasové poznámky, projekty) do jedného súboru ZIP a obnoví ho v tomto alebo novom telefóne. Importovať možno aj staré exporty a súbory CSV.</string>
     <string name="help_info">O aplikácii, právne informácie, podmienky používania a zásady ochrany súkromia. Fungujú offline.</string>
-    <string name="mode_batch">Viac</string>
+    <string name="mode_batch">Dávka</string>
     <string name="batch_counter">%1$d vizitiek · Skontrolovať</string>
     <string name="batch_review_title">Skontrolovať vizitky: %1$d</string>
     <string name="batch_save_selected">Uložiť vybrané (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopírovať ako text</string>
     <string name="signature_how_title">Ako ho pridať</string>
     <string name="signature_how">Gmail (počítač): Nastavenia → Zobraziť všetky nastavenia → Podpis → vložiť. Outlook: Nastavenia → Pošta → Písanie a odpovedanie → Podpis → vložiť. Apple Mail (iPhone): Nastavenia → Mail → Podpis → vložiť. Aplikácia Gmail v telefóne berie len text: použite „Kopírovať ako text“.</string>
+    <string name="batch_discard_title">Zahodiť naskenované vizitky (%1$d)?</string>
+    <string name="batch_discard_text">Zatiaľ nie sú uložené medzi vizitkami.</string>
+    <string name="batch_keep">Ponechať</string>
+    <string name="batch_discard">Zahodiť</string>
 </resources>

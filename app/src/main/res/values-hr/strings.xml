@@ -471,7 +471,7 @@
     <string name="help_sync">Čuva kopiju posjetnica na vašem Google Driveu: fotografije, glasovne bilješke i tablicu po projektu, automatski ažurirane. Koristi se samo mapa aplikacije.</string>
     <string name="help_backup">Sprema sve (posjetnice, fotografije, glasovne bilješke, projekte) u jednu ZIP datoteku i vraća je na ovom ili novom telefonu. Mogu se uvesti i stari izvozi i CSV datoteke.</string>
     <string name="help_info">O aplikaciji, pravna napomena, uvjeti korištenja i pravila privatnosti. Rade bez veze.</string>
-    <string name="mode_batch">Više</string>
+    <string name="mode_batch">Serija</string>
     <string name="batch_counter">%1$d posjetnica · Pregledaj</string>
     <string name="batch_review_title">Pregled posjetnica: %1$d</string>
     <string name="batch_save_selected">Spremi odabrane (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopiraj kao tekst</string>
     <string name="signature_how_title">Kako ga dodati</string>
     <string name="signature_how">Gmail (računalo): Postavke → Prikaži sve postavke → Potpis → zalijepi. Outlook: Postavke → Pošta → Sastavljanje i odgovaranje → Potpis → zalijepi. Apple Mail (iPhone): Postavke → Mail → Potpis → zalijepi. Aplikacija Gmail na telefonu prima samo tekst: upotrijebite „Kopiraj kao tekst”.</string>
+    <string name="batch_discard_title">Odbaciti skenirane posjetnice (%1$d)?</string>
+    <string name="batch_discard_text">Još nisu spremljene među posjetnice.</string>
+    <string name="batch_keep">Zadrži</string>
+    <string name="batch_discard">Odbaci</string>
 </resources>

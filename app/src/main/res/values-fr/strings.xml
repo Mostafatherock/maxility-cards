@@ -472,7 +472,7 @@
     <string name="help_sync">Garde une copie de vos cartes dans votre propre Google Drive : photos, notes vocales et un tableau par projet, mis à jour automatiquement. Seul le dossier de l’appli est utilisé.</string>
     <string name="help_backup">Enregistre tout (cartes, photos, notes vocales, projets) dans un fichier ZIP que vous gardez, et le restaure sur ce téléphone ou un nouveau. Les anciens exports et fichiers CSV peuvent aussi être importés.</string>
     <string name="help_info">À propos de l’appli, mentions légales, conditions d’utilisation et politique de confidentialité. Disponibles hors ligne.</string>
-    <string name="mode_batch">Plusieurs</string>
+    <string name="mode_batch">Lot</string>
     <string name="batch_counter">%1$d cartes · Vérifier</string>
     <string name="batch_review_title">Vérifier %1$d cartes</string>
     <string name="batch_save_selected">Enregistrer la sélection (%1$d)</string>
@@ -546,4 +546,8 @@
     <string name="signature_copy_text">Copier en texte simple</string>
     <string name="signature_how_title">Comment l’ajouter</string>
     <string name="signature_how">Gmail (ordinateur) : Paramètres → Voir tous les paramètres → Signature → coller. Outlook : Paramètres → Courrier → Composer et répondre → Signature → coller. Apple Mail (iPhone) : Réglages → Mail → Signature → coller. L’appli Gmail sur téléphone n’accepte que du texte : utilisez « Copier en texte simple ».</string>
+    <string name="batch_discard_title">Supprimer %1$d cartes scannées ?</string>
+    <string name="batch_discard_text">Elles ne sont pas encore enregistrées dans vos cartes.</string>
+    <string name="batch_keep">Garder</string>
+    <string name="batch_discard">Supprimer</string>
 </resources>

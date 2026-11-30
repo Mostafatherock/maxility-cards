@@ -471,7 +471,7 @@
     <string name="help_sync">Sparar en kopia av dina kort i din egen Google Drive: foton, röstanteckningar och ett kalkylark per projekt, uppdateras automatiskt. Bara appens egen mapp används.</string>
     <string name="help_backup">Sparar allt (kort, foton, röstanteckningar, projekt) i en ZIP-fil som du behåller och återställer den i den här eller en ny telefon. Gamla exporter och CSV-filer kan också importeras.</string>
     <string name="help_info">Om appen, juridisk information, användarvillkor och integritetspolicy. Fungerar offline.</string>
-    <string name="mode_batch">Flera</string>
+    <string name="mode_batch">Batch</string>
     <string name="batch_counter">%1$d kort · Granska</string>
     <string name="batch_review_title">Granska %1$d kort</string>
     <string name="batch_save_selected">Spara valda (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopiera som text</string>
     <string name="signature_how_title">Så lägger du till den</string>
     <string name="signature_how">Gmail (dator): Inställningar → Visa alla inställningar → Signatur → klistra in. Outlook: Inställningar → E-post → Skriv och svara → Signatur → klistra in. Apple Mail (iPhone): Inställningar → Mail → Signatur → klistra in. Gmail-appen i telefonen tar bara text: använd ”Kopiera som text”.</string>
+    <string name="batch_discard_title">Släng %1$d skannade kort?</string>
+    <string name="batch_discard_text">De har inte sparats bland dina kort än.</string>
+    <string name="batch_keep">Behåll</string>
+    <string name="batch_discard">Släng</string>
 </resources>

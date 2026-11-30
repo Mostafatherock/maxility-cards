@@ -471,7 +471,7 @@
     <string name="help_sync">Gemmer en kopi af dine kort i dit eget Google Drev: billeder, talenoter og et regneark pr. projekt, opdateret automatisk. Kun appens egen mappe bruges.</string>
     <string name="help_backup">Gemmer alt (kort, billeder, talenoter, projekter) i én ZIP-fil, som du beholder, og gendanner den på denne eller en ny telefon. Gamle eksporter og CSV-filer kan også importeres.</string>
     <string name="help_info">Om appen, juridisk meddelelse, vilkår for brug og privatlivspolitik. Virker offline.</string>
-    <string name="mode_batch">Flere</string>
+    <string name="mode_batch">Batch</string>
     <string name="batch_counter">%1$d kort · Gennemse</string>
     <string name="batch_review_title">Gennemse %1$d kort</string>
     <string name="batch_save_selected">Gem valgte (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopiér som tekst</string>
     <string name="signature_how_title">Sådan tilføjer du den</string>
     <string name="signature_how">Gmail (computer): Indstillinger → Se alle indstillinger → Signatur → indsæt. Outlook: Indstillinger → Mail → Skriv og besvar → Signatur → indsæt. Apple Mail (iPhone): Indstillinger → Mail → Signatur → indsæt. Gmail-appen på telefonen tager kun tekst: brug ”Kopiér som tekst”.</string>
+    <string name="batch_discard_title">Kassér %1$d scannede kort?</string>
+    <string name="batch_discard_text">De er ikke gemt blandt dine kort endnu.</string>
+    <string name="batch_keep">Behold</string>
+    <string name="batch_discard">Kassér</string>
 </resources>

@@ -265,21 +265,82 @@ fun ScanScreen(
     val batch = remember { mutableStateListOf<BatchItem>() }
     var reviewing by remember { mutableStateOf(false) }
     var batchUpsell by remember { mutableStateOf(false) }
+    var confirmDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
+    /** Front of the batch card being shot, waiting for its back (or "No back"). */
+    var batchFront by remember { mutableStateOf<ScanState.AwaitingBack?>(null) }
 
+    /** Remembers the batch's photo files, so nothing is lost if the app closes. */
+    fun saveDrafts() = scope.launch {
+        BatchDrafts.save(context, batch.map { it.frontPath.await() to (it.backPath?.await().orEmpty()) })
+    }
+
+    fun addBatchCard(front: ScanState.AwaitingBack, back: kotlinx.coroutines.Deferred<SideScan?>?, backPath: kotlinx.coroutines.Deferred<String>?) {
+        val result = scope.async {
+            runCatching { scanner.combine(listOfNotNull(front.front.await().getOrThrow(), back?.await()), customFields.map { it.name }) }
+        }
+        val frontPath = scope.async { front.frontPath.await().getOrThrow() }
+        batch += BatchItem(System.nanoTime(), front.preview, frontPath, result, backPath)
+        saveDrafts()
+    }
+
+    // Each batch card works like a normal scan: front, then back or "No back", then the next card.
     fun captureBatch() {
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
                 val (full, rotation) = imageCapture.takeInMemory(context)
                 val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
-                val result = async { runCatching { scanner.combine(listOf(scanner.read(bitmap, 0)), customFields.map { it.name }) } }
-                val path = async { CardScanner.saveImage(cardsDir, bitmap, 0) }
-                val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
-                batch += BatchItem(System.nanoTime(), preview, path, result)
+                val pending = batchFront
+                if (pending == null) {
+                    val front = async { runCatching { scanner.read(bitmap, 0) } }
+                    val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
+                    val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
+                    batchFront = ScanState.AwaitingBack(front, frontPath, preview)
+                } else {
+                    batchFront = null
+                    val back = async { runCatching { scanner.read(bitmap, 0) }.getOrNull() }
+                    val backPath = async { CardScanner.saveImage(cardsDir, bitmap, 0, suffix = "_back") }
+                    addBatchCard(pending, back, backPath)
+                }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
             }
         }
+    }
+
+    fun skipBatchBack() { batchFront?.let { batchFront = null; addBatchCard(it, null, null) } }
+
+    fun discardBatch() {
+        val items = batch.toList(); val pending = batchFront
+        batch.clear(); batchFront = null; BatchDrafts.clear(context)
+        scope.launch {
+            items.forEach { runCatching { File(it.frontPath.await()).delete(); it.backPath?.await()?.takeIf { p -> p.isNotEmpty() }?.let { p -> File(p).delete() } } }
+            pending?.let { runCatching { it.frontPath.await().getOrNull()?.let { p -> File(p).delete() } } }
+        }
+    }
+
+    // An unfinished batch from last time comes back to the review screen.
+    LaunchedEffect(Unit) {
+        val drafts = BatchDrafts.load(context)
+        if (drafts.isEmpty() || batch.isNotEmpty()) return@LaunchedEffect
+        for ((front, back) in drafts) {
+            val fb = withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeFile(front) } ?: continue
+            val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(fb).asImageBitmap() }
+            val result = scope.async {
+                runCatching {
+                    val sides = listOfNotNull(scanner.read(fb, 0), back.takeIf { it.isNotEmpty() }?.let { p ->
+                        withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeFile(p) }?.let { scanner.read(it, 0) }
+                    })
+                    scanner.combine(sides, customFields.map { it.name })
+                }
+            }
+            batch += BatchItem(System.nanoTime(), preview, scope.async { front }, result, scope.async { back })
+        }
+        if (batch.isNotEmpty()) { mode = CaptureMode.Batch; reviewing = true }
+    }
+    // Back with scanned batch cards asks before anything is thrown away.
+    androidx.activity.compose.BackHandler(enabled = batch.isNotEmpty() || batchFront != null) {
+        confirmDiscard = { discardBatch(); onOpenList() }
     }
 
     suspend fun saveBatch(chosen: List<Pair<BatchDraft, BatchItem>>, tags: List<String>, stage: String) {
@@ -287,16 +348,20 @@ fun ScanScreen(
         for ((d, item) in chosen) {
             if (!monetization.canStartScan()) break
             val path = item.frontPath.await()
-            val card = d.toCard(path)?.copy(projectId = activeProject?.id, tags = tags, stage = stage) ?: continue
+            val backPath = item.backPath?.await().orEmpty()
+            val card = d.toCard(path)?.copy(backImagePath = backPath, projectId = activeProject?.id, tags = tags, stage = stage) ?: continue
             repo.insert(card)
-            if (settings.saveToGallery) GallerySaver.save(context, path, "")
+            if (settings.saveToGallery) GallerySaver.save(context, path, backPath)
             monetization.recordScan()
             saved++
         }
         // Photos of the cards that weren't kept are deleted.
         val keptIds = chosen.map { it.second.id }.toSet()
-        batch.filter { it.id !in keptIds }.forEach { runCatching { File(it.frontPath.await()).delete() } }
+        batch.filter { it.id !in keptIds }.forEach {
+            runCatching { File(it.frontPath.await()).delete(); it.backPath?.await()?.takeIf { p -> p.isNotEmpty() }?.let { p -> File(p).delete() } }
+        }
         batch.clear()
+        BatchDrafts.clear(context)
         (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
         android.widget.Toast.makeText(context, context.getString(R.string.batch_saved, saved), android.widget.Toast.LENGTH_LONG).show()
     }
@@ -458,7 +523,7 @@ fun ScanScreen(
         ScanControls(
             torch = torch,
             onToggleTorch = { torch = !torch },
-            onOpenList = onOpenList,
+            onOpenList = { if (batch.isNotEmpty() || batchFront != null) confirmDiscard = { discardBatch(); onOpenList() } else onOpenList() },
             projectName = activeProject?.name,
             onPickProject = { pickingProject = true },
             onShutter = { if (mode == CaptureMode.Batch) captureBatch() else capture() },
@@ -474,15 +539,25 @@ fun ScanScreen(
             onImport = { importPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
         )
 
-        if (mode == CaptureMode.Batch && batch.isNotEmpty()) {
+        if (mode == CaptureMode.Batch && batch.isNotEmpty() && batchFront == null) {
             Button(
                 onClick = { reviewing = true },
                 modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp, bottom = 52.dp),
             ) { Text(stringResource(R.string.batch_counter, batch.size)) }
         }
+        batchFront?.let { f -> if (mode == CaptureMode.Batch) BackSidePrompt(f.preview, settings.skipSide, onSkip = ::skipBatchBack) }
+        confirmDiscard?.let { discard ->
+            AlertDialog(
+                onDismissRequest = { confirmDiscard = null },
+                title = { Text(stringResource(R.string.batch_discard_title, batch.size + (if (batchFront != null) 1 else 0))) },
+                text = { Text(stringResource(R.string.batch_discard_text)) },
+                confirmButton = { TextButton(onClick = { confirmDiscard = null }) { Text(stringResource(R.string.batch_keep)) } },
+                dismissButton = { TextButton(onClick = { confirmDiscard = null; discard() }) { Text(stringResource(R.string.batch_discard), color = MaterialTheme.colorScheme.error) } },
+            )
+        }
         if (reviewing) BatchReviewScreen(
             items = batch.toList(), existing = savedCards, tagOptions = tagOptions,
-            onRetake = { item -> batch.remove(item); scope.launch { runCatching { File(item.frontPath.await()).delete() } }; reviewing = false },
+            onRetake = { item -> batch.remove(item); saveDrafts(); scope.launch { runCatching { File(item.frontPath.await()).delete() } }; reviewing = false },
             onSave = { chosen, tags, stage -> scope.launch { saveBatch(chosen, tags, stage); reviewing = false } },
             onClose = { reviewing = false },
         )

@@ -545,4 +545,8 @@
     <string name="signature_copy_text">複製為純文字</string>
     <string name="signature_how_title">如何新增</string>
     <string name="signature_how">Gmail（電腦）：設定 → 查看所有設定 → 簽名 → 貼上。Outlook：設定 → 郵件 → 撰寫和回覆 → 簽名 → 貼上。Apple 郵件（iPhone）：設定 → 郵件 → 簽名 → 貼上。手機上的 Gmail 應用程式只支援純文字：請用「複製為純文字」。</string>
+    <string name="batch_discard_title">捨棄已掃描的 %1$d 張名片？</string>
+    <string name="batch_discard_text">它們還沒有儲存到你的名片中。</string>
+    <string name="batch_keep">保留</string>
+    <string name="batch_discard">捨棄</string>
 </resources>

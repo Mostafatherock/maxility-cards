@@ -57,7 +57,27 @@ import com.maxility.cards.scan.ScanResult
 import kotlinx.coroutines.Deferred
 
 /** One card shot in batch mode: read and saved in the background while the next card is shot. */
-class BatchItem(val id: Long, val preview: ImageBitmap, val frontPath: Deferred<String>, val result: Deferred<Result<ScanResult>>)
+class BatchItem(
+    val id: Long, val preview: ImageBitmap, val frontPath: Deferred<String>, val result: Deferred<Result<ScanResult>>,
+    /** Photo of the back, empty when the card has no back. */
+    val backPath: Deferred<String>? = null,
+)
+
+/**
+ * Batch cards are kept as a draft (their photo files) as soon as they're shot, so leaving the camera, pressing
+ * Back or the app closing never loses them; an unfinished batch comes back to the review screen next time.
+ */
+object BatchDrafts {
+    private fun prefs(c: android.content.Context) = c.getSharedPreferences("batch_drafts", android.content.Context.MODE_PRIVATE)
+    fun load(c: android.content.Context): List<Pair<String, String>> = runCatching {
+        val a = org.json.JSONArray(prefs(c).getString("list", "[]"))
+        (0 until a.length()).map { a.getJSONObject(it).let { o -> o.optString("front") to o.optString("back") } }
+            .filter { java.io.File(it.first).exists() }
+    }.getOrDefault(emptyList())
+    fun save(c: android.content.Context, list: List<Pair<String, String>>) = prefs(c).edit()
+        .putString("list", org.json.JSONArray(list.map { org.json.JSONObject().put("front", it.first).put("back", it.second) }).toString()).apply()
+    fun clear(c: android.content.Context) = prefs(c).edit().remove("list").apply()
+}
 
 /** A batch card as reviewed: the read details (editable) and whether to keep it. */
 data class BatchDraft(

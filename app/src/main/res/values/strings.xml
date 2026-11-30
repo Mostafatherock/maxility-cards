@@ -498,7 +498,7 @@
     <string name="help_sync">Keeps a copy of your cards in your own Google Drive: photos, voice notes and a spreadsheet per project, updated automatically. Only the app\'s own folder is used.</string>
     <string name="help_backup">Saves everything (cards, photos, voice notes, projects) in one ZIP file you keep, and restores it on this or a new phone. Old exports and CSV files can be imported too.</string>
     <string name="help_info">About the app, the legal notice, the terms of use and the privacy policy. They work offline.</string>
-    <string name="mode_batch">Multiple</string>
+    <string name="mode_batch">Batch</string>
     <string name="batch_counter">%1$d cards · Review</string>
     <string name="batch_review_title">Review %1$d cards</string>
     <string name="batch_save_selected">Save selected (%1$d)</string>
@@ -572,4 +572,8 @@
     <string name="signature_copy_text">Copy as plain text</string>
     <string name="signature_how_title">How to add it</string>
     <string name="signature_how">Gmail (computer): Settings → See all settings → Signature → paste. Outlook: Settings → Mail → Compose and reply → Email signature → paste. Apple Mail (iPhone): Settings → Mail → Signature → paste. The Gmail phone app only takes plain text: use \"Copy as plain text\".</string>
+    <string name="batch_discard_title">Discard %1$d scanned cards?</string>
+    <string name="batch_discard_text">They haven\'t been saved to your cards yet.</string>
+    <string name="batch_keep">Keep</string>
+    <string name="batch_discard">Discard</string>
 </resources>

@@ -471,7 +471,7 @@
     <string name="help_sync">Lagrer en kopi av kortene dine i din egen Google Disk: bilder, talenotater og et regneark per prosjekt, oppdatert automatisk. Bare appens egen mappe brukes.</string>
     <string name="help_backup">Lagrer alt (kort, bilder, talenotater, prosjekter) i én ZIP-fil som du beholder, og gjenoppretter den på denne eller en ny telefon. Gamle eksporter og CSV-filer kan også importeres.</string>
     <string name="help_info">Om appen, juridisk informasjon, vilkår for bruk og personvernerklæring. Fungerer uten nett.</string>
-    <string name="mode_batch">Flere</string>
+    <string name="mode_batch">Bunke</string>
     <string name="batch_counter">%1$d kort · Gå gjennom</string>
     <string name="batch_review_title">Gå gjennom %1$d kort</string>
     <string name="batch_save_selected">Lagre valgte (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopier som tekst</string>
     <string name="signature_how_title">Slik legger du den til</string>
     <string name="signature_how">Gmail (datamaskin): Innstillinger → Se alle innstillinger → Signatur → lim inn. Outlook: Innstillinger → E-post → Skriv og svar → Signatur → lim inn. Apple Mail (iPhone): Innstillinger → Mail → Signatur → lim inn. Gmail-appen på telefonen tar bare tekst: bruk «Kopier som tekst».</string>
+    <string name="batch_discard_title">Forkaste %1$d skannede kort?</string>
+    <string name="batch_discard_text">De er ikke lagret blant kortene dine ennå.</string>
+    <string name="batch_keep">Behold</string>
+    <string name="batch_discard">Forkast</string>
 </resources>

@@ -471,7 +471,7 @@
     <string name="help_sync">Mantém uma cópia dos seus cartões no seu Google Drive: fotos, notas de voz e uma planilha por projeto, atualizadas automaticamente. Só a pasta do app é usada.</string>
     <string name="help_backup">Salva tudo (cartões, fotos, notas de voz, projetos) em um arquivo ZIP seu e restaura neste ou em um novo celular. Exportações antigas e arquivos CSV também podem ser importados.</string>
     <string name="help_info">Sobre o app, aviso legal, termos de uso e política de privacidade. Funcionam offline.</string>
-    <string name="mode_batch">Vários</string>
+    <string name="mode_batch">Lote</string>
     <string name="batch_counter">%1$d cartões · Revisar</string>
     <string name="batch_review_title">Revisar %1$d cartões</string>
     <string name="batch_save_selected">Salvar selecionados (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Copiar como texto</string>
     <string name="signature_how_title">Como adicionar</string>
     <string name="signature_how">Gmail (computador): Configurações → Ver todas as configurações → Assinatura → colar. Outlook: Configurações → E-mail → Escrever e responder → Assinatura → colar. Apple Mail (iPhone): Ajustes → Mail → Assinatura → colar. O app do Gmail no celular só aceita texto: use “Copiar como texto”.</string>
+    <string name="batch_discard_title">Descartar %1$d cartões escaneados?</string>
+    <string name="batch_discard_text">Eles ainda não foram salvos nos seus cartões.</string>
+    <string name="batch_keep">Manter</string>
+    <string name="batch_discard">Descartar</string>
 </resources>

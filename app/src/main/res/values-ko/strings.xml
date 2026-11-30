@@ -471,7 +471,7 @@
     <string name="help_sync">명함 사본을 내 Google 드라이브에 보관합니다. 사진, 음성 메모, 프로젝트별 표가 자동으로 업데이트되며 앱 전용 폴더만 사용합니다.</string>
     <string name="help_backup">모든 것(명함, 사진, 음성 메모, 프로젝트)을 ZIP 파일 하나로 저장하고 이 휴대폰이나 새 휴대폰에서 복원합니다. 예전 내보내기와 CSV 파일도 가져올 수 있습니다.</string>
     <string name="help_info">앱 정보, 법적 고지, 이용 약관, 개인정보처리방침입니다. 오프라인에서도 볼 수 있습니다.</string>
-    <string name="mode_batch">여러 장</string>
+    <string name="mode_batch">일괄</string>
     <string name="batch_counter">%1$d장 · 확인</string>
     <string name="batch_review_title">명함 %1$d장 확인</string>
     <string name="batch_save_selected">선택 항목 저장(%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">텍스트로 복사</string>
     <string name="signature_how_title">추가 방법</string>
     <string name="signature_how">Gmail(컴퓨터): 설정 → 모든 설정 보기 → 서명 → 붙여넣기. Outlook: 설정 → 메일 → 작성 및 회신 → 서명 → 붙여넣기. Apple Mail(iPhone): 설정 → Mail → 서명 → 붙여넣기. 휴대폰 Gmail 앱은 텍스트만 받습니다: ‘텍스트로 복사’를 사용하세요.</string>
+    <string name="batch_discard_title">스캔한 명함 %1$d장을 버릴까요?</string>
+    <string name="batch_discard_text">아직 명함에 저장되지 않았습니다.</string>
+    <string name="batch_keep">유지</string>
+    <string name="batch_discard">버리기</string>
 </resources>

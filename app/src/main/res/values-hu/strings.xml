@@ -471,7 +471,7 @@
     <string name="help_sync">Másolatot tart a kártyákról a saját Google Drive-ján: fotók, hangjegyzetek és projektenként egy táblázat, automatikusan frissítve. Csak az alkalmazás saját mappáját használja.</string>
     <string name="help_backup">Mindent (kártyák, fotók, hangjegyzetek, projektek) egy ZIP-fájlba ment, és visszaállítja ezen vagy egy új telefonon. Régi exportok és CSV-fájlok is importálhatók.</string>
     <string name="help_info">Az alkalmazásról, impresszum, felhasználási feltételek és adatvédelmi szabályzat. Offline is elérhetők.</string>
-    <string name="mode_batch">Több</string>
+    <string name="mode_batch">Köteg</string>
     <string name="batch_counter">%1$d kártya · Ellenőrzés</string>
     <string name="batch_review_title">%1$d kártya ellenőrzése</string>
     <string name="batch_save_selected">Kijelöltek mentése (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Másolás szövegként</string>
     <string name="signature_how_title">Hogyan adja hozzá</string>
     <string name="signature_how">Gmail (számítógép): Beállítások → Az összes beállítás → Aláírás → beillesztés. Outlook: Beállítások → Levelezés → Írás és válasz → Aláírás → beillesztés. Apple Mail (iPhone): Beállítások → Mail → Aláírás → beillesztés. A telefonos Gmail csak szöveget fogad: használja a „Másolás szövegként” lehetőséget.</string>
+    <string name="batch_discard_title">Elveti a(z) %1$d beolvasott kártyát?</string>
+    <string name="batch_discard_text">Még nincsenek elmentve a kártyái közé.</string>
+    <string name="batch_keep">Megtartás</string>
+    <string name="batch_discard">Elvetés</string>
 </resources>

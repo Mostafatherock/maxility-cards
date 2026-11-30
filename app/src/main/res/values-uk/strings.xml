@@ -471,7 +471,7 @@
     <string name="help_sync">Зберігає копію візиток на вашому Google Диску: фото, голосові нотатки й таблицю для кожного проєкту, оновлюються автоматично. Використовується лише тека застосунку.</string>
     <string name="help_backup">Зберігає все (візитки, фото, голосові нотатки, проєкти) в один ZIP-файл і відновлює його на цьому чи новому телефоні. Можна імпортувати й старі експорти та CSV-файли.</string>
     <string name="help_info">Про застосунок, правова інформація, умови використання й політика конфіденційності. Працюють без інтернету.</string>
-    <string name="mode_batch">Кілька</string>
+    <string name="mode_batch">Пакет</string>
     <string name="batch_counter">Візиток: %1$d · Перевірити</string>
     <string name="batch_review_title">Перевірка візиток: %1$d</string>
     <string name="batch_save_selected">Зберегти вибрані (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Копіювати як текст</string>
     <string name="signature_how_title">Як додати</string>
     <string name="signature_how">Gmail (комп’ютер): Налаштування → Усі налаштування → Підпис → вставити. Outlook: Параметри → Пошта → Створення й відповідь → Підпис → вставити. Apple Mail (iPhone): Параметри → Пошта → Підпис → вставити. Застосунок Gmail на телефоні приймає лише текст: використайте «Копіювати як текст».</string>
+    <string name="batch_discard_title">Видалити відскановані візитки (%1$d)?</string>
+    <string name="batch_discard_text">Вони ще не збережені у ваших візитках.</string>
+    <string name="batch_keep">Залишити</string>
+    <string name="batch_discard">Видалити</string>
 </resources>

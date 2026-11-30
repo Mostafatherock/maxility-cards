@@ -471,7 +471,7 @@
     <string name="help_sync">Κρατά αντίγραφο των καρτών στο δικό σας Google Drive: φωτογραφίες, φωνητικές σημειώσεις και ένα φύλλο ανά έργο, με αυτόματη ενημέρωση. Χρησιμοποιείται μόνο ο φάκελος της εφαρμογής.</string>
     <string name="help_backup">Αποθηκεύει τα πάντα (κάρτες, φωτογραφίες, φωνητικές σημειώσεις, έργα) σε ένα αρχείο ZIP και τα επαναφέρει σε αυτό ή σε νέο κινητό. Εισάγονται και παλιές εξαγωγές και αρχεία CSV.</string>
     <string name="help_info">Σχετικά με την εφαρμογή, νομική σημείωση, όροι χρήσης και πολιτική απορρήτου. Λειτουργούν χωρίς σύνδεση.</string>
-    <string name="mode_batch">Πολλές</string>
+    <string name="mode_batch">Παρτίδα</string>
     <string name="batch_counter">%1$d κάρτες · Έλεγχος</string>
     <string name="batch_review_title">Έλεγχος %1$d καρτών</string>
     <string name="batch_save_selected">Αποθήκευση επιλεγμένων (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Αντιγραφή ως κείμενο</string>
     <string name="signature_how_title">Πώς να την προσθέσετε</string>
     <string name="signature_how">Gmail (υπολογιστής): Ρυθμίσεις → Όλες οι ρυθμίσεις → Υπογραφή → επικόλληση. Outlook: Ρυθμίσεις → Αλληλογραφία → Σύνταξη και απάντηση → Υπογραφή → επικόλληση. Apple Mail (iPhone): Ρυθμίσεις → Mail → Υπογραφή → επικόλληση. Η εφαρμογή Gmail στο κινητό δέχεται μόνο κείμενο: χρησιμοποιήστε «Αντιγραφή ως κείμενο».</string>
+    <string name="batch_discard_title">Απόρριψη %1$d σαρωμένων καρτών;</string>
+    <string name="batch_discard_text">Δεν έχουν αποθηκευτεί ακόμη στις κάρτες σας.</string>
+    <string name="batch_keep">Διατήρηση</string>
+    <string name="batch_discard">Απόρριψη</string>
 </resources>

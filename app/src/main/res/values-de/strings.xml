@@ -472,7 +472,7 @@
     <string name="help_sync">Hält eine Kopie deiner Karten in deinem eigenen Google Drive: Fotos, Sprachnotizen und eine Tabelle pro Projekt, automatisch aktuell. Nur der eigene Ordner der App wird genutzt.</string>
     <string name="help_backup">Speichert alles (Karten, Fotos, Sprachnotizen, Projekte) in einer ZIP-Datei, die du aufbewahrst, und stellt sie auf diesem oder einem neuen Handy wieder her. Auch alte Exporte und CSV-Dateien lassen sich importieren.</string>
     <string name="help_info">Über die App, Impressum, Nutzungsbedingungen und Datenschutzerklärung. Sie funktionieren offline.</string>
-    <string name="mode_batch">Mehrere</string>
+    <string name="mode_batch">Stapel</string>
     <string name="batch_counter">%1$d Karten · Prüfen</string>
     <string name="batch_review_title">%1$d Karten prüfen</string>
     <string name="batch_save_selected">Auswahl speichern (%1$d)</string>
@@ -546,4 +546,8 @@
     <string name="signature_copy_text">Als reinen Text kopieren</string>
     <string name="signature_how_title">So fügst du sie hinzu</string>
     <string name="signature_how">Gmail (Computer): Einstellungen → Alle Einstellungen → Signatur → einfügen. Outlook: Einstellungen → E-Mail → Verfassen und Antworten → E-Mail-Signatur → einfügen. Apple Mail (iPhone): Einstellungen → Mail → Signatur → einfügen. Die Gmail-App am Handy nimmt nur Text: „Als reinen Text kopieren“ nutzen.</string>
+    <string name="batch_discard_title">%1$d gescannte Karten verwerfen?</string>
+    <string name="batch_discard_text">Sie wurden noch nicht in deinen Karten gespeichert.</string>
+    <string name="batch_keep">Behalten</string>
+    <string name="batch_discard">Verwerfen</string>
 </resources>

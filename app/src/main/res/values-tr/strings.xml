@@ -471,7 +471,7 @@
     <string name="help_sync">Kartlarınızın bir kopyasını kendi Google Drive’ınızda tutar: fotoğraflar, sesli notlar ve her proje için bir tablo, otomatik güncellenir. Yalnızca uygulamanın kendi klasörü kullanılır.</string>
     <string name="help_backup">Her şeyi (kartlar, fotoğraflar, sesli notlar, projeler) sakladığınız tek bir ZIP dosyasına kaydeder ve bu ya da yeni bir telefona geri yükler. Eski dışa aktarmalar ve CSV dosyaları da içe aktarılabilir.</string>
     <string name="help_info">Uygulama hakkında, yasal bildirim, kullanım koşulları ve gizlilik politikası. Çevrimdışı çalışır.</string>
-    <string name="mode_batch">Çoklu</string>
+    <string name="mode_batch">Toplu</string>
     <string name="batch_counter">%1$d kart · İncele</string>
     <string name="batch_review_title">%1$d kartı incele</string>
     <string name="batch_save_selected">Seçilenleri kaydet (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Düz metin olarak kopyala</string>
     <string name="signature_how_title">Nasıl eklenir</string>
     <string name="signature_how">Gmail (bilgisayar): Ayarlar → Tüm ayarları gör → İmza → yapıştır. Outlook: Ayarlar → Posta → Oluştur ve yanıtla → İmza → yapıştır. Apple Mail (iPhone): Ayarlar → Mail → İmza → yapıştır. Telefondaki Gmail uygulaması yalnızca metin kabul eder: “Düz metin olarak kopyala”yı kullanın.</string>
+    <string name="batch_discard_title">Taranan %1$d kart silinsin mi?</string>
+    <string name="batch_discard_text">Henüz kartlarınıza kaydedilmedi.</string>
+    <string name="batch_keep">Sakla</string>
+    <string name="batch_discard">Sil</string>
 </resources>

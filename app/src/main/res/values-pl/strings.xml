@@ -471,7 +471,7 @@
     <string name="help_sync">Przechowuje kopię wizytówek na Twoim Dysku Google: zdjęcia, notatki głosowe i arkusz dla każdego projektu, aktualizowane automatycznie. Używany jest tylko folder aplikacji.</string>
     <string name="help_backup">Zapisuje wszystko (wizytówki, zdjęcia, notatki głosowe, projekty) w jednym pliku ZIP i przywraca na tym lub nowym telefonie. Można też importować stare eksporty i pliki CSV.</string>
     <string name="help_info">O aplikacji, nota prawna, warunki korzystania i polityka prywatności. Działają offline.</string>
-    <string name="mode_batch">Kilka</string>
+    <string name="mode_batch">Seria</string>
     <string name="batch_counter">%1$d wizytówek · Sprawdź</string>
     <string name="batch_review_title">Sprawdź wizytówki: %1$d</string>
     <string name="batch_save_selected">Zapisz zaznaczone (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Kopiuj jako tekst</string>
     <string name="signature_how_title">Jak go dodać</string>
     <string name="signature_how">Gmail (komputer): Ustawienia → Zobacz wszystkie ustawienia → Podpis → wklej. Outlook: Ustawienia → Poczta → Tworzenie i odpowiadanie → Podpis → wklej. Apple Mail (iPhone): Ustawienia → Mail → Podpis → wklej. Aplikacja Gmail na telefonie przyjmuje tylko tekst: użyj „Kopiuj jako tekst”.</string>
+    <string name="batch_discard_title">Odrzucić zeskanowane wizytówki (%1$d)?</string>
+    <string name="batch_discard_text">Nie zostały jeszcze zapisane.</string>
+    <string name="batch_keep">Zachowaj</string>
+    <string name="batch_discard">Odrzuć</string>
 </resources>

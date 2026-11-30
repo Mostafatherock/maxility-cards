@@ -471,7 +471,7 @@
     <string name="help_sync">Menyimpan salinan kad dalam Google Drive anda sendiri: foto, nota suara dan hamparan bagi setiap projek, dikemas kini secara automatik. Hanya folder apl digunakan.</string>
     <string name="help_backup">Menyimpan semua (kad, foto, nota suara, projek) dalam satu fail ZIP yang anda simpan, dan memulihkannya pada telefon ini atau telefon baharu. Eksport lama dan fail CSV juga boleh diimport.</string>
     <string name="help_info">Tentang apl, notis undang-undang, terma penggunaan dan dasar privasi. Berfungsi di luar talian.</string>
-    <string name="mode_batch">Berbilang</string>
+    <string name="mode_batch">Kelompok</string>
     <string name="batch_counter">%1$d kad · Semak</string>
     <string name="batch_review_title">Semak %1$d kad</string>
     <string name="batch_save_selected">Simpan yang dipilih (%1$d)</string>
@@ -545,4 +545,8 @@
     <string name="signature_copy_text">Salin sebagai teks</string>
     <string name="signature_how_title">Cara menambahnya</string>
     <string name="signature_how">Gmail (komputer): Tetapan → Lihat semua tetapan → Tandatangan → tampal. Outlook: Tetapan → Mel → Karang dan balas → Tandatangan → tampal. Apple Mail (iPhone): Tetapan → Mail → Tandatangan → tampal. Apl Gmail pada telefon hanya menerima teks: gunakan “Salin sebagai teks”.</string>
+    <string name="batch_discard_title">Buang %1$d kad yang diimbas?</string>
+    <string name="batch_discard_text">Ia belum disimpan ke kad anda.</string>
+    <string name="batch_keep">Simpan</string>
+    <string name="batch_discard">Buang</string>
 </resources>
