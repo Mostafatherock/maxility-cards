@@ -549,4 +549,7 @@
     <string name="batch_discard_text">まだ名刺に保存されていません。</string>
     <string name="batch_keep">残す</string>
     <string name="batch_discard">破棄</string>
+    <string name="col_group">グループ</string>
+    <string name="scan_check_marked">⚠ 印の行は修正済みか不確かです。名刺で確認してください。</string>
+    <string name="scan_little_read">この名刺はほとんど読み取れませんでした。名刺を平らにし、明るい場所で枠いっぱいに撮り直しますか？</string>
 </resources>

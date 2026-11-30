@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Δεν έχουν αποθηκευτεί ακόμη στις κάρτες σας.</string>
     <string name="batch_keep">Διατήρηση</string>
     <string name="batch_discard">Απόρριψη</string>
+    <string name="col_group">Όμιλος</string>
+    <string name="scan_check_marked">⚠ Οι σημειωμένες γραμμές διορθώθηκαν ή είναι αμφίβολες: ελέγξτε τες στην κάρτα.</string>
+    <string name="scan_little_read">Διαβάστηκαν λίγα. Ξανά λήψη με την κάρτα επίπεδη, καλά φωτισμένη και να γεμίζει το πλαίσιο;</string>
 </resources>

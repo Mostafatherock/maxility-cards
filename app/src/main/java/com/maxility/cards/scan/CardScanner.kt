@@ -49,6 +49,8 @@ data class ScanResult(
     val languages: Set<String> = emptySet(),
     /** Part of the card couldn't be read: suggest downloading its language in Settings. */
     val unreadable: Boolean = false,
+    /** Very little was read (blurry, sideways, too far): suggest retaking. */
+    val littleRead: Boolean = false,
 )
 
 /**
@@ -62,6 +64,8 @@ class CardScanner(
     private val icons: IconDetector? = null,
     /** Arabic reader (Tesseract); null when it couldn't be set up. */
     private val arabic: () -> ArabicReader? = { null },
+    /** Default country (Settings), used to check that phone numbers are real. */
+    private val region: () -> String? = { null },
 ) {
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     private val chinese: TextRecognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
@@ -94,13 +98,27 @@ class CardScanner(
             if (CardScript.Arabic in extraScripts()) arabic()?.read(if (rotationDegrees == 0) bitmap else rotate(bitmap, rotationDegrees)).orEmpty() else emptyList()
         }
         val zhText = zh.await()
-        val texts: List<Text> = listOf(if (zhText != null && HAN.containsMatchIn(zhText.text)) zhText else latin.await())
+        val latinText = latin.await()
+        // With Chinese on the card, the Chinese reader's lines are added to the Latin reader's (which is better at
+        // Latin text), so a Chinese card never makes the English lines worse.
+        val hasHan = zhText != null && HAN.containsMatchIn(zhText.text)
+        val texts: List<Text> = listOfNotNull(latinText, zhText?.takeIf { hasHan })
         val ar = arabicLines.await()
         val (languages0, unreadable) = languagesOf(texts, CardScript.Arabic in extraScripts())
         val languages = if (ar.isNotEmpty()) languages0 + "ar" else languages0
-        var lines = texts.flatMap { t ->
-            t.textBlocks.flatMap { b -> b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) } }
-        }.distinctBy { it.text }
+        var lines = linesOf(latinText)
+        if (hasHan) {
+            val han = linesOf(zhText!!).filter { HAN.containsMatchIn(it.text) }
+            lines = lines.filterNot { l -> han.any { h -> overlaps(h, l) } } + han
+        }
+        // Little text read (pale, pressed or glossy card, or held sideways): try a contrast-boosted copy, then
+        // the photo turned 90° / 270°, and keep whichever reads the most.
+        if (lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } < 4) {
+            for (candidate in listOf(enhance(bitmap) to rotationDegrees, bitmap to (rotationDegrees + 90) % 360, bitmap to (rotationDegrees + 270) % 360)) {
+                val alt = runCatching { linesOf(textRecognizer.process(InputImage.fromBitmap(candidate.first, candidate.second)).await()) }.getOrDefault(emptyList())
+                if (alt.sumOf { it.text.length } > lines.sumOf { it.text.length } * 1.3) lines = alt
+            }
+        }
         // Arabic lines replace whatever the Latin reader made of the same spot.
         if (ar.isNotEmpty()) lines = lines.filterNot { l -> ar.any { a -> overlaps(a, l) } } + ar
         // Logos next to handles / numbers (Instagram + "@name", WhatsApp + number) become labels the parser understands.
@@ -118,7 +136,7 @@ class CardScanner(
 
     /** Treats the front and back as one card: all text is parsed together, QR codes from both sides kept. */
     fun combine(sides: List<SideScan>, customFields: List<String> = emptyList()): ScanResult {
-        var parsed = CardParser.parse(sides.flatMap { it.lines }, customFields)
+        var parsed = CardParser.parse(sides.flatMap { it.lines }, customFields, region())
         val qr = mutableListOf<String>()
         for (b in sides.flatMap { it.barcodes }) {
             when (b.valueType) {
@@ -140,6 +158,8 @@ class CardScanner(
         return ScanResult(
             parsed, qr.distinct(), rawText, sides.sumOf { it.millis },
             languages = sides.flatMap { it.languages }.toSet(), unreadable = sides.any { it.unreadable },
+            littleRead = sides.isNotEmpty() && sides.any { it.lines.isNotEmpty() || it.barcodes.isEmpty() } &&
+                sides.sumOf { s -> s.lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } } < 3 && sides.all { it.barcodes.isEmpty() },
         )
     }
 
@@ -170,6 +190,21 @@ class CardScanner(
             websites = (card.websites + info.urls.orEmpty()).distinct(),
             address = card.address.ifEmpty { info.addresses.firstOrNull()?.addressLines?.joinToString(", ").orEmpty() },
         )
+    }
+
+    private fun linesOf(t: Text): List<OcrLine> = t.textBlocks.flatMap { b ->
+        b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) }
+    }.distinctBy { it.text }
+
+    /** Grey-scale with stronger contrast, for pale or pressed print. */
+    private fun enhance(b: Bitmap): Bitmap {
+        val out = Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888)
+        val c = 1.8f; val t = (-0.4f * 255f)
+        val gray = android.graphics.ColorMatrix().apply { setSaturation(0f) }
+        val contrast = android.graphics.ColorMatrix(floatArrayOf(c, 0f, 0f, 0f, t, 0f, c, 0f, 0f, t, 0f, 0f, c, 0f, t, 0f, 0f, 0f, 1f, 0f))
+        gray.postConcat(contrast)
+        android.graphics.Canvas(out).drawBitmap(b, 0f, 0f, android.graphics.Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(gray) })
+        return out
     }
 
     private fun rotate(b: Bitmap, deg: Int): Bitmap = Bitmap.createBitmap(b, 0, 0, b.width, b.height, Matrix().apply { postRotate(deg.toFloat()) }, true)

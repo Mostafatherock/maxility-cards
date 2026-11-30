@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Nie zostały jeszcze zapisane.</string>
     <string name="batch_keep">Zachowaj</string>
     <string name="batch_discard">Odrzuć</string>
+    <string name="col_group">Grupa</string>
+    <string name="scan_check_marked">⚠ Oznaczone wiersze poprawiono lub budzą wątpliwości: sprawdź je na wizytówce.</string>
+    <string name="scan_little_read">Niewiele udało się odczytać. Zrobić ponownie: wizytówka płasko, dobrze oświetlona, wypełniająca ramkę?</string>
 </resources>

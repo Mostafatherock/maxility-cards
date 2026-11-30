@@ -74,6 +74,8 @@ data class CardEntity(
     @ColumnInfo(defaultValue = "0") val remindAt: Long = 0,
     /** Activity history, newest first when shown. */
     @ColumnInfo(defaultValue = "") val activities: List<Activity> = emptyList(),
+    /** Parent group read on the card ("A subsidiary of X", "Division of X"). */
+    @ColumnInfo(defaultValue = "") val companyGroup: String = "",
 ) {
     /** The first web link found in a QR code on the card, or the raw QR text. */
     val qrLink: String

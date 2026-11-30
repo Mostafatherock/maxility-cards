@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Još nisu spremljene među posjetnice.</string>
     <string name="batch_keep">Zadrži</string>
     <string name="batch_discard">Odbaci</string>
+    <string name="col_group">Grupa</string>
+    <string name="scan_check_marked">⚠ Označeni retci su ispravljeni ili su upitni: provjerite ih na posjetnici.</string>
+    <string name="scan_little_read">S posjetnice se malo pročitalo. Ponovno, s posjetnicom ravno, dobro osvijetljenom i preko cijelog okvira?</string>
 </resources>

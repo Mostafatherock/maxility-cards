@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Még nincsenek elmentve a kártyái közé.</string>
     <string name="batch_keep">Megtartás</string>
     <string name="batch_discard">Elvetés</string>
+    <string name="col_group">Csoport</string>
+    <string name="scan_check_marked">⚠ A jelölt sorokat javítottuk, vagy bizonytalanok: ellenőrizze a kártyán.</string>
+    <string name="scan_little_read">Kevés olvasható a kártyáról. Újra, a kártya laposan, jól megvilágítva, kitöltve a keretet?</string>
 </resources>

@@ -280,4 +280,51 @@ class CardParserTest {
         assertEquals(listOf("Office", "Office", "Office", "Office"), card.phones.drop(1).take(4).map { it.label })
         assertEquals(listOf("Fax", "Fax", "Fax"), card.phones.takeLast(3).map { it.label })
     }
+
+    /** The owner's Bahrain card: the email domain was misread; the website on the card fixes it. */
+    @Test
+    fun emailDomainFixedFromTheWebsite() {
+        val card = CardParser.parse(
+            """
+            Hassan Ali
+            Sales Engineer
+            se1@bahreinpipes.com
+            www.bahrainpipes.com
+            T +973 1772 1234 extn. 205
+            """.trimIndent(),
+            region = "BH",
+        )
+        assertEquals(listOf("se1@bahrainpipes.com"), card.emails)
+        assertTrue("emails" in card.doubtful)
+    }
+
+    @Test
+    fun lookAlikeLettersInCommonWords() {
+        assertEquals("Division", CardParser.fixWord("Dlvision"))
+        assertEquals("GROUP", CardParser.fixWord("GR0UP"))
+        assertEquals("Hajl", CardParser.fixWord("Hajl")) // unknown names are left alone
+        val card = CardParser.parse("Ahmed Saleh\nDlvision of Haji Hassan Group\nahmed@hhgroup.com")
+        assertEquals("Haji Hassan Group", card.group)
+    }
+
+    /** Garbage from an Arabic side read by the Latin reader must not become phone numbers. */
+    @Test
+    fun implausibleNumbersAreDropped() {
+        val card = CardParser.parse(
+            """
+            Mira Haddad
+            Travel Retail Manager
+            M +971 55 194 3286
+            181 155 0(00
+            """.trimIndent(),
+            region = "AE",
+        )
+        assertEquals(listOf("+971 55 194 3286"), card.phones.map { it.number })
+    }
+
+    @Test
+    fun arabicIndicDigitsBecomeNumbers() {
+        val card = CardParser.parse("Omar\nموبايل: ٠٥٠١٢٣٤٥٦٧", region = "AE")
+        assertEquals("0501234567", card.phones.single().number.filter { it.isDigit() })
+    }
 }

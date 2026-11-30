@@ -32,6 +32,7 @@ enum class Column(
     NAME(R.string.col_name, 150),
     TITLE(R.string.col_title, 160),
     COMPANY(R.string.col_company, 170),
+    GROUP(R.string.col_group, 170),
     PHONE1(R.string.col_phone1, 150),
     PHONE2(R.string.col_phone2, 150),
     PHONE3(R.string.col_phone3, 150),
@@ -64,6 +65,7 @@ enum class Column(
         NAME -> c.name
         TITLE -> c.title
         COMPANY -> c.company
+        GROUP -> c.companyGroup
         PHONE1, PHONE2, PHONE3, PHONE4, PHONE5 -> c.phones.getOrNull(phoneIndex)?.number.orEmpty()
         PHONE_MORE -> c.phones.drop(5).map { it.number }.filter { it.isNotBlank() }.joinToString("; ")
         EMAIL1 -> c.emails.getOrNull(0).orEmpty()
@@ -92,6 +94,7 @@ enum class Column(
             NAME -> c.copy(name = v)
             TITLE -> c.copy(title = v)
             COMPANY -> c.copy(company = v)
+            GROUP -> c.copy(companyGroup = v)
             PHONE1, PHONE2, PHONE3, PHONE4, PHONE5 -> {
                 val list = c.phones.toMutableList()
                 while (list.size <= phoneIndex) list += Phone("Phone", "")
@@ -133,10 +136,10 @@ enum class Column(
         fun split(s: String) = s.split(';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
 
         val DEFAULT_ORDER = listOf(
-            NAME, TITLE, COMPANY, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, LOCATIONS, WEBSITES, SOCIAL, SERVICES,
+            NAME, TITLE, COMPANY, GROUP, PHONE1, PHONE2, PHONE3, EMAIL1, EMAIL2, ADDRESS, LOCATIONS, WEBSITES, SOCIAL, SERVICES,
             QR_LINK, MEMO, TAGS, STAGE, FAVORITE, PHONE4, PHONE5, PHONE_MORE, SCANNED,
         )
-        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, PHONE_MORE, SCANNED, FAVORITE)
+        val DEFAULT_HIDDEN = setOf(PHONE4, PHONE5, PHONE_MORE, SCANNED, FAVORITE, GROUP)
     }
 }
 

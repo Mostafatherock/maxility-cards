@@ -549,4 +549,7 @@
     <string name="batch_discard_text">아직 명함에 저장되지 않았습니다.</string>
     <string name="batch_keep">유지</string>
     <string name="batch_discard">버리기</string>
+    <string name="col_group">그룹</string>
+    <string name="scan_check_marked">⚠ 표시된 줄은 수정되었거나 불확실합니다. 명함에서 확인하세요.</string>
+    <string name="scan_little_read">이 명함에서 읽은 내용이 적습니다. 명함을 평평하게, 밝게, 테두리를 꽉 채워 다시 찍을까요?</string>
 </resources>

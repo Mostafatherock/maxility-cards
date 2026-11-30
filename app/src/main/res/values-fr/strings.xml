@@ -550,4 +550,7 @@
     <string name="batch_discard_text">Elles ne sont pas encore enregistrées dans vos cartes.</string>
     <string name="batch_keep">Garder</string>
     <string name="batch_discard">Supprimer</string>
+    <string name="col_group">Groupe</string>
+    <string name="scan_check_marked">⚠ Les lignes marquées ont été corrigées ou semblent douteuses : vérifiez-les sur la carte.</string>
+    <string name="scan_little_read">Peu de texte a pu être lu. Reprendre la photo avec la carte à plat, bien éclairée et remplissant le cadre ?</string>
 </resources>

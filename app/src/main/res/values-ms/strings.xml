@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Ia belum disimpan ke kad anda.</string>
     <string name="batch_keep">Simpan</string>
     <string name="batch_discard">Buang</string>
+    <string name="col_group">Kumpulan</string>
+    <string name="scan_check_marked">⚠ Baris bertanda telah dibetulkan atau meragukan: sila semak pada kad.</string>
+    <string name="scan_little_read">Sedikit sahaja yang dapat dibaca. Ambil semula dengan kad rata, cukup cahaya dan memenuhi bingkai?</string>
 </resources>

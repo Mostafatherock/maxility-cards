@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Вони ще не збережені у ваших візитках.</string>
     <string name="batch_keep">Залишити</string>
     <string name="batch_discard">Видалити</string>
+    <string name="col_group">Група компаній</string>
+    <string name="scan_check_marked">⚠ Позначені рядки виправлено або вони сумнівні: перевірте їх за візиткою.</string>
+    <string name="scan_little_read">З візитки прочитано мало. Перезняти: візитка рівно, добре освітлена й заповнює рамку?</string>
 </resources>

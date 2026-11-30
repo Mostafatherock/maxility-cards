@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Henüz kartlarınıza kaydedilmedi.</string>
     <string name="batch_keep">Sakla</string>
     <string name="batch_discard">Sil</string>
+    <string name="col_group">Grup</string>
+    <string name="scan_check_marked">⚠ İşaretli satırlar düzeltildi veya şüpheli: lütfen kartta kontrol edin.</string>
+    <string name="scan_little_read">Bu karttan az şey okunabildi. Kart düz, iyi aydınlatılmış ve çerçeveyi dolduracak şekilde tekrar çekilsin mi?</string>
 </resources>

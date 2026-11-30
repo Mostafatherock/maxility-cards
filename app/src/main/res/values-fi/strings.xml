@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Niitä ei ole vielä tallennettu kortteihisi.</string>
     <string name="batch_keep">Säilytä</string>
     <string name="batch_discard">Hylkää</string>
+    <string name="col_group">Konserni</string>
+    <string name="scan_check_marked">⚠ Merkityt rivit on korjattu tai ne ovat epävarmoja: tarkista ne kortista.</string>
+    <string name="scan_little_read">Kortista luettiin vähän. Otetaanko uudelleen kortti suorana, hyvin valaistuna ja kehyksen täyttävänä?</string>
 </resources>

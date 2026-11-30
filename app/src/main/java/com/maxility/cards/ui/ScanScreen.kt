@@ -197,7 +197,7 @@ fun ScanScreen(
 
     // The Arabic reader is set up only when a card is read with Arabic switched on.
     val arabicReader = remember { lazy { com.maxility.cards.scan.ArabicReader.create(context) } }
-    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context), { arabicReader.value }) }
+    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context), { arabicReader.value }, { settings.phoneRegion }) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }
@@ -242,7 +242,7 @@ fun ScanScreen(
             qrCodes = result.qrCodes, rawText = result.rawText,
             imagePath = frontPath, backImagePath = backPath,
             projectId = activeProject?.id,
-            social = p.social, customValues = customValues, locations = p.locations,
+            social = p.social, customValues = customValues, locations = p.locations, companyGroup = p.group,
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
@@ -288,6 +288,7 @@ fun ScanScreen(
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
+                focusCenter(camera)
                 val (full, rotation) = imageCapture.takeInMemory(context)
                 val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
                 val pending = batchFront
@@ -448,6 +449,7 @@ fun ScanScreen(
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
+                focusCenter(camera)
                 val (full, rotation) = imageCapture.takeInMemory(context)
                 // Keep only the card inside the frame (upright, full resolution).
                 val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
@@ -597,7 +599,8 @@ fun ScanScreen(
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
                 tagOptions = tagOptions,
-                notice = languageNotice(s.result.languages, s.result.unreadable, onCardLanguages),
+                notice = languageNotice(s.result.languages, s.result.unreadable, onCardLanguages, s.result.littleRead),
+                doubtful = s.result.card.doubtful,
                 onSave = { r ->
                     val audio = r.audioPath
                     scope.launch {
@@ -978,7 +981,12 @@ private fun NfcWaiting(nfcOff: Boolean, modifier: Modifier = Modifier) {
  * After a scan: "This card contains Chinese" (languages other than English), or, when part of the card
  * couldn't be read, a hint to download its language in Settings → Card languages.
  */
-private fun languageNotice(languages: Set<String>, unreadable: Boolean, onCardLanguages: () -> Unit): (@Composable () -> Unit)? {
+private fun languageNotice(languages: Set<String>, unreadable: Boolean, onCardLanguages: () -> Unit, littleRead: Boolean = false): (@Composable () -> Unit)? {
+    if (littleRead) return {
+        Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(10.dp)) {
+            Text(stringResource(R.string.scan_little_read), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
+        }
+    }
     if (languages.isEmpty() && !unreadable) return null
     return {
         val names = languages.map { code ->
@@ -999,6 +1007,22 @@ private fun languageNotice(languages: Set<String>, unreadable: Boolean, onCardLa
                     )
                 }
                 if (unreadable) TextButton(onClick = onCardLanguages) { Text(stringResource(R.string.open_card_languages)) }
+            }
+        }
+    }
+}
+
+/** Focuses on the middle of the frame (where the card is) before the photo; gives up after 1.2 s. */
+private suspend fun focusCenter(camera: Camera?) {
+    val control = camera?.cameraControl ?: return
+    runCatching {
+        val point = androidx.camera.core.SurfaceOrientedMeteringPointFactory(1f, 1f).createPoint(0.5f, 0.5f)
+        val action = androidx.camera.core.FocusMeteringAction.Builder(point, androidx.camera.core.FocusMeteringAction.FLAG_AF)
+            .setAutoCancelDuration(3, java.util.concurrent.TimeUnit.SECONDS).build()
+        val future = control.startFocusAndMetering(action)
+        kotlinx.coroutines.withTimeoutOrNull(1200) {
+            kotlinx.coroutines.suspendCancellableCoroutine<Unit> { cont ->
+                future.addListener({ if (cont.isActive) cont.resumeWith(Result.success(Unit)) }, Runnable::run)
             }
         }
     }

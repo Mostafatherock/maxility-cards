@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Nu au fost încă salvate în cărțile tale.</string>
     <string name="batch_keep">Păstrează</string>
     <string name="batch_discard">Renunță</string>
+    <string name="col_group">Grup</string>
+    <string name="scan_check_marked">⚠ Rândurile marcate au fost corectate sau par îndoielnice: verifică-le pe carte.</string>
+    <string name="scan_little_read">S-a citit puțin din această carte. Refaci poza cu cartea dreaptă, bine luminată, umplând cadrul?</string>
 </resources>

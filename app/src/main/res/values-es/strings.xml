@@ -550,4 +550,7 @@
     <string name="batch_discard_text">Aún no se han guardado en tus tarjetas.</string>
     <string name="batch_keep">Conservar</string>
     <string name="batch_discard">Descartar</string>
+    <string name="col_group">Grupo</string>
+    <string name="scan_check_marked">⚠ Las líneas marcadas se corrigieron o parecen dudosas: compruébalas en la tarjeta.</string>
+    <string name="scan_little_read">Se pudo leer poco de esta tarjeta. ¿Repetir con la tarjeta plana, bien iluminada y llenando el marco?</string>
 </resources>

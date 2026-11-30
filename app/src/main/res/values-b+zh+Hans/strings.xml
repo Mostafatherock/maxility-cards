@@ -549,4 +549,7 @@
     <string name="batch_discard_text">它们还没有保存到你的名片中。</string>
     <string name="batch_keep">保留</string>
     <string name="batch_discard">丢弃</string>
+    <string name="col_group">集团</string>
+    <string name="scan_check_marked">⚠ 标记的行已更正或存疑，请对照名片检查。</string>
+    <string name="scan_little_read">这张名片识别到的内容很少。请把名片放平、光线充足并填满取景框后重拍？</string>
 </resources>

@@ -549,4 +549,7 @@
     <string name="batch_discard_text">De er ikke lagret blant kortene dine ennå.</string>
     <string name="batch_keep">Behold</string>
     <string name="batch_discard">Forkast</string>
+    <string name="col_group">Konsern</string>
+    <string name="scan_check_marked">⚠ Merkede linjer er rettet eller usikre: sjekk dem på kortet.</string>
+    <string name="scan_little_read">Lite kunne leses fra kortet. Ta på nytt med kortet flatt, godt belyst og fyllende rammen?</string>
 </resources>

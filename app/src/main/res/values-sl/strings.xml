@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Še niso shranjene med vizitkami.</string>
     <string name="batch_keep">Obdrži</string>
     <string name="batch_discard">Zavrzi</string>
+    <string name="col_group">Skupina</string>
+    <string name="scan_check_marked">⚠ Označene vrstice so bile popravljene ali so dvomljive: preverite jih na vizitki.</string>
+    <string name="scan_little_read">Z vizitke je bilo prebrano malo. Ponovno, z vizitko ravno, dobro osvetljeno in čez ves okvir?</string>
 </resources>

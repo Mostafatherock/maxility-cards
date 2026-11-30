@@ -26,6 +26,10 @@ data class ParsedCard(
     val custom: Map<String, String> = emptyMap(),
     /** The company's sites when the card lists several (each with its address and numbers). */
     val locations: List<Location> = emptyList(),
+    /** Fields that were corrected or look doubtful ("emails", "phones", …): shown to check after the scan. */
+    val doubtful: Set<String> = emptySet(),
+    /** "A subsidiary of / Division of X" read on the card. */
+    val group: String = "",
 )
 
 /**
@@ -139,8 +143,9 @@ object CardParser {
     )
 
     /** [customFields] are the names of the user's own fields; labelled lines ("Sister company: ABC") fill them. */
-    fun parse(lines: List<OcrLine>, customFields: List<String> = emptyList()): ParsedCard {
-        val clean = lines.map { it.copy(text = it.text.trim()) }.filter { it.text.isNotEmpty() }
+    fun parse(lines: List<OcrLine>, customFields: List<String> = emptyList(), region: String? = null): ParsedCard {
+        val clean = lines.map { it.copy(text = cleanLine(it.text.trim())) }.filter { it.text.isNotEmpty() }
+        val doubtful = mutableSetOf<String>()
         val consumed = BooleanArray(clean.size)
 
         // --- Custom fields: "Label: value" lines whose label matches one of the user's fields ---------
@@ -205,6 +210,8 @@ object CardParser {
                 val digits = m.value.count { it.isDigit() }
                 if (digits !in 7..15) continue
                 if (looksLikeDateOrPostal(m.value)) continue
+                val labelled = Regex("""\p{L}+""").findAll(text.substring(0, m.range.first).lowercase()).any { it.value in PHONE_LABELS }
+                if (!plausiblePhone(normalizePhone(m.value), region, labelled)) { doubtful += "phones"; continue }
                 val label = labelFor(text, m.range.first)
                 for (number in expandRange(normalizePhone(m.value))) {
                     if (phones.none { digitsOnly(it.number) == digitsOnly(number) }) phones += Phone(label, number)
@@ -250,12 +257,18 @@ object CardParser {
             .filter { t -> t.count { it.isLetterOrDigit() } >= 3 }
             .joinToString("\n")
 
+        val (checkedEmails, emailFixed) = crossCheckEmails(emails.toList(), websites.toList())
+        if (emailFixed) doubtful += "emails"
+        // "A subsidiary of X", "Division of X", "Member of X Group" → the group.
+        val group = clean.firstNotNullOfOrNull { l -> GROUP_LINE.find(l.text)?.groupValues?.get(2)?.trim()?.trimEnd('.', ',') }.orEmpty()
         return ParsedCard(
+            doubtful = doubtful,
+            group = group,
             name = nameIdx?.let { toNiceCase(clean[it].text) } ?: "",
             title = titleIdx?.let { clean[it].text } ?: "",
             company = company,
             phones = phones.ranked(),
-            emails = emails.toList(),
+            emails = checkedEmails,
             websites = websites.toList(),
             address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },
             services = services,
@@ -346,8 +359,87 @@ object CardParser {
     }
 
 
-    fun parse(text: String, customFields: List<String> = emptyList()): ParsedCard =
-        parse(text.lines().map { OcrLine(it) }, customFields)
+    fun parse(text: String, customFields: List<String> = emptyList(), region: String? = null): ParsedCard =
+        parse(text.lines().map { OcrLine(it) }, customFields, region)
+
+    private val GROUP_LINE = Regex("""(?i)\b(a\s+subsidiary\s+of|subsidiary\s+of|a\s+division\s+of|division\s+of|a\s+member\s+of|member\s+of|part\s+of|a\s+company\s+of|ein\s+unternehmen\s+der|filiale\s+de)\s+(.{3,60})""")
+
+    // ---------- reading fixes (look-alike characters, cross-checks) ----------
+
+    /** Common words on cards; a word that differs only by i / l / 1 / I (or o / 0) is corrected to these. */
+    private val CARD_WORDS = listOf(
+        "Division", "Group", "International", "Trading", "Limited", "Industries", "Industrial", "Holding", "Holdings",
+        "Company", "Corporation", "Solutions", "Services", "Logistics", "Engineering", "Consulting", "Director",
+        "Manager", "Executive", "Officer", "Sales", "Marketing", "Business", "Development", "Retail", "Travel",
+        "Commercial", "Technical", "Building", "Office", "Mobile", "Email", "Website", "Middle", "East", "Africa",
+        "Dubai", "Sharjah", "Abu", "Dhabi", "Riyadh", "Jeddah", "Doha", "Kuwait", "Bahrain", "Muscat", "Cairo",
+        "Limited", "Global", "Digital", "Media", "Design", "Supply", "Chain", "Import", "Export", "Distribution",
+        "Hospital", "Clinic", "Medical", "Pharma", "Chemicals", "Plastics", "Steel", "Electric", "Electrical",
+        "Information", "Technology", "Systems", "Network", "Finance", "Investment", "Capital", "Partner",
+        "President", "Vice", "Chief", "Head", "Senior", "Assistant", "Specialist", "Coordinator", "Representative",
+        "Abteilung", "Leiter", "Geschäftsführer", "Vertrieb", "Directeur", "Commercial", "Gerente", "Director",
+    ).associateBy { it.lowercase() }
+
+    private val LOOKALIKE = mapOf('l' to 'i', '1' to 'i', 'I' to 'i', '|' to 'i', 'i' to 'l', '0' to 'o', '5' to 's', '8' to 'b')
+
+    /** "Dlvision" → "Division", "Grоup" etc.: only when swapping look-alike letters gives a known word. */
+    internal fun fixWord(word: String): String {
+        if (word.length < 4 || CARD_WORDS.containsKey(word.lowercase())) return word
+        val lower = word.lowercase()
+        val positions = lower.indices.filter { lower[it] in LOOKALIKE.keys || word[it] in LOOKALIKE.keys }
+        if (positions.isEmpty() || positions.size > 3) return word
+        for (mask in 1 until (1 shl positions.size)) {
+            val chars = lower.toCharArray()
+            positions.forEachIndexed { b, p -> if (mask and (1 shl b) != 0) chars[p] = LOOKALIKE[word[p]] ?: LOOKALIKE[lower[p]] ?: chars[p] }
+            CARD_WORDS[String(chars)]?.let { known ->
+                // Keep the card's capitalisation style (ALL CAPS stays ALL CAPS).
+                return if (word.all { !it.isLetter() || it.isUpperCase() }) known.uppercase() else known
+            }
+        }
+        return word
+    }
+
+    private val WORD = Regex("""[\p{L}0-9|]+""")
+
+    /** Arabic-Indic and Persian digits → 0-9, and look-alike fixes in ordinary words. */
+    internal fun cleanLine(text: String): String {
+        val digits = buildString { text.forEach { c -> append(when (c) { in '٠'..'٩' -> '0' + (c - '٠'); in '۰'..'۹' -> '0' + (c - '۰'); else -> c }) } }
+        if (EMAIL.containsMatchIn(digits) || URL.containsMatchIn(digits)) return digits
+        return WORD.replace(digits) { m -> if (m.value.any { it.isLetter() } && m.value.count { it.isDigit() } <= 1) fixWord(m.value) else m.value }
+    }
+
+    /**
+     * A number is kept only when it can be a real phone number (libphonenumber), for its country code or the
+     * default country. Garbled lines (e.g. Arabic read by the Latin reader) don't turn into fake numbers.
+     */
+    private fun plausiblePhone(number: String, region: String?, labelled: Boolean): Boolean {
+        if (region == null) return true
+        if (number.count { it == '(' } != number.count { it == ')' }) return false
+        val util = com.google.i18n.phonenumbers.PhoneNumberUtil.getInstance()
+        val intl = number.trim().startsWith("+")
+        val parsed = runCatching { util.parse(number, if (intl) "ZZ" else region) }.getOrNull() ?: return false
+        return util.isValidNumber(parsed) || (intl && util.isPossibleNumber(parsed)) || labelled
+    }
+
+    private fun hostOf(url: String) = url.lowercase().removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore('/')
+
+    /**
+     * Email domain vs the website on the card: "se1@bahreinpipes.com" with "www.bahrainpipes.com" becomes
+     * "se1@bahrainpipes.com". Returns the fixed emails and whether anything was changed (marked to check).
+     */
+    internal fun crossCheckEmails(emails: List<String>, websites: List<String>): Pair<List<String>, Boolean> {
+        var changed = false
+        val hosts = websites.map { hostOf(it) }.filter { it.contains('.') }
+        val fixed = emails.map { e ->
+            val at = e.indexOf('@'); if (at < 0) return@map e
+            val domain = e.substring(at + 1)
+            if (hosts.isEmpty() || domain in hosts) return@map e
+            val near = hosts.firstOrNull { h -> kotlin.math.abs(h.length - domain.length) <= 1 && levenshtein(h, domain) in 1..2 }
+            if (near != null) { changed = true; e.substring(0, at + 1) + near } else e
+        }.distinct()
+        return fixed to changed
+    }
+
 
     // --- Social profiles ---------------------------------------------------------------
 

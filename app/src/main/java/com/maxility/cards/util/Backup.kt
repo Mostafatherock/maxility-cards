@@ -30,7 +30,7 @@ object BackupFormat {
                     .put("address", c.address).put("services", c.services).put("qrCodes", JSONArray(c.qrCodes))
                     .put("locations", JSONArray(com.maxility.cards.data.Converters().fromLocations(c.locations).ifEmpty { "[]" }))
                     .put("activities", JSONArray(com.maxility.cards.data.Converters().fromActivities(c.activities).ifEmpty { "[]" }))
-                    .put("remindAt", c.remindAt)
+                    .put("remindAt", c.remindAt).put("group", c.companyGroup)
                     .put("rawText", c.rawText).put("memo", c.memoText).put("otherInfo", c.otherInfo)
                     .put("tags", JSONArray(c.tags)).put("stage", c.stage).put("favorite", c.favorite)
                     .put("createdAt", c.createdAt).put("project", it.projectName ?: JSONObject.NULL)
@@ -62,7 +62,7 @@ object BackupFormat {
                     favorite = o.optBoolean("favorite"), createdAt = o.optLong("createdAt", System.currentTimeMillis()),
                     locations = com.maxility.cards.data.Converters().toLocations(o.optJSONArray("locations")?.toString().orEmpty()),
                     activities = com.maxility.cards.data.Converters().toActivities(o.optJSONArray("activities")?.toString().orEmpty()),
-                    remindAt = o.optLong("remindAt", 0L),
+                    remindAt = o.optLong("remindAt", 0L), companyGroup = o.optString("group"),
                 ),
                 o.optString("project").takeIf { it.isNotEmpty() && !o.isNull("project") },
                 custom,

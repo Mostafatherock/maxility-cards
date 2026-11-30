@@ -576,4 +576,7 @@
     <string name="batch_discard_text">They haven\'t been saved to your cards yet.</string>
     <string name="batch_keep">Keep</string>
     <string name="batch_discard">Discard</string>
+    <string name="col_group">Group</string>
+    <string name="scan_check_marked">⚠ Marked lines were corrected or look doubtful: please check them on the card.</string>
+    <string name="scan_little_read">Not much could be read from this card. Retake it with the card flat, well lit and filling the frame?</string>
 </resources>

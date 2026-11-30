@@ -161,6 +161,7 @@ fun CardDetailScreen(
     var name by remember(card, editKey) { mutableStateOf(card.name) }
     var title by remember(card, editKey) { mutableStateOf(card.title) }
     var company by remember(card, editKey) { mutableStateOf(card.company) }
+    var group by remember(card, editKey) { mutableStateOf(card.companyGroup) }
     val defaultLabel = stringResource(R.string.phone_label_default)
     val phones = remember(card, editKey) {
         mutableStateListOf<Phone>().apply {
@@ -278,7 +279,7 @@ fun CardDetailScreen(
 
     fun lines(s: String) = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
     fun current() = card.copy(
-        name = name.trim(), title = title.trim(), company = company.trim(),
+        name = name.trim(), title = title.trim(), company = company.trim(), companyGroup = group.trim(),
         phones = phones.map { it.copy(number = it.number.trim()) }.trimTrailingBlanks(),
         emails = lines(emails), websites = lines(websites), social = lines(social),
         locations = sites.map { it.toLocation(defaultLabel) }.filter { !it.isEmpty },
@@ -406,6 +407,7 @@ fun CardDetailScreen(
             Field(stringResource(R.string.col_name), name, { name = it })
             Field(stringResource(R.string.col_title), title, { title = it })
             Field(stringResource(R.string.col_company), company, { company = it })
+            Field(stringResource(R.string.col_group), group, { group = it })
 
             Text(stringResource(R.string.phones_header), style = MaterialTheme.typography.titleSmall)
             phones.forEachIndexed { i, p ->

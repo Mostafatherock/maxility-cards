@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Eles ainda não foram salvos nos seus cartões.</string>
     <string name="batch_keep">Manter</string>
     <string name="batch_discard">Descartar</string>
+    <string name="col_group">Grupo</string>
+    <string name="scan_check_marked">⚠ As linhas marcadas foram corrigidas ou parecem duvidosas: confira no cartão.</string>
+    <string name="scan_little_read">Pouco foi lido deste cartão. Refazer com o cartão reto, bem iluminado e preenchendo a moldura?</string>
 </resources>

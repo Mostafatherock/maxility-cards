@@ -96,6 +96,8 @@ fun MemoDialog(
     tagOptions: List<String>? = null,
     /** Shown at the top, e.g. "This card contains Chinese" after a scan. */
     notice: (@Composable () -> Unit)? = null,
+    /** Fields that were corrected or look doubtful after the scan, shown to check. */
+    doubtful: Set<String> = emptySet(),
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
@@ -166,7 +168,7 @@ fun MemoDialog(
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 notice?.let { it(); Spacer(Modifier.height(12.dp)) }
                 if (readMillis >= 0) {
-                    ExtractedSummary(card, readMillis)
+                    ExtractedSummary(card, readMillis, doubtful)
                     Spacer(Modifier.height(16.dp))
                 }
 
@@ -331,15 +333,23 @@ internal fun TagPicker(
 }
 
 @Composable
-private fun ExtractedSummary(card: CardEntity, readMillis: Long) {
+private fun ExtractedSummary(card: CardEntity, readMillis: Long, doubtful: Set<String> = emptySet()) {
+    // Rows to check (corrected or doubtful) are marked; tap the card later to fix them.
     val rows = buildList {
-        card.phones.forEach { add("${it.label}: ${it.number}") }
-        card.emails.forEach { add(it) }
-        card.websites.forEach { add(it) }
-        card.qrCodes.forEach { add("QR: " + if (it.length > 60) it.take(60) + "…" else it) }
+        card.phones.forEach { add("${it.label}: ${it.number}" to ("phones" in doubtful)) }
+        card.emails.forEach { add(it to ("emails" in doubtful)) }
+        card.websites.forEach { add(it to false) }
+        if (card.companyGroup.isNotBlank()) add(card.companyGroup to false)
+        card.qrCodes.forEach { add(("QR: " + if (it.length > 60) it.take(60) + "…" else it) to false) }
     }
     Column {
-        rows.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+        rows.forEach { (t, check) ->
+            Text(
+                if (check) "⚠ $t" else t, style = MaterialTheme.typography.bodySmall,
+                color = if (check) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified,
+            )
+        }
+        if (doubtful.isNotEmpty()) Text(stringResource(R.string.scan_check_marked), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
         if (rows.isEmpty()) Text(stringResource(R.string.no_details_found), style = MaterialTheme.typography.bodySmall)
         Text(
             stringResource(R.string.read_in, "%.1f".format(readMillis / 1000.0)),

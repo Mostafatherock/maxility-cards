@@ -104,7 +104,7 @@ fun CardViewContent(
                 card.name.ifEmpty { stringResource(R.string.unnamed_card) },
                 style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
             )
-            val sub = listOf(card.title, card.company).filter { it.isNotEmpty() }
+            val sub = listOf(card.title, card.company, card.companyGroup).filter { it.isNotEmpty() }
             sub.forEach {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }

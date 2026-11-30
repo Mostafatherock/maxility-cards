@@ -550,4 +550,7 @@
     <string name="batch_discard_text">Non sono ancora stati salvati tra i tuoi biglietti.</string>
     <string name="batch_keep">Tieni</string>
     <string name="batch_discard">Scarta</string>
+    <string name="col_group">Gruppo</string>
+    <string name="scan_check_marked">⚠ Le righe segnate sono state corrette o sembrano dubbie: controllale sul biglietto.</string>
+    <string name="scan_little_read">Si è letto poco di questo biglietto. Rifare con il biglietto piatto, ben illuminato e che riempie la cornice?</string>
 </resources>

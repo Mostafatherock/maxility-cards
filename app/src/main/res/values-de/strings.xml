@@ -550,4 +550,7 @@
     <string name="batch_discard_text">Sie wurden noch nicht in deinen Karten gespeichert.</string>
     <string name="batch_keep">Behalten</string>
     <string name="batch_discard">Verwerfen</string>
+    <string name="col_group">Konzern</string>
+    <string name="scan_check_marked">⚠ Markierte Zeilen wurden korrigiert oder sind unsicher: bitte auf der Karte prüfen.</string>
+    <string name="scan_little_read">Von dieser Karte konnte wenig gelesen werden. Neu aufnehmen: Karte flach, gut beleuchtet und den Rahmen füllend?</string>
 </resources>

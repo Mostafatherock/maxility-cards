@@ -61,6 +61,7 @@ object Duplicates {
             address = pick(existing.address, new.address),
             services = pick(existing.services, new.services),
             locations = existing.locations.ifEmpty { new.locations },
+            companyGroup = existing.companyGroup.ifEmpty { new.companyGroup },
             activities = (existing.activities + new.activities).distinct(),
             otherInfo = pick(existing.otherInfo, new.otherInfo),
             customValues = new.customValues + existing.customValues, // existing values win

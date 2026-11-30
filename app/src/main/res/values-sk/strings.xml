@@ -549,4 +549,7 @@
     <string name="batch_discard_text">Zatiaľ nie sú uložené medzi vizitkami.</string>
     <string name="batch_keep">Ponechať</string>
     <string name="batch_discard">Zahodiť</string>
+    <string name="col_group">Skupina</string>
+    <string name="scan_check_marked">⚠ Označené riadky boli opravené alebo sú neisté: skontrolujte ich na vizitke.</string>
+    <string name="scan_little_read">Z vizitky sa toho prečítalo málo. Odfotiť znova – vizitka rovno, dobre osvetlená a cez celý rámik?</string>
 </resources>
