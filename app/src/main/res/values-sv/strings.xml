@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Använd dessa</string>
     <string name="own_ai_no_key">Lägg först till nyckeln: Inställningar → AI-nyckel.</string>
     <string name="own_ai_failed">AI-läsningen misslyckades: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Lägg till bild</string>
+    <string name="banner_change">Byt bild</string>
+    <string name="banner_remove">Ta bort bild</string>
+    <string name="banner_size_hint">Bäst: 1200 × 400 px (3:1), JPG eller PNG</string>
+    <string name="banner_opacity">Bildstyrka: %1$d %%</string>
+    <string name="banner_crop">Beskär bannern</string>
+    <string name="banner_crop_help">Dra för att flytta, nyp för att zooma.</string>
 </resources>

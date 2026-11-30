@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Застосувати</string>
     <string name="own_ai_no_key">Спершу додайте ключ: Налаштування → Ключ ШІ.</string>
     <string name="own_ai_failed">Помилка читання ШІ: %1$s</string>
+    <string name="banner_title">Банер</string>
+    <string name="banner_add">Додати зображення</string>
+    <string name="banner_change">Змінити зображення</string>
+    <string name="banner_remove">Прибрати зображення</string>
+    <string name="banner_size_hint">Найкраще: 1200 × 400 пікс. (3:1), JPG або PNG</string>
+    <string name="banner_opacity">Яскравість зображення: %1$d%%</string>
+    <string name="banner_crop">Обрізати банер</string>
+    <string name="banner_crop_help">Перетягніть, щоб зсунути, зведіть пальці для масштабу.</string>
 </resources>

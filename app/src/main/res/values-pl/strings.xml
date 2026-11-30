@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Użyj tych</string>
     <string name="own_ai_no_key">Najpierw dodaj klucz: Ustawienia → Klucz AI.</string>
     <string name="own_ai_failed">Odczyt AI nie powiódł się: %1$s</string>
+    <string name="banner_title">Baner</string>
+    <string name="banner_add">Dodaj obraz</string>
+    <string name="banner_change">Zmień obraz</string>
+    <string name="banner_remove">Usuń obraz</string>
+    <string name="banner_size_hint">Najlepiej: 1200 × 400 px (3:1), JPG lub PNG</string>
+    <string name="banner_opacity">Intensywność obrazu: %1$d%%</string>
+    <string name="banner_crop">Dopasuj baner</string>
+    <string name="banner_crop_help">Przeciągnij, aby przesunąć, uszczypnij, aby powiększyć.</string>
 </resources>

@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Применить</string>
     <string name="own_ai_no_key">Сначала добавьте ключ: Настройки → Ключ ИИ.</string>
     <string name="own_ai_failed">Ошибка чтения ИИ: %1$s</string>
+    <string name="banner_title">Баннер</string>
+    <string name="banner_add">Добавить изображение</string>
+    <string name="banner_change">Сменить изображение</string>
+    <string name="banner_remove">Убрать изображение</string>
+    <string name="banner_size_hint">Лучше всего: 1200 × 400 пикс. (3:1), JPG или PNG</string>
+    <string name="banner_opacity">Яркость изображения: %1$d%%</string>
+    <string name="banner_crop">Обрезать баннер</string>
+    <string name="banner_crop_help">Перетащите, чтобы сдвинуть, сведите пальцы для масштаба.</string>
 </resources>

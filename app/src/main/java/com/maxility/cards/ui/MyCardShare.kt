@@ -225,8 +225,8 @@ private fun HorizontalCard(card: MyCard, modifier: Modifier) {
         modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(RoundedCornerShape(16.dp)).background(Color.White)
             .border(1.dp, Color(0x1A000000), RoundedCornerShape(16.dp)),
     ) {
-        // Colour stripe on the left edge, in the card colour.
-        Box(Modifier.width(10.dp).fillMaxHeight().background(main))
+        // Colour stripe on the left edge, in the card colour (the banner image, when there is one).
+        Box(Modifier.width(if (card.hasBanner()) 28.dp else 10.dp).fillMaxHeight().background(main)) { BannerImage(card) }
         Column(Modifier.weight(1f).padding(start = 16.dp, top = 20.dp, bottom = 20.dp, end = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SharePhoto(card, 64.dp * (card.photoSize.coerceIn(60, 160) / 100f))

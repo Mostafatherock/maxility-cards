@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Usar estes</string>
     <string name="own_ai_no_key">Adicione primeiro a chave: Configurações → Chave de IA.</string>
     <string name="own_ai_failed">A leitura com IA falhou: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Adicionar imagem</string>
+    <string name="banner_change">Trocar imagem</string>
+    <string name="banner_remove">Remover imagem</string>
+    <string name="banner_size_hint">Ideal: 1200 × 400 px (3:1), JPG ou PNG</string>
+    <string name="banner_opacity">Intensidade da imagem: %1$d%%</string>
+    <string name="banner_crop">Ajustar o banner</string>
+    <string name="banner_crop_help">Arraste para mover, use dois dedos para zoom.</string>
 </resources>

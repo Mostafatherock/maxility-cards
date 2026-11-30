@@ -571,4 +571,12 @@
     <string name="own_ai_apply">Utiliser</string>
     <string name="own_ai_no_key">Ajoutez d’abord votre clé : Paramètres → Clé d’IA.</string>
     <string name="own_ai_failed">Échec de la lecture par l’IA : %1$s</string>
+    <string name="banner_title">Bannière</string>
+    <string name="banner_add">Ajouter une image</string>
+    <string name="banner_change">Changer l’image</string>
+    <string name="banner_remove">Supprimer l’image</string>
+    <string name="banner_size_hint">Idéal : 1200 × 400 px (3:1), JPG ou PNG</string>
+    <string name="banner_opacity">Intensité de l’image : %1$d %%</string>
+    <string name="banner_crop">Ajuster la bannière</string>
+    <string name="banner_crop_help">Glissez pour déplacer, pincez pour zoomer.</string>
 </resources>

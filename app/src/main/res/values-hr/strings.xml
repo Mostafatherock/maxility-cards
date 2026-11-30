@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Koristi ove</string>
     <string name="own_ai_no_key">Najprije dodajte ključ: Postavke → AI ključ.</string>
     <string name="own_ai_failed">AI čitanje nije uspjelo: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Dodaj sliku</string>
+    <string name="banner_change">Promijeni sliku</string>
+    <string name="banner_remove">Ukloni sliku</string>
+    <string name="banner_size_hint">Najbolje: 1200 × 400 px (3:1), JPG ili PNG</string>
+    <string name="banner_opacity">Jačina slike: %1$d %%</string>
+    <string name="banner_crop">Prilagodi banner</string>
+    <string name="banner_crop_help">Povucite za pomicanje, stisnite za zumiranje.</string>
 </resources>

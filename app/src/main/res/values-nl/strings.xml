@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Overnemen</string>
     <string name="own_ai_no_key">Voeg eerst je sleutel toe: Instellingen → AI-sleutel.</string>
     <string name="own_ai_failed">Lezen met AI mislukt: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Afbeelding toevoegen</string>
+    <string name="banner_change">Afbeelding wijzigen</string>
+    <string name="banner_remove">Afbeelding verwijderen</string>
+    <string name="banner_size_hint">Best: 1200 × 400 px (3:1), JPG of PNG</string>
+    <string name="banner_opacity">Sterkte afbeelding: %1$d%%</string>
+    <string name="banner_crop">Banner bijsnijden</string>
+    <string name="banner_crop_help">Sleep om te verplaatsen, knijp om te zoomen.</string>
 </resources>

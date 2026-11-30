@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Bunları kullan</string>
     <string name="own_ai_no_key">Önce anahtarınızı ekleyin: Ayarlar → Yapay zekâ anahtarı.</string>
     <string name="own_ai_failed">Yapay zekâ ile okuma başarısız: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Görsel ekle</string>
+    <string name="banner_change">Görseli değiştir</string>
+    <string name="banner_remove">Görseli kaldır</string>
+    <string name="banner_size_hint">En iyisi: 1200 × 400 px (3:1), JPG veya PNG</string>
+    <string name="banner_opacity">Görsel yoğunluğu: %%%1$d</string>
+    <string name="banner_crop">Banner\'ı kırp</string>
+    <string name="banner_crop_help">Taşımak için sürükleyin, yakınlaştırmak için iki parmak kullanın.</string>
 </resources>

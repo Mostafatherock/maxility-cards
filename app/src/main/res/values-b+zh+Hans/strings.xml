@@ -570,4 +570,12 @@
     <string name="own_ai_apply">使用这些</string>
     <string name="own_ai_no_key">请先添加密钥：设置 → AI 密钥</string>
     <string name="own_ai_failed">AI 读取失败：%1$s</string>
+    <string name="banner_title">横幅图片</string>
+    <string name="banner_add">添加图片</string>
+    <string name="banner_change">更换图片</string>
+    <string name="banner_remove">移除图片</string>
+    <string name="banner_size_hint">最佳：1200 × 400 像素（3:1），JPG 或 PNG</string>
+    <string name="banner_opacity">图片强度：%1$d%%</string>
+    <string name="banner_crop">裁剪横幅</string>
+    <string name="banner_crop_help">拖动移动，双指缩放。</string>
 </resources>

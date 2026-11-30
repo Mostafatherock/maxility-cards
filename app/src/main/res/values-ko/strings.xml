@@ -570,4 +570,12 @@
     <string name="own_ai_apply">이걸로 적용</string>
     <string name="own_ai_no_key">먼저 키를 추가하세요: 설정 → AI 키</string>
     <string name="own_ai_failed">AI 읽기 실패: %1$s</string>
+    <string name="banner_title">배너</string>
+    <string name="banner_add">이미지 추가</string>
+    <string name="banner_change">이미지 변경</string>
+    <string name="banner_remove">이미지 삭제</string>
+    <string name="banner_size_hint">권장: 1200 × 400px (3:1), JPG 또는 PNG</string>
+    <string name="banner_opacity">이미지 강도: %1$d%%</string>
+    <string name="banner_crop">배너 맞추기</string>
+    <string name="banner_crop_help">드래그해서 이동, 핀치해서 확대.</string>
 </resources>

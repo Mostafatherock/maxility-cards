@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Uporabi</string>
     <string name="own_ai_no_key">Najprej dodajte ključ: Nastavitve → Ključ AI.</string>
     <string name="own_ai_failed">Branje z AI ni uspelo: %1$s</string>
+    <string name="banner_title">Pasica</string>
+    <string name="banner_add">Dodaj sliko</string>
+    <string name="banner_change">Zamenjaj sliko</string>
+    <string name="banner_remove">Odstrani sliko</string>
+    <string name="banner_size_hint">Najbolje: 1200 × 400 px (3:1), JPG ali PNG</string>
+    <string name="banner_opacity">Moč slike: %1$d %%</string>
+    <string name="banner_crop">Prilagodi pasico</string>
+    <string name="banner_crop_help">Povlecite za premik, uščipnite za povečavo.</string>
 </resources>

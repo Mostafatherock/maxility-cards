@@ -571,4 +571,12 @@
     <string name="own_ai_apply">Übernehmen</string>
     <string name="own_ai_no_key">Fügen Sie zuerst Ihren KI-Schlüssel hinzu: Einstellungen → KI-Schlüssel.</string>
     <string name="own_ai_failed">KI-Lesen fehlgeschlagen: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Bild hinzufügen</string>
+    <string name="banner_change">Bild ändern</string>
+    <string name="banner_remove">Bild entfernen</string>
+    <string name="banner_size_hint">Am besten: 1200 × 400 px (3:1), JPG oder PNG</string>
+    <string name="banner_opacity">Bildstärke: %1$d %%</string>
+    <string name="banner_crop">Banner zuschneiden</string>
+    <string name="banner_crop_help">Ziehen zum Verschieben, mit zwei Fingern zoomen.</string>
 </resources>

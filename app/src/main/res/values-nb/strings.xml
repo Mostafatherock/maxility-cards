@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Bruk disse</string>
     <string name="own_ai_no_key">Legg først til nøkkelen: Innstillinger → AI-nøkkel.</string>
     <string name="own_ai_failed">AI-lesing mislyktes: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Legg til bilde</string>
+    <string name="banner_change">Bytt bilde</string>
+    <string name="banner_remove">Fjern bilde</string>
+    <string name="banner_size_hint">Best: 1200 × 400 px (3:1), JPG eller PNG</string>
+    <string name="banner_opacity">Bildestyrke: %1$d %%</string>
+    <string name="banner_crop">Tilpass banneret</string>
+    <string name="banner_crop_help">Dra for å flytte, knip for å zoome.</string>
 </resources>

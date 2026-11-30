@@ -57,6 +57,10 @@ data class MyCard(
     val recentColors: List<Long> = emptyList(),
     /** Social icons in each platform's own colours (true) or in the card's colours (false). */
     val brandIcons: Boolean = false,
+    /** Optional banner image (3:1) behind the name; empty = colour only. */
+    val bannerPath: String = "",
+    /** How strongly the banner image shows over the card colour, 0–100 %. */
+    val bannerOpacity: Int = 100,
 ) {
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
 
@@ -128,6 +132,7 @@ class MyCardStore(context: Context) {
             .put("qrSize", c.qrSize).put("qrVisible", c.qrVisible).put("theme", c.theme)
             .put("color", c.color).put("accent", c.accent).put("recentColors", JSONArray(c.recentColors))
             .put("brandIcons", c.brandIcons)
+            .put("bannerPath", c.bannerPath).put("bannerOpacity", c.bannerOpacity)
 
         /** Reads both the current format and the first one (fixed social fields, services kept in "address"). */
         fun fromJson(o: JSONObject): MyCard {
@@ -158,6 +163,7 @@ class MyCardStore(context: Context) {
                 color = o.optLong("color"), accent = o.optLong("accent"),
                 recentColors = o.optJSONArray("recentColors")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
                 brandIcons = o.optBoolean("brandIcons", false),
+                bannerPath = o.optString("bannerPath"), bannerOpacity = o.optInt("bannerOpacity", 100),
             )
         }
     }

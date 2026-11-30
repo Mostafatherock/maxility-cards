@@ -198,7 +198,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
 internal fun MyCardView(card: MyCard) {
     val main = card.mainColor()
     val accent = card.accentColor()
-    val onMain = contentOn(main)
+    val onMain = card.headerText()
     Card(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -206,8 +206,9 @@ internal fun MyCardView(card: MyCard) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
         Box(Modifier.fillMaxWidth().background(main)) {
+            BannerImage(card)
             // One soft shape in the second colour, kept behind the text.
-            androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+            if (!card.hasBanner()) androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 drawCircle(
                     (if (card.accent != 0L) accent else onMain).copy(alpha = if (card.accent != 0L) 0.35f else 0.08f),
                     radius = size.height * 0.9f, center = androidx.compose.ui.geometry.Offset(size.width * 1.02f, size.height * 1.1f),
@@ -323,6 +324,10 @@ private fun FullScreenQr(card: MyCard, onClose: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            if (card.hasBanner()) {
+                Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(12.dp)).background(card.mainColor())) { BannerImage(card) }
+                Spacer(Modifier.height(20.dp))
+            }
             Text(card.name, color = Color.Black, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
             if (card.company.isNotBlank()) Text(card.company, color = Color.DarkGray, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
@@ -426,6 +431,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
                 c = if (which == "main") c.copy(color = argb, recentColors = recent) else c.copy(accent = argb, recentColors = recent)
             }
         }
+        BannerEditor(c) { c = it }
         F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
         F(stringResource(R.string.col_title), c.title) { c = c.copy(title = it) }
         F(stringResource(R.string.col_company), c.company) { c = c.copy(company = it) }

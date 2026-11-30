@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Guna ini</string>
     <string name="own_ai_no_key">Tambah kunci anda dahulu: Tetapan → Kunci AI.</string>
     <string name="own_ai_failed">Bacaan AI gagal: %1$s</string>
+    <string name="banner_title">Sepanduk</string>
+    <string name="banner_add">Tambah imej</string>
+    <string name="banner_change">Tukar imej</string>
+    <string name="banner_remove">Buang imej</string>
+    <string name="banner_size_hint">Terbaik: 1200 × 400 px (3:1), JPG atau PNG</string>
+    <string name="banner_opacity">Kekuatan imej: %1$d%%</string>
+    <string name="banner_crop">Muatkan sepanduk</string>
+    <string name="banner_crop_help">Seret untuk alih, cubit untuk zum.</string>
 </resources>

@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Χρήση αυτών</string>
     <string name="own_ai_no_key">Προσθέστε πρώτα το κλειδί: Ρυθμίσεις → Κλειδί AI.</string>
     <string name="own_ai_failed">Η ανάγνωση AI απέτυχε: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Προσθήκη εικόνας</string>
+    <string name="banner_change">Αλλαγή εικόνας</string>
+    <string name="banner_remove">Αφαίρεση εικόνας</string>
+    <string name="banner_size_hint">Ιδανικά: 1200 × 400 px (3:1), JPG ή PNG</string>
+    <string name="banner_opacity">Ένταση εικόνας: %1$d%%</string>
+    <string name="banner_crop">Προσαρμογή banner</string>
+    <string name="banner_crop_help">Σύρετε για μετακίνηση, τσιμπήστε για ζουμ.</string>
 </resources>

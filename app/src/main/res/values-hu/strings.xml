@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Ezeket használja</string>
     <string name="own_ai_no_key">Előbb adja meg a kulcsot: Beállítások → AI-kulcs.</string>
     <string name="own_ai_failed">Az MI-olvasás nem sikerült: %1$s</string>
+    <string name="banner_title">Szalaghirdetés</string>
+    <string name="banner_add">Kép hozzáadása</string>
+    <string name="banner_change">Kép cseréje</string>
+    <string name="banner_remove">Kép eltávolítása</string>
+    <string name="banner_size_hint">Legjobb: 1200 × 400 px (3:1), JPG vagy PNG</string>
+    <string name="banner_opacity">Kép erőssége: %1$d%%</string>
+    <string name="banner_crop">Szalag kivágása</string>
+    <string name="banner_crop_help">Húzza a mozgatáshoz, csípje össze a nagyításhoz.</string>
 </resources>

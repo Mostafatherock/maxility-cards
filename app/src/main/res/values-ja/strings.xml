@@ -570,4 +570,12 @@
     <string name="own_ai_apply">これを使う</string>
     <string name="own_ai_no_key">先にキーを追加してください：設定 → AIキー</string>
     <string name="own_ai_failed">AIでの読み取りに失敗しました: %1$s</string>
+    <string name="banner_title">バナー</string>
+    <string name="banner_add">画像を追加</string>
+    <string name="banner_change">画像を変更</string>
+    <string name="banner_remove">画像を削除</string>
+    <string name="banner_size_hint">推奨: 1200 × 400 px（3:1）、JPG または PNG</string>
+    <string name="banner_opacity">画像の濃さ: %1$d%%</string>
+    <string name="banner_crop">バナーを調整</string>
+    <string name="banner_crop_help">ドラッグで移動、ピンチで拡大。</string>
 </resources>

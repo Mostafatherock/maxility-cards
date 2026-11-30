@@ -597,4 +597,12 @@
     <string name="own_ai_apply">Use these</string>
     <string name="own_ai_no_key">Add your AI key first: Settings → AI key.</string>
     <string name="own_ai_failed">AI reading failed: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Add image</string>
+    <string name="banner_change">Change image</string>
+    <string name="banner_remove">Remove image</string>
+    <string name="banner_size_hint">Best: 1200 × 400 px (3:1), JPG or PNG</string>
+    <string name="banner_opacity">Image strength: %1$d%%</string>
+    <string name="banner_crop">Fit the banner</string>
+    <string name="banner_crop_help">Drag to move, pinch to zoom.</string>
 </resources>

@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Folosește</string>
     <string name="own_ai_no_key">Adăugați mai întâi cheia: Setări → Cheie AI.</string>
     <string name="own_ai_failed">Citirea AI a eșuat: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Adaugă imagine</string>
+    <string name="banner_change">Schimbă imaginea</string>
+    <string name="banner_remove">Elimină imaginea</string>
+    <string name="banner_size_hint">Ideal: 1200 × 400 px (3:1), JPG sau PNG</string>
+    <string name="banner_opacity">Intensitatea imaginii: %1$d%%</string>
+    <string name="banner_crop">Ajustează bannerul</string>
+    <string name="banner_crop_help">Trageți pentru a muta, ciupiți pentru zoom.</string>
 </resources>

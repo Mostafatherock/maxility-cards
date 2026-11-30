@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Použít</string>
     <string name="own_ai_no_key">Nejprve přidejte klíč: Nastavení → Klíč AI.</string>
     <string name="own_ai_failed">Čtení AI selhalo: %1$s</string>
+    <string name="banner_title">Banner</string>
+    <string name="banner_add">Přidat obrázek</string>
+    <string name="banner_change">Změnit obrázek</string>
+    <string name="banner_remove">Odebrat obrázek</string>
+    <string name="banner_size_hint">Nejlépe: 1200 × 400 px (3:1), JPG nebo PNG</string>
+    <string name="banner_opacity">Síla obrázku: %1$d %%</string>
+    <string name="banner_crop">Oříznout banner</string>
+    <string name="banner_crop_help">Táhnutím posunete, sevřením přiblížíte.</string>
 </resources>

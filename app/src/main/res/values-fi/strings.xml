@@ -570,4 +570,12 @@
     <string name="own_ai_apply">Käytä näitä</string>
     <string name="own_ai_no_key">Lisää ensin avain: Asetukset → AI-avain.</string>
     <string name="own_ai_failed">Tekoälyluku epäonnistui: %1$s</string>
+    <string name="banner_title">Banneri</string>
+    <string name="banner_add">Lisää kuva</string>
+    <string name="banner_change">Vaihda kuva</string>
+    <string name="banner_remove">Poista kuva</string>
+    <string name="banner_size_hint">Paras: 1200 × 400 px (3:1), JPG tai PNG</string>
+    <string name="banner_opacity">Kuvan voimakkuus: %1$d %%</string>
+    <string name="banner_crop">Rajaa banneri</string>
+    <string name="banner_crop_help">Siirrä vetämällä, zoomaa nipistämällä.</string>
 </resources>
