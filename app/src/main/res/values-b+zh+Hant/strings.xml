@@ -552,4 +552,22 @@
     <string name="col_group">集團</string>
     <string name="scan_check_marked">⚠ 標記的行已更正或存疑，請對照名片檢查。</string>
     <string name="scan_little_read">這張名片辨識到的內容很少。請把名片放平、光線充足並填滿取景框後重拍？</string>
+    <string name="own_ai_title">AI 金鑰</string>
+    <string name="own_ai_not_set">未設定</string>
+    <string name="own_ai_help">使用你自己的 Google Gemini、ChatGPT 或 Claude 金鑰讀取難以辨識的名片。名片照片從本手機直接傳送給所選服務商，費用由你直接支付給對方。</string>
+    <string name="own_ai_key">API 金鑰</string>
+    <string name="own_ai_key_saved">已儲存（輸入即可取代）</string>
+    <string name="own_ai_model">模型</string>
+    <string name="own_ai_auto">掃描效果不佳時自動使用 AI</string>
+    <string name="own_ai_privacy">金鑰僅加密儲存在本手機上，絕不會匯出、備份或同步。建議使用付費金鑰：免費方案下服務商可能會使用你傳送的內容。</string>
+    <string name="own_ai_test">測試金鑰</string>
+    <string name="own_ai_test_ok">✓ 金鑰可用</string>
+    <string name="own_ai_test_failed">金鑰無效：%1$s</string>
+    <string name="own_ai_remove">移除金鑰</string>
+    <string name="own_ai_read">用 AI 讀取</string>
+    <string name="own_ai_reading">正在讀取名片…</string>
+    <string name="own_ai_no_changes">AI 讀取的內容與名片現有內容相同。</string>
+    <string name="own_ai_apply">使用這些</string>
+    <string name="own_ai_no_key">請先新增金鑰：設定 → AI 金鑰</string>
+    <string name="own_ai_failed">AI 讀取失敗：%1$s</string>
 </resources>

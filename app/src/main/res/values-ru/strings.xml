@@ -552,4 +552,22 @@
     <string name="col_group">Группа компаний</string>
     <string name="scan_check_marked">⚠ Отмеченные строки исправлены или вызывают сомнения: проверьте их по визитке.</string>
     <string name="scan_little_read">С визитки прочитано мало. Переснять: визитка ровно, хорошо освещена и заполняет рамку?</string>
+    <string name="own_ai_title">Ключ ИИ</string>
+    <string name="own_ai_not_set">Не задан</string>
+    <string name="own_ai_help">Используйте свой ключ Google Gemini, ChatGPT или Claude для чтения сложных визиток. Фото отправляются прямо с телефона выбранному сервису; вы платите ему напрямую.</string>
+    <string name="own_ai_key">Ключ API</string>
+    <string name="own_ai_key_saved">Сохранён (введите, чтобы заменить)</string>
+    <string name="own_ai_model">Модель</string>
+    <string name="own_ai_auto">Автоматически использовать ИИ, если скан плохой</string>
+    <string name="own_ai_privacy">Ключ хранится в зашифрованном виде только на этом телефоне. Он никогда не экспортируется, не копируется и не синхронизируется. Лучше платный ключ: на бесплатных тарифах сервис может использовать отправленное.</string>
+    <string name="own_ai_test">Проверить ключ</string>
+    <string name="own_ai_test_ok">✓ Ключ работает</string>
+    <string name="own_ai_test_failed">Ключ не работает: %1$s</string>
+    <string name="own_ai_remove">Удалить ключ</string>
+    <string name="own_ai_read">Прочитать с ИИ</string>
+    <string name="own_ai_reading">Чтение визитки…</string>
+    <string name="own_ai_no_changes">ИИ прочитал то же, что уже есть в визитке.</string>
+    <string name="own_ai_apply">Применить</string>
+    <string name="own_ai_no_key">Сначала добавьте ключ: Настройки → Ключ ИИ.</string>
+    <string name="own_ai_failed">Ошибка чтения ИИ: %1$s</string>
 </resources>

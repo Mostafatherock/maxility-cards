@@ -552,4 +552,22 @@
     <string name="col_group">Grup</string>
     <string name="scan_check_marked">⚠ İşaretli satırlar düzeltildi veya şüpheli: lütfen kartta kontrol edin.</string>
     <string name="scan_little_read">Bu karttan az şey okunabildi. Kart düz, iyi aydınlatılmış ve çerçeveyi dolduracak şekilde tekrar çekilsin mi?</string>
+    <string name="own_ai_title">Yapay zekâ anahtarı</string>
+    <string name="own_ai_not_set">Ayarlanmadı</string>
+    <string name="own_ai_help">Zor kartları okumak için kendi Google Gemini, ChatGPT veya Claude anahtarınızı kullanın. Fotoğraflar doğrudan bu telefondan seçtiğiniz sağlayıcıya gider; ödemeyi doğrudan ona yaparsınız.</string>
+    <string name="own_ai_key">API anahtarı</string>
+    <string name="own_ai_key_saved">Kaydedildi (değiştirmek için yazın)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Tarama kötü görünürse yapay zekâyı otomatik kullan</string>
+    <string name="own_ai_privacy">Anahtar yalnızca bu telefonda şifreli olarak saklanır. Asla dışa aktarılmaz, yedeklenmez veya eşitlenmez. Ücretli bir anahtar tercih edin: ücretsiz katmanlarda sağlayıcı gönderdiklerinizi kullanabilir.</string>
+    <string name="own_ai_test">Anahtarı test et</string>
+    <string name="own_ai_test_ok">✓ Anahtar çalışıyor</string>
+    <string name="own_ai_test_failed">Anahtar çalışmadı: %1$s</string>
+    <string name="own_ai_remove">Anahtarı kaldır</string>
+    <string name="own_ai_read">Yapay zekâ ile oku</string>
+    <string name="own_ai_reading">Kart okunuyor…</string>
+    <string name="own_ai_no_changes">Yapay zekâ kartta zaten olanı okudu.</string>
+    <string name="own_ai_apply">Bunları kullan</string>
+    <string name="own_ai_no_key">Önce anahtarınızı ekleyin: Ayarlar → Yapay zekâ anahtarı.</string>
+    <string name="own_ai_failed">Yapay zekâ ile okuma başarısız: %1$s</string>
 </resources>

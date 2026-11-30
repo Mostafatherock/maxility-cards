@@ -552,4 +552,22 @@
     <string name="col_group">Konserni</string>
     <string name="scan_check_marked">⚠ Merkityt rivit on korjattu tai ne ovat epävarmoja: tarkista ne kortista.</string>
     <string name="scan_little_read">Kortista luettiin vähän. Otetaanko uudelleen kortti suorana, hyvin valaistuna ja kehyksen täyttävänä?</string>
+    <string name="own_ai_title">AI-avain</string>
+    <string name="own_ai_not_set">Ei asetettu</string>
+    <string name="own_ai_help">Käytä omaa Google Gemini-, ChatGPT- tai Claude-avaintasi vaikeiden korttien lukemiseen. Kuvat lähetetään suoraan puhelimesta valitulle palveluntarjoajalle; maksat sille suoraan.</string>
+    <string name="own_ai_key">API-avain</string>
+    <string name="own_ai_key_saved">Tallennettu (kirjoita korvataksesi)</string>
+    <string name="own_ai_model">Malli</string>
+    <string name="own_ai_auto">Käytä tekoälyä automaattisesti, kun skannaus näyttää heikolta</string>
+    <string name="own_ai_privacy">Avain säilyy salattuna vain tässä puhelimessa. Sitä ei koskaan viedä, varmuuskopioida tai synkronoida. Suosi maksullista avainta: ilmaistasoilla palveluntarjoaja voi käyttää lähettämääsi.</string>
+    <string name="own_ai_test">Testaa avain</string>
+    <string name="own_ai_test_ok">✓ Avain toimii</string>
+    <string name="own_ai_test_failed">Avain ei toiminut: %1$s</string>
+    <string name="own_ai_remove">Poista avain</string>
+    <string name="own_ai_read">Lue tekoälyllä</string>
+    <string name="own_ai_reading">Luetaan korttia…</string>
+    <string name="own_ai_no_changes">Tekoäly luki saman, mitä kortissa jo on.</string>
+    <string name="own_ai_apply">Käytä näitä</string>
+    <string name="own_ai_no_key">Lisää ensin avain: Asetukset → AI-avain.</string>
+    <string name="own_ai_failed">Tekoälyluku epäonnistui: %1$s</string>
 </resources>

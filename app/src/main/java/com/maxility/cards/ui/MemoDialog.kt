@@ -98,6 +98,8 @@ fun MemoDialog(
     notice: (@Composable () -> Unit)? = null,
     /** Fields that were corrected or look doubtful after the scan, shown to check. */
     doubtful: Set<String> = emptySet(),
+    /** Extra button under the summary, e.g. "Read with AI" in the personal edition. */
+    extraAction: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
@@ -169,6 +171,7 @@ fun MemoDialog(
                 notice?.let { it(); Spacer(Modifier.height(12.dp)) }
                 if (readMillis >= 0) {
                     ExtractedSummary(card, readMillis, doubtful)
+                    extraAction?.let { Spacer(Modifier.height(8.dp)); it() }
                     Spacer(Modifier.height(16.dp))
                 }
 

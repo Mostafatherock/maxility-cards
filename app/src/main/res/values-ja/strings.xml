@@ -552,4 +552,22 @@
     <string name="col_group">グループ</string>
     <string name="scan_check_marked">⚠ 印の行は修正済みか不確かです。名刺で確認してください。</string>
     <string name="scan_little_read">この名刺はほとんど読み取れませんでした。名刺を平らにし、明るい場所で枠いっぱいに撮り直しますか？</string>
+    <string name="own_ai_title">AIキー</string>
+    <string name="own_ai_not_set">未設定</string>
+    <string name="own_ai_help">読み取りにくい名刺には、ご自身の Google Gemini・ChatGPT・Claude のキーを使えます。写真はこの端末から選んだサービスへ直接送られ、料金はそのサービスに直接支払います。</string>
+    <string name="own_ai_key">APIキー</string>
+    <string name="own_ai_key_saved">保存済み（入力で置き換え）</string>
+    <string name="own_ai_model">モデル</string>
+    <string name="own_ai_auto">読み取りが不十分なときは自動でAIを使う</string>
+    <string name="own_ai_privacy">キーはこの端末にのみ暗号化して保存され、書き出し・バックアップ・同期は一切されません。有料キーをおすすめします。無料枠では送信内容がサービス側で利用される場合があります。</string>
+    <string name="own_ai_test">キーをテスト</string>
+    <string name="own_ai_test_ok">✓ キーは有効です</string>
+    <string name="own_ai_test_failed">キーが使えません: %1$s</string>
+    <string name="own_ai_remove">キーを削除</string>
+    <string name="own_ai_read">AIで読み取る</string>
+    <string name="own_ai_reading">名刺を読み取り中…</string>
+    <string name="own_ai_no_changes">AIの読み取り結果は現在の内容と同じです。</string>
+    <string name="own_ai_apply">これを使う</string>
+    <string name="own_ai_no_key">先にキーを追加してください：設定 → AIキー</string>
+    <string name="own_ai_failed">AIでの読み取りに失敗しました: %1$s</string>
 </resources>

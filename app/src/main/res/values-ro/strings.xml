@@ -552,4 +552,22 @@
     <string name="col_group">Grup</string>
     <string name="scan_check_marked">⚠ Rândurile marcate au fost corectate sau par îndoielnice: verifică-le pe carte.</string>
     <string name="scan_little_read">S-a citit puțin din această carte. Refaci poza cu cartea dreaptă, bine luminată, umplând cadrul?</string>
+    <string name="own_ai_title">Cheie AI</string>
+    <string name="own_ai_not_set">Nesetată</string>
+    <string name="own_ai_help">Folosiți propria cheie Google Gemini, ChatGPT sau Claude pentru cărțile greu de citit. Fotografiile merg direct de pe telefon la furnizorul ales; îl plătiți direct.</string>
+    <string name="own_ai_key">Cheie API</string>
+    <string name="own_ai_key_saved">Salvată (tastați pentru a înlocui)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Folosește AI automat când scanarea pare slabă</string>
+    <string name="own_ai_privacy">Cheia este păstrată criptat doar pe acest telefon. Nu este niciodată exportată, salvată în backup sau sincronizată. Preferați o cheie plătită: la planurile gratuite furnizorul poate folosi ce trimiteți.</string>
+    <string name="own_ai_test">Testează cheia</string>
+    <string name="own_ai_test_ok">✓ Cheia funcționează</string>
+    <string name="own_ai_test_failed">Cheia nu a funcționat: %1$s</string>
+    <string name="own_ai_remove">Elimină cheia</string>
+    <string name="own_ai_read">Citește cu AI</string>
+    <string name="own_ai_reading">Se citește cartea…</string>
+    <string name="own_ai_no_changes">AI a citit același lucru pe care cartea îl are deja.</string>
+    <string name="own_ai_apply">Folosește</string>
+    <string name="own_ai_no_key">Adăugați mai întâi cheia: Setări → Cheie AI.</string>
+    <string name="own_ai_failed">Citirea AI a eșuat: %1$s</string>
 </resources>

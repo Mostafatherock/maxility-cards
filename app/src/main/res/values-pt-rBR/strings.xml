@@ -552,4 +552,22 @@
     <string name="col_group">Grupo</string>
     <string name="scan_check_marked">⚠ As linhas marcadas foram corrigidas ou parecem duvidosas: confira no cartão.</string>
     <string name="scan_little_read">Pouco foi lido deste cartão. Refazer com o cartão reto, bem iluminado e preenchendo a moldura?</string>
+    <string name="own_ai_title">Chave de IA</string>
+    <string name="own_ai_not_set">Não definida</string>
+    <string name="own_ai_help">Use sua própria chave Google Gemini, ChatGPT ou Claude para ler cartões difíceis. As fotos vão direto deste celular para o provedor escolhido; você paga a ele diretamente.</string>
+    <string name="own_ai_key">Chave de API</string>
+    <string name="own_ai_key_saved">Salva (digite para substituir)</string>
+    <string name="own_ai_model">Modelo</string>
+    <string name="own_ai_auto">Usar IA automaticamente quando a leitura parecer ruim</string>
+    <string name="own_ai_privacy">A chave fica criptografada só neste celular. Nunca é exportada, copiada nem sincronizada. Prefira uma chave paga: nos planos gratuitos o provedor pode usar o que você envia.</string>
+    <string name="own_ai_test">Testar chave</string>
+    <string name="own_ai_test_ok">✓ A chave funciona</string>
+    <string name="own_ai_test_failed">A chave não funcionou: %1$s</string>
+    <string name="own_ai_remove">Remover chave</string>
+    <string name="own_ai_read">Ler com IA</string>
+    <string name="own_ai_reading">Lendo o cartão…</string>
+    <string name="own_ai_no_changes">A IA leu o mesmo que o cartão já tem.</string>
+    <string name="own_ai_apply">Usar estes</string>
+    <string name="own_ai_no_key">Adicione primeiro a chave: Configurações → Chave de IA.</string>
+    <string name="own_ai_failed">A leitura com IA falhou: %1$s</string>
 </resources>

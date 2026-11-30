@@ -579,4 +579,22 @@
     <string name="col_group">Group</string>
     <string name="scan_check_marked">⚠ Marked lines were corrected or look doubtful: please check them on the card.</string>
     <string name="scan_little_read">Not much could be read from this card. Retake it with the card flat, well lit and filling the frame?</string>
+    <string name="own_ai_title">AI key</string>
+    <string name="own_ai_not_set">Not set</string>
+    <string name="own_ai_help">Use your own Google Gemini, ChatGPT or Claude key to read hard cards. The card photos are sent straight from this phone to the provider you choose; you pay them directly.</string>
+    <string name="own_ai_key">API key</string>
+    <string name="own_ai_key_saved">Saved (type to replace)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Use AI automatically when a scan looks poor</string>
+    <string name="own_ai_privacy">The key is kept encrypted on this phone only. It is never exported, backed up or synced. Prefer a paid key: on free tiers the provider may use what you send.</string>
+    <string name="own_ai_test">Test key</string>
+    <string name="own_ai_test_ok">✓ The key works</string>
+    <string name="own_ai_test_failed">The key didn\'t work: %1$s</string>
+    <string name="own_ai_remove">Remove key</string>
+    <string name="own_ai_read">Read with AI</string>
+    <string name="own_ai_reading">Reading the card…</string>
+    <string name="own_ai_no_changes">The AI read the same as the card already has.</string>
+    <string name="own_ai_apply">Use these</string>
+    <string name="own_ai_no_key">Add your AI key first: Settings → AI key.</string>
+    <string name="own_ai_failed">AI reading failed: %1$s</string>
 </resources>

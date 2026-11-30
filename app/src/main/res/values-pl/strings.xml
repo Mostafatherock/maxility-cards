@@ -552,4 +552,22 @@
     <string name="col_group">Grupa</string>
     <string name="scan_check_marked">⚠ Oznaczone wiersze poprawiono lub budzą wątpliwości: sprawdź je na wizytówce.</string>
     <string name="scan_little_read">Niewiele udało się odczytać. Zrobić ponownie: wizytówka płasko, dobrze oświetlona, wypełniająca ramkę?</string>
+    <string name="own_ai_title">Klucz AI</string>
+    <string name="own_ai_not_set">Nie ustawiono</string>
+    <string name="own_ai_help">Użyj własnego klucza Google Gemini, ChatGPT lub Claude do odczytu trudnych wizytówek. Zdjęcia trafiają prosto z telefonu do wybranego dostawcy; płacisz mu bezpośrednio.</string>
+    <string name="own_ai_key">Klucz API</string>
+    <string name="own_ai_key_saved">Zapisany (wpisz, aby zastąpić)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Używaj AI automatycznie, gdy skan wygląda słabo</string>
+    <string name="own_ai_privacy">Klucz jest przechowywany w postaci zaszyfrowanej tylko na tym telefonie. Nigdy nie jest eksportowany, kopiowany ani synchronizowany. Lepiej płatny klucz: w darmowych planach dostawca może używać przesłanych danych.</string>
+    <string name="own_ai_test">Testuj klucz</string>
+    <string name="own_ai_test_ok">✓ Klucz działa</string>
+    <string name="own_ai_test_failed">Klucz nie działa: %1$s</string>
+    <string name="own_ai_remove">Usuń klucz</string>
+    <string name="own_ai_read">Odczytaj z AI</string>
+    <string name="own_ai_reading">Odczytywanie wizytówki…</string>
+    <string name="own_ai_no_changes">AI odczytała to samo, co już jest na wizytówce.</string>
+    <string name="own_ai_apply">Użyj tych</string>
+    <string name="own_ai_no_key">Najpierw dodaj klucz: Ustawienia → Klucz AI.</string>
+    <string name="own_ai_failed">Odczyt AI nie powiódł się: %1$s</string>
 </resources>

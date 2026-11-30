@@ -552,4 +552,22 @@
     <string name="col_group">Όμιλος</string>
     <string name="scan_check_marked">⚠ Οι σημειωμένες γραμμές διορθώθηκαν ή είναι αμφίβολες: ελέγξτε τες στην κάρτα.</string>
     <string name="scan_little_read">Διαβάστηκαν λίγα. Ξανά λήψη με την κάρτα επίπεδη, καλά φωτισμένη και να γεμίζει το πλαίσιο;</string>
+    <string name="own_ai_title">Κλειδί AI</string>
+    <string name="own_ai_not_set">Δεν έχει οριστεί</string>
+    <string name="own_ai_help">Χρησιμοποιήστε το δικό σας κλειδί Google Gemini, ChatGPT ή Claude για δύσκολες κάρτες. Οι φωτογραφίες στέλνονται απευθείας από το τηλέφωνο στον πάροχο που επιλέγετε· τον πληρώνετε απευθείας.</string>
+    <string name="own_ai_key">Κλειδί API</string>
+    <string name="own_ai_key_saved">Αποθηκεύτηκε (πληκτρολογήστε για αντικατάσταση)</string>
+    <string name="own_ai_model">Μοντέλο</string>
+    <string name="own_ai_auto">Αυτόματη χρήση AI όταν η σάρωση φαίνεται κακή</string>
+    <string name="own_ai_privacy">Το κλειδί αποθηκεύεται κρυπτογραφημένο μόνο σε αυτό το τηλέφωνο. Δεν εξάγεται, δεν αντιγράφεται ούτε συγχρονίζεται ποτέ. Προτιμήστε πληρωμένο κλειδί: στα δωρεάν πακέτα ο πάροχος μπορεί να χρησιμοποιεί ό,τι στέλνετε.</string>
+    <string name="own_ai_test">Δοκιμή κλειδιού</string>
+    <string name="own_ai_test_ok">✓ Το κλειδί λειτουργεί</string>
+    <string name="own_ai_test_failed">Το κλειδί δεν λειτούργησε: %1$s</string>
+    <string name="own_ai_remove">Αφαίρεση κλειδιού</string>
+    <string name="own_ai_read">Ανάγνωση με AI</string>
+    <string name="own_ai_reading">Ανάγνωση κάρτας…</string>
+    <string name="own_ai_no_changes">Το AI διάβασε τα ίδια με όσα έχει ήδη η κάρτα.</string>
+    <string name="own_ai_apply">Χρήση αυτών</string>
+    <string name="own_ai_no_key">Προσθέστε πρώτα το κλειδί: Ρυθμίσεις → Κλειδί AI.</string>
+    <string name="own_ai_failed">Η ανάγνωση AI απέτυχε: %1$s</string>
 </resources>

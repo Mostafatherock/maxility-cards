@@ -552,4 +552,22 @@
     <string name="col_group">Grupa</string>
     <string name="scan_check_marked">⚠ Označeni retci su ispravljeni ili su upitni: provjerite ih na posjetnici.</string>
     <string name="scan_little_read">S posjetnice se malo pročitalo. Ponovno, s posjetnicom ravno, dobro osvijetljenom i preko cijelog okvira?</string>
+    <string name="own_ai_title">AI ključ</string>
+    <string name="own_ai_not_set">Nije postavljeno</string>
+    <string name="own_ai_help">Koristite vlastiti ključ za Google Gemini, ChatGPT ili Claude za čitanje teških posjetnica. Fotografije idu izravno s telefona odabranom pružatelju; plaćate mu izravno.</string>
+    <string name="own_ai_key">API ključ</string>
+    <string name="own_ai_key_saved">Spremljeno (upišite za zamjenu)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Automatski koristi AI kad skeniranje izgleda loše</string>
+    <string name="own_ai_privacy">Ključ je šifriran i spremljen samo na ovom telefonu. Nikad se ne izvozi, sigurnosno kopira ni sinkronizira. Radije plaćeni ključ: kod besplatnih paketa pružatelj može koristiti poslano.</string>
+    <string name="own_ai_test">Testiraj ključ</string>
+    <string name="own_ai_test_ok">✓ Ključ radi</string>
+    <string name="own_ai_test_failed">Ključ ne radi: %1$s</string>
+    <string name="own_ai_remove">Ukloni ključ</string>
+    <string name="own_ai_read">Pročitaj s AI</string>
+    <string name="own_ai_reading">Čitanje posjetnice…</string>
+    <string name="own_ai_no_changes">AI je pročitao isto što posjetnica već ima.</string>
+    <string name="own_ai_apply">Koristi ove</string>
+    <string name="own_ai_no_key">Najprije dodajte ključ: Postavke → AI ključ.</string>
+    <string name="own_ai_failed">AI čitanje nije uspjelo: %1$s</string>
 </resources>

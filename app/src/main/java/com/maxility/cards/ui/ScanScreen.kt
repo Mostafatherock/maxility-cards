@@ -110,6 +110,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -601,6 +603,19 @@ fun ScanScreen(
                 tagOptions = tagOptions,
                 notice = languageNotice(s.result.languages, s.result.unreadable, onCardLanguages, s.result.littleRead),
                 doubtful = s.result.card.doubtful,
+                extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty()) ({
+                    var reading by remember(s.cardId) {
+                        mutableStateOf(com.maxility.cards.ownkey.OwnAi.load(context)?.auto == true &&
+                            com.maxility.cards.ownkey.OwnAi.looksPoor(s.card, s.result.card.doubtful))
+                    }
+                    OutlinedButton(onClick = { reading = true }) {
+                        Icon(Icons.Filled.AutoAwesome, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.own_ai_read))
+                    }
+                    if (reading) com.maxility.cards.ownkey.ReadWithAiDialog(s.card, settings.phoneRegion, onApply = { updated ->
+                        scope.launch { repo.update(updated); state = s.copy(card = updated) }
+                    }, onClose = { reading = false })
+                }) else null,
                 onSave = { r ->
                     val audio = r.audioPath
                     scope.launch {

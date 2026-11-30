@@ -553,4 +553,22 @@
     <string name="col_group">Groupe</string>
     <string name="scan_check_marked">⚠ Les lignes marquées ont été corrigées ou semblent douteuses : vérifiez-les sur la carte.</string>
     <string name="scan_little_read">Peu de texte a pu être lu. Reprendre la photo avec la carte à plat, bien éclairée et remplissant le cadre ?</string>
+    <string name="own_ai_title">Clé d’IA</string>
+    <string name="own_ai_not_set">Non configurée</string>
+    <string name="own_ai_help">Utilisez votre propre clé Google Gemini, ChatGPT ou Claude pour lire les cartes difficiles. Les photos partent directement de ce téléphone vers le fournisseur choisi ; vous le payez directement.</string>
+    <string name="own_ai_key">Clé d’API</string>
+    <string name="own_ai_key_saved">Enregistrée (saisir pour remplacer)</string>
+    <string name="own_ai_model">Modèle</string>
+    <string name="own_ai_auto">Utiliser l’IA automatiquement si un scan semble mauvais</string>
+    <string name="own_ai_privacy">La clé reste chiffrée sur ce téléphone uniquement. Elle n’est jamais exportée, sauvegardée ni synchronisée. Préférez une clé payante : en offre gratuite, le fournisseur peut utiliser ce que vous envoyez.</string>
+    <string name="own_ai_test">Tester la clé</string>
+    <string name="own_ai_test_ok">✓ La clé fonctionne</string>
+    <string name="own_ai_test_failed">La clé ne fonctionne pas : %1$s</string>
+    <string name="own_ai_remove">Supprimer la clé</string>
+    <string name="own_ai_read">Lire avec l’IA</string>
+    <string name="own_ai_reading">Lecture de la carte…</string>
+    <string name="own_ai_no_changes">L’IA a lu la même chose que ce que contient déjà la carte.</string>
+    <string name="own_ai_apply">Utiliser</string>
+    <string name="own_ai_no_key">Ajoutez d’abord votre clé : Paramètres → Clé d’IA.</string>
+    <string name="own_ai_failed">Échec de la lecture par l’IA : %1$s</string>
 </resources>

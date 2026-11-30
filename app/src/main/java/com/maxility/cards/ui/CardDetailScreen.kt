@@ -208,6 +208,10 @@ fun CardDetailScreen(
     var confirmDelete by remember { mutableStateOf(false) }
     val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
     if (messaging) FollowUpMessageSheet(card, projectName, phoneRegion) { messaging = false }
+    var ownAiReading by remember { mutableStateOf(false) }
+    if (ownAiReading) com.maxility.cards.ownkey.ReadWithAiDialog(card, phoneRegion, onApply = { updated ->
+        scope.launch { repo.update(updated); original = updated }
+    }, onClose = { ownAiReading = false })
 
     // ---- AI (research, transcription) and the free email / website check ----
     var aiBusy by remember { mutableStateOf<String?>(null) }
@@ -361,6 +365,10 @@ fun CardDetailScreen(
                                         val updated = card.copy(photoPath = ""); repo.update(updated); original = updated
                                     }
                                 },
+                            )
+                            if (com.maxility.cards.ownkey.OwnAi.available && card.imagePath.isNotEmpty()) DropdownMenuItem(
+                                text = { Text(stringResource(R.string.own_ai_read)) }, leadingIcon = { Icon(Icons.Filled.AutoAwesome, null) },
+                                onClick = { menu = false; ownAiReading = true },
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.scan_next)) }, leadingIcon = { Icon(Icons.Filled.PhotoCamera, null) },

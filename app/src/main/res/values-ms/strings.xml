@@ -552,4 +552,22 @@
     <string name="col_group">Kumpulan</string>
     <string name="scan_check_marked">⚠ Baris bertanda telah dibetulkan atau meragukan: sila semak pada kad.</string>
     <string name="scan_little_read">Sedikit sahaja yang dapat dibaca. Ambil semula dengan kad rata, cukup cahaya dan memenuhi bingkai?</string>
+    <string name="own_ai_title">Kunci AI</string>
+    <string name="own_ai_not_set">Belum ditetapkan</string>
+    <string name="own_ai_help">Gunakan kunci Google Gemini, ChatGPT atau Claude anda sendiri untuk membaca kad yang sukar. Foto dihantar terus dari telefon ini kepada penyedia pilihan anda; anda membayar mereka terus.</string>
+    <string name="own_ai_key">Kunci API</string>
+    <string name="own_ai_key_saved">Disimpan (taip untuk menggantikan)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Guna AI secara automatik apabila imbasan kelihatan lemah</string>
+    <string name="own_ai_privacy">Kunci disimpan secara tersulit di telefon ini sahaja. Ia tidak pernah dieksport, disandarkan atau disegerakkan. Lebih baik kunci berbayar: pada pelan percuma, penyedia boleh menggunakan apa yang anda hantar.</string>
+    <string name="own_ai_test">Uji kunci</string>
+    <string name="own_ai_test_ok">✓ Kunci berfungsi</string>
+    <string name="own_ai_test_failed">Kunci tidak berfungsi: %1$s</string>
+    <string name="own_ai_remove">Buang kunci</string>
+    <string name="own_ai_read">Baca dengan AI</string>
+    <string name="own_ai_reading">Membaca kad…</string>
+    <string name="own_ai_no_changes">AI membaca perkara yang sama seperti dalam kad.</string>
+    <string name="own_ai_apply">Guna ini</string>
+    <string name="own_ai_no_key">Tambah kunci anda dahulu: Tetapan → Kunci AI.</string>
+    <string name="own_ai_failed">Bacaan AI gagal: %1$s</string>
 </resources>

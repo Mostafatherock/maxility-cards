@@ -552,4 +552,22 @@
     <string name="col_group">그룹</string>
     <string name="scan_check_marked">⚠ 표시된 줄은 수정되었거나 불확실합니다. 명함에서 확인하세요.</string>
     <string name="scan_little_read">이 명함에서 읽은 내용이 적습니다. 명함을 평평하게, 밝게, 테두리를 꽉 채워 다시 찍을까요?</string>
+    <string name="own_ai_title">AI 키</string>
+    <string name="own_ai_not_set">설정 안 됨</string>
+    <string name="own_ai_help">읽기 어려운 명함은 본인의 Google Gemini, ChatGPT 또는 Claude 키로 읽을 수 있습니다. 사진은 이 휴대폰에서 선택한 제공업체로 바로 전송되며 비용은 해당 업체에 직접 지불합니다.</string>
+    <string name="own_ai_key">API 키</string>
+    <string name="own_ai_key_saved">저장됨 (입력하면 교체)</string>
+    <string name="own_ai_model">모델</string>
+    <string name="own_ai_auto">스캔이 좋지 않으면 자동으로 AI 사용</string>
+    <string name="own_ai_privacy">키는 이 휴대폰에만 암호화되어 저장되며 내보내기, 백업, 동기화되지 않습니다. 유료 키를 권장합니다. 무료 요금제에서는 제공업체가 보낸 내용을 사용할 수 있습니다.</string>
+    <string name="own_ai_test">키 테스트</string>
+    <string name="own_ai_test_ok">✓ 키가 작동합니다</string>
+    <string name="own_ai_test_failed">키가 작동하지 않습니다: %1$s</string>
+    <string name="own_ai_remove">키 삭제</string>
+    <string name="own_ai_read">AI로 읽기</string>
+    <string name="own_ai_reading">명함 읽는 중…</string>
+    <string name="own_ai_no_changes">AI가 읽은 내용이 기존과 같습니다.</string>
+    <string name="own_ai_apply">이걸로 적용</string>
+    <string name="own_ai_no_key">먼저 키를 추가하세요: 설정 → AI 키</string>
+    <string name="own_ai_failed">AI 읽기 실패: %1$s</string>
 </resources>

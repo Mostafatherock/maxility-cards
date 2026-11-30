@@ -123,6 +123,7 @@ fun SettingsScreen(
         if (CloudSync.handleConsent(activity, result.data)?.accessToken != null) cloudSync?.enableAfterConsent()
     }
     val pickImport = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importUri = uri }
+    if (dialog == "ownai") com.maxility.cards.ownkey.OwnAiKeyDialog(onDismiss = { dialog = null })
     Scaffold(
         topBar = {
             TopAppBar(
@@ -164,6 +165,12 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.settings_save_gallery), stringResource(R.string.settings_save_gallery_help),
                     divider = true, onClick = { settings.updateSaveToGallery(!settings.saveToGallery) },
                     trailing = { Switch(checked = settings.saveToGallery, onCheckedChange = { settings.updateSaveToGallery(it) }) })
+                if (com.maxility.cards.ownkey.OwnAi.available) {
+                    val ownKey = remember(dialog) { com.maxility.cards.ownkey.OwnAi.load(context) }
+                    SettingsRow(Icons.Filled.AutoAwesome, stringResource(R.string.own_ai_title),
+                        ownKey?.let { "${it.provider.label} · ${it.model}" } ?: stringResource(R.string.own_ai_not_set),
+                        divider = true, onClick = { dialog = "ownai" })
+                }
             }
 
             // My card

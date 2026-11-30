@@ -552,4 +552,22 @@
     <string name="col_group">Csoport</string>
     <string name="scan_check_marked">⚠ A jelölt sorokat javítottuk, vagy bizonytalanok: ellenőrizze a kártyán.</string>
     <string name="scan_little_read">Kevés olvasható a kártyáról. Újra, a kártya laposan, jól megvilágítva, kitöltve a keretet?</string>
+    <string name="own_ai_title">AI-kulcs</string>
+    <string name="own_ai_not_set">Nincs beállítva</string>
+    <string name="own_ai_help">Használja saját Google Gemini-, ChatGPT- vagy Claude-kulcsát a nehéz kártyák olvasásához. A fotók közvetlenül a telefonról mennek a választott szolgáltatóhoz; neki fizet közvetlenül.</string>
+    <string name="own_ai_key">API-kulcs</string>
+    <string name="own_ai_key_saved">Mentve (írjon a cseréhez)</string>
+    <string name="own_ai_model">Modell</string>
+    <string name="own_ai_auto">MI automatikus használata, ha a beolvasás gyengének tűnik</string>
+    <string name="own_ai_privacy">A kulcs titkosítva csak ezen a telefonon marad. Soha nem kerül exportálásra, mentésre vagy szinkronizálásra. Inkább fizetős kulcsot használjon: ingyenes csomagban a szolgáltató felhasználhatja az elküldötteket.</string>
+    <string name="own_ai_test">Kulcs tesztelése</string>
+    <string name="own_ai_test_ok">✓ A kulcs működik</string>
+    <string name="own_ai_test_failed">A kulcs nem működik: %1$s</string>
+    <string name="own_ai_remove">Kulcs törlése</string>
+    <string name="own_ai_read">Olvasás MI-vel</string>
+    <string name="own_ai_reading">Kártya olvasása…</string>
+    <string name="own_ai_no_changes">Az MI ugyanazt olvasta, ami már a kártyán van.</string>
+    <string name="own_ai_apply">Ezeket használja</string>
+    <string name="own_ai_no_key">Előbb adja meg a kulcsot: Beállítások → AI-kulcs.</string>
+    <string name="own_ai_failed">Az MI-olvasás nem sikerült: %1$s</string>
 </resources>

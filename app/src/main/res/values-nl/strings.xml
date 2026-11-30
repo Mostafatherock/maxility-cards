@@ -552,4 +552,22 @@
     <string name="col_group">Concern</string>
     <string name="scan_check_marked">⚠ Gemarkeerde regels zijn verbeterd of twijfelachtig: controleer ze op de kaart.</string>
     <string name="scan_little_read">Er kon weinig van deze kaart gelezen worden. Opnieuw, met de kaart plat, goed verlicht en het kader vullend?</string>
+    <string name="own_ai_title">AI-sleutel</string>
+    <string name="own_ai_not_set">Niet ingesteld</string>
+    <string name="own_ai_help">Gebruik je eigen Google Gemini-, ChatGPT- of Claude-sleutel om lastige kaartjes te lezen. De foto\'s gaan rechtstreeks van deze telefoon naar de gekozen aanbieder; je betaalt die zelf.</string>
+    <string name="own_ai_key">API-sleutel</string>
+    <string name="own_ai_key_saved">Opgeslagen (typ om te vervangen)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">AI automatisch gebruiken als een scan slecht lijkt</string>
+    <string name="own_ai_privacy">De sleutel staat versleuteld alleen op deze telefoon. Hij wordt nooit geëxporteerd, geback-upt of gesynchroniseerd. Kies liefst een betaalde sleutel: bij gratis abonnementen mag de aanbieder je gegevens gebruiken.</string>
+    <string name="own_ai_test">Sleutel testen</string>
+    <string name="own_ai_test_ok">✓ De sleutel werkt</string>
+    <string name="own_ai_test_failed">De sleutel werkt niet: %1$s</string>
+    <string name="own_ai_remove">Sleutel verwijderen</string>
+    <string name="own_ai_read">Lezen met AI</string>
+    <string name="own_ai_reading">Kaartje wordt gelezen…</string>
+    <string name="own_ai_no_changes">De AI las hetzelfde als wat er al staat.</string>
+    <string name="own_ai_apply">Overnemen</string>
+    <string name="own_ai_no_key">Voeg eerst je sleutel toe: Instellingen → AI-sleutel.</string>
+    <string name="own_ai_failed">Lezen met AI mislukt: %1$s</string>
 </resources>

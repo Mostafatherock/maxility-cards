@@ -552,4 +552,22 @@
     <string name="col_group">Koncern</string>
     <string name="scan_check_marked">⚠ Markerede linjer er rettet eller usikre: tjek dem på kortet.</string>
     <string name="scan_little_read">Der kunne læses lidt fra kortet. Tag igen med kortet fladt, godt belyst og fyldende rammen?</string>
+    <string name="own_ai_title">AI-nøgle</string>
+    <string name="own_ai_not_set">Ikke angivet</string>
+    <string name="own_ai_help">Brug din egen nøgle til Google Gemini, ChatGPT eller Claude til at læse svære kort. Billederne sendes direkte fra telefonen til den valgte udbyder; du betaler dem direkte.</string>
+    <string name="own_ai_key">API-nøgle</string>
+    <string name="own_ai_key_saved">Gemt (skriv for at erstatte)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Brug AI automatisk, når en scanning ser dårlig ud</string>
+    <string name="own_ai_privacy">Nøglen gemmes krypteret kun på denne telefon. Den eksporteres, sikkerhedskopieres eller synkroniseres aldrig. Vælg helst en betalt nøgle: på gratis niveauer kan udbyderen bruge det, du sender.</string>
+    <string name="own_ai_test">Test nøgle</string>
+    <string name="own_ai_test_ok">✓ Nøglen virker</string>
+    <string name="own_ai_test_failed">Nøglen virkede ikke: %1$s</string>
+    <string name="own_ai_remove">Fjern nøgle</string>
+    <string name="own_ai_read">Læs med AI</string>
+    <string name="own_ai_reading">Læser kortet…</string>
+    <string name="own_ai_no_changes">AI læste det samme, som kortet allerede har.</string>
+    <string name="own_ai_apply">Brug disse</string>
+    <string name="own_ai_no_key">Tilføj først din nøgle: Indstillinger → AI-nøgle.</string>
+    <string name="own_ai_failed">AI-læsning mislykkedes: %1$s</string>
 </resources>

@@ -552,4 +552,22 @@
     <string name="col_group">Koncern</string>
     <string name="scan_check_marked">⚠ Markerade rader har rättats eller ser osäkra ut: kontrollera dem på kortet.</string>
     <string name="scan_little_read">Lite kunde läsas från kortet. Ta om med kortet plant, väl belyst och fyllande ramen?</string>
+    <string name="own_ai_title">AI-nyckel</string>
+    <string name="own_ai_not_set">Inte inställd</string>
+    <string name="own_ai_help">Använd din egen nyckel för Google Gemini, ChatGPT eller Claude för att läsa svåra kort. Fotona skickas direkt från telefonen till vald leverantör; du betalar dem direkt.</string>
+    <string name="own_ai_key">API-nyckel</string>
+    <string name="own_ai_key_saved">Sparad (skriv för att ersätta)</string>
+    <string name="own_ai_model">Modell</string>
+    <string name="own_ai_auto">Använd AI automatiskt när en skanning ser dålig ut</string>
+    <string name="own_ai_privacy">Nyckeln sparas krypterad bara på den här telefonen. Den exporteras, säkerhetskopieras eller synkas aldrig. Välj helst en betald nyckel: på gratisnivåer kan leverantören använda det du skickar.</string>
+    <string name="own_ai_test">Testa nyckel</string>
+    <string name="own_ai_test_ok">✓ Nyckeln fungerar</string>
+    <string name="own_ai_test_failed">Nyckeln fungerade inte: %1$s</string>
+    <string name="own_ai_remove">Ta bort nyckel</string>
+    <string name="own_ai_read">Läs med AI</string>
+    <string name="own_ai_reading">Läser kortet…</string>
+    <string name="own_ai_no_changes">AI läste samma som kortet redan har.</string>
+    <string name="own_ai_apply">Använd dessa</string>
+    <string name="own_ai_no_key">Lägg först till nyckeln: Inställningar → AI-nyckel.</string>
+    <string name="own_ai_failed">AI-läsningen misslyckades: %1$s</string>
 </resources>

@@ -552,4 +552,22 @@
     <string name="col_group">Skupina</string>
     <string name="scan_check_marked">⚠ Označené řádky byly opraveny nebo jsou nejisté: zkontrolujte je na vizitce.</string>
     <string name="scan_little_read">Z vizitky se toho přečetlo málo. Vyfotit znovu – vizitka rovně, dobře osvětlená a přes celý rámeček?</string>
+    <string name="own_ai_title">Klíč AI</string>
+    <string name="own_ai_not_set">Nenastaveno</string>
+    <string name="own_ai_help">Použijte vlastní klíč Google Gemini, ChatGPT nebo Claude ke čtení obtížných vizitek. Fotky jdou přímo z telefonu k vybranému poskytovateli; platíte mu přímo.</string>
+    <string name="own_ai_key">Klíč API</string>
+    <string name="own_ai_key_saved">Uloženo (napište pro nahrazení)</string>
+    <string name="own_ai_model">Model</string>
+    <string name="own_ai_auto">Použít AI automaticky, když sken vypadá špatně</string>
+    <string name="own_ai_privacy">Klíč je uložen zašifrovaně jen v tomto telefonu. Nikdy se neexportuje, nezálohuje ani nesynchronizuje. Raději placený klíč: u bezplatných tarifů může poskytovatel odeslaná data využít.</string>
+    <string name="own_ai_test">Otestovat klíč</string>
+    <string name="own_ai_test_ok">✓ Klíč funguje</string>
+    <string name="own_ai_test_failed">Klíč nefunguje: %1$s</string>
+    <string name="own_ai_remove">Odebrat klíč</string>
+    <string name="own_ai_read">Přečíst pomocí AI</string>
+    <string name="own_ai_reading">Čtení vizitky…</string>
+    <string name="own_ai_no_changes">AI přečetla totéž, co už vizitka obsahuje.</string>
+    <string name="own_ai_apply">Použít</string>
+    <string name="own_ai_no_key">Nejprve přidejte klíč: Nastavení → Klíč AI.</string>
+    <string name="own_ai_failed">Čtení AI selhalo: %1$s</string>
 </resources>

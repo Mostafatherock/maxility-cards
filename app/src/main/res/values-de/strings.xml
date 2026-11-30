@@ -553,4 +553,22 @@
     <string name="col_group">Konzern</string>
     <string name="scan_check_marked">⚠ Markierte Zeilen wurden korrigiert oder sind unsicher: bitte auf der Karte prüfen.</string>
     <string name="scan_little_read">Von dieser Karte konnte wenig gelesen werden. Neu aufnehmen: Karte flach, gut beleuchtet und den Rahmen füllend?</string>
+    <string name="own_ai_title">KI-Schlüssel</string>
+    <string name="own_ai_not_set">Nicht eingerichtet</string>
+    <string name="own_ai_help">Nutzen Sie Ihren eigenen Google-Gemini-, ChatGPT- oder Claude-Schlüssel, um schwierige Karten zu lesen. Die Kartenfotos gehen direkt von diesem Telefon an den gewählten Anbieter; Sie bezahlen ihn direkt.</string>
+    <string name="own_ai_key">API-Schlüssel</string>
+    <string name="own_ai_key_saved">Gespeichert (zum Ersetzen eingeben)</string>
+    <string name="own_ai_model">Modell</string>
+    <string name="own_ai_auto">KI automatisch nutzen, wenn ein Scan schlecht aussieht</string>
+    <string name="own_ai_privacy">Der Schlüssel bleibt verschlüsselt nur auf diesem Telefon. Er wird nie exportiert, gesichert oder synchronisiert. Besser ein bezahlter Schlüssel: Bei Gratis-Tarifen darf der Anbieter Gesendetes nutzen.</string>
+    <string name="own_ai_test">Schlüssel testen</string>
+    <string name="own_ai_test_ok">✓ Der Schlüssel funktioniert</string>
+    <string name="own_ai_test_failed">Der Schlüssel funktioniert nicht: %1$s</string>
+    <string name="own_ai_remove">Schlüssel entfernen</string>
+    <string name="own_ai_read">Mit KI lesen</string>
+    <string name="own_ai_reading">Karte wird gelesen…</string>
+    <string name="own_ai_no_changes">Die KI hat dasselbe gelesen, was schon auf der Karte steht.</string>
+    <string name="own_ai_apply">Übernehmen</string>
+    <string name="own_ai_no_key">Fügen Sie zuerst Ihren KI-Schlüssel hinzu: Einstellungen → KI-Schlüssel.</string>
+    <string name="own_ai_failed">KI-Lesen fehlgeschlagen: %1$s</string>
 </resources>

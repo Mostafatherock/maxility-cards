@@ -553,4 +553,22 @@
     <string name="col_group">Gruppo</string>
     <string name="scan_check_marked">⚠ Le righe segnate sono state corrette o sembrano dubbie: controllale sul biglietto.</string>
     <string name="scan_little_read">Si è letto poco di questo biglietto. Rifare con il biglietto piatto, ben illuminato e che riempie la cornice?</string>
+    <string name="own_ai_title">Chiave IA</string>
+    <string name="own_ai_not_set">Non impostata</string>
+    <string name="own_ai_help">Usa la tua chiave Google Gemini, ChatGPT o Claude per leggere i biglietti difficili. Le foto vengono inviate direttamente da questo telefono al fornitore scelto; lo paghi direttamente.</string>
+    <string name="own_ai_key">Chiave API</string>
+    <string name="own_ai_key_saved">Salvata (scrivi per sostituire)</string>
+    <string name="own_ai_model">Modello</string>
+    <string name="own_ai_auto">Usa l’IA automaticamente se una scansione è scarsa</string>
+    <string name="own_ai_privacy">La chiave resta cifrata solo su questo telefono. Non viene mai esportata, salvata nel backup o sincronizzata. Meglio una chiave a pagamento: nei piani gratuiti il fornitore può usare ciò che invii.</string>
+    <string name="own_ai_test">Prova chiave</string>
+    <string name="own_ai_test_ok">✓ La chiave funziona</string>
+    <string name="own_ai_test_failed">La chiave non funziona: %1$s</string>
+    <string name="own_ai_remove">Rimuovi chiave</string>
+    <string name="own_ai_read">Leggi con IA</string>
+    <string name="own_ai_reading">Lettura del biglietto…</string>
+    <string name="own_ai_no_changes">L’IA ha letto lo stesso contenuto già presente.</string>
+    <string name="own_ai_apply">Usa questi</string>
+    <string name="own_ai_no_key">Aggiungi prima la chiave: Impostazioni → Chiave IA.</string>
+    <string name="own_ai_failed">Lettura IA non riuscita: %1$s</string>
 </resources>
