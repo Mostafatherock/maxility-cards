@@ -859,3 +859,21 @@ Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g.
 - Done already: a voice note is up to 1 minute (a longer one counts per started minute); (?) info sheets on the
   plans and AI Pack screens.
 
+
+<a id="build-30-nov"></a>
+
+## Build of 30 Nov (owner's personal edition)
+
+- Batch scanning: renamed "Batch"; front + back per card; scans kept as drafts and "Keep / Discard" asked on Back.
+- Scan accuracy (status: test): camera focuses before the photo; contrast boost and 90° / 270° retry when little
+  text is read; look-alike fixes in common business words (Dlvision → Division); Arabic-Indic digits → 0-9;
+  phone numbers checked with libphonenumber (fake numbers from the Arabic side dropped); email domain fixed from
+  the website on the card; changed or doubtful fields marked ⚠ after the scan; new "Group" field read from
+  "Subsidiary of / Division of / Member of / Part of". Left: count check, merge on rescan, raw-text view.
+- Brands: not read offline (logos rarely have readable text); left for the AI research.
+- Own AI key (personal edition only, status: test): Settings → Scanning → AI key: Google Gemini, ChatGPT or
+  Claude, Test / Remove, key encrypted with Android Keystore in storage that is never backed up. "Read with AI"
+  on a card (⋮) and after a scan, with old → new review; optional automatic run when a scan looks poor.
+  Code in `app/.../ownkey/` (separate from the App server chat's `ai/`); hidden in the store edition.
+- My card banner image (status: test): 3:1 crop, opacity, automatic white / dark text; on My card, full-screen
+  QR and share images. Not in the email signature (needs the image hosted online).
