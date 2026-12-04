@@ -60,8 +60,10 @@ jobs:
           fi
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             echo "$GOOGLE_SERVICES_JSON" > app/google-services.json; echo "Firebase settings added (promo codes, feedback)"
+          elif [ -f app/google-services.json ]; then
+            echo "Firebase settings from the repository (promo codes, feedback)"
           else
-            echo "::warning::No GOOGLE_SERVICES_JSON secret: promo codes and feedback won't work in this build"
+            echo "::warning::No Firebase settings: promo codes and feedback won't work in this build"
           fi
       - name: Build APK
         env:

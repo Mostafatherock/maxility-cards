@@ -8,7 +8,8 @@ plugins {
 }
 
 // Firebase (AI features) is configured by app/google-services.json, downloaded from the Firebase console.
-// It isn't in the repository; without it the app builds and runs normally and the AI features stay hidden.
+// It is in the repository (or comes from the GOOGLE_SERVICES_JSON secret in CI); without it the app builds and
+// runs normally, but promo codes, feedback and push messages don't work. AI stays off unless -Pai.enabled=true.
 if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
 
 android {

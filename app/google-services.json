@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "530769525166",
+    "project_id": "maxility-cards",
+    "storage_bucket": "maxility-cards.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:530769525166:android:214345c3bb437bcbadf03f",
+        "android_client_info": {
+          "package_name": "com.maxility.cards"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "530769525166-u0dtir69mukc9ed9mb65igrp3h2h06ro.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.maxility.cards",
+            "certificate_hash": "6aad38fd427a2222f867a66542127b1e6181f619"
+          }
+        },
+        {
+          "client_id": "530769525166-t9ihs6b6cpq0n9qcsdkcu1bpetsvucd5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBypwyLeYjrBh56nloQdOtG8F8z2pTuk4g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "530769525166-t9ihs6b6cpq0n9qcsdkcu1bpetsvucd5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
