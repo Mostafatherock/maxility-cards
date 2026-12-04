@@ -900,3 +900,13 @@ Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g.
 - **App icon** (status: test): the owner's design redrawn as vector shapes (`tools/app-icon/make_icon.py`): adaptive
   icon with a black background and the card in front, themed one-colour icon (Android 13+), Play Store 512 px icon as a
   full black square, logo with transparent corners in `website/`. No white corners anywhere.
+
+<a id="next-release"></a>
+
+## Next release (owner's list, 4 Dec; not started, wait for Go)
+
+- Settings → Information: fill the templates. Brand name: Maxility · Company name: Maxility · Street, postcode,
+  city, country: United Arab Emirates (app pages and website/privacy.html). Suggested with it: mark the AI parts of
+  the in-app Terms and Privacy "coming in a later update".
+- Pricing page shows no prices while "See plans" does: show the same prices in both places.
+- More items to come from the owner.
