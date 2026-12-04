@@ -224,6 +224,13 @@ object CardParser {
             ) consumed[i] = true
         }
 
+        // --- Country lists ("UAE | KSA | QATAR | OMAN"): where the company works, not part of the address --------
+        val countries = linkedSetOf<String>()
+        clean.indices.filter { !consumed[it] }.forEach { i ->
+            val found = countriesIn(clean[i].text)
+            if (found.isNotEmpty()) { countries += found; consumed[i] = true }
+        }
+
         // --- Services ("Freight • Customs • Warehousing", "Services: ...") ----------------
         val serviceLines = clean.indices.filter { !consumed[it] && isServices(clean[it].text) }
         serviceLines.forEach { consumed[it] = true }
@@ -235,8 +242,21 @@ object CardParser {
         val titleIdx = candidates.firstOrNull { isTitle(clean[it].text) }
         val companyByKeyword = candidates.firstOrNull { it != titleIdx && isCompany(clean[it].text) }
 
-        val addressIdx = candidates.filter { it != titleIdx && it != companyByKeyword && isAddress(clean[it].text) }
-        val address = addressIdx.joinToString(", ") { clean[it].text }
+        val addressIdx = candidates.filter { it != titleIdx && it != companyByKeyword && isAddress(clean[it].text) }.toMutableList()
+        // Lines with a number right next to an address line ("Dubai Investment Park 2, Community 597") belong to it.
+        var grew = true
+        while (grew && addressIdx.isNotEmpty()) {
+            grew = false
+            for (i in candidates) {
+                if (i in addressIdx || i == titleIdx || i == companyByKeyword) continue
+                val t = clean[i].text
+                if ((i - 1 in addressIdx || i + 1 in addressIdx) && t.any { it.isDigit() } && t.count { it.isLetter() } >= 4 &&
+                    !isTitle(t) && !EMAIL.containsMatchIn(t)
+                ) { addressIdx += i; grew = true }
+            }
+        }
+        addressIdx.sort()
+        val address = addressIdx.joinToString(", ") { withoutCountryTail(clean[it].text) }
 
         val used = buildSet {
             titleIdx?.let { add(it) }; companyByKeyword?.let { add(it) }; addAll(addressIdx)
@@ -255,6 +275,7 @@ object CardParser {
             .filter { it !in used && it != nameIdx && it != companyIdx }
             .map { clean[it].text }
             .filter { t -> t.count { it.isLetterOrDigit() } >= 3 }
+            .let { if (countries.isEmpty()) it else it + ("Countries: " + countries.joinToString(", ")) }
             .joinToString("\n")
 
         val (checkedEmails, emailFixed) = crossCheckEmails(emails.toList(), websites.toList())
@@ -269,7 +290,7 @@ object CardParser {
             company = company,
             phones = phones.ranked(),
             emails = checkedEmails,
-            websites = websites.toList(),
+            websites = dropFragments(websites.toList(), checkedEmails),
             address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },
             services = services,
             social = social.toList(),
@@ -419,6 +440,53 @@ object CardParser {
         val intl = number.trim().startsWith("+")
         val parsed = runCatching { util.parse(number, if (intl) "ZZ" else region) }.getOrNull() ?: return false
         return util.isValidNumber(parsed) || (intl && util.isPossibleNumber(parsed)) || labelled
+    }
+
+    /** Country names / codes, for lines like "UAE | KSA | QATAR | OMAN" (where the company works, not its address). */
+    private val COUNTRIES = mapOf(
+        "uae" to "UAE", "u.a.e" to "UAE", "u.a.e." to "UAE", "united arab emirates" to "UAE", "ksa" to "KSA",
+        "saudi arabia" to "Saudi Arabia", "saudi" to "Saudi Arabia", "qatar" to "Qatar", "oman" to "Oman",
+        "kuwait" to "Kuwait", "bahrain" to "Bahrain", "egypt" to "Egypt", "jordan" to "Jordan", "lebanon" to "Lebanon",
+        "iraq" to "Iraq", "india" to "India", "pakistan" to "Pakistan", "uk" to "UK", "united kingdom" to "UK",
+        "usa" to "USA", "us" to "USA", "germany" to "Germany", "france" to "France", "spain" to "Spain", "italy" to "Italy",
+        "turkey" to "Turkey", "türkiye" to "Türkiye", "china" to "China", "hong kong" to "Hong Kong", "singapore" to "Singapore",
+        "malaysia" to "Malaysia", "africa" to "Africa", "europe" to "Europe", "gcc" to "GCC", "mena" to "MENA", "asia" to "Asia",
+        "morocco" to "Morocco", "algeria" to "Algeria", "tunisia" to "Tunisia", "kenya" to "Kenya", "nigeria" to "Nigeria",
+        "netherlands" to "Netherlands", "belgium" to "Belgium", "switzerland" to "Switzerland", "austria" to "Austria",
+    )
+    private val LIST_SEPARATORS = Regex("""\s*[|│¦┃•·/,]\s*""")
+
+    /** "UAE | KSA | QATAR | OMAN" → [UAE, KSA, Qatar, Oman]; empty when the line isn't just a list of countries. */
+    internal fun countriesIn(text: String): List<String> {
+        val parts = text.split(LIST_SEPARATORS).map { it.trim().trimEnd('.').lowercase() }.filter { it.isNotEmpty() }
+        if (parts.size < 2) return emptyList()
+        val names = parts.map { COUNTRIES[it] ?: return emptyList() }
+        return names.distinct()
+    }
+
+    /** An address line with a country list glued on after "|": "P.O. Box 1, Dubai | UAE | KSA" keeps only the address. */
+    private fun withoutCountryTail(text: String): String {
+        val parts = text.split(Regex("""\s*[|│¦┃]\s*"""))
+        if (parts.size < 3) return text
+        for (cut in 1 until parts.size) {
+            val tail = parts.drop(cut).joinToString(" | ")
+            if (countriesIn(tail).isNotEmpty()) return parts.take(cut).joinToString(" | ").trim()
+        }
+        return text
+    }
+
+    /**
+     * Drops a website that is only a piece of another website or email address on the card ("houseuae.com" read
+     * from "www.greenhouseuae.com"): OCR often splits a long address, and the piece isn't a real site.
+     */
+    internal fun dropFragments(websites: List<String>, emails: List<String>): List<String> {
+        val hosts = websites.map { hostOf(it) }
+        val domains = emails.map { it.substringAfter('@').lowercase() }
+        return websites.filterIndexed { i, _ ->
+            val h = hosts[i]
+            val longer = hosts.filterIndexed { j, _ -> j != i } + domains
+            longer.none { o -> o != h && o.length > h.length && o.endsWith(h) && o[o.length - h.length - 1] != '.' }
+        }
     }
 
     private fun hostOf(url: String) = url.lowercase().removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore('/')

@@ -192,8 +192,15 @@ class CardScanner(
         )
     }
 
+    /**
+     * The lines read, without the noise logos and pictures turn into: a line the reader is very unsure about with
+     * no digit, "@" or "." in it (a side full of brand logos gives only such lines, so it adds nothing).
+     */
     private fun linesOf(t: Text): List<OcrLine> = t.textBlocks.flatMap { b ->
-        b.lines.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) }
+        b.lines.filterNot { l ->
+            val conf = runCatching { l.confidence }.getOrDefault(1f)
+            conf in 0.01f..0.3f && l.text.none { it.isDigit() || it == '@' || it == '.' }
+        }.map { OcrLine(it.text, it.boundingBox?.height() ?: 0, it.boundingBox?.left ?: -1, it.boundingBox?.top ?: -1) }
     }.distinctBy { it.text }
 
     /** Grey-scale with stronger contrast, for pale or pressed print. */
