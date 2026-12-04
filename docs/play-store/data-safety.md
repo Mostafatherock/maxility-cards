@@ -4,7 +4,24 @@ Draft answers based on how the app works (updated 27 Nov 2026: AI features, clou
 NFC, icon recognition). Double-check each against Google's current forms (they change) and against the
 data disclosure pages of Google ML Kit and Firebase before submitting.
 
-## Data safety
+## Launch version (AI switched off): use these answers first
+
+The launch build has `ai.enabled=false`: no sign-in, no AI Pack, no Research / Transcribe, no email & website
+check. Nothing about the user or their cards is sent to us.
+
+- **Data collected:** none by us. Only Google Play purchases (handled by Google) and the ML Kit / Firebase SDK
+  diagnostics noted below, if those SDKs are in the build. Check the ML Kit data disclosure page.
+- **Data shared:** none.
+- **Google Drive sync** goes to the user's own Drive; we receive nothing.
+- **Account deletion URL:** not needed (no accounts) until the AI update.
+- **App access:** everything works without login.
+- **AI-generated content:** none at launch.
+- **In-app products:** only `event_pass`, `pro_yearly` and `lifetime`; create `ai_pack_*` only for the AI update.
+- `INTERNET` / `ACCESS_NETWORK_STATE`: purchases, Drive sync, language model downloads.
+
+When the AI update ships, switch to the full answers below.
+
+## Data safety (AI update)
 
 ### Collected (sent off the phone to us / our processors)
 Only when the user uses the optional AI features or the email & website check.
