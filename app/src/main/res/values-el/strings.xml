@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Σύρετε για μετακίνηση, τσιμπήστε για ζουμ.</string>
     <string name="settings_country_hint">Για αριθμούς χωρίς + ή 00</string>
     <string name="help_country">Προεπιλεγμένος κωδικός χώρας: ορισμένες κάρτες γράφουν αριθμούς χωρίς κωδικό χώρας (π.χ. 055 194 3286). Η εφαρμογή προσθέτει σε αυτούς τον κωδικό αυτής της χώρας, ώστε να λειτουργούν το WhatsApp και οι κλήσεις από το εξωτερικό. Οι αριθμοί που ξεκινούν ήδη με + ή 00 δεν αλλάζουν ποτέ.</string>
+    <string name="app_colour">Χρώμα εφαρμογής</string>
+    <string name="app_colour_help">Για κουμπιά, εικονίδια και επισημάνσεις. Τα πολύ ανοιχτά χρώματα σκουραίνουν λίγο ώστε το κείμενο να διαβάζεται.</string>
+    <string name="app_colour_preview">Προεπισκόπηση</string>
+    <string name="app_colour_blue">Μπλε (προεπιλογή)</string>
+    <string name="app_colour_green">Σμαραγδί</string>
+    <string name="app_colour_teal">Πετρόλ</string>
+    <string name="app_colour_purple">Μωβ</string>
+    <string name="app_colour_red">Κόκκινο</string>
+    <string name="app_colour_orange">Πορτοκαλί</string>
+    <string name="app_colour_grey">Γκρι</string>
+    <string name="app_colour_wallpaper">Χρώματα ταπετσαρίας</string>
+    <string name="app_colour_custom">Προσαρμοσμένο χρώμα</string>
 </resources>

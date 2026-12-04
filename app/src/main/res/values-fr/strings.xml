@@ -567,4 +567,16 @@
     <string name="banner_crop_help">Glissez pour déplacer, pincez pour zoomer.</string>
     <string name="settings_country_hint">Pour les numéros imprimés sans + ni 00</string>
     <string name="help_country">Indicatif pays par défaut : certaines cartes impriment les numéros sans indicatif pays (ex. 055 194 3286). L’app ajoute l’indicatif de ce pays à ces numéros pour que WhatsApp et les appels depuis l’étranger fonctionnent. Les numéros qui commencent déjà par + ou 00 ne sont jamais modifiés.</string>
+    <string name="app_colour">Couleur de l’app</string>
+    <string name="app_colour_help">Pour les boutons, icônes et mises en avant. Les couleurs très claires sont un peu assombries pour que le texte reste lisible.</string>
+    <string name="app_colour_preview">Aperçu</string>
+    <string name="app_colour_blue">Bleu (par défaut)</string>
+    <string name="app_colour_green">Vert émeraude</string>
+    <string name="app_colour_teal">Bleu canard</string>
+    <string name="app_colour_purple">Violet</string>
+    <string name="app_colour_red">Rouge</string>
+    <string name="app_colour_orange">Orange</string>
+    <string name="app_colour_grey">Gris</string>
+    <string name="app_colour_wallpaper">Couleurs du fond d’écran</string>
+    <string name="app_colour_custom">Couleur personnalisée</string>
 </resources>

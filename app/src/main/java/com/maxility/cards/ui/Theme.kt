@@ -14,6 +14,8 @@ import androidx.core.view.WindowCompat
 import android.app.Activity
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -138,8 +140,65 @@ object StageColors {
     val Inactive = Color(0xFF7E7A74)
 }
 
+/** App colour presets (Settings → General → App colour). Blue is the default. */
+object AppColors {
+    const val DEFAULT = 0xFF1F5FBFL
+    /** Not a colour: use the phone's wallpaper colours (Android 12+). */
+    const val WALLPAPER = 1L
+    val presets = listOf(
+        DEFAULT,        // Blue
+        0xFF0B6E4FL,    // Emerald green (the first colour)
+        0xFF00796BL,    // Teal
+        0xFF6A3FB5L,    // Purple
+        0xFFC62828L,    // Red
+        0xFFE65100L,    // Orange
+        0xFF4A4F57L,    // Grey
+    )
+    val wallpaperAvailable get() = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+}
+
+private fun mix(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t)
+private fun contrast(a: Color, b: Color): Float {
+    val l1 = a.luminance(); val l2 = b.luminance()
+    return (maxOf(l1, l2) + 0.05f) / (minOf(l1, l2) + 0.05f)
+}
+
+/** Darkens (or lightens) [c] step by step until it reaches [min] contrast against [bg]: pale colours stay readable. */
+private fun readable(c: Color, bg: Color, min: Float, toward: Color): Color {
+    var x = c; var i = 0
+    while (contrast(x, bg) < min && i < 20) { x = mix(x, toward, 0.1f); i++ }
+    return x
+}
+
+/** The full set of shades from one chosen colour, light or dark, on the app's own neutral greys. */
+private fun schemeFrom(seed: Color, dark: Boolean): ColorScheme {
+    val grey = Color(0xFF5F6368)
+    return if (!dark) {
+        val p = readable(seed, Color.White, 4.8f, Color.Black)
+        val s = mix(p, grey, 0.55f)
+        LightColors.copy(
+            primary = p, onPrimary = Color.White,
+            primaryContainer = mix(p, Color.White, 0.82f), onPrimaryContainer = mix(p, Color.Black, 0.65f),
+            inversePrimary = mix(p, Color.White, 0.5f), surfaceTint = p,
+            secondary = s, onSecondary = Color.White,
+            secondaryContainer = mix(s, Color.White, 0.84f), onSecondaryContainer = mix(s, Color.Black, 0.65f),
+        )
+    } else {
+        val bg = DarkColors.background
+        val p = readable(mix(seed, Color.White, 0.35f), bg, 7f, Color.White)
+        val s = mix(p, Color(0xFFB0B4BA), 0.55f)
+        DarkColors.copy(
+            primary = p, onPrimary = mix(seed, Color.Black, 0.7f),
+            primaryContainer = mix(seed, Color.Black, 0.5f), onPrimaryContainer = mix(p, Color.White, 0.6f),
+            inversePrimary = readable(seed, Color.White, 4.5f, Color.Black), surfaceTint = p,
+            secondary = s, onSecondary = mix(s, Color.Black, 0.75f),
+            secondaryContainer = mix(s, Color.Black, 0.65f), onSecondaryContainer = mix(s, Color.White, 0.6f),
+        )
+    }
+}
+
 @Composable
-fun AppTheme(mode: ThemeMode = ThemeMode.System, content: @Composable () -> Unit) {
+fun AppTheme(mode: ThemeMode = ThemeMode.System, appColor: Long = AppColors.DEFAULT, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
@@ -156,7 +215,14 @@ fun AppTheme(mode: ThemeMode = ThemeMode.System, content: @Composable () -> Unit
         }
     }
     MaterialTheme(
-        colorScheme = if (dark) DarkColors else LightColors,
+        colorScheme = when {
+            appColor == AppColors.WALLPAPER && AppColors.wallpaperAvailable -> {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                if (dark) androidx.compose.material3.dynamicDarkColorScheme(ctx) else androidx.compose.material3.dynamicLightColorScheme(ctx)
+            }
+            appColor == 0xFF0B6E4FL -> if (dark) DarkColors else LightColors // the hand-tuned original green
+            else -> schemeFrom(Color(appColor.toInt()), dark)
+        },
         shapes = AppShapes,
         typography = AppTypography,
         content = content,

@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Træk for at flytte, knib for at zoome.</string>
     <string name="settings_country_hint">Til numre uden + eller 00</string>
     <string name="help_country">Standardlandekode: nogle kort skriver numre uden landekode (f.eks. 055 194 3286). Appen tilføjer dette lands kode til de numre, så WhatsApp og opkald fra udlandet virker. Numre, der allerede starter med + eller 00, ændres aldrig.</string>
+    <string name="app_colour">Appens farve</string>
+    <string name="app_colour_help">Bruges til knapper, ikoner og fremhævninger. Meget lyse farver gøres lidt mørkere, så teksten kan læses.</string>
+    <string name="app_colour_preview">Forhåndsvisning</string>
+    <string name="app_colour_blue">Blå (standard)</string>
+    <string name="app_colour_green">Smaragdgrøn</string>
+    <string name="app_colour_teal">Petrol</string>
+    <string name="app_colour_purple">Lilla</string>
+    <string name="app_colour_red">Rød</string>
+    <string name="app_colour_orange">Orange</string>
+    <string name="app_colour_grey">Grå</string>
+    <string name="app_colour_wallpaper">Baggrundens farver</string>
+    <string name="app_colour_custom">Egen farve</string>
 </resources>

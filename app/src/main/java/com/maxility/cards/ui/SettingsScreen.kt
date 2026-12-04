@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.Textsms
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Palette
@@ -137,6 +138,8 @@ fun SettingsScreen(
             SettingsSectionTitle(stringResource(R.string.settings_section_display), stringResource(R.string.help_general))
             SectionBox {
                 SettingsRow(Icons.Filled.Palette, stringResource(R.string.settings_theme), stringResource(themeLabel(settings.themeMode)), onClick = { dialog = "theme" })
+                SettingsRow(Icons.Filled.ColorLens, stringResource(R.string.app_colour), appColourLabel(settings.appColor),
+                    divider = true, onClick = { dialog = "appcolour" })
                 SettingsRow(Icons.Filled.Translate, stringResource(R.string.settings_app_language),
                     currentAppLanguage()?.let { "${languageFlag(it)}  ${nativeLanguageName(it)}" } ?: stringResource(R.string.lang_phone_default),
                     divider = true, onClick = { dialog = "language" })
@@ -364,6 +367,7 @@ fun SettingsScreen(
         "language" -> AppLanguageDialog(onDismiss = { dialog = null })
         "country" -> CountryPicker(current = settings.phoneRegion, onDismiss = { dialog = null },
             onPick = { settings.updatePhoneRegion(it); dialog = null })
+        "appcolour" -> AppColourDialog(settings) { dialog = null }
         "theme" -> ChoiceDialog(
             stringResource(R.string.settings_theme), null,
             listOf(ThemeMode.System, ThemeMode.Light, ThemeMode.Dark).map { it to stringResource(themeLabel(it)) },

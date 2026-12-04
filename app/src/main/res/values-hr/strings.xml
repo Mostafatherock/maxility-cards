@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Povucite za pomicanje, stisnite za zumiranje.</string>
     <string name="settings_country_hint">Za brojeve bez + ili 00</string>
     <string name="help_country">Zadani pozivni broj države: neke posjetnice ispisuju brojeve bez pozivnog broja (npr. 055 194 3286). Aplikacija tim brojevima dodaje pozivni broj ove države kako bi WhatsApp i pozivi iz inozemstva radili. Brojevi koji već počinju s + ili 00 nikad se ne mijenjaju.</string>
+    <string name="app_colour">Boja aplikacije</string>
+    <string name="app_colour_help">Za gumbe, ikone i isticanja. Vrlo svijetle boje malo se potamne kako bi tekst ostao čitljiv.</string>
+    <string name="app_colour_preview">Pregled</string>
+    <string name="app_colour_blue">Plava (zadano)</string>
+    <string name="app_colour_green">Smaragdnozelena</string>
+    <string name="app_colour_teal">Tirkizna</string>
+    <string name="app_colour_purple">Ljubičasta</string>
+    <string name="app_colour_red">Crvena</string>
+    <string name="app_colour_orange">Narančasta</string>
+    <string name="app_colour_grey">Siva</string>
+    <string name="app_colour_wallpaper">Boje pozadine</string>
+    <string name="app_colour_custom">Vlastita boja</string>
 </resources>

@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Siirrä vetämällä, zoomaa nipistämällä.</string>
     <string name="settings_country_hint">Numeroille, joissa ei ole + tai 00</string>
     <string name="help_country">Oletusmaatunnus: joissakin korteissa numerot on painettu ilman maatunnusta (esim. 055 194 3286). Sovellus lisää niihin tämän maan tunnuksen, jotta WhatsApp ja puhelut ulkomailta toimivat. Numeroita, jotka alkavat jo + tai 00, ei koskaan muuteta.</string>
+    <string name="app_colour">Sovelluksen väri</string>
+    <string name="app_colour_help">Käytetään painikkeissa, kuvakkeissa ja korostuksissa. Hyvin vaaleita värejä tummennetaan hieman, jotta teksti pysyy luettavana.</string>
+    <string name="app_colour_preview">Esikatselu</string>
+    <string name="app_colour_blue">Sininen (oletus)</string>
+    <string name="app_colour_green">Smaragdinvihreä</string>
+    <string name="app_colour_teal">Sinivihreä</string>
+    <string name="app_colour_purple">Violetti</string>
+    <string name="app_colour_red">Punainen</string>
+    <string name="app_colour_orange">Oranssi</string>
+    <string name="app_colour_grey">Harmaa</string>
+    <string name="app_colour_wallpaper">Taustakuvan värit</string>
+    <string name="app_colour_custom">Oma väri</string>
 </resources>

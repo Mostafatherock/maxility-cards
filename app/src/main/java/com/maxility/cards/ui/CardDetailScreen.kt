@@ -722,7 +722,7 @@ private fun QuickActions(card: CardEntity, region: String) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 FilledIconButton(
                     onClick = { a.run(context) }, modifier = Modifier.size(52.dp),
-                    colors = IconButtonDefaults.filledIconButtonColors(containerColor = Brand.Primary, contentColor = Color.White),
+                    colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
                 ) { Icon(a.icon, stringResource(a.label)) }
                 Text(stringResource(a.label), style = MaterialTheme.typography.labelSmall)
             }

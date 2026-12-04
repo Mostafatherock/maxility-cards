@@ -593,4 +593,16 @@
     <string name="banner_crop_help">Drag to move, pinch to zoom.</string>
     <string name="settings_country_hint">Used for numbers printed without + or 00</string>
     <string name="help_country">Default country code: some cards print phone numbers without a country code (e.g. 055 194 3286). The app adds this country\'s code to those numbers so WhatsApp and calls from abroad work. Numbers that already start with + or 00 are never changed.</string>
+    <string name="app_colour">App colour</string>
+    <string name="app_colour_help">Used for buttons, icons and highlights. Very light colours are darkened a little so text stays readable.</string>
+    <string name="app_colour_preview">Preview</string>
+    <string name="app_colour_blue">Blue (default)</string>
+    <string name="app_colour_green">Emerald green</string>
+    <string name="app_colour_teal">Teal</string>
+    <string name="app_colour_purple">Purple</string>
+    <string name="app_colour_red">Red</string>
+    <string name="app_colour_orange">Orange</string>
+    <string name="app_colour_grey">Grey</string>
+    <string name="app_colour_wallpaper">Wallpaper colours</string>
+    <string name="app_colour_custom">Custom colour</string>
 </resources>

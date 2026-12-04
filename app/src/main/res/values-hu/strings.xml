@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Húzza a mozgatáshoz, csípje össze a nagyításhoz.</string>
     <string name="settings_country_hint">A + vagy 00 nélküli számokhoz</string>
     <string name="help_country">Alapértelmezett országkód: egyes kártyákon a számok országkód nélkül szerepelnek (pl. 055 194 3286). Az app ezekhez hozzáadja ennek az országnak a kódját, hogy a WhatsApp és a külföldi hívások működjenek. A + vagy 00 kezdetű számokat soha nem módosítja.</string>
+    <string name="app_colour">Alkalmazás színe</string>
+    <string name="app_colour_help">Gombokhoz, ikonokhoz és kiemelésekhez. A nagyon világos színeket kicsit sötétíti, hogy a szöveg olvasható maradjon.</string>
+    <string name="app_colour_preview">Előnézet</string>
+    <string name="app_colour_blue">Kék (alapértelmezett)</string>
+    <string name="app_colour_green">Smaragdzöld</string>
+    <string name="app_colour_teal">Kékeszöld</string>
+    <string name="app_colour_purple">Lila</string>
+    <string name="app_colour_red">Piros</string>
+    <string name="app_colour_orange">Narancs</string>
+    <string name="app_colour_grey">Szürke</string>
+    <string name="app_colour_wallpaper">Háttérkép színei</string>
+    <string name="app_colour_custom">Egyéni szín</string>
 </resources>

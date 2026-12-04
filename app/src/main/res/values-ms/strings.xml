@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Seret untuk alih, cubit untuk zum.</string>
     <string name="settings_country_hint">Untuk nombor tanpa + atau 00</string>
     <string name="help_country">Kod negara lalai: sesetengah kad mencetak nombor tanpa kod negara (cth. 055 194 3286). Aplikasi menambah kod negara ini pada nombor tersebut supaya WhatsApp dan panggilan dari luar negara berfungsi. Nombor yang sudah bermula dengan + atau 00 tidak akan diubah.</string>
+    <string name="app_colour">Warna aplikasi</string>
+    <string name="app_colour_help">Untuk butang, ikon dan serlahan. Warna yang sangat cerah digelapkan sedikit supaya teks mudah dibaca.</string>
+    <string name="app_colour_preview">Pratonton</string>
+    <string name="app_colour_blue">Biru (lalai)</string>
+    <string name="app_colour_green">Hijau zamrud</string>
+    <string name="app_colour_teal">Hijau kebiruan</string>
+    <string name="app_colour_purple">Ungu</string>
+    <string name="app_colour_red">Merah</string>
+    <string name="app_colour_orange">Oren</string>
+    <string name="app_colour_grey">Kelabu</string>
+    <string name="app_colour_wallpaper">Warna kertas dinding</string>
+    <string name="app_colour_custom">Warna tersuai</string>
 </resources>

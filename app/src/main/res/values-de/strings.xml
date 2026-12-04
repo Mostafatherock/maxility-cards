@@ -567,4 +567,16 @@
     <string name="banner_crop_help">Ziehen zum Verschieben, mit zwei Fingern zoomen.</string>
     <string name="settings_country_hint">Für Nummern ohne + oder 00</string>
     <string name="help_country">Standard-Ländervorwahl: Manche Karten drucken Nummern ohne Ländervorwahl (z. B. 055 194 3286). Die App ergänzt bei diesen Nummern die Vorwahl dieses Landes, damit WhatsApp und Anrufe aus dem Ausland funktionieren. Nummern, die schon mit + oder 00 beginnen, werden nie geändert.</string>
+    <string name="app_colour">App-Farbe</string>
+    <string name="app_colour_help">Für Schaltflächen, Symbole und Hervorhebungen. Sehr helle Farben werden etwas dunkler gemacht, damit Text lesbar bleibt.</string>
+    <string name="app_colour_preview">Vorschau</string>
+    <string name="app_colour_blue">Blau (Standard)</string>
+    <string name="app_colour_green">Smaragdgrün</string>
+    <string name="app_colour_teal">Petrol</string>
+    <string name="app_colour_purple">Lila</string>
+    <string name="app_colour_red">Rot</string>
+    <string name="app_colour_orange">Orange</string>
+    <string name="app_colour_grey">Grau</string>
+    <string name="app_colour_wallpaper">Hintergrundfarben</string>
+    <string name="app_colour_custom">Eigene Farbe</string>
 </resources>

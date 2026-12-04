@@ -566,4 +566,16 @@
     <string name="banner_crop_help">ドラッグで移動、ピンチで拡大。</string>
     <string name="settings_country_hint">+ や 00 のない番号に使用</string>
     <string name="help_country">既定の国番号：国番号なしで電話番号が印刷された名刺があります（例：055 194 3286）。アプリはその番号にこの国の国番号を付けるので、WhatsAppや海外からの通話が使えます。+ や 00 で始まる番号は変更しません。</string>
+    <string name="app_colour">アプリの色</string>
+    <string name="app_colour_help">ボタン、アイコン、強調表示に使われます。とても明るい色は文字が読めるよう少し暗くします。</string>
+    <string name="app_colour_preview">プレビュー</string>
+    <string name="app_colour_blue">青（既定）</string>
+    <string name="app_colour_green">エメラルドグリーン</string>
+    <string name="app_colour_teal">ティール</string>
+    <string name="app_colour_purple">紫</string>
+    <string name="app_colour_red">赤</string>
+    <string name="app_colour_orange">オレンジ</string>
+    <string name="app_colour_grey">グレー</string>
+    <string name="app_colour_wallpaper">壁紙の色</string>
+    <string name="app_colour_custom">カスタムカラー</string>
 </resources>

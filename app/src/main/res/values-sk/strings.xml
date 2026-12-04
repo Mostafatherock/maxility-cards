@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Ťahaním posuniete, zovretím priblížite.</string>
     <string name="settings_country_hint">Pre čísla bez + alebo 00</string>
     <string name="help_country">Predvolený kód krajiny: niektoré vizitky uvádzajú čísla bez kódu krajiny (napr. 055 194 3286). Aplikácia k nim pridá kód tejto krajiny, aby fungoval WhatsApp a hovory zo zahraničia. Čísla, ktoré už začínajú + alebo 00, sa nikdy nemenia.</string>
+    <string name="app_colour">Farba aplikácie</string>
+    <string name="app_colour_help">Pre tlačidlá, ikony a zvýraznenia. Veľmi svetlé farby sa trochu stmavia, aby bol text čitateľný.</string>
+    <string name="app_colour_preview">Náhľad</string>
+    <string name="app_colour_blue">Modrá (predvolená)</string>
+    <string name="app_colour_green">Smaragdová</string>
+    <string name="app_colour_teal">Petrolejová</string>
+    <string name="app_colour_purple">Fialová</string>
+    <string name="app_colour_red">Červená</string>
+    <string name="app_colour_orange">Oranžová</string>
+    <string name="app_colour_grey">Sivá</string>
+    <string name="app_colour_wallpaper">Farby tapety</string>
+    <string name="app_colour_custom">Vlastná farba</string>
 </resources>

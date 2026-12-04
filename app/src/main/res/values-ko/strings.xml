@@ -566,4 +566,16 @@
     <string name="banner_crop_help">드래그해서 이동, 핀치해서 확대.</string>
     <string name="settings_country_hint">+ 또는 00 없이 적힌 번호에 사용</string>
     <string name="help_country">기본 국가 코드: 일부 명함은 국가 코드 없이 번호가 적혀 있습니다(예: 055 194 3286). 앱이 이런 번호에 이 국가의 코드를 붙여 WhatsApp과 해외 통화가 되도록 합니다. 이미 + 또는 00으로 시작하는 번호는 바꾸지 않습니다.</string>
+    <string name="app_colour">앱 색상</string>
+    <string name="app_colour_help">버튼, 아이콘, 강조 표시에 사용됩니다. 아주 밝은 색은 글자가 잘 보이도록 조금 어둡게 합니다.</string>
+    <string name="app_colour_preview">미리 보기</string>
+    <string name="app_colour_blue">파랑 (기본)</string>
+    <string name="app_colour_green">에메랄드 그린</string>
+    <string name="app_colour_teal">청록</string>
+    <string name="app_colour_purple">보라</string>
+    <string name="app_colour_red">빨강</string>
+    <string name="app_colour_orange">주황</string>
+    <string name="app_colour_grey">회색</string>
+    <string name="app_colour_wallpaper">배경화면 색상</string>
+    <string name="app_colour_custom">사용자 지정 색상</string>
 </resources>

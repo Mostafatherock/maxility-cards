@@ -566,4 +566,16 @@
     <string name="banner_crop_help">拖动移动，双指缩放。</string>
     <string name="settings_country_hint">用于未印 + 或 00 的号码</string>
     <string name="help_country">默认国家区号：有些名片上的电话号码没有国家区号（如 055 194 3286）。应用会为这些号码加上该国家的区号，以便 WhatsApp 和从国外拨打都能使用。已以 + 或 00 开头的号码不会被更改。</string>
+    <string name="app_colour">应用颜色</string>
+    <string name="app_colour_help">用于按钮、图标和高亮。很浅的颜色会稍微调深，以保证文字清晰。</string>
+    <string name="app_colour_preview">预览</string>
+    <string name="app_colour_blue">蓝色（默认）</string>
+    <string name="app_colour_green">翡翠绿</string>
+    <string name="app_colour_teal">青绿色</string>
+    <string name="app_colour_purple">紫色</string>
+    <string name="app_colour_red">红色</string>
+    <string name="app_colour_orange">橙色</string>
+    <string name="app_colour_grey">灰色</string>
+    <string name="app_colour_wallpaper">壁纸颜色</string>
+    <string name="app_colour_custom">自定义颜色</string>
 </resources>

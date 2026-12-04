@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Taşımak için sürükleyin, yakınlaştırmak için iki parmak kullanın.</string>
     <string name="settings_country_hint">+ veya 00 olmadan yazılmış numaralar için</string>
     <string name="help_country">Varsayılan ülke kodu: bazı kartlarda numaralar ülke kodu olmadan yazılır (ör. 055 194 3286). Uygulama bu numaralara bu ülkenin kodunu ekler; böylece WhatsApp ve yurt dışından aramalar çalışır. Zaten + veya 00 ile başlayan numaralar asla değiştirilmez.</string>
+    <string name="app_colour">Uygulama rengi</string>
+    <string name="app_colour_help">Düğmeler, simgeler ve vurgular için. Çok açık renkler, metin okunabilsin diye biraz koyulaştırılır.</string>
+    <string name="app_colour_preview">Önizleme</string>
+    <string name="app_colour_blue">Mavi (varsayılan)</string>
+    <string name="app_colour_green">Zümrüt yeşili</string>
+    <string name="app_colour_teal">Camgöbeği</string>
+    <string name="app_colour_purple">Mor</string>
+    <string name="app_colour_red">Kırmızı</string>
+    <string name="app_colour_orange">Turuncu</string>
+    <string name="app_colour_grey">Gri</string>
+    <string name="app_colour_wallpaper">Duvar kâğıdı renkleri</string>
+    <string name="app_colour_custom">Özel renk</string>
 </resources>

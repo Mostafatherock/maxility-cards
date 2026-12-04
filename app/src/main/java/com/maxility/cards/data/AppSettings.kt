@@ -119,6 +119,14 @@ class AppSettings(context: Context) {
     }
 
     /** Light / dark theme choice (Settings). */
+    /**
+     * The app's main colour (ARGB). [AppColors.DEFAULT] = Blue (the default since 4 Dec);
+     * [AppColors.WALLPAPER] = the phone's wallpaper colours (Android 12+).
+     */
+    var appColor by mutableStateOf(prefs.getLong("appColor", com.maxility.cards.ui.AppColors.DEFAULT))
+        private set
+    fun updateAppColor(argb: Long) { appColor = argb; prefs.edit().putLong("appColor", argb).apply() }
+
     var themeMode by mutableStateOf(ThemeMode.entries.firstOrNull { it.name == prefs.getString("themeMode", null) } ?: ThemeMode.System)
         private set
 

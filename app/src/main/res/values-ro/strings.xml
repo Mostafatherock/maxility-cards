@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Trageți pentru a muta, ciupiți pentru zoom.</string>
     <string name="settings_country_hint">Pentru numerele fără + sau 00</string>
     <string name="help_country">Prefix de țară implicit: unele cărți de vizită tipăresc numerele fără prefix (ex. 055 194 3286). Aplicația adaugă prefixul acestei țări la aceste numere, ca WhatsApp și apelurile din străinătate să funcționeze. Numerele care încep deja cu + sau 00 nu sunt modificate niciodată.</string>
+    <string name="app_colour">Culoarea aplicației</string>
+    <string name="app_colour_help">Pentru butoane, pictograme și evidențieri. Culorile foarte deschise sunt închise puțin ca textul să rămână lizibil.</string>
+    <string name="app_colour_preview">Previzualizare</string>
+    <string name="app_colour_blue">Albastru (implicit)</string>
+    <string name="app_colour_green">Verde smarald</string>
+    <string name="app_colour_teal">Turcoaz închis</string>
+    <string name="app_colour_purple">Mov</string>
+    <string name="app_colour_red">Roșu</string>
+    <string name="app_colour_orange">Portocaliu</string>
+    <string name="app_colour_grey">Gri</string>
+    <string name="app_colour_wallpaper">Culorile imaginii de fundal</string>
+    <string name="app_colour_custom">Culoare personalizată</string>
 </resources>

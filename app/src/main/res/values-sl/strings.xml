@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Povlecite za premik, uščipnite za povečavo.</string>
     <string name="settings_country_hint">Za številke brez + ali 00</string>
     <string name="help_country">Privzeta koda države: nekatere vizitke navajajo številke brez kode države (npr. 055 194 3286). Aplikacija jim doda kodo te države, da delujeta WhatsApp in klicanje iz tujine. Številk, ki se že začnejo s + ali 00, nikoli ne spremeni.</string>
+    <string name="app_colour">Barva aplikacije</string>
+    <string name="app_colour_help">Za gumbe, ikone in poudarke. Zelo svetle barve se nekoliko potemnijo, da je besedilo berljivo.</string>
+    <string name="app_colour_preview">Predogled</string>
+    <string name="app_colour_blue">Modra (privzeto)</string>
+    <string name="app_colour_green">Smaragdno zelena</string>
+    <string name="app_colour_teal">Modrozelena</string>
+    <string name="app_colour_purple">Vijolična</string>
+    <string name="app_colour_red">Rdeča</string>
+    <string name="app_colour_orange">Oranžna</string>
+    <string name="app_colour_grey">Siva</string>
+    <string name="app_colour_wallpaper">Barve ozadja</string>
+    <string name="app_colour_custom">Lastna barva</string>
 </resources>

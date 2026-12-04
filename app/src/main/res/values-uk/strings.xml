@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Перетягніть, щоб зсунути, зведіть пальці для масштабу.</string>
     <string name="settings_country_hint">Для номерів без + або 00</string>
     <string name="help_country">Код країни за замовчуванням: на деяких візитках номери надруковано без коду країни (напр., 055 194 3286). Застосунок додає до них код цієї країни, щоб працювали WhatsApp і дзвінки з-за кордону. Номери, що вже починаються з + або 00, ніколи не змінюються.</string>
+    <string name="app_colour">Колір застосунку</string>
+    <string name="app_colour_help">Для кнопок, значків і виділень. Дуже світлі кольори трохи затемнюються, щоб текст залишався читабельним.</string>
+    <string name="app_colour_preview">Попередній перегляд</string>
+    <string name="app_colour_blue">Синій (за замовчуванням)</string>
+    <string name="app_colour_green">Смарагдовий</string>
+    <string name="app_colour_teal">Бірюзовий</string>
+    <string name="app_colour_purple">Фіолетовий</string>
+    <string name="app_colour_red">Червоний</string>
+    <string name="app_colour_orange">Помаранчевий</string>
+    <string name="app_colour_grey">Сірий</string>
+    <string name="app_colour_wallpaper">Кольори шпалер</string>
+    <string name="app_colour_custom">Власний колір</string>
 </resources>

@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Dra för att flytta, nyp för att zooma.</string>
     <string name="settings_country_hint">För nummer utan + eller 00</string>
     <string name="help_country">Standardlandsnummer: vissa kort skriver nummer utan landsnummer (t.ex. 055 194 3286). Appen lägger till landets nummer på dem så att WhatsApp och samtal från utlandet fungerar. Nummer som redan börjar med + eller 00 ändras aldrig.</string>
+    <string name="app_colour">Appens färg</string>
+    <string name="app_colour_help">Används för knappar, ikoner och markeringar. Mycket ljusa färger görs lite mörkare så att texten syns.</string>
+    <string name="app_colour_preview">Förhandsvisning</string>
+    <string name="app_colour_blue">Blå (standard)</string>
+    <string name="app_colour_green">Smaragdgrön</string>
+    <string name="app_colour_teal">Blågrön</string>
+    <string name="app_colour_purple">Lila</string>
+    <string name="app_colour_red">Röd</string>
+    <string name="app_colour_orange">Orange</string>
+    <string name="app_colour_grey">Grå</string>
+    <string name="app_colour_wallpaper">Bakgrundens färger</string>
+    <string name="app_colour_custom">Egen färg</string>
 </resources>

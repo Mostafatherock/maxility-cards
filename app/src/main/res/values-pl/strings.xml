@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Przeciągnij, aby przesunąć, uszczypnij, aby powiększyć.</string>
     <string name="settings_country_hint">Dla numerów bez + lub 00</string>
     <string name="help_country">Domyślny kod kraju: niektóre wizytówki podają numery bez kodu kraju (np. 055 194 3286). Aplikacja dodaje do nich kod tego kraju, aby działały WhatsApp i połączenia z zagranicy. Numery zaczynające się już od + lub 00 nigdy nie są zmieniane.</string>
+    <string name="app_colour">Kolor aplikacji</string>
+    <string name="app_colour_help">Dla przycisków, ikon i wyróżnień. Bardzo jasne kolory są lekko przyciemniane, by tekst był czytelny.</string>
+    <string name="app_colour_preview">Podgląd</string>
+    <string name="app_colour_blue">Niebieski (domyślny)</string>
+    <string name="app_colour_green">Szmaragdowy</string>
+    <string name="app_colour_teal">Morski</string>
+    <string name="app_colour_purple">Fioletowy</string>
+    <string name="app_colour_red">Czerwony</string>
+    <string name="app_colour_orange">Pomarańczowy</string>
+    <string name="app_colour_grey">Szary</string>
+    <string name="app_colour_wallpaper">Kolory tapety</string>
+    <string name="app_colour_custom">Własny kolor</string>
 </resources>

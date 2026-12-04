@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
         val repo = app.repository
         takeLink(intent)
         setContent {
-            AppTheme(app.settings.themeMode) {
+            AppTheme(app.settings.themeMode, app.settings.appColor) {
                 if (!app.settings.onboarded) {
                     OnboardingScreen(onDone = app.settings::finishOnboarding)
                     return@AppTheme

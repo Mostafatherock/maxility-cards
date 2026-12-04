@@ -566,4 +566,16 @@
     <string name="banner_crop_help">Sleep om te verplaatsen, knijp om te zoomen.</string>
     <string name="settings_country_hint">Voor nummers zonder + of 00</string>
     <string name="help_country">Standaard landcode: sommige kaartjes drukken nummers af zonder landcode (bv. 055 194 3286). De app voegt bij die nummers de code van dit land toe, zodat WhatsApp en bellen vanuit het buitenland werken. Nummers die al met + of 00 beginnen, worden nooit gewijzigd.</string>
+    <string name="app_colour">App-kleur</string>
+    <string name="app_colour_help">Voor knoppen, pictogrammen en markeringen. Heel lichte kleuren worden iets donkerder gemaakt, zodat tekst leesbaar blijft.</string>
+    <string name="app_colour_preview">Voorbeeld</string>
+    <string name="app_colour_blue">Blauw (standaard)</string>
+    <string name="app_colour_green">Smaragdgroen</string>
+    <string name="app_colour_teal">Blauwgroen</string>
+    <string name="app_colour_purple">Paars</string>
+    <string name="app_colour_red">Rood</string>
+    <string name="app_colour_orange">Oranje</string>
+    <string name="app_colour_grey">Grijs</string>
+    <string name="app_colour_wallpaper">Achtergrondkleuren</string>
+    <string name="app_colour_custom">Eigen kleur</string>
 </resources>
