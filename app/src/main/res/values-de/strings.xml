@@ -592,4 +592,13 @@
     <string name="pricing_see_plans">Pläne ansehen</string>
     <string name="coming_soon">Bald verfügbar</string>
     <string name="info_ai_soon">KI-Recherchen und Sprachnotiz-Abschriften kommen mit einem späteren Update. Bis dahin bietet jeder Plan unbegrenzte Karten, Export, volles Teilen und Fotos in voller Größe und funktioniert komplett auf deinem Handy.</string>
+    <string name="review_title">Karte prüfen</string>
+    <string name="review_button">Felder mit dem Foto vergleichen</string>
+    <string name="review_hint">Tippe auf ein Feld: Das Foto zoomt an die Stelle, an der es gelesen wurde. Korrigiere, was abweicht.</string>
+    <string name="review_count_phones">Die Karte zeigt wohl %1$d Telefonnummern, %2$d wurden gelesen</string>
+    <string name="review_count_emails">Die Karte zeigt wohl %1$d E-Mails, %2$d wurden gelesen</string>
+    <string name="review_count_websites">Die Karte zeigt wohl %1$d Websites, %2$d wurden gelesen</string>
+    <string name="review_add">Hinzufügen</string>
+    <string name="scan_again_improve">Erneut scannen und verbessern</string>
+    <string name="scan_again_hint">Mach noch ein Foto derselben Karte. Besser Gelesenes wird ergänzt; nichts bereits Gelesenes geht verloren.</string>
 </resources>

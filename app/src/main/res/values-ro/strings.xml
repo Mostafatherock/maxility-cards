@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Vezi planurile</string>
     <string name="coming_soon">În curând</string>
     <string name="info_ai_soon">Cercetările cu AI și transcrierile notelor vocale vin într-o actualizare ulterioară. Până atunci, fiecare plan oferă cărți nelimitate, export, partajare completă și fotografii la dimensiune completă, și funcționează integral pe telefon.</string>
+    <string name="review_title">Verifică cartea de vizită</string>
+    <string name="review_button">Compară câmpurile cu fotografia</string>
+    <string name="review_hint">Atinge un câmp: fotografia se mărește unde a fost citit. Corectează ce diferă.</string>
+    <string name="review_count_phones">Cartea pare să aibă %1$d numere; s-au citit %2$d</string>
+    <string name="review_count_emails">Cartea pare să aibă %1$d e-mailuri; s-au citit %2$d</string>
+    <string name="review_count_websites">Cartea pare să aibă %1$d site-uri; s-au citit %2$d</string>
+    <string name="review_add">Adaugă</string>
+    <string name="scan_again_improve">Scanează din nou pentru îmbunătățire</string>
+    <string name="scan_again_hint">Fă încă o fotografie aceleiași cărți. Ce se citește mai bine se adaugă; nimic din ce s-a citit nu se pierde.</string>
 </resources>

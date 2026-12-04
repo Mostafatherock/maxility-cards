@@ -618,4 +618,13 @@
     <string name="pricing_see_plans">See plans</string>
     <string name="coming_soon">Coming soon</string>
     <string name="info_ai_soon">AI researches and voice-note transcriptions come in a later update. Until then, every plan gives unlimited cards, export, full sharing and full-size photos, and works fully on your phone.</string>
+    <string name="review_title">Check the card</string>
+    <string name="review_button">Check fields against the photo</string>
+    <string name="review_hint">Tap a field: the photo zooms to where it was read. Fix anything that differs.</string>
+    <string name="review_count_phones">The card seems to show %1$d phone numbers, %2$d were read</string>
+    <string name="review_count_emails">The card seems to show %1$d emails, %2$d were read</string>
+    <string name="review_count_websites">The card seems to show %1$d websites, %2$d were read</string>
+    <string name="review_add">Add</string>
+    <string name="scan_again_improve">Scan again to improve</string>
+    <string name="scan_again_hint">Take another photo of the same card. Anything read better is added to it; nothing already read is lost.</string>
 </resources>

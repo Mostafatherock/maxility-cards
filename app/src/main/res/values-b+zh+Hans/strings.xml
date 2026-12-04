@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">查看方案</string>
     <string name="coming_soon">即将推出</string>
     <string name="info_ai_soon">AI 调研和语音备忘转写将在后续更新中推出。在此之前，每个方案都提供无限名片、导出、完整分享和原尺寸照片，全部在你的手机上运行。</string>
+    <string name="review_title">检查名片</string>
+    <string name="review_button">对照照片检查字段</string>
+    <string name="review_hint">点按字段，照片会放大到读取位置。改正不一致的内容。</string>
+    <string name="review_count_phones">名片上似乎有 %1$d 个电话，读取了 %2$d 个</string>
+    <string name="review_count_emails">名片上似乎有 %1$d 个邮箱，读取了 %2$d 个</string>
+    <string name="review_count_websites">名片上似乎有 %1$d 个网站，读取了 %2$d 个</string>
+    <string name="review_add">添加</string>
+    <string name="scan_again_improve">再次扫描以改进</string>
+    <string name="scan_again_hint">再拍一张同一张名片。读得更好的内容会被添加，已读取的内容不会丢失。</string>
 </resources>

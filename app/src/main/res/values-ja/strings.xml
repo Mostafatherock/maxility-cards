@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">プランを見る</string>
     <string name="coming_soon">近日公開</string>
     <string name="info_ai_soon">AI リサーチと音声メモの文字起こしは今後のアップデートで追加されます。それまでは、どのプランでも名刺の無制限登録、エクスポート、フル共有、フルサイズ写真が使え、すべてスマホ内で動作します。</string>
+    <string name="review_title">名刺を確認</string>
+    <string name="review_button">写真と項目を見比べる</string>
+    <string name="review_hint">項目をタップすると、読み取った位置に写真が拡大されます。違う箇所を直してください。</string>
+    <string name="review_count_phones">電話番号は%1$d件ありそうですが、読み取れたのは%2$d件です</string>
+    <string name="review_count_emails">メールは%1$d件ありそうですが、読み取れたのは%2$d件です</string>
+    <string name="review_count_websites">ウェブサイトは%1$d件ありそうですが、読み取れたのは%2$d件です</string>
+    <string name="review_add">追加</string>
+    <string name="scan_again_improve">もう一度スキャンして改善</string>
+    <string name="scan_again_hint">同じ名刺をもう一度撮影してください。よりよく読めた内容が追加され、読み取り済みの内容は失われません。</string>
 </resources>

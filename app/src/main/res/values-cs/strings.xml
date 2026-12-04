@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Zobrazit tarify</string>
     <string name="coming_soon">Již brzy</string>
     <string name="info_ai_soon">AI průzkumy a přepisy hlasových poznámek přijdou v pozdější aktualizaci. Do té doby každý tarif nabízí neomezené vizitky, export, plné sdílení a fotky v plné velikosti a vše funguje přímo v telefonu.</string>
+    <string name="review_title">Zkontrolovat vizitku</string>
+    <string name="review_button">Porovnat pole s fotkou</string>
+    <string name="review_hint">Klepněte na pole: fotka se přiblíží tam, kde bylo přečteno. Opravte, co nesedí.</string>
+    <string name="review_count_phones">Vizitka zřejmě obsahuje %1$d čísel, přečteno %2$d</string>
+    <string name="review_count_emails">Vizitka zřejmě obsahuje %1$d e-mailů, přečteno %2$d</string>
+    <string name="review_count_websites">Vizitka zřejmě obsahuje %1$d webů, přečteno %2$d</string>
+    <string name="review_add">Přidat</string>
+    <string name="scan_again_improve">Naskenovat znovu a vylepšit</string>
+    <string name="scan_again_hint">Vyfoťte stejnou vizitku znovu. Co se přečte lépe, se přidá; nic už přečteného se neztratí.</string>
 </resources>

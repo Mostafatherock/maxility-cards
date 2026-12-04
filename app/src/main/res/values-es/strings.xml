@@ -592,4 +592,13 @@
     <string name="pricing_see_plans">Ver planes</string>
     <string name="coming_soon">Próximamente</string>
     <string name="info_ai_soon">Las investigaciones con IA y las transcripciones de notas de voz llegarán en una actualización posterior. Hasta entonces, cada plan incluye tarjetas ilimitadas, exportación, uso compartido completo y fotos a tamaño completo, y funciona totalmente en tu teléfono.</string>
+    <string name="review_title">Revisar la tarjeta</string>
+    <string name="review_button">Comparar los campos con la foto</string>
+    <string name="review_hint">Toca un campo: la foto se acerca a donde se leyó. Corrige lo que no coincida.</string>
+    <string name="review_count_phones">La tarjeta parece tener %1$d teléfonos; se leyeron %2$d</string>
+    <string name="review_count_emails">La tarjeta parece tener %1$d correos; se leyeron %2$d</string>
+    <string name="review_count_websites">La tarjeta parece tener %1$d sitios web; se leyeron %2$d</string>
+    <string name="review_add">Añadir</string>
+    <string name="scan_again_improve">Escanear de nuevo para mejorar</string>
+    <string name="scan_again_hint">Haz otra foto de la misma tarjeta. Lo que se lea mejor se añade; no se pierde nada de lo ya leído.</string>
 </resources>

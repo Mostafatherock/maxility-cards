@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Lihat pelan</string>
     <string name="coming_soon">Akan datang</string>
     <string name="info_ai_soon">Penyelidikan AI dan transkripsi nota suara akan datang dalam kemas kini kemudian. Sehingga itu, setiap pelan memberi kad tanpa had, eksport, perkongsian penuh dan foto saiz penuh, dan semuanya berfungsi pada telefon anda.</string>
+    <string name="review_title">Semak kad</string>
+    <string name="review_button">Bandingkan medan dengan foto</string>
+    <string name="review_hint">Ketik medan: foto zum ke tempat ia dibaca. Betulkan yang berbeza.</string>
+    <string name="review_count_phones">Kad nampaknya ada %1$d nombor, %2$d dibaca</string>
+    <string name="review_count_emails">Kad nampaknya ada %1$d e-mel, %2$d dibaca</string>
+    <string name="review_count_websites">Kad nampaknya ada %1$d laman web, %2$d dibaca</string>
+    <string name="review_add">Tambah</string>
+    <string name="scan_again_improve">Imbas semula untuk menambah baik</string>
+    <string name="scan_again_hint">Ambil foto lain kad yang sama. Apa yang dibaca lebih baik ditambah; tiada yang hilang.</string>
 </resources>

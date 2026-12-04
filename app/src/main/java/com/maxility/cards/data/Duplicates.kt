@@ -71,6 +71,50 @@ object Duplicates {
         )
     }
 
+    /**
+     * "Scan again to improve": a second shot of the same card. Keeps every field found in either reading and, where
+     * both read a field differently, the clearer one, so a worse second scan never loses anything. Photos stay.
+     */
+    fun improve(first: CardEntity, again: CardEntity): CardEntity {
+        fun clearer(a: String, b: String): String {
+            if (a.isBlank()) return b
+            if (b.isBlank() || a.equals(b, ignoreCase = true)) return a
+            return if (clarity(b) > clarity(a) + 0.05) b else a
+        }
+        val phones = first.phones.toMutableList()
+        for (p in again.phones) {
+            if (p.number.isBlank() || phones.any { phoneKey(it.number) == phoneKey(p.number) }) continue
+            val blank = phones.indexOfFirst { it.number.isBlank() }
+            if (blank >= 0) phones[blank] = p else if (phones.size < CardEntity.MAX_PHONES) phones += p
+        }
+        fun union(old: List<String>, fresh: List<String>) = old + fresh.filter { f -> old.none { it.equals(f, ignoreCase = true) } }
+        return first.copy(
+            name = clearer(first.name, again.name),
+            title = clearer(first.title, again.title),
+            company = clearer(first.company, again.company),
+            phones = phones,
+            emails = union(first.emails, again.emails),
+            websites = union(first.websites, again.websites),
+            social = union(first.social, again.social),
+            qrCodes = union(first.qrCodes, again.qrCodes),
+            address = if (again.address.length > first.address.length * 1.2 && clarity(again.address) >= clarity(first.address)) again.address else first.address.ifBlank { again.address },
+            services = clearer(first.services, again.services),
+            locations = first.locations.ifEmpty { again.locations },
+            companyGroup = first.companyGroup.ifEmpty { again.companyGroup },
+            otherInfo = first.otherInfo.ifBlank { again.otherInfo },
+            customValues = again.customValues + first.customValues,
+            rawText = listOf(first.rawText, again.rawText).filter { it.isNotBlank() }.joinToString("\n\n--- Scan again ---\n\n"),
+        )
+    }
+
+    /** How clean a reading looks: share of letters, spaces and usual punctuation (OCR junk scores low). */
+    internal fun clarity(s: String): Double {
+        if (s.isBlank()) return 0.0
+        val good = s.count { it.isLetter() || it == ' ' || it in ".,&-'/()" }
+        val odd = s.count { it in "|{}[]<>~^`_\\" } * 2
+        return (good - odd).toDouble() / s.length
+    }
+
     /** Last 9 digits, so "+971 50 123 4567" and "050 123 4567" match. */
     fun phoneKey(n: String) = n.filter { it.isDigit() }.takeLast(9)
 

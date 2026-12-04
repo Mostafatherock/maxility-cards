@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Abonnementen bekijken</string>
     <string name="coming_soon">Binnenkort</string>
     <string name="info_ai_soon">AI-onderzoek en uitgeschreven spraaknotities komen in een latere update. Tot dan geeft elk abonnement onbeperkt kaartjes, export, volledig delen en foto’s op volledige grootte, en alles werkt op je telefoon.</string>
+    <string name="review_title">Kaartje controleren</string>
+    <string name="review_button">Velden met de foto vergelijken</string>
+    <string name="review_hint">Tik op een veld: de foto zoomt in op waar het gelezen is. Verbeter wat afwijkt.</string>
+    <string name="review_count_phones">Het kaartje lijkt %1$d nummers te hebben, %2$d gelezen</string>
+    <string name="review_count_emails">Het kaartje lijkt %1$d e-mails te hebben, %2$d gelezen</string>
+    <string name="review_count_websites">Het kaartje lijkt %1$d websites te hebben, %2$d gelezen</string>
+    <string name="review_add">Toevoegen</string>
+    <string name="scan_again_improve">Opnieuw scannen om te verbeteren</string>
+    <string name="scan_again_hint">Maak nog een foto van hetzelfde kaartje. Wat beter gelezen wordt, wordt toegevoegd; niets gaat verloren.</string>
 </resources>

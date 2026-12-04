@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Visa planer</string>
     <string name="coming_soon">Kommer snart</string>
     <string name="info_ai_soon">AI-research och utskrift av röstanteckningar kommer i en senare uppdatering. Till dess ger varje plan obegränsat antal kort, export, full delning och foton i full storlek, och allt fungerar på telefonen.</string>
+    <string name="review_title">Kontrollera kortet</string>
+    <string name="review_button">Jämför fälten med fotot</string>
+    <string name="review_hint">Tryck på ett fält: fotot zoomar in där det lästes. Rätta det som skiljer sig.</string>
+    <string name="review_count_phones">Kortet verkar ha %1$d nummer, %2$d lästes</string>
+    <string name="review_count_emails">Kortet verkar ha %1$d e-postadresser, %2$d lästes</string>
+    <string name="review_count_websites">Kortet verkar ha %1$d webbplatser, %2$d lästes</string>
+    <string name="review_add">Lägg till</string>
+    <string name="scan_again_improve">Skanna igen för att förbättra</string>
+    <string name="scan_again_hint">Ta ett nytt foto av samma kort. Det som läses bättre läggs till; inget som redan lästs försvinner.</string>
 </resources>

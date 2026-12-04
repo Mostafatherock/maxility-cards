@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Se abonnementer</string>
     <string name="coming_soon">Kommer snart</string>
     <string name="info_ai_soon">AI-research og transkribering av talenotater kommer i en senere oppdatering. Inntil da gir hvert abonnement ubegrensede kort, eksport, full deling og bilder i full størrelse, og alt fungerer på telefonen.</string>
+    <string name="review_title">Sjekk kortet</string>
+    <string name="review_button">Sammenlign feltene med bildet</string>
+    <string name="review_hint">Trykk på et felt: bildet zoomer inn der det ble lest. Rett det som avviker.</string>
+    <string name="review_count_phones">Kortet ser ut til å ha %1$d numre, %2$d ble lest</string>
+    <string name="review_count_emails">Kortet ser ut til å ha %1$d e-poster, %2$d ble lest</string>
+    <string name="review_count_websites">Kortet ser ut til å ha %1$d nettsider, %2$d ble lest</string>
+    <string name="review_add">Legg til</string>
+    <string name="scan_again_improve">Skann på nytt for å forbedre</string>
+    <string name="scan_again_hint">Ta et nytt bilde av samme kort. Det som leses bedre, legges til; ingenting som alt er lest, går tapt.</string>
 </resources>

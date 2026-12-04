@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Näytä tilaukset</string>
     <string name="coming_soon">Tulossa pian</string>
     <string name="info_ai_soon">Tekoälyhaut ja ääniviestien litteroinnit tulevat myöhemmässä päivityksessä. Siihen asti jokainen tilaus antaa rajattomasti kortteja, viennin, täyden jakamisen ja täysikokoiset kuvat, ja kaikki toimii puhelimessasi.</string>
+    <string name="review_title">Tarkista kortti</string>
+    <string name="review_button">Vertaa kenttiä kuvaan</string>
+    <string name="review_hint">Napauta kenttää: kuva zoomaa kohtaan, josta se luettiin. Korjaa erot.</string>
+    <string name="review_count_phones">Kortissa näyttää olevan %1$d numeroa, %2$d luettiin</string>
+    <string name="review_count_emails">Kortissa näyttää olevan %1$d sähköpostia, %2$d luettiin</string>
+    <string name="review_count_websites">Kortissa näyttää olevan %1$d verkkosivua, %2$d luettiin</string>
+    <string name="review_add">Lisää</string>
+    <string name="scan_again_improve">Skannaa uudelleen parantaaksesi</string>
+    <string name="scan_again_hint">Ota uusi kuva samasta kortista. Paremmin luettu lisätään; jo luettua ei menetetä.</string>
 </resources>

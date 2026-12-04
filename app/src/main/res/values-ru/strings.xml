@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Посмотреть тарифы</string>
     <string name="coming_soon">Скоро</string>
     <string name="info_ai_soon">ИИ-исследования и расшифровка голосовых заметок появятся в следующем обновлении. До тех пор каждый тариф даёт безлимитные визитки, экспорт, полный обмен и фото в полном размере, а всё работает прямо на телефоне.</string>
+    <string name="review_title">Проверить визитку</string>
+    <string name="review_button">Сверить поля с фото</string>
+    <string name="review_hint">Нажмите на поле: фото приблизится к месту, где оно прочитано. Исправьте расхождения.</string>
+    <string name="review_count_phones">На визитке, похоже, %1$d номеров, прочитано %2$d</string>
+    <string name="review_count_emails">На визитке, похоже, %1$d e-mail, прочитано %2$d</string>
+    <string name="review_count_websites">На визитке, похоже, %1$d сайтов, прочитано %2$d</string>
+    <string name="review_add">Добавить</string>
+    <string name="scan_again_improve">Сканировать ещё раз для улучшения</string>
+    <string name="scan_again_hint">Сфотографируйте ту же визитку ещё раз. Лучше прочитанное добавится; уже прочитанное не потеряется.</string>
 </resources>

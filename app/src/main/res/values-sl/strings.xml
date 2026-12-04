@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Prikaži pakete</string>
     <string name="coming_soon">Kmalu</string>
     <string name="info_ai_soon">Raziskave z UI in prepisi glasovnih zapiskov pridejo v poznejši posodobitvi. Do takrat vsak paket ponuja neomejeno vizitk, izvoz, polno deljenje in fotografije v polni velikosti, vse pa deluje na telefonu.</string>
+    <string name="review_title">Preveri vizitko</string>
+    <string name="review_button">Primerjaj polja s fotografijo</string>
+    <string name="review_hint">Tapnite polje: fotografija se približa mestu, kjer je bilo prebrano. Popravite, kar se razlikuje.</string>
+    <string name="review_count_phones">Na vizitki je videti %1$d številk, prebranih %2$d</string>
+    <string name="review_count_emails">Na vizitki je videti %1$d e-poštnih naslovov, prebranih %2$d</string>
+    <string name="review_count_websites">Na vizitki je videti %1$d spletnih strani, prebranih %2$d</string>
+    <string name="review_add">Dodaj</string>
+    <string name="scan_again_improve">Ponovno skeniraj za izboljšavo</string>
+    <string name="scan_again_hint">Ponovno fotografirajte isto vizitko. Kar se prebere bolje, se doda; nič že prebranega se ne izgubi.</string>
 </resources>

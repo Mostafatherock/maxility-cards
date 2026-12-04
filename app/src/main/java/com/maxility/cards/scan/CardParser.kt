@@ -442,6 +442,36 @@ object CardParser {
         return util.isValidNumber(parsed) || (intl && util.isPossibleNumber(parsed)) || labelled
     }
 
+    /** What the card seems to show vs what was read, for one kind of field ("phones", "emails", "websites"). */
+    data class CountCheck(val field: String, val seen: Int, val read: Int)
+
+    /**
+     * Count check for the review step: how many phone numbers, emails and websites the raw text seems to hold,
+     * compared with how many were read ("The card shows 3 phone numbers, 2 were read"). Only shortfalls are returned.
+     */
+    fun countCheck(rawText: String, phones: List<String>, emails: List<String>, websites: List<String>): List<CountCheck> {
+        val text = rawText.replace("--- Back ---", " ")
+        val seenEmails = EMAIL.findAll(text).map { it.value.replace(" ", "").trimEnd('.').lowercase() }.toSet()
+        val withoutEmails = EMAIL.replace(text, " ")
+        val seenSites = URL.findAll(SOCIAL_URL.replace(withoutEmails, " ")).map { it.value.trimEnd('.', ',', '/').lowercase() }
+            .filter { looksLikeWebsite(it) }.map { hostOf(it) }.toSet()
+        val siteKeys = dropFragments(seenSites.toList(), seenEmails.toList()).toSet()
+        val seenPhones = text.lines().flatMap { line ->
+            PHONE.findAll(EMAIL.replace(line, " ")).map { it.value }
+                .filter { it.count(Char::isDigit) in 7..15 && !looksLikeDateOrPostal(it) }
+                .flatMap { expandRange(normalizePhone(it)) }
+                .map { it.filter(Char::isDigit).takeLast(9) }
+                .toList()
+        }.toSet()
+        val readPhones = phones.map { it.filter(Char::isDigit).takeLast(9) }.toSet()
+        val readSites = websites.map { hostOf(it) }.toSet()
+        return listOfNotNull(
+            CountCheck("phones", seenPhones.size, readPhones.size).takeIf { seenPhones.count { it !in readPhones } > 0 && seenPhones.size > readPhones.size },
+            CountCheck("emails", seenEmails.size, emails.size).takeIf { seenEmails.size > emails.size },
+            CountCheck("websites", siteKeys.size, readSites.size).takeIf { siteKeys.size > readSites.size },
+        )
+    }
+
     /** Country names / codes, for lines like "UAE | KSA | QATAR | OMAN" (where the company works, not its address). */
     private val COUNTRIES = mapOf(
         "uae" to "UAE", "u.a.e" to "UAE", "u.a.e." to "UAE", "united arab emirates" to "UAE", "ksa" to "KSA",

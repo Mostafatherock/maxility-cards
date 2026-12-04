@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Prikaži planove</string>
     <string name="coming_soon">Uskoro</string>
     <string name="info_ai_soon">AI istraživanja i prijepisi glasovnih bilješki stižu u kasnijem ažuriranju. Do tada svaki plan nudi neograničen broj posjetnica, izvoz, potpuno dijeljenje i fotografije pune veličine, a sve radi na vašem telefonu.</string>
+    <string name="review_title">Provjeri posjetnicu</string>
+    <string name="review_button">Usporedi polja s fotografijom</string>
+    <string name="review_hint">Dodirnite polje: fotografija se približi mjestu gdje je pročitano. Ispravite ono što se razlikuje.</string>
+    <string name="review_count_phones">Posjetnica izgleda ima %1$d brojeva, pročitano %2$d</string>
+    <string name="review_count_emails">Posjetnica izgleda ima %1$d e-adresa, pročitano %2$d</string>
+    <string name="review_count_websites">Posjetnica izgleda ima %1$d web-stranica, pročitano %2$d</string>
+    <string name="review_add">Dodaj</string>
+    <string name="scan_again_improve">Ponovno skeniraj za poboljšanje</string>
+    <string name="scan_again_hint">Ponovno fotografirajte istu posjetnicu. Što se bolje pročita, dodaje se; ništa već pročitano se ne gubi.</string>
 </resources>

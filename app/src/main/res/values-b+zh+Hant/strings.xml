@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">查看方案</string>
     <string name="coming_soon">即將推出</string>
     <string name="info_ai_soon">AI 調研和語音備忘轉寫將在後續更新中推出。在此之前，每個方案都提供無限名片、匯出、完整分享和原尺寸照片，全部在你的手機上運作。</string>
+    <string name="review_title">檢查名片</string>
+    <string name="review_button">對照照片檢查欄位</string>
+    <string name="review_hint">點按欄位，照片會放大到讀取位置。修正不一致的內容。</string>
+    <string name="review_count_phones">名片上似乎有 %1$d 個電話，讀取了 %2$d 個</string>
+    <string name="review_count_emails">名片上似乎有 %1$d 個電郵，讀取了 %2$d 個</string>
+    <string name="review_count_websites">名片上似乎有 %1$d 個網站，讀取了 %2$d 個</string>
+    <string name="review_add">新增</string>
+    <string name="scan_again_improve">再次掃描以改進</string>
+    <string name="scan_again_hint">再拍一張同一張名片。讀得更好的內容會被加入，已讀取的內容不會遺失。</string>
 </resources>

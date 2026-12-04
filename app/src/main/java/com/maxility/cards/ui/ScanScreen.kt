@@ -229,6 +229,9 @@ fun ScanScreen(
     val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
     var pickingProject by remember { mutableStateOf(false) }
     var paywall by remember { mutableStateOf<PaywallReason?>(null) }
+    /** "Scan again to improve": the card the next scan is merged into, and whether it is a brand-new card. */
+    var improving by remember { mutableStateOf<Pair<CardEntity, Boolean>?>(null) }
+    var reviewOpen by remember { mutableStateOf(false) }
     /** Card to open once the upgrade offer is closed. */
     var openAfterPaywall by remember { mutableStateOf<Long?>(null) }
     val configuration = LocalConfiguration.current
@@ -251,6 +254,14 @@ fun ScanScreen(
         if (settings.saveToGallery) GallerySaver.save(context, frontPath, backPath)
         (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
         val saved = card.copy(id = id)
+        improving?.let { (first, wasNew) ->
+            improving = null
+            val merged = Duplicates.improve(first, saved)
+            repo.update(merged)
+            repo.delete(saved, keepFiles = setOf(merged.imagePath, merged.backImagePath))
+            state = ScanState.Done(merged.id, merged, result.copy(card = result.card.copy(doubtful = emptySet())), duplicate = null, isNew = wasNew)
+            return
+        }
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)
     }
@@ -631,11 +642,29 @@ fun ScanScreen(
                         } else onSaved(s.cardId)
                     }
                 },
+                onReview = { reviewOpen = true },
+                onScanAgain = {
+                    // Keep this card; the next shot of it is merged in (never replaces what was read).
+                    improving = s.card to s.isNew
+                    state = ScanState.Ready
+                },
                 onRetake = {
                     // Retake removes only a brand-new card; a merged card is kept as it was.
                     scope.launch { if (s.isNew) repo.delete(s.card); state = ScanState.Ready }
                 },
             )
+            .also {
+                if (reviewOpen && s.duplicate == null) ScanReviewDialog(
+                    card = s.card, lines = s.result.frontLines, doubtful = s.result.card.doubtful,
+                    onDismiss = { reviewOpen = false },
+                ) { updated ->
+                    reviewOpen = false
+                    scope.launch {
+                        repo.update(updated)
+                        state = s.copy(card = updated, result = s.result.copy(card = s.result.card.copy(doubtful = emptySet())))
+                    }
+                }
+            }
             is ScanState.Failed -> {
                 LaunchedEffect(s) { kotlinx.coroutines.delay(2500); state = ScanState.Ready }
                 Text(
@@ -646,6 +675,13 @@ fun ScanScreen(
             ScanState.Ready -> {}
         }
 
+        if (state is ScanState.Ready && improving != null) {
+            Text(
+                stringResource(R.string.scan_again_hint), color = Color.White, style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 104.dp, start = 24.dp, end = 24.dp)
+                    .background(Color(0xCC000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
+            )
+        }
         // Free cards left this month (store edition only).
         if (state is ScanState.Ready) {
             Box(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp)) {

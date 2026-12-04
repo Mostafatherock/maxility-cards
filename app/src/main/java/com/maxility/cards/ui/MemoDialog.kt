@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -100,6 +101,10 @@ fun MemoDialog(
     doubtful: Set<String> = emptySet(),
     /** Extra button under the summary, e.g. "Read with AI" in the personal edition. */
     extraAction: (@Composable () -> Unit)? = null,
+    /** "Scan again to improve": keeps this card and merges the next scan into it. */
+    onScanAgain: (() -> Unit)? = null,
+    /** Opens the review step (each field next to the zoomed photo). */
+    onReview: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
@@ -171,7 +176,21 @@ fun MemoDialog(
                 notice?.let { it(); Spacer(Modifier.height(12.dp)) }
                 if (readMillis >= 0) {
                     ExtractedSummary(card, readMillis, doubtful)
+                    onReview?.let { review ->
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = review) {
+                            Icon(Icons.Filled.Check, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.review_button))
+                        }
+                    }
                     extraAction?.let { Spacer(Modifier.height(8.dp)); it() }
+                    onScanAgain?.let { again ->
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = { stopRecording(); audioFile?.delete(); again() }) {
+                            Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.scan_again_improve))
+                        }
+                    }
                     Spacer(Modifier.height(16.dp))
                 }
 
@@ -353,6 +372,19 @@ private fun ExtractedSummary(card: CardEntity, readMillis: Long, doubtful: Set<S
             )
         }
         if (doubtful.isNotEmpty()) Text(stringResource(R.string.scan_check_marked), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+        val counts = remember(card.id, card.rawText, card.phones, card.emails, card.websites) {
+            com.maxility.cards.scan.CardParser.countCheck(card.rawText, card.phones.map { it.number }, card.emails, card.websites)
+        }
+        counts.forEach { c ->
+            Text(
+                "⚠ " + when (c.field) {
+                    "phones" -> stringResource(R.string.review_count_phones, c.seen, c.read)
+                    "emails" -> stringResource(R.string.review_count_emails, c.seen, c.read)
+                    else -> stringResource(R.string.review_count_websites, c.seen, c.read)
+                },
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error,
+            )
+        }
         if (rows.isEmpty()) Text(stringResource(R.string.no_details_found), style = MaterialTheme.typography.bodySmall)
         Text(
             stringResource(R.string.read_in, "%.1f".format(readMillis / 1000.0)),

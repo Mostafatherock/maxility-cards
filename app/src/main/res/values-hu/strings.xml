@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Csomagok megtekintése</string>
     <string name="coming_soon">Hamarosan</string>
     <string name="info_ai_soon">Az MI-kutatások és a hangjegyzetek leirata egy későbbi frissítéssel érkezik. Addig minden csomag korlátlan kártyát, exportot, teljes megosztást és teljes méretű fotókat ad, és minden a telefonodon működik.</string>
+    <string name="review_title">Kártya ellenőrzése</string>
+    <string name="review_button">Mezők összevetése a fotóval</string>
+    <string name="review_hint">Koppints egy mezőre: a fotó odanagyít, ahonnan beolvasta. Javítsd, ami eltér.</string>
+    <string name="review_count_phones">A kártyán %1$d telefonszám látszik, %2$d lett beolvasva</string>
+    <string name="review_count_emails">A kártyán %1$d e-mail látszik, %2$d lett beolvasva</string>
+    <string name="review_count_websites">A kártyán %1$d weboldal látszik, %2$d lett beolvasva</string>
+    <string name="review_add">Hozzáadás</string>
+    <string name="scan_again_improve">Újraolvasás a javításhoz</string>
+    <string name="scan_again_hint">Fotózd le újra ugyanazt a kártyát. Ami jobban olvasható, hozzáadódik; semmi már beolvasott nem vész el.</string>
 </resources>

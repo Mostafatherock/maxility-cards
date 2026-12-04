@@ -65,3 +65,18 @@ class ArabicCheckTest {
         assertEquals(listOf("شركة النسمة للتجارة", "مدير المبيعات"), ArabicReader.realArabic(real).map { it.text })
     }
 }
+
+class CountCheckTest {
+    @Test
+    fun missingPhoneIsReported() {
+        val raw = "John Smith\nT: +971 4 765 4321\nM: +971 50 123 4567\nF: +971 4 765 4300\njohn@acme.com\nwww.acme.com"
+        val c = CardParser.countCheck(raw, listOf("+971 4 765 4321", "+971 50 123 4567"), listOf("john@acme.com"), listOf("www.acme.com"))
+        assertEquals(listOf(CardParser.CountCheck("phones", 3, 2)), c)
+    }
+
+    @Test
+    fun nothingMissing() {
+        val raw = "T: +971 4 765 4321\njohn@acme.com\nwww.acme.com"
+        assertEquals(emptyList<CardParser.CountCheck>(), CardParser.countCheck(raw, listOf("+971 4 765 4321"), listOf("john@acme.com"), listOf("www.acme.com")))
+    }
+}

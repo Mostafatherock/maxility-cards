@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">요금제 보기</string>
     <string name="coming_soon">출시 예정</string>
     <string name="info_ai_soon">AI 리서치와 음성 메모 받아쓰기는 이후 업데이트에서 제공됩니다. 그때까지 모든 요금제에서 명함 무제한, 내보내기, 전체 공유, 원본 크기 사진을 쓸 수 있으며 모두 휴대폰에서 작동합니다.</string>
+    <string name="review_title">명함 확인</string>
+    <string name="review_button">사진과 항목 비교</string>
+    <string name="review_hint">항목을 누르면 읽은 위치로 사진이 확대됩니다. 다른 부분을 고치세요.</string>
+    <string name="review_count_phones">전화번호가 %1$d개로 보이는데 %2$d개만 읽었습니다</string>
+    <string name="review_count_emails">이메일이 %1$d개로 보이는데 %2$d개만 읽었습니다</string>
+    <string name="review_count_websites">웹사이트가 %1$d개로 보이는데 %2$d개만 읽었습니다</string>
+    <string name="review_add">추가</string>
+    <string name="scan_again_improve">다시 스캔해 개선</string>
+    <string name="scan_again_hint">같은 명함을 한 번 더 찍으세요. 더 잘 읽힌 내용이 추가되고 이미 읽은 내용은 사라지지 않습니다.</string>
 </resources>

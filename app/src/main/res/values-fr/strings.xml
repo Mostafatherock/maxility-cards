@@ -592,4 +592,13 @@
     <string name="pricing_see_plans">Voir les offres</string>
     <string name="coming_soon">Bientôt disponible</string>
     <string name="info_ai_soon">Les recherches IA et les transcriptions de notes vocales arriveront dans une prochaine mise à jour. D’ici là, chaque offre inclut des cartes illimitées, l’export, le partage complet et les photos en taille réelle, et fonctionne entièrement sur votre téléphone.</string>
+    <string name="review_title">Vérifier la carte</string>
+    <string name="review_button">Comparer les champs avec la photo</string>
+    <string name="review_hint">Touchez un champ : la photo zoome là où il a été lu. Corrigez ce qui diffère.</string>
+    <string name="review_count_phones">La carte semble afficher %1$d numéros ; %2$d ont été lus</string>
+    <string name="review_count_emails">La carte semble afficher %1$d e-mails ; %2$d ont été lus</string>
+    <string name="review_count_websites">La carte semble afficher %1$d sites web ; %2$d ont été lus</string>
+    <string name="review_add">Ajouter</string>
+    <string name="scan_again_improve">Rescanner pour améliorer</string>
+    <string name="scan_again_hint">Reprenez une photo de la même carte. Ce qui est mieux lu est ajouté ; rien de ce qui a déjà été lu n’est perdu.</string>
 </resources>

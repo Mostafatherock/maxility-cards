@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Ver planos</string>
     <string name="coming_soon">Em breve</string>
     <string name="info_ai_soon">As pesquisas com IA e as transcrições de notas de voz chegam em uma atualização futura. Até lá, cada plano oferece cartões ilimitados, exportação, compartilhamento completo e fotos em tamanho real, e funciona totalmente no seu celular.</string>
+    <string name="review_title">Conferir o cartão</string>
+    <string name="review_button">Comparar os campos com a foto</string>
+    <string name="review_hint">Toque em um campo: a foto amplia onde ele foi lido. Corrija o que estiver diferente.</string>
+    <string name="review_count_phones">O cartão parece ter %1$d números; foram lidos %2$d</string>
+    <string name="review_count_emails">O cartão parece ter %1$d e-mails; foram lidos %2$d</string>
+    <string name="review_count_websites">O cartão parece ter %1$d sites; foram lidos %2$d</string>
+    <string name="review_add">Adicionar</string>
+    <string name="scan_again_improve">Escanear de novo para melhorar</string>
+    <string name="scan_again_hint">Tire outra foto do mesmo cartão. O que for lido melhor é adicionado; nada do que já foi lido se perde.</string>
 </resources>

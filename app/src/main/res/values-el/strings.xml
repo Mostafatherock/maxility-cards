@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Δείτε τα προγράμματα</string>
     <string name="coming_soon">Έρχεται σύντομα</string>
     <string name="info_ai_soon">Οι έρευνες AI και οι απομαγνητοφωνήσεις φωνητικών σημειώσεων έρχονται σε μεταγενέστερη ενημέρωση. Ως τότε, κάθε πρόγραμμα δίνει απεριόριστες κάρτες, εξαγωγή, πλήρη κοινοποίηση και φωτογραφίες σε πλήρες μέγεθος, και όλα λειτουργούν στο τηλέφωνό σας.</string>
+    <string name="review_title">Έλεγχος κάρτας</string>
+    <string name="review_button">Σύγκριση πεδίων με τη φωτογραφία</string>
+    <string name="review_hint">Πατήστε ένα πεδίο: η φωτογραφία μεγεθύνει εκεί που διαβάστηκε. Διορθώστε ό,τι διαφέρει.</string>
+    <string name="review_count_phones">Η κάρτα φαίνεται να έχει %1$d αριθμούς, διαβάστηκαν %2$d</string>
+    <string name="review_count_emails">Η κάρτα φαίνεται να έχει %1$d email, διαβάστηκαν %2$d</string>
+    <string name="review_count_websites">Η κάρτα φαίνεται να έχει %1$d ιστοσελίδες, διαβάστηκαν %2$d</string>
+    <string name="review_add">Προσθήκη</string>
+    <string name="scan_again_improve">Νέα σάρωση για βελτίωση</string>
+    <string name="scan_again_hint">Τραβήξτε άλλη φωτογραφία της ίδιας κάρτας. Ό,τι διαβαστεί καλύτερα προστίθεται· τίποτα δεν χάνεται.</string>
 </resources>

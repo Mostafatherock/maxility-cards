@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Planları gör</string>
     <string name="coming_soon">Çok yakında</string>
     <string name="info_ai_soon">Yapay zekâ araştırmaları ve sesli not dökümleri sonraki bir güncellemeyle gelecek. O zamana kadar her plan sınırsız kart, dışa aktarma, tam paylaşım ve tam boyutlu fotoğraf sunar ve her şey telefonunuzda çalışır.</string>
+    <string name="review_title">Kartı kontrol et</string>
+    <string name="review_button">Alanları fotoğrafla karşılaştır</string>
+    <string name="review_hint">Bir alana dokunun: fotoğraf okunduğu yere yakınlaşır. Farklı olanı düzeltin.</string>
+    <string name="review_count_phones">Kartta %1$d numara görünüyor, %2$d okundu</string>
+    <string name="review_count_emails">Kartta %1$d e-posta görünüyor, %2$d okundu</string>
+    <string name="review_count_websites">Kartta %1$d web sitesi görünüyor, %2$d okundu</string>
+    <string name="review_add">Ekle</string>
+    <string name="scan_again_improve">İyileştirmek için tekrar tara</string>
+    <string name="scan_again_hint">Aynı kartın bir fotoğrafını daha çekin. Daha iyi okunan eklenir; okunmuş hiçbir şey kaybolmaz.</string>
 </resources>

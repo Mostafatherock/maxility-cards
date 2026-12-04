@@ -51,6 +51,8 @@ data class ScanResult(
     val unreadable: Boolean = false,
     /** Very little was read (blurry, sideways, too far): suggest retaking. */
     val littleRead: Boolean = false,
+    /** The front side's lines with their place on the photo, so the review step can zoom to a field. */
+    val frontLines: List<OcrLine> = emptyList(),
 )
 
 /**
@@ -160,6 +162,7 @@ class CardScanner(
             languages = sides.flatMap { it.languages }.toSet(), unreadable = sides.any { it.unreadable },
             littleRead = sides.isNotEmpty() && sides.any { it.lines.isNotEmpty() || it.barcodes.isEmpty() } &&
                 sides.sumOf { s -> s.lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } } < 3 && sides.all { it.barcodes.isEmpty() },
+            frontLines = sides.firstOrNull()?.lines.orEmpty(),
         )
     }
 

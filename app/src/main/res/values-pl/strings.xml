@@ -591,4 +591,13 @@
     <string name="pricing_see_plans">Zobacz plany</string>
     <string name="coming_soon">Wkrótce</string>
     <string name="info_ai_soon">Wyszukiwanie AI i transkrypcje notatek głosowych pojawią się w późniejszej aktualizacji. Do tego czasu każdy plan daje nielimitowane wizytówki, eksport, pełne udostępnianie i zdjęcia w pełnym rozmiarze, a wszystko działa na telefonie.</string>
+    <string name="review_title">Sprawdź wizytówkę</string>
+    <string name="review_button">Porównaj pola ze zdjęciem</string>
+    <string name="review_hint">Dotknij pola: zdjęcie przybliży miejsce, z którego je odczytano. Popraw różnice.</string>
+    <string name="review_count_phones">Na wizytówce widać chyba %1$d numerów, odczytano %2$d</string>
+    <string name="review_count_emails">Na wizytówce widać chyba %1$d e-maili, odczytano %2$d</string>
+    <string name="review_count_websites">Na wizytówce widać chyba %1$d stron, odczytano %2$d</string>
+    <string name="review_add">Dodaj</string>
+    <string name="scan_again_improve">Zeskanuj ponownie, aby poprawić</string>
+    <string name="scan_again_hint">Zrób kolejne zdjęcie tej samej wizytówki. To, co odczyta się lepiej, zostanie dodane; nic już odczytanego nie zginie.</string>
 </resources>
