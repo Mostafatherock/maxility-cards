@@ -903,10 +903,20 @@ Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g.
 
 <a id="next-release"></a>
 
-## Next release (owner's list, 4 Dec; not started, wait for Go)
+## Public launch tonight (direct APK link), 4 Dec: built, to test
 
-- Settings → Information: fill the templates. Brand name: Maxility · Company name: Maxility · Street, postcode,
-  city, country: United Arab Emirates (app pages and website/privacy.html). Suggested with it: mark the AI parts of
-  the in-app Terms and Privacy "coming in a later update".
-- Pricing page shows no prices while "See plans" does: show the same prices in both places.
-- More items to come from the owner.
+Built on `claude/app-build`, merged to `main`. Store edition only, shared as an APK on the owner's website.
+
+- [x] Company and brand "Maxility", address "United Arab Emirates" (app pages, website/privacy.html).
+- [x] Pricing page shows the same prices as the plans screen.
+- [x] In-app Terms and Privacy match the launch without AI (promo codes and feedback described; AI "later update").
+- [x] Promo codes live, no sign-in: anonymous Firebase account, Firestore `promoCodes/{CODE}`, Event Pass for N days,
+  once per phone; security rules + emulator tests. Enter in Settings → Plan, plans screen, Pricing page, upgrade offer.
+- [x] Plan buttons say "Coming soon" (no payments until the licence); "Enter promo code" is the main button.
+  Payments switch: build with `-Ppayments.enabled=true`.
+- [x] Feedback form (Settings → Information → Send feedback): message + optional email, saved to Firestore `feedback`.
+- [x] Version number goes up with every CI build (1.0.<run number>).
+- [ ] Owner: Firebase console setup (enable Anonymous sign-in, publish `server/firestore.rules`, create codes):
+  steps in `server/README.md` → "Promo codes and feedback".
+- [ ] Owner: test on the phone.
+- Note: small hook in the App server chat's area: `ai/AiService.kt` ignores the anonymous account.
