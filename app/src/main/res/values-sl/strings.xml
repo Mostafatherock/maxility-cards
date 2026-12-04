@@ -600,4 +600,27 @@
     <string name="review_add">Dodaj</string>
     <string name="scan_again_improve">Ponovno skeniraj za izboljšavo</string>
     <string name="scan_again_hint">Ponovno fotografirajte isto vizitko. Kar se prebere bolje, se doda; nič že prebranega se ne izgubi.</string>
+    <string name="promo_enter">Vnesi promocijsko kodo</string>
+    <string name="promo_hint">Promocijska koda</string>
+    <string name="promo_redeem">Uporabi kodo</string>
+    <string name="promo_help">Imaš promocijsko kodo? Vnesi jo in brezplačno odkleni vse funkcije Event Pass. Račun ni potreben.</string>
+    <string name="promo_ok">Koda sprejeta! Vse funkcije Event Pass so vklopljene do %1$s.</string>
+    <string name="promo_not_found">Ta koda ne obstaja. Preveri zapis in poskusi znova.</string>
+    <string name="promo_used_up">Ta koda je bila že uporabljena največkrat, kot je mogoče.</string>
+    <string name="promo_expired">Ta koda je potekla.</string>
+    <string name="promo_already">Ta koda je bila na tem telefonu že uporabljena.</string>
+    <string name="promo_offline">Kode ni bilo mogoče preveriti. Poveži se z internetom in poskusi znova.</string>
+    <string name="promo_unavailable">Promocijske kode v tej različici aplikacije niso na voljo.</string>
+    <string name="promo_until">Promocijska koda · do %1$s</string>
+    <string name="promo_row_help">Odkleni funkcije Event Pass s kodo</string>
+    <string name="payments_soon_note">Nakup paketov bo kmalu na voljo. Do takrat plačljive funkcije odklene promocijska koda.</string>
+    <string name="pricing_usd">Cene v ameriških dolarjih. Google Play jih prikaže v tvoji valuti.</string>
+    <string name="feedback_title">Pošlji povratne informacije</string>
+    <string name="feedback_row_help">Ideje, težave ali vprašanja: povej nam karkoli</string>
+    <string name="feedback_message">Tvoje sporočilo</string>
+    <string name="feedback_email">Tvoj e-poštni naslov (neobvezno, za odgovor)</string>
+    <string name="feedback_send">Pošlji</string>
+    <string name="feedback_sent">Hvala! Tvoje sporočilo je bilo poslano.</string>
+    <string name="feedback_failed">Pošiljanje ni uspelo. Preveri internetno povezavo in poskusi znova.</string>
+    <string name="feedback_privacy">Pošlje se z različico aplikacije, različico Androida in modelom telefona. Nič drugega s tvojega telefona.</string>
 </resources>

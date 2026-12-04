@@ -600,4 +600,27 @@
     <string name="review_add">Toevoegen</string>
     <string name="scan_again_improve">Opnieuw scannen om te verbeteren</string>
     <string name="scan_again_hint">Maak nog een foto van hetzelfde kaartje. Wat beter gelezen wordt, wordt toegevoegd; niets gaat verloren.</string>
+    <string name="promo_enter">Promotiecode invoeren</string>
+    <string name="promo_hint">Promotiecode</string>
+    <string name="promo_redeem">Code gebruiken</string>
+    <string name="promo_help">Heb je een promotiecode? Vul hem in om alle Event Pass-functies gratis te gebruiken. Geen account nodig.</string>
+    <string name="promo_ok">Code geaccepteerd! Alle Event Pass-functies zijn actief tot %1$s.</string>
+    <string name="promo_not_found">Deze code bestaat niet. Controleer de spelling en probeer het opnieuw.</string>
+    <string name="promo_used_up">Deze code is al het maximale aantal keren gebruikt.</string>
+    <string name="promo_expired">Deze code is verlopen.</string>
+    <string name="promo_already">Deze code is al op deze telefoon gebruikt.</string>
+    <string name="promo_offline">De code kon niet worden gecontroleerd. Maak verbinding met internet en probeer het opnieuw.</string>
+    <string name="promo_unavailable">Promotiecodes zijn niet beschikbaar in deze versie van de app.</string>
+    <string name="promo_until">Promotiecode · tot %1$s</string>
+    <string name="promo_row_help">Ontgrendel de Event Pass-functies met een code</string>
+    <string name="payments_soon_note">Plannen kopen kan binnenkort. Tot die tijd ontgrendelt een promotiecode de betaalde functies.</string>
+    <string name="pricing_usd">Prijzen in Amerikaanse dollars. Google Play toont ze in je eigen valuta.</string>
+    <string name="feedback_title">Feedback sturen</string>
+    <string name="feedback_row_help">Ideeën, problemen of vragen: vertel het ons</string>
+    <string name="feedback_message">Je bericht</string>
+    <string name="feedback_email">Je e-mail (optioneel, voor een antwoord)</string>
+    <string name="feedback_send">Versturen</string>
+    <string name="feedback_sent">Bedankt! Je bericht is verstuurd.</string>
+    <string name="feedback_failed">Versturen lukt niet. Controleer je internetverbinding en probeer het opnieuw.</string>
+    <string name="feedback_privacy">Wordt verstuurd met de appversie, Android-versie en het telefoonmodel. Verder niets van je telefoon.</string>
 </resources>

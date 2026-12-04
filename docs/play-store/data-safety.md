@@ -7,10 +7,16 @@ data disclosure pages of Google ML Kit and Firebase before submitting.
 ## Launch version (AI switched off): use these answers first
 
 The launch build has `ai.enabled=false`: no sign-in, no AI Pack, no Research / Transcribe, no email & website
-check. Nothing about the user or their cards is sent to us.
+check. Cards are never sent to us; only promo codes and the feedback form go to Firebase (see below).
 
-- **Data collected:** none by us. Only Google Play purchases (handled by Google) and the ML Kit / Firebase SDK
-  diagnostics noted below, if those SDKs are in the build. Check the ML Kit data disclosure page.
+- **Data collected (since 4 Dec 2026: promo codes and feedback, Firebase, EU):**
+  - *Device or other IDs:* anonymous Firebase ID and the Android ID for this app (promo codes: once per phone).
+    Purpose: app functionality, fraud prevention. Not linked to identity.
+  - *App activity → Other user-generated content:* feedback messages. Purpose: developer communications. Optional.
+  - *Personal info → Email address:* only if the user types one in the feedback form. Optional. Purpose: developer communications.
+  - *App info and performance → Other:* app version, Android version, phone model, language with feedback / promo codes.
+  - Encrypted in transit: yes. Deletion: on request to support@maxility.com.
+  Plus Google Play purchases (handled by Google) and the ML Kit / Firebase SDK diagnostics noted below.
 - **Data shared:** none.
 - **Google Drive sync** goes to the user's own Drive; we receive nothing.
 - **Account deletion URL:** not needed (no accounts) until the AI update.

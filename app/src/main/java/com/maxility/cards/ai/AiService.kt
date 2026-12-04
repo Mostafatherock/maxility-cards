@@ -56,7 +56,8 @@ class AiService(
     private val functions: FirebaseFunctions? = if (available) FirebaseFunctions.getInstance(REGION) else null
 
     /** Signed-in email (or Google account), null when signed out. */
-    var email by mutableStateOf(auth?.currentUser?.let { it.email ?: "" })
+    // The anonymous account used for promo codes / feedback (billing/Promo.kt) doesn't count as signed in.
+    var email by mutableStateOf(auth?.currentUser?.takeUnless { it.isAnonymous }?.let { it.email ?: "" })
         private set
     var balance by mutableStateOf<AiBalance?>(null)
         private set
@@ -72,8 +73,9 @@ class AiService(
                 FirebaseAppCheck.getInstance().installAppCheckProviderFactory(factory)
             }
             auth?.addAuthStateListener { a ->
-                email = a.currentUser?.let { it.email ?: "" }
-                if (a.currentUser != null) scope.launch { refreshBalance(); claimPendingPurchases() }
+                val user = a.currentUser?.takeUnless { it.isAnonymous }
+                email = user?.let { it.email ?: "" }
+                if (user != null) scope.launch { refreshBalance(); claimPendingPurchases() }
                 else { balance = null; onAdmin(false) }
             }
             billing?.onAiPackPurchase = { p -> scope.launch { confirmAiPack(p) } }

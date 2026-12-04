@@ -600,4 +600,27 @@
     <string name="review_add">Ekle</string>
     <string name="scan_again_improve">İyileştirmek için tekrar tara</string>
     <string name="scan_again_hint">Aynı kartın bir fotoğrafını daha çekin. Daha iyi okunan eklenir; okunmuş hiçbir şey kaybolmaz.</string>
+    <string name="promo_enter">Promosyon kodu gir</string>
+    <string name="promo_hint">Promosyon kodu</string>
+    <string name="promo_redeem">Kodu kullan</string>
+    <string name="promo_help">Promosyon kodun mu var? Tüm Event Pass özelliklerini ücretsiz açmak için gir. Hesap gerekmez.</string>
+    <string name="promo_ok">Kod kabul edildi! Tüm Event Pass özellikleri %1$s tarihine kadar açık.</string>
+    <string name="promo_not_found">Bu kod mevcut değil. Yazımı kontrol edip tekrar dene.</string>
+    <string name="promo_used_up">Bu kod en fazla kullanım sayısına ulaştı.</string>
+    <string name="promo_expired">Bu kodun süresi doldu.</string>
+    <string name="promo_already">Bu kod bu telefonda zaten kullanıldı.</string>
+    <string name="promo_offline">Kod kontrol edilemedi. İnternete bağlanıp tekrar dene.</string>
+    <string name="promo_unavailable">Promosyon kodları uygulamanın bu sürümünde kullanılamaz.</string>
+    <string name="promo_until">Promosyon kodu · %1$s tarihine kadar</string>
+    <string name="promo_row_help">Event Pass özelliklerini bir kodla aç</string>
+    <string name="payments_soon_note">Plan satın alma yakında açılıyor. O zamana kadar bir promosyon kodu ücretli özellikleri açar.</string>
+    <string name="pricing_usd">Fiyatlar ABD doları cinsindendir. Google Play bunları kendi para biriminde gösterir.</string>
+    <string name="feedback_title">Geri bildirim gönder</string>
+    <string name="feedback_row_help">Fikirler, sorunlar veya sorular: bize her şeyi anlat</string>
+    <string name="feedback_message">Mesajın</string>
+    <string name="feedback_email">E-postan (isteğe bağlı, yanıt için)</string>
+    <string name="feedback_send">Gönder</string>
+    <string name="feedback_sent">Teşekkürler! Mesajın gönderildi.</string>
+    <string name="feedback_failed">Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</string>
+    <string name="feedback_privacy">Uygulama sürümü, Android sürümü ve telefon modeliyle birlikte gönderilir. Telefonundan başka hiçbir şey gönderilmez.</string>
 </resources>

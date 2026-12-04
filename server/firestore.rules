@@ -12,6 +12,45 @@ service cloud.firestore {
         allow write: if false;
       }
     }
+    // Promo codes (app: billing/Promo.kt). No sign-in: the app uses an anonymous account.
+    // The owner creates codes in the Firebase console: promoCodes/{CODE in capitals} with
+    // days (number), maxUses (number), uses (number, start at 0), active (boolean), endsAt (timestamp, optional).
+    // A phone can read one code by name (no listing) and use it by adding 1 to `uses` together with
+    // creating its redemption promoRedemptions/{CODE}_{phone}; that document can only be created once.
+    match /promoCodes/{code} {
+      allow get: if request.auth != null;
+      allow list, create, delete: if false;
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uses', 'last'])
+        && resource.data.active == true
+        && request.resource.data.uses == resource.data.get('uses', 0) + 1
+        && request.resource.data.uses <= resource.data.maxUses
+        && (!('endsAt' in resource.data) || resource.data.endsAt > request.time)
+        && request.resource.data.last is string
+        && request.resource.data.last.matches(code + '_[A-Za-z0-9]{1,64}')
+        && existsAfter(/databases/$(database)/documents/promoRedemptions/$(request.resource.data.last))
+        && !exists(/databases/$(database)/documents/promoRedemptions/$(request.resource.data.last));
+    }
+    match /promoRedemptions/{id} {
+      allow get: if request.auth != null;
+      allow list, update, delete: if false;
+      allow create: if request.auth != null
+        && id == request.resource.data.code + '_' + id.split('_')[id.split('_').size() - 1]
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['code', 'uid', 'at', 'app', 'model'])
+        && request.resource.data.at == request.time
+        && getAfter(/databases/$(database)/documents/promoCodes/$(request.resource.data.code)).data.last == id;
+    }
+    // Feedback form (app: Settings → Send feedback). Write-only from the app; read in the Firebase console.
+    match /feedback/{id} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['message', 'email', 'uid', 'at', 'app', 'edition', 'android', 'model', 'language'])
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 5000
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.at == request.time;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

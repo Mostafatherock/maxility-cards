@@ -78,6 +78,12 @@ class Monetization(context: Context) {
 
     private val prefs = context.getSharedPreferences("billing", Context.MODE_PRIVATE)
 
+    /** Promo codes: the Event Pass features for a number of days, without paying. */
+    val promo = PromoCodes(context)
+
+    /** Plans can be bought (off until the trade licence is issued: the buttons say "Coming soon"). */
+    val paymentsOpen: Boolean get() = BuildConfig.PAYMENTS_ENABLED
+
     /**
      * Signed in with an admin account (server setting `admins`): every paid feature is unlocked without buying.
      * Remembered so it also works offline; cleared on sign-out.
@@ -91,7 +97,14 @@ class Monetization(context: Context) {
         prefs.edit().putBoolean("admin", value).apply()
     }
 
-    val plan: Plan get() = if (!storeEdition || admin) Plan.Lifetime else billing?.plan ?: Plan.Free
+    val plan: Plan get() {
+        if (!storeEdition || admin) return Plan.Lifetime
+        val bought = billing?.plan ?: Plan.Free
+        return if (bought == Plan.Free && promo.active) Plan.EventPass else bought
+    }
+
+    /** The plan comes from a promo code (shown with its end date). */
+    val onPromo: Boolean get() = storeEdition && !admin && (billing?.plan ?: Plan.Free) == Plan.Free && promo.active
 
     /** Unlimited cards + export + full sharing. */
     val unlimited: Boolean get() = plan != Plan.Free

@@ -600,4 +600,27 @@
     <string name="review_add">Legg til</string>
     <string name="scan_again_improve">Skann på nytt for å forbedre</string>
     <string name="scan_again_hint">Ta et nytt bilde av samme kort. Det som leses bedre, legges til; ingenting som alt er lest, går tapt.</string>
+    <string name="promo_enter">Skriv inn kampanjekode</string>
+    <string name="promo_hint">Kampanjekode</string>
+    <string name="promo_redeem">Bruk kode</string>
+    <string name="promo_help">Har du en kampanjekode? Skriv den inn for å låse opp alle Event Pass-funksjonene gratis. Ingen konto trengs.</string>
+    <string name="promo_ok">Koden er godtatt! Alle Event Pass-funksjonene er på til %1$s.</string>
+    <string name="promo_not_found">Koden finnes ikke. Sjekk stavingen og prøv igjen.</string>
+    <string name="promo_used_up">Koden er allerede brukt maksimalt antall ganger.</string>
+    <string name="promo_expired">Koden har utløpt.</string>
+    <string name="promo_already">Koden er allerede brukt på denne telefonen.</string>
+    <string name="promo_offline">Koden kunne ikke sjekkes. Koble til internett og prøv igjen.</string>
+    <string name="promo_unavailable">Kampanjekoder er ikke tilgjengelige i denne versjonen av appen.</string>
+    <string name="promo_until">Kampanjekode · til %1$s</string>
+    <string name="promo_row_help">Lås opp Event Pass-funksjonene med en kode</string>
+    <string name="payments_soon_note">Snart kan du kjøpe en plan. Frem til da låser en kampanjekode opp de betalte funksjonene.</string>
+    <string name="pricing_usd">Priser i amerikanske dollar. Google Play viser dem i din valuta.</string>
+    <string name="feedback_title">Send tilbakemelding</string>
+    <string name="feedback_row_help">Ideer, problemer eller spørsmål: fortell oss hva som helst</string>
+    <string name="feedback_message">Meldingen din</string>
+    <string name="feedback_email">E-posten din (valgfritt, for svar)</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sent">Takk! Meldingen din er sendt.</string>
+    <string name="feedback_failed">Kunne ikke sende. Sjekk internettforbindelsen og prøv igjen.</string>
+    <string name="feedback_privacy">Sendes med appversjon, Android-versjon og telefonmodell. Ingenting annet fra telefonen din.</string>
 </resources>

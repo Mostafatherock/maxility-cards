@@ -600,4 +600,27 @@
     <string name="review_add">Добавить</string>
     <string name="scan_again_improve">Сканировать ещё раз для улучшения</string>
     <string name="scan_again_hint">Сфотографируйте ту же визитку ещё раз. Лучше прочитанное добавится; уже прочитанное не потеряется.</string>
+    <string name="promo_enter">Ввести промокод</string>
+    <string name="promo_hint">Промокод</string>
+    <string name="promo_redeem">Применить</string>
+    <string name="promo_help">Есть промокод? Введите его, чтобы бесплатно открыть все функции Event Pass. Аккаунт не нужен.</string>
+    <string name="promo_ok">Код принят! Все функции Event Pass включены до %1$s.</string>
+    <string name="promo_not_found">Такого кода нет. Проверьте написание и попробуйте ещё раз.</string>
+    <string name="promo_used_up">Этот код уже использован максимальное число раз.</string>
+    <string name="promo_expired">Срок действия кода истёк.</string>
+    <string name="promo_already">Этот код уже использован на этом телефоне.</string>
+    <string name="promo_offline">Не удалось проверить код. Подключитесь к интернету и попробуйте ещё раз.</string>
+    <string name="promo_unavailable">Промокоды недоступны в этой версии приложения.</string>
+    <string name="promo_until">Промокод · до %1$s</string>
+    <string name="promo_row_help">Откройте функции Event Pass по коду</string>
+    <string name="payments_soon_note">Покупка тарифов скоро откроется. А пока промокод открывает платные функции.</string>
+    <string name="pricing_usd">Цены в долларах США. Google Play покажет их в вашей валюте.</string>
+    <string name="feedback_title">Отправить отзыв</string>
+    <string name="feedback_row_help">Идеи, проблемы или вопросы: напишите нам что угодно</string>
+    <string name="feedback_message">Ваше сообщение</string>
+    <string name="feedback_email">Ваш email (необязательно, для ответа)</string>
+    <string name="feedback_send">Отправить</string>
+    <string name="feedback_sent">Спасибо! Ваше сообщение отправлено.</string>
+    <string name="feedback_failed">Не удалось отправить. Проверьте подключение к интернету и попробуйте ещё раз.</string>
+    <string name="feedback_privacy">Отправляется вместе с версией приложения, версией Android и моделью телефона. Больше ничего с вашего телефона.</string>
 </resources>

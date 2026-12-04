@@ -98,6 +98,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.maxility.cards.billing.Monetization
 import com.maxility.cards.billing.Plan
+import androidx.compose.material.icons.filled.Feedback
+import androidx.compose.material.icons.filled.Redeem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -127,6 +129,8 @@ fun SettingsScreen(
     }
     val pickImport = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importUri = uri }
     if (dialog == "ownai") com.maxility.cards.ownkey.OwnAiKeyDialog(onDismiss = { dialog = null })
+    if (dialog == "promo") PromoCodeDialog(monetization) { dialog = null }
+    if (dialog == "feedback") FeedbackDialog { dialog = null }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -194,8 +198,14 @@ fun SettingsScreen(
             SettingsSectionTitle(stringResource(R.string.settings_section_plan), stringResource(R.string.help_plan))
             SectionBox {
                 SettingsRow(Icons.Filled.WorkspacePremium, stringResource(R.string.settings_current_plan),
-                    if (monetization.admin) stringResource(R.string.plan_admin) else stringResource(planLabel(monetization.plan)),
+                    when {
+                        monetization.admin -> stringResource(R.string.plan_admin)
+                        monetization.onPromo -> stringResource(planLabel(monetization.plan)) + " · " + stringResource(R.string.promo_until, promoDate(monetization.promo.until))
+                        else -> stringResource(planLabel(monetization.plan))
+                    },
                     onClick = onPlans, trailing = { TextButton(onClick = onPlans) { Text(stringResource(R.string.see_plans)) } })
+                if (monetization.storeEdition && !monetization.admin) SettingsRow(Icons.Filled.Redeem, stringResource(R.string.promo_enter), stringResource(R.string.promo_row_help),
+                    divider = true, onClick = { dialog = "promo" })
                 if (ai != null && ai.available) {
                     LaunchedEffect(ai.signedIn) { ai.refreshBalance() }
                     val b = ai.balance
@@ -302,6 +312,8 @@ fun SettingsScreen(
                     SettingsRow(page.icon, stringResource(page.title), divider = true, onClick = { onInfo(page) },
                         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
+                SettingsRow(Icons.Filled.Feedback, stringResource(R.string.feedback_title), stringResource(R.string.feedback_row_help),
+                    divider = true, onClick = { dialog = "feedback" })
             }
             Text(
                 stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),

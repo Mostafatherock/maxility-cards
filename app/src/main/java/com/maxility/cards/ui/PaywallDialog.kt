@@ -22,6 +22,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,6 +46,9 @@ fun PaywallDialog(monetization: Monetization, reason: PaywallReason, onDismiss: 
     val context = LocalContext.current
     val billing = monetization.billing
     val quota = monetization.quota
+    val open = monetization.paymentsOpen
+    var promoOpen by remember { mutableStateOf(false) }
+    if (promoOpen) { PromoCodeDialog(monetization) { promoOpen = false; if (monetization.unlimited) onDismiss() }; return }
     val headline = when (reason) {
         PaywallReason.Limit -> stringResource(R.string.paywall_limit_title)
         PaywallReason.Export -> stringResource(R.string.paywall_export_title)
@@ -59,35 +66,36 @@ fun PaywallDialog(monetization: Monetization, reason: PaywallReason, onDismiss: 
                     title = stringResource(R.string.plan_event_pass),
                     detail = stringResource(R.string.plan_event_pass_detail),
                     price = billing?.prices?.get(Product.EVENT_PASS) ?: Product.EVENT_PASS.fallbackPrice,
-                    highlighted = false,
+                    highlighted = false, enabled = open,
                 ) { context.findActivity()?.let { billing?.purchase(it, Product.EVENT_PASS) }; onDismiss() }
                 PlanOption(
                     title = stringResource(R.string.plan_yearly),
                     detail = stringResource(R.string.plan_yearly_detail),
                     price = billing?.prices?.get(Product.YEARLY) ?: Product.YEARLY.fallbackPrice,
-                    highlighted = true,
+                    highlighted = true, enabled = open,
                 ) { context.findActivity()?.let { billing?.purchase(it, Product.YEARLY) }; onDismiss() }
                 PlanOption(
                     title = stringResource(R.string.plan_lifetime),
                     detail = stringResource(R.string.plan_lifetime_detail),
                     price = billing?.prices?.get(Product.LIFETIME) ?: Product.LIFETIME.fallbackPrice,
-                    highlighted = false,
+                    highlighted = false, enabled = open,
                 ) { context.findActivity()?.let { billing?.purchase(it, Product.LIFETIME) }; onDismiss() }
+                if (!open) Text(stringResource(R.string.payments_soon_note), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                 Text(
                     stringResource(R.string.paywall_note),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline,
                 )
             }
         },
-        confirmButton = {},
+        confirmButton = { if (monetization.storeEdition) TextButton(onClick = { promoOpen = true }) { Text(stringResource(R.string.promo_enter)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) } },
     )
 }
 
 @Composable
-private fun PlanOption(title: String, detail: String, price: String, highlighted: Boolean, onClick: () -> Unit) {
+private fun PlanOption(title: String, detail: String, price: String, highlighted: Boolean, enabled: Boolean, onClick: () -> Unit) {
     Card(
-        onClick = onClick,
+        onClick = onClick, enabled = enabled,
         modifier = Modifier.fillMaxWidth(),
         border = if (highlighted) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         colors = if (highlighted) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)

@@ -600,4 +600,27 @@
     <string name="review_add">Dodaj</string>
     <string name="scan_again_improve">Zeskanuj ponownie, aby poprawić</string>
     <string name="scan_again_hint">Zrób kolejne zdjęcie tej samej wizytówki. To, co odczyta się lepiej, zostanie dodane; nic już odczytanego nie zginie.</string>
+    <string name="promo_enter">Wpisz kod promocyjny</string>
+    <string name="promo_hint">Kod promocyjny</string>
+    <string name="promo_redeem">Użyj kodu</string>
+    <string name="promo_help">Masz kod promocyjny? Wpisz go, aby bezpłatnie odblokować wszystkie funkcje Event Pass. Konto nie jest potrzebne.</string>
+    <string name="promo_ok">Kod przyjęty! Wszystkie funkcje Event Pass są aktywne do %1$s.</string>
+    <string name="promo_not_found">Taki kod nie istnieje. Sprawdź pisownię i spróbuj ponownie.</string>
+    <string name="promo_used_up">Ten kod został już wykorzystany maksymalną liczbę razy.</string>
+    <string name="promo_expired">Ten kod wygasł.</string>
+    <string name="promo_already">Ten kod został już użyty na tym telefonie.</string>
+    <string name="promo_offline">Nie udało się sprawdzić kodu. Połącz się z internetem i spróbuj ponownie.</string>
+    <string name="promo_unavailable">Kody promocyjne nie są dostępne w tej wersji aplikacji.</string>
+    <string name="promo_until">Kod promocyjny · do %1$s</string>
+    <string name="promo_row_help">Odblokuj funkcje Event Pass kodem</string>
+    <string name="payments_soon_note">Zakup planów będzie wkrótce możliwy. Do tego czasu kod promocyjny odblokowuje płatne funkcje.</string>
+    <string name="pricing_usd">Ceny w dolarach amerykańskich. Google Play pokaże je w Twojej walucie.</string>
+    <string name="feedback_title">Wyślij opinię</string>
+    <string name="feedback_row_help">Pomysły, problemy lub pytania: napisz nam wszystko</string>
+    <string name="feedback_message">Twoja wiadomość</string>
+    <string name="feedback_email">Twój e-mail (opcjonalnie, do odpowiedzi)</string>
+    <string name="feedback_send">Wyślij</string>
+    <string name="feedback_sent">Dziękujemy! Twoja wiadomość została wysłana.</string>
+    <string name="feedback_failed">Nie udało się wysłać. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="feedback_privacy">Wysyłane z wersją aplikacji, wersją Androida i modelem telefonu. Nic więcej z Twojego telefonu.</string>
 </resources>

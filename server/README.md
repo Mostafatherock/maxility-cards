@@ -108,3 +108,29 @@ npm run test:emulator
 
 The second command starts the Firestore emulator (needs Java) and runs the full flow tests with fake Google Play
 and Gemini answers.
+
+## Promo codes and feedback (launch, no sign-in)
+
+The app signs in **anonymously** (no account for the user) only to use a promo code or send feedback.
+
+**One-time setup (owner, Firebase console, project `maxility-cards`):**
+
+1. **Authentication → Sign-in method → Anonymous → Enable → Save.**
+2. **Firestore Database → Rules:** paste the whole of `server/firestore.rules` from this repository → **Publish**.
+
+**Create a promo code:** Firestore Database → **Start collection** `promoCodes` (first time) → **Add document**:
+
+| Field | Type | Example | Meaning |
+|---|---|---|---|
+| Document ID | | `LAUNCH30` | The code, **in capitals**, letters/digits/`-`/`_` only. Users can type it in any case, spaces are ignored. |
+| `days` | number | `30` | Days of Event Pass features it gives |
+| `maxUses` | number | `100` | How many phones can use it |
+| `uses` | number | `0` | Counter (the app adds 1 per use; start at 0) |
+| `active` | boolean | `true` | Set to `false` to switch the code off |
+| `endsAt` | timestamp | 31 Jan 2027 | Optional: last moment the code can be entered |
+
+Each code works once per phone (also after reinstalling). Who used a code: collection `promoRedemptions`
+(one document per phone, `CODE_phoneid`). To give someone more uses, raise `maxUses`.
+
+**Read feedback:** Firestore Database → collection `feedback` (message, reply email if given, app version, phone model,
+language, time). Nobody can read it from the app.

@@ -600,4 +600,27 @@
     <string name="review_add">添加</string>
     <string name="scan_again_improve">再次扫描以改进</string>
     <string name="scan_again_hint">再拍一张同一张名片。读得更好的内容会被添加，已读取的内容不会丢失。</string>
+    <string name="promo_enter">输入优惠码</string>
+    <string name="promo_hint">优惠码</string>
+    <string name="promo_redeem">使用优惠码</string>
+    <string name="promo_help">有优惠码？输入后即可免费解锁 Event Pass 的全部功能，无需账号。</string>
+    <string name="promo_ok">优惠码已生效！Event Pass 全部功能可使用至 %1$s。</string>
+    <string name="promo_not_found">此优惠码不存在。请检查拼写后重试。</string>
+    <string name="promo_used_up">此优惠码的使用次数已达上限。</string>
+    <string name="promo_expired">此优惠码已过期。</string>
+    <string name="promo_already">此优惠码已在这部手机上使用过。</string>
+    <string name="promo_offline">无法验证优惠码。请连接网络后重试。</string>
+    <string name="promo_unavailable">此版本的应用不支持优惠码。</string>
+    <string name="promo_until">优惠码 · 至 %1$s</string>
+    <string name="promo_row_help">用优惠码解锁 Event Pass 功能</string>
+    <string name="payments_soon_note">即将开放购买方案。在此之前，可以用优惠码解锁付费功能。</string>
+    <string name="pricing_usd">价格以美元计。Google Play 会以你的货币显示。</string>
+    <string name="feedback_title">发送反馈</string>
+    <string name="feedback_row_help">想法、问题或疑问：欢迎告诉我们</string>
+    <string name="feedback_message">你的留言</string>
+    <string name="feedback_email">你的邮箱（选填，用于回复）</string>
+    <string name="feedback_send">发送</string>
+    <string name="feedback_sent">谢谢！你的留言已发送。</string>
+    <string name="feedback_failed">发送失败。请检查网络连接后重试。</string>
+    <string name="feedback_privacy">会连同应用版本、Android 版本和手机型号一起发送，不会发送手机上的其他内容。</string>
 </resources>

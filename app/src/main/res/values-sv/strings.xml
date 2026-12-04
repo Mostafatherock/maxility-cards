@@ -600,4 +600,27 @@
     <string name="review_add">Lägg till</string>
     <string name="scan_again_improve">Skanna igen för att förbättra</string>
     <string name="scan_again_hint">Ta ett nytt foto av samma kort. Det som läses bättre läggs till; inget som redan lästs försvinner.</string>
+    <string name="promo_enter">Ange kampanjkod</string>
+    <string name="promo_hint">Kampanjkod</string>
+    <string name="promo_redeem">Använd kod</string>
+    <string name="promo_help">Har du en kampanjkod? Ange den för att låsa upp alla Event Pass-funktioner gratis. Inget konto behövs.</string>
+    <string name="promo_ok">Koden godkänd! Alla Event Pass-funktioner är på till %1$s.</string>
+    <string name="promo_not_found">Koden finns inte. Kontrollera stavningen och försök igen.</string>
+    <string name="promo_used_up">Koden har redan använts det högsta antalet gånger.</string>
+    <string name="promo_expired">Koden har gått ut.</string>
+    <string name="promo_already">Koden har redan använts på den här telefonen.</string>
+    <string name="promo_offline">Koden kunde inte kontrolleras. Anslut till internet och försök igen.</string>
+    <string name="promo_unavailable">Kampanjkoder finns inte i den här versionen av appen.</string>
+    <string name="promo_until">Kampanjkod · till %1$s</string>
+    <string name="promo_row_help">Lås upp Event Pass-funktionerna med en kod</string>
+    <string name="payments_soon_note">Snart kan du köpa en plan. Tills dess låser en kampanjkod upp de betalda funktionerna.</string>
+    <string name="pricing_usd">Priser i amerikanska dollar. Google Play visar dem i din valuta.</string>
+    <string name="feedback_title">Skicka feedback</string>
+    <string name="feedback_row_help">Idéer, problem eller frågor: berätta vad som helst</string>
+    <string name="feedback_message">Ditt meddelande</string>
+    <string name="feedback_email">Din e-post (valfritt, för svar)</string>
+    <string name="feedback_send">Skicka</string>
+    <string name="feedback_sent">Tack! Ditt meddelande har skickats.</string>
+    <string name="feedback_failed">Det gick inte att skicka. Kontrollera internetanslutningen och försök igen.</string>
+    <string name="feedback_privacy">Skickas med appversion, Android-version och telefonmodell. Inget annat från din telefon.</string>
 </resources>

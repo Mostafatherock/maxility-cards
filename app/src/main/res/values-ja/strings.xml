@@ -600,4 +600,27 @@
     <string name="review_add">追加</string>
     <string name="scan_again_improve">もう一度スキャンして改善</string>
     <string name="scan_again_hint">同じ名刺をもう一度撮影してください。よりよく読めた内容が追加され、読み取り済みの内容は失われません。</string>
+    <string name="promo_enter">プロモコードを入力</string>
+    <string name="promo_hint">プロモコード</string>
+    <string name="promo_redeem">コードを使う</string>
+    <string name="promo_help">プロモコードをお持ちですか？入力すると Event Pass のすべての機能を無料で使えます。アカウントは不要です。</string>
+    <string name="promo_ok">コードが使えました！%1$s まで Event Pass のすべての機能が使えます。</string>
+    <string name="promo_not_found">このコードは存在しません。つづりを確認してもう一度お試しください。</string>
+    <string name="promo_used_up">このコードは使用回数の上限に達しました。</string>
+    <string name="promo_expired">このコードは有効期限が切れています。</string>
+    <string name="promo_already">このコードはこの端末で使用済みです。</string>
+    <string name="promo_offline">コードを確認できませんでした。インターネットに接続してもう一度お試しください。</string>
+    <string name="promo_unavailable">このバージョンのアプリではプロモコードを使えません。</string>
+    <string name="promo_until">プロモコード・%1$s まで</string>
+    <string name="promo_row_help">コードで Event Pass の機能を解放</string>
+    <string name="payments_soon_note">プランの購入はまもなく開始します。それまではプロモコードで有料機能を使えます。</string>
+    <string name="pricing_usd">価格は米ドルです。Google Play ではお住まいの通貨で表示されます。</string>
+    <string name="feedback_title">フィードバックを送信</string>
+    <string name="feedback_row_help">アイデア、不具合、質問など、何でもお寄せください</string>
+    <string name="feedback_message">メッセージ</string>
+    <string name="feedback_email">メールアドレス（任意・返信用）</string>
+    <string name="feedback_send">送信</string>
+    <string name="feedback_sent">ありがとうございます！メッセージを送信しました。</string>
+    <string name="feedback_failed">送信できませんでした。インターネット接続を確認してもう一度お試しください。</string>
+    <string name="feedback_privacy">アプリのバージョン、Android のバージョン、端末の機種と一緒に送信されます。それ以外の情報は送信されません。</string>
 </resources>

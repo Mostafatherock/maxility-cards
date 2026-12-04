@@ -601,4 +601,27 @@
     <string name="review_add">Aggiungi</string>
     <string name="scan_again_improve">Scansiona di nuovo per migliorare</string>
     <string name="scan_again_hint">Scatta un’altra foto dello stesso biglietto. Ciò che viene letto meglio si aggiunge; nulla di già letto va perso.</string>
+    <string name="promo_enter">Inserisci codice promozionale</string>
+    <string name="promo_hint">Codice promozionale</string>
+    <string name="promo_redeem">Usa codice</string>
+    <string name="promo_help">Hai un codice promozionale? Inseriscilo per sbloccare gratis tutte le funzioni dell’Event Pass. Nessun account necessario.</string>
+    <string name="promo_ok">Codice accettato! Tutte le funzioni dell’Event Pass sono attive fino al %1$s.</string>
+    <string name="promo_not_found">Questo codice non esiste. Controlla come è scritto e riprova.</string>
+    <string name="promo_used_up">Questo codice è già stato usato il numero massimo di volte.</string>
+    <string name="promo_expired">Questo codice è scaduto.</string>
+    <string name="promo_already">Questo codice è già stato usato su questo telefono.</string>
+    <string name="promo_offline">Impossibile verificare il codice. Connettiti a internet e riprova.</string>
+    <string name="promo_unavailable">I codici promozionali non sono disponibili in questa versione dell’app.</string>
+    <string name="promo_until">Codice promozionale · fino al %1$s</string>
+    <string name="promo_row_help">Sblocca le funzioni dell’Event Pass con un codice</string>
+    <string name="payments_soon_note">A breve potrai acquistare un piano. Nel frattempo, un codice promozionale sblocca le funzioni a pagamento.</string>
+    <string name="pricing_usd">Prezzi in dollari USA. Google Play li mostra nella tua valuta.</string>
+    <string name="feedback_title">Invia feedback</string>
+    <string name="feedback_row_help">Idee, problemi o domande: raccontaci tutto</string>
+    <string name="feedback_message">Il tuo messaggio</string>
+    <string name="feedback_email">La tua email (facoltativa, per una risposta)</string>
+    <string name="feedback_send">Invia</string>
+    <string name="feedback_sent">Grazie! Il tuo messaggio è stato inviato.</string>
+    <string name="feedback_failed">Invio non riuscito. Controlla la connessione a internet e riprova.</string>
+    <string name="feedback_privacy">Inviato con la versione dell’app, la versione di Android e il modello del telefono. Nient’altro dal tuo telefono.</string>
 </resources>

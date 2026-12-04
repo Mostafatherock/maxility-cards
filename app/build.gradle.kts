@@ -19,15 +19,20 @@ android {
         applicationId = "com.maxility.cards"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // Goes up by itself with every CI build (GitHub's run number), so each new APK installs over the last one.
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
+        versionCode = build + 1
+        versionName = "1.0.$build"
         // Shown in the privacy policy / crash reports. Replace with your real support address.
         buildConfigField("String", "SUPPORT_EMAIL", "\"support@maxility.com\"")
-        // Shown on the About us / Legal notice pages. Replace with the company's real name and address.
-        buildConfigField("String", "COMPANY_NAME", "\"[Company name]\"")
-        buildConfigField("String", "COMPANY_ADDRESS", "\"[Street, postcode, city, country]\"")
+        // Shown on the About us / Legal notice pages.
+        buildConfigField("String", "COMPANY_NAME", "\"Maxility\"")
+        buildConfigField("String", "COMPANY_ADDRESS", "\"United Arab Emirates\"")
         // AI features ship later (launch without AI): off unless built with -Pai.enabled=true, so Firebase
         // settings can be added for push notifications without showing AI.
+        // Payments wait for the trade licence: until built with -Ppayments.enabled=true the plan buttons say
+        // "Coming soon" and promo codes are the way to unlock a plan.
+        buildConfigField("boolean", "PAYMENTS_ENABLED", (project.findProperty("payments.enabled") ?: "false").toString())
         buildConfigField("boolean", "AI_ENABLED", (project.findProperty("ai.enabled") ?: "false").toString())
     }
 
@@ -149,6 +154,11 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-functions")
     implementation("com.google.firebase:firebase-messaging")
+    // Promo codes and the feedback form (no sign-in: an anonymous Firebase account per phone).
+    implementation("com.google.firebase:firebase-firestore")
+    // Firestore swaps the small ListenableFuture library (used by the camera) for full Guava, which it only
+    // brings at run time; the same Guava is declared here so the camera code still compiles.
+    implementation("com.google.guava:guava:32.1.3-android")
     implementation("com.google.firebase:firebase-appcheck-playintegrity")
     debugImplementation("com.google.firebase:firebase-appcheck-debug")
     implementation("androidx.credentials:credentials:1.3.0")

@@ -92,12 +92,16 @@ private val company get() = BuildConfig.COMPANY_NAME
 private val address get() = BuildConfig.COMPANY_ADDRESS
 private val email get() = BuildConfig.SUPPORT_EMAIL
 
-/** Paragraphs; a paragraph starting with "## " is a heading. */
+private val ai get() = BuildConfig.AI_ENABLED
+private val payments get() = BuildConfig.PAYMENTS_ENABLED
+
+/** Paragraphs; a paragraph starting with "## " is a heading. Launch texts (no AI, promo codes) unless AI is built in. */
 fun infoText(page: InfoPage): List<String> = when (page) {
     InfoPage.About -> listOf(
         "Maxility Cards is the fast, private way to capture and follow up on contacts at events: photograph a business card, " +
             "and the app reads it on your phone, saves it to a project and lets you add a voice note or typed note.",
-        "Your cards stay on your phone. Optional AI features (voice-note transcription and lead research) only run when you tap them.",
+        if (ai) "Your cards stay on your phone. Optional AI features (voice-note transcription and lead research) only run when you tap them."
+        else "Your cards stay on your phone. AI features (voice-note transcription and lead research) are coming in a later update.",
         "## Made by",
         company,
         address,
@@ -116,11 +120,8 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Email: $email",
         "## Responsible for content",
         company,
-        "## Online dispute resolution",
-        "The European Commission provides a platform for online dispute resolution at ec.europa.eu/consumers/odr. " +
-            "We are not obliged and not willing to take part in dispute resolution proceedings before a consumer arbitration board.",
     )
-    InfoPage.Terms -> listOf(
+    InfoPage.Terms -> if (!ai) launchTerms() else listOf(
         "Last updated: 27 November 2026",
         "These terms apply to the Maxility Cards app, provided by $company (\"we\"). By using the app you agree to them.",
         "## The app",
@@ -148,7 +149,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "## Contact",
         email,
     )
-    InfoPage.Privacy -> listOf(
+    InfoPage.Privacy -> if (!ai) launchPrivacy() else listOf(
         "Last updated: 27 November 2026",
         "This policy explains how the Maxility Cards app, provided by $company, handles information. Contact: $email.",
         "## The short version",
@@ -181,3 +182,69 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "$company, $address. $email",
     )
 }
+
+/** Terms for the launch without AI (payments may still be closed: plans are unlocked with promo codes). */
+private fun launchTerms(): List<String> = listOf(
+    "Last updated: 4 December 2026",
+    "These terms apply to the Maxility Cards app, provided by $company (\"we\"). By using the app you agree to them.",
+    "## The app",
+    "The app reads business cards on your phone and stores them there. Free use is limited to a number of new cards per month; " +
+        "paid plans (Event Pass, Pro Yearly, Lifetime) remove the limit and unlock export and full sharing.",
+    "## Purchases",
+    if (payments) "Purchases are made through Google Play and follow Google Play's terms, including its refund rules. " +
+        "Event Pass lasts 30 days and does not renew. Pro Yearly renews every year until you cancel it in Google Play. " +
+        "Lifetime is a one-time purchase covering all features."
+    else "Paid plans can't be bought yet; they will be sold through Google Play. Until then, the paid features can be unlocked with a promo code.",
+    "## Promo codes",
+    "A promo code unlocks the Event Pass features for the number of days given with the code, without payment and without an account. " +
+        "Each code works once per phone and may be limited in the number of uses and in time. Promo codes have no cash value and can't be exchanged or sold. " +
+        "We may end a promo campaign at any time; periods already started continue until their end date.",
+    "## Coming later",
+    "AI features (voice-note transcription and lead research) are planned for a later update. Their terms will be added here before they start.",
+    "## Your responsibilities",
+    "Business cards contain other people's contact details. Use them in line with the laws that apply to you, including data-protection rules.",
+    "## Availability",
+    "We work to keep the app working well but cannot guarantee it at all times. We may change or discontinue features.",
+    "## Liability",
+    "The app is provided as is. To the extent the law allows, we are not liable for indirect damages or lost data; " +
+        "keep backups of cards that matter to you. Nothing in these terms limits rights you have under consumer law.",
+    "## Contact",
+    email,
+)
+
+/** Privacy policy for the launch without AI: only promo codes and feedback go online. */
+private fun launchPrivacy(): List<String> = listOf(
+    "Last updated: 4 December 2026",
+    "This policy explains how the Maxility Cards app, provided by $company, handles information. Contact: $email.",
+    "## The short version",
+    "Business cards you scan, their photos, your notes and voice notes are stored only on your phone. " +
+        "Nothing leaves your phone unless you choose to export, share or back it up, enter a promo code or send feedback.",
+    "## Information on your phone",
+    "Card photos, contact details read from cards, fields, tags, notes and voice notes are stored in the app's private storage. " +
+        "Text and QR codes are read on the phone (Google ML Kit, Tesseract for Arabic).",
+    "## Promo codes and feedback",
+    "No sign-in is needed. When you enter a promo code or send feedback, the app creates an anonymous ID with Google Firebase " +
+        "(servers in the EU, Belgium). It is not linked to your name or email.",
+    "For a promo code we store the code, the anonymous ID, an ID that Android gives this app on your phone (so each code works once per phone), " +
+        "the app version, the phone model and the time.",
+    "For feedback we store your message, your email address if you give one, the anonymous ID, the app version, Android version, phone model, " +
+        "language and the time. We use it only to answer you and to improve the app, and delete it when it is no longer needed.",
+    "## Backups and sharing",
+    "If you turn on cloud backup, your cards are saved to your own Google Drive; the app can only see the files it created there. " +
+        "Exporting or sharing sends data only where you choose.",
+    "## Purchases",
+    "When paid plans open, payments are handled by Google Play. We receive confirmation of what you bought, not your payment details.",
+    "## Crash reports",
+    "If the app crashes, a technical report (app version, phone model, error) is saved on the phone and only sent if you choose to email it.",
+    "## AI features",
+    "AI features are planned for a later update. This policy will be updated before they start.",
+    "## Your rights",
+    "You can ask us what we store about you, have it corrected or deleted, by writing to $email. " +
+        "Cards on your phone are deleted by deleting them in the app or uninstalling it.",
+    "## People on the cards",
+    "Cards contain other people's contact details. Please use them in line with the data-protection rules that apply to you.",
+    "## Children",
+    "The app is intended for business use and is not directed at children under 16.",
+    "## Contact",
+    "$company, $address. $email",
+)

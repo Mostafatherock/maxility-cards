@@ -600,4 +600,27 @@
     <string name="review_add">Adaugă</string>
     <string name="scan_again_improve">Scanează din nou pentru îmbunătățire</string>
     <string name="scan_again_hint">Fă încă o fotografie aceleiași cărți. Ce se citește mai bine se adaugă; nimic din ce s-a citit nu se pierde.</string>
+    <string name="promo_enter">Introdu codul promoțional</string>
+    <string name="promo_hint">Cod promoțional</string>
+    <string name="promo_redeem">Folosește codul</string>
+    <string name="promo_help">Ai un cod promoțional? Introdu-l ca să deblochezi gratuit toate funcțiile Event Pass. Nu ai nevoie de cont.</string>
+    <string name="promo_ok">Cod acceptat! Toate funcțiile Event Pass sunt active până la %1$s.</string>
+    <string name="promo_not_found">Acest cod nu există. Verifică scrierea și încearcă din nou.</string>
+    <string name="promo_used_up">Acest cod a fost deja folosit de numărul maxim de ori.</string>
+    <string name="promo_expired">Acest cod a expirat.</string>
+    <string name="promo_already">Acest cod a fost deja folosit pe acest telefon.</string>
+    <string name="promo_offline">Codul nu a putut fi verificat. Conectează-te la internet și încearcă din nou.</string>
+    <string name="promo_unavailable">Codurile promoționale nu sunt disponibile în această versiune a aplicației.</string>
+    <string name="promo_until">Cod promoțional · până la %1$s</string>
+    <string name="promo_row_help">Deblochează funcțiile Event Pass cu un cod</string>
+    <string name="payments_soon_note">Cumpărarea planurilor începe în curând. Până atunci, un cod promoțional deblochează funcțiile plătite.</string>
+    <string name="pricing_usd">Prețuri în dolari americani. Google Play le afișează în moneda ta.</string>
+    <string name="feedback_title">Trimite feedback</string>
+    <string name="feedback_row_help">Idei, probleme sau întrebări: spune-ne orice</string>
+    <string name="feedback_message">Mesajul tău</string>
+    <string name="feedback_email">E-mailul tău (opțional, pentru răspuns)</string>
+    <string name="feedback_send">Trimite</string>
+    <string name="feedback_sent">Mulțumim! Mesajul tău a fost trimis.</string>
+    <string name="feedback_failed">Nu s-a putut trimite. Verifică conexiunea la internet și încearcă din nou.</string>
+    <string name="feedback_privacy">Se trimite cu versiunea aplicației, versiunea Android și modelul telefonului. Nimic altceva de pe telefonul tău.</string>
 </resources>

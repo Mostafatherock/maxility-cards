@@ -600,4 +600,27 @@
     <string name="review_add">Hozzáadás</string>
     <string name="scan_again_improve">Újraolvasás a javításhoz</string>
     <string name="scan_again_hint">Fotózd le újra ugyanazt a kártyát. Ami jobban olvasható, hozzáadódik; semmi már beolvasott nem vész el.</string>
+    <string name="promo_enter">Promóciós kód megadása</string>
+    <string name="promo_hint">Promóciós kód</string>
+    <string name="promo_redeem">Kód beváltása</string>
+    <string name="promo_help">Van promóciós kódod? Add meg, és ingyen használhatod az Event Pass összes funkcióját. Fiók nem szükséges.</string>
+    <string name="promo_ok">Kód elfogadva! Az Event Pass összes funkciója be van kapcsolva eddig: %1$s.</string>
+    <string name="promo_not_found">Ez a kód nem létezik. Ellenőrizd a beírást, és próbáld újra.</string>
+    <string name="promo_used_up">Ezt a kódot már a lehető legtöbbször felhasználták.</string>
+    <string name="promo_expired">Ez a kód lejárt.</string>
+    <string name="promo_already">Ezt a kódot ezen a telefonon már felhasználták.</string>
+    <string name="promo_offline">Nem sikerült ellenőrizni a kódot. Csatlakozz az internethez, és próbáld újra.</string>
+    <string name="promo_unavailable">A promóciós kódok az alkalmazás ezen verziójában nem érhetők el.</string>
+    <string name="promo_until">Promóciós kód · eddig: %1$s</string>
+    <string name="promo_row_help">Event Pass funkciók feloldása kóddal</string>
+    <string name="payments_soon_note">A csomagok vásárlása hamarosan indul. Addig egy promóciós kód feloldja a fizetős funkciókat.</string>
+    <string name="pricing_usd">Árak amerikai dollárban. A Google Play a saját pénznemedben mutatja őket.</string>
+    <string name="feedback_title">Visszajelzés küldése</string>
+    <string name="feedback_row_help">Ötletek, problémák vagy kérdések: írj nekünk bármit</string>
+    <string name="feedback_message">Az üzeneted</string>
+    <string name="feedback_email">E-mail-címed (nem kötelező, a válaszhoz)</string>
+    <string name="feedback_send">Küldés</string>
+    <string name="feedback_sent">Köszönjük! Az üzeneted elküldtük.</string>
+    <string name="feedback_failed">A küldés nem sikerült. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
+    <string name="feedback_privacy">Az alkalmazás verziójával, az Android verziójával és a telefon típusával együtt küldjük. Mást nem a telefonodról.</string>
 </resources>

@@ -600,4 +600,27 @@
     <string name="review_add">Pridať</string>
     <string name="scan_again_improve">Naskenovať znova a vylepšiť</string>
     <string name="scan_again_hint">Odfoťte rovnakú vizitku znova. Čo sa prečíta lepšie, sa pridá; nič už prečítané sa nestratí.</string>
+    <string name="promo_enter">Zadať promo kód</string>
+    <string name="promo_hint">Promo kód</string>
+    <string name="promo_redeem">Použiť kód</string>
+    <string name="promo_help">Máte promo kód? Zadajte ho a odomknite zadarmo všetky funkcie Event Pass. Účet nie je potrebný.</string>
+    <string name="promo_ok">Kód prijatý! Všetky funkcie Event Pass sú zapnuté do %1$s.</string>
+    <string name="promo_not_found">Tento kód neexistuje. Skontrolujte, ako je napísaný, a skúste to znova.</string>
+    <string name="promo_used_up">Tento kód už bol použitý maximálny počet ráz.</string>
+    <string name="promo_expired">Platnosť tohto kódu vypršala.</string>
+    <string name="promo_already">Tento kód už bol v tomto telefóne použitý.</string>
+    <string name="promo_offline">Kód sa nepodarilo overiť. Pripojte sa na internet a skúste to znova.</string>
+    <string name="promo_unavailable">Promo kódy nie sú v tejto verzii aplikácie k dispozícii.</string>
+    <string name="promo_until">Promo kód · do %1$s</string>
+    <string name="promo_row_help">Odomknite funkcie Event Pass kódom</string>
+    <string name="payments_soon_note">Nákup plánov čoskoro spustíme. Dovtedy odomkne platené funkcie promo kód.</string>
+    <string name="pricing_usd">Ceny v amerických dolároch. Google Play ich zobrazí vo vašej mene.</string>
+    <string name="feedback_title">Odoslať spätnú väzbu</string>
+    <string name="feedback_row_help">Nápady, problémy alebo otázky: napíšte nám čokoľvek</string>
+    <string name="feedback_message">Vaša správa</string>
+    <string name="feedback_email">Váš e-mail (nepovinné, na odpoveď)</string>
+    <string name="feedback_send">Odoslať</string>
+    <string name="feedback_sent">Ďakujeme! Vaša správa bola odoslaná.</string>
+    <string name="feedback_failed">Odoslanie zlyhalo. Skontrolujte pripojenie na internet a skúste to znova.</string>
+    <string name="feedback_privacy">Odošle sa s verziou aplikácie, verziou Androidu a modelom telefónu. Nič iné z vášho telefónu.</string>
 </resources>

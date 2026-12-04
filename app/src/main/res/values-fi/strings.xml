@@ -600,4 +600,27 @@
     <string name="review_add">Lisää</string>
     <string name="scan_again_improve">Skannaa uudelleen parantaaksesi</string>
     <string name="scan_again_hint">Ota uusi kuva samasta kortista. Paremmin luettu lisätään; jo luettua ei menetetä.</string>
+    <string name="promo_enter">Syötä tarjouskoodi</string>
+    <string name="promo_hint">Tarjouskoodi</string>
+    <string name="promo_redeem">Käytä koodi</string>
+    <string name="promo_help">Onko sinulla tarjouskoodi? Syötä se, niin saat kaikki Event Passin ominaisuudet maksutta. Tiliä ei tarvita.</string>
+    <string name="promo_ok">Koodi hyväksytty! Kaikki Event Passin ominaisuudet ovat käytössä %1$s asti.</string>
+    <string name="promo_not_found">Koodia ei ole olemassa. Tarkista kirjoitusasu ja yritä uudelleen.</string>
+    <string name="promo_used_up">Koodia on jo käytetty enimmäismäärä kertoja.</string>
+    <string name="promo_expired">Koodi on vanhentunut.</string>
+    <string name="promo_already">Koodia on jo käytetty tällä puhelimella.</string>
+    <string name="promo_offline">Koodia ei voitu tarkistaa. Yhdistä internetiin ja yritä uudelleen.</string>
+    <string name="promo_unavailable">Tarjouskoodit eivät ole käytettävissä tässä sovelluksen versiossa.</string>
+    <string name="promo_until">Tarjouskoodi · %1$s asti</string>
+    <string name="promo_row_help">Avaa Event Passin ominaisuudet koodilla</string>
+    <string name="payments_soon_note">Paketteja voi pian ostaa. Siihen asti tarjouskoodi avaa maksulliset ominaisuudet.</string>
+    <string name="pricing_usd">Hinnat Yhdysvaltain dollareina. Google Play näyttää ne omassa valuutassasi.</string>
+    <string name="feedback_title">Lähetä palautetta</string>
+    <string name="feedback_row_help">Ideoita, ongelmia tai kysymyksiä: kerro meille mitä tahansa</string>
+    <string name="feedback_message">Viestisi</string>
+    <string name="feedback_email">Sähköpostisi (valinnainen, vastausta varten)</string>
+    <string name="feedback_send">Lähetä</string>
+    <string name="feedback_sent">Kiitos! Viestisi on lähetetty.</string>
+    <string name="feedback_failed">Lähetys ei onnistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
+    <string name="feedback_privacy">Lähetetään sovelluksen version, Android-version ja puhelinmallin kanssa. Ei mitään muuta puhelimestasi.</string>
 </resources>

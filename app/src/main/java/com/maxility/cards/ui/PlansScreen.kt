@@ -32,6 +32,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -58,6 +62,9 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
     val current = monetization.plan
     fun price(p: Product) = billing?.prices?.get(p) ?: p.fallbackPrice
     fun buy(p: Product) { context.findActivity()?.let { billing?.purchase(it, p) } }
+    val open = monetization.paymentsOpen
+    var promoOpen by remember { mutableStateOf(false) }
+    if (promoOpen) PromoCodeDialog(monetization) { promoOpen = false }
 
     val paidFeatures = listOf(
         Feature(stringResource(R.string.feat_cards_unlimited), true, stringResource(R.string.info_cards_unlimited)),
@@ -79,6 +86,7 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.paywall_subtitle), style = MaterialTheme.typography.bodyLarge)
+            if (monetization.storeEdition) PromoBox(monetization) { promoOpen = true }
             PlanCard(
                 title = stringResource(R.string.plan_free), price = "$0", detail = null,
                 features = listOf(
@@ -87,25 +95,26 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
                     Feature(stringResource(R.string.feat_share_basic), true, stringResource(R.string.info_share)),
                     Feature(stringResource(R.string.feat_gallery_basic), true, stringResource(R.string.info_gallery)),
                 ),
-                isCurrent = current == Plan.Free, highlighted = false, onBuy = null,
+                isCurrent = current == Plan.Free, highlighted = false, onBuy = null, soon = false,
             )
             PlanCard(
                 title = stringResource(R.string.plan_event_pass), price = price(Product.EVENT_PASS),
                 detail = stringResource(R.string.plan_event_pass_detail), features = paidFeatures,
                 isCurrent = current == Plan.EventPass, highlighted = false,
-                onBuy = if (current == Plan.Free) ({ buy(Product.EVENT_PASS) }) else null,
+                onBuy = if (current == Plan.Free) ({ buy(Product.EVENT_PASS) }) else null, soon = !open && current == Plan.Free,
             )
             PlanCard(
                 title = stringResource(R.string.plan_yearly), price = price(Product.YEARLY),
                 detail = stringResource(R.string.plan_yearly_detail), features = paidFeatures,
                 isCurrent = current == Plan.Yearly, highlighted = true,
                 onBuy = if (current == Plan.Free || current == Plan.EventPass) ({ buy(Product.YEARLY) }) else null,
+                soon = !open && (current == Plan.Free || current == Plan.EventPass),
             )
             PlanCard(
                 title = stringResource(R.string.plan_lifetime), price = price(Product.LIFETIME),
                 detail = stringResource(R.string.plan_lifetime_detail), features = paidFeatures,
                 isCurrent = current == Plan.Lifetime, highlighted = false,
-                onBuy = if (current != Plan.Lifetime) ({ buy(Product.LIFETIME) }) else null,
+                onBuy = if (current != Plan.Lifetime) ({ buy(Product.LIFETIME) }) else null, soon = !open && current != Plan.Lifetime,
             )
             if (onAiPack != null) {
                 SectionBox {
@@ -149,6 +158,8 @@ private fun PlanCard(
     isCurrent: Boolean,
     highlighted: Boolean,
     onBuy: (() -> Unit)?,
+    /** Payments aren't open yet: a greyed-out "Coming soon" button instead of "Choose". */
+    soon: Boolean,
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
@@ -178,11 +189,11 @@ private fun PlanCard(
                 }
                 Text(price, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
-            features.forEach { (text, included, info, soon) ->
+            features.forEach { (text, included, info, featureSoon) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        when { included -> Icons.Filled.Check; soon -> Icons.Filled.Close; else -> Icons.Filled.Remove }, null, Modifier.size(18.dp),
-                        tint = when { included -> MaterialTheme.colorScheme.primary; soon -> MaterialTheme.colorScheme.error; else -> MaterialTheme.colorScheme.outline },
+                        when { included -> Icons.Filled.Check; featureSoon -> Icons.Filled.Close; else -> Icons.Filled.Remove }, null, Modifier.size(18.dp),
+                        tint = when { included -> MaterialTheme.colorScheme.primary; featureSoon -> MaterialTheme.colorScheme.error; else -> MaterialTheme.colorScheme.outline },
                     )
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
@@ -190,12 +201,15 @@ private fun PlanCard(
                             text, style = MaterialTheme.typography.bodyMedium,
                             color = if (included) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
                         )
-                        if (soon) Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                        if (featureSoon) Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     }
                     if (info != null) InfoButton(text, info)
                 }
             }
-            if (onBuy != null) {
+            if (soon) {
+                Spacer(Modifier.height(4.dp))
+                OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.coming_soon)) }
+            } else if (onBuy != null) {
                 Spacer(Modifier.height(4.dp))
                 if (highlighted) Button(onClick = onBuy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.plans_choose)) }
                 else OutlinedButton(onClick = onBuy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.plans_choose)) }
@@ -220,7 +234,10 @@ private sealed interface Cell {
 @Composable
 fun PricingScreen(monetization: Monetization, onBack: () -> Unit, onPlans: () -> Unit) {
     val prices = monetization.billing?.prices.orEmpty()
-    fun price(p: Product): Cell = prices[p]?.let { Cell.Words(it, bold = true) } ?: Cell.Words("—")
+    // Same prices as the plans screen: Google Play's price in the user's currency, else the standard price.
+    fun price(p: Product): Cell = Cell.Words(prices[p] ?: p.fallbackPrice, bold = true)
+    var promoOpen by remember { mutableStateOf(false) }
+    if (promoOpen) PromoCodeDialog(monetization) { promoOpen = false }
     val ai = aiPerk()
     val unlimited = Cell.Words(stringResource(R.string.pricing_unlimited))
     val rows: List<Triple<String, String?, List<Cell>>> = listOf(
@@ -271,14 +288,43 @@ fun PricingScreen(monetization: Monetization, onBack: () -> Unit, onPlans: () ->
                     }
                 }
             }
-            if (prices.isEmpty()) Text(stringResource(R.string.pricing_no_prices), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            else Text(stringResource(R.string.plans_prices_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(if (prices.isEmpty()) R.string.pricing_usd else R.string.plans_prices_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(stringResource(R.string.paywall_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Button(onClick = onPlans, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(if (monetization.plan == Plan.Lifetime) R.string.pricing_see_plans else R.string.plans_choose))
+            if (monetization.storeEdition && !monetization.paymentsOpen) {
+                PromoBox(monetization) { promoOpen = true }
+                OutlinedButton(onClick = onPlans, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pricing_see_plans)) }
+            } else {
+                Button(onClick = onPlans, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (monetization.plan == Plan.Lifetime) R.string.pricing_see_plans else R.string.plans_choose))
+                }
             }
             Spacer(Modifier.height(16.dp))
         }
+    }
+}
+
+/**
+ * Promo code box: while payments aren't open, "Enter promo code" is the main button; on a promo it shows the end date.
+ * Shown on the plans screen and the Pricing page.
+ */
+@Composable
+fun PromoBox(monetization: Monetization, onEnter: () -> Unit) {
+    val open = monetization.paymentsOpen
+    if (open && !monetization.onPromo) {
+        TextButton(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (monetization.onPromo) {
+            Text(
+                stringResource(R.string.promo_until, promoDate(monetization.promo.until)),
+                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary,
+            )
+        } else if (!open) {
+            Text(stringResource(R.string.payments_soon_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (open) TextButton(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
+        else Button(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
     }
 }
 

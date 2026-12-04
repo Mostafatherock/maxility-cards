@@ -5,7 +5,7 @@
    - [ ] Payments profile + bank account (to receive money); tax info
 2. **Your details** (send to Claude to fill in, or edit yourself)
    - [ ] Real support email (replace `support@maxility.com` in `website/*`, `docs/play-store/*`, `app/build.gradle.kts` → `SUPPORT_EMAIL`)
-   - [ ] Your name or company name and address in `website/privacy.html`, `website/delete-account.html` and `app/build.gradle.kts` → `COMPANY_NAME` / `COMPANY_ADDRESS`
+   - [x] Your name or company name and address in `website/privacy.html`, `website/delete-account.html` and `app/build.gradle.kts` → `COMPANY_NAME` / `COMPANY_ADDRESS`
    - [ ] Brand colour + logo / app icon (512×512)
 3. **Website** (needs a public URL for the privacy policy)
    - [ ] Upload the `website/` folder to your hosting (e.g. maxility.com/cards/) or GitHub Pages

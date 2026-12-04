@@ -600,4 +600,27 @@
     <string name="review_add">Προσθήκη</string>
     <string name="scan_again_improve">Νέα σάρωση για βελτίωση</string>
     <string name="scan_again_hint">Τραβήξτε άλλη φωτογραφία της ίδιας κάρτας. Ό,τι διαβαστεί καλύτερα προστίθεται· τίποτα δεν χάνεται.</string>
+    <string name="promo_enter">Εισαγωγή κωδικού προσφοράς</string>
+    <string name="promo_hint">Κωδικός προσφοράς</string>
+    <string name="promo_redeem">Χρήση κωδικού</string>
+    <string name="promo_help">Έχετε κωδικό προσφοράς; Εισαγάγετέ τον για να ξεκλειδώσετε δωρεάν όλες τις λειτουργίες του Event Pass. Δεν χρειάζεται λογαριασμός.</string>
+    <string name="promo_ok">Ο κωδικός έγινε δεκτός! Όλες οι λειτουργίες του Event Pass είναι ενεργές έως %1$s.</string>
+    <string name="promo_not_found">Αυτός ο κωδικός δεν υπάρχει. Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</string>
+    <string name="promo_used_up">Αυτός ο κωδικός έχει ήδη χρησιμοποιηθεί τον μέγιστο αριθμό φορών.</string>
+    <string name="promo_expired">Αυτός ο κωδικός έχει λήξει.</string>
+    <string name="promo_already">Αυτός ο κωδικός έχει ήδη χρησιμοποιηθεί σε αυτό το τηλέφωνο.</string>
+    <string name="promo_offline">Δεν ήταν δυνατός ο έλεγχος του κωδικού. Συνδεθείτε στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="promo_unavailable">Οι κωδικοί προσφοράς δεν είναι διαθέσιμοι σε αυτή την έκδοση της εφαρμογής.</string>
+    <string name="promo_until">Κωδικός προσφοράς · έως %1$s</string>
+    <string name="promo_row_help">Ξεκλειδώστε τις λειτουργίες του Event Pass με κωδικό</string>
+    <string name="payments_soon_note">Η αγορά προγραμμάτων ανοίγει σύντομα. Μέχρι τότε, ένας κωδικός προσφοράς ξεκλειδώνει τις επί πληρωμή λειτουργίες.</string>
+    <string name="pricing_usd">Τιμές σε δολάρια ΗΠΑ. Το Google Play τις εμφανίζει στο νόμισμά σας.</string>
+    <string name="feedback_title">Αποστολή σχολίων</string>
+    <string name="feedback_row_help">Ιδέες, προβλήματα ή ερωτήσεις: πείτε μας οτιδήποτε</string>
+    <string name="feedback_message">Το μήνυμά σας</string>
+    <string name="feedback_email">Το email σας (προαιρετικό, για απάντηση)</string>
+    <string name="feedback_send">Αποστολή</string>
+    <string name="feedback_sent">Ευχαριστούμε! Το μήνυμά σας στάλθηκε.</string>
+    <string name="feedback_failed">Η αποστολή απέτυχε. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="feedback_privacy">Αποστέλλεται μαζί με την έκδοση της εφαρμογής, την έκδοση Android και το μοντέλο του τηλεφώνου. Τίποτα άλλο από το τηλέφωνό σας.</string>
 </resources>

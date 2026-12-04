@@ -600,4 +600,27 @@
     <string name="review_add">Tambah</string>
     <string name="scan_again_improve">Imbas semula untuk menambah baik</string>
     <string name="scan_again_hint">Ambil foto lain kad yang sama. Apa yang dibaca lebih baik ditambah; tiada yang hilang.</string>
+    <string name="promo_enter">Masukkan kod promosi</string>
+    <string name="promo_hint">Kod promosi</string>
+    <string name="promo_redeem">Guna kod</string>
+    <string name="promo_help">Ada kod promosi? Masukkan untuk membuka semua ciri Event Pass secara percuma. Tiada akaun diperlukan.</string>
+    <string name="promo_ok">Kod diterima! Semua ciri Event Pass aktif sehingga %1$s.</string>
+    <string name="promo_not_found">Kod ini tidak wujud. Semak ejaan dan cuba lagi.</string>
+    <string name="promo_used_up">Kod ini telah digunakan sebanyak bilangan maksimum.</string>
+    <string name="promo_expired">Kod ini telah tamat tempoh.</string>
+    <string name="promo_already">Kod ini telah digunakan pada telefon ini.</string>
+    <string name="promo_offline">Kod tidak dapat disemak. Sambung ke internet dan cuba lagi.</string>
+    <string name="promo_unavailable">Kod promosi tidak tersedia dalam versi aplikasi ini.</string>
+    <string name="promo_until">Kod promosi · sehingga %1$s</string>
+    <string name="promo_row_help">Buka ciri Event Pass dengan kod</string>
+    <string name="payments_soon_note">Pembelian pelan dibuka tidak lama lagi. Sehingga itu, kod promosi membuka ciri berbayar.</string>
+    <string name="pricing_usd">Harga dalam dolar AS. Google Play memaparkannya dalam mata wang anda.</string>
+    <string name="feedback_title">Hantar maklum balas</string>
+    <string name="feedback_row_help">Idea, masalah atau soalan: beritahu kami apa sahaja</string>
+    <string name="feedback_message">Mesej anda</string>
+    <string name="feedback_email">E-mel anda (pilihan, untuk balasan)</string>
+    <string name="feedback_send">Hantar</string>
+    <string name="feedback_sent">Terima kasih! Mesej anda telah dihantar.</string>
+    <string name="feedback_failed">Tidak dapat dihantar. Semak sambungan internet dan cuba lagi.</string>
+    <string name="feedback_privacy">Dihantar bersama versi aplikasi, versi Android dan model telefon. Tiada apa-apa lagi dari telefon anda.</string>
 </resources>
