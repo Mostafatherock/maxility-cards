@@ -731,11 +731,9 @@ and sign every build with it.
 
 <a id="follow-up-messages"></a>
 
-### Ready-made follow-up messages
+### Ready-made follow-up messages (removed 4 Dec)
 
-- One tap on a card: a prefilled email or WhatsApp message ("Nice to meet you at Gitex 2026…") using the
-  person's name, company and the event; a few editable templates in the user's language.
-- Estimate: ~0.1–0.15M tokens.
+- Was built 28 Nov; removed 4 Dec as the owner asked (they looked cheap). No message templates anywhere.
 
 <a id="event-report"></a>
 
@@ -877,3 +875,26 @@ Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g.
   Code in `app/.../ownkey/` (separate from the App server chat's `ai/`); hidden in the store edition.
 - My card banner image (status: test): 3:1 crop, opacity, automatic white / dark text; on My card, full-screen
   QR and share images. Not in the email signature (needs the image hosted online).
+
+<a id="work-4-dec"></a>
+
+## Work of 4 Dec (branch claude/app-build, not built into an APK yet)
+
+- **App colour** (status: test): Settings → General → App colour. Blue is the default; presets Emerald green,
+  Teal, Purple, Red, Orange, Grey; Phone wallpaper colours (Android 12+); Custom with a colour picker. All shades
+  are made from the colour, too-light colours are darkened so text stays readable; light and dark theme.
+- **Pricing page** (status: test): Settings → Information → Pricing, the plans side by side with ticks and crosses;
+  AI perks shown with a red X and "Coming soon". Prices come from Google Play; without Play none are shown.
+  "Enter promo code" waits for the own promo codes (App server chat).
+- **Launch without AI** (status: test): switch `ai.enabled` (off) checked; plans screen shows the AI perk as Coming
+  soon; store listing, short descriptions in 27 languages, data safety and privacy policy written for the launch,
+  AI texts kept for the AI update.
+- **Scan accuracy part 2** (status: test): "Check fields against the photo" after a scan (each field editable, the
+  photo zooms to where it was read, doubtful fields marked, count check "The card seems to show 3 phone numbers,
+  2 were read"); "Scan again to improve" merges the next shot into the card; Greenhouse card fixes (Arabic only
+  when real Arabic words are read, logo noise dropped, website fragments dropped, country lists such as
+  "UAE | KSA | QATAR | OMAN" kept out of the address, address lines next to the address kept), with tests.
+- **Small changes:** follow-up message templates removed; Gallery album "Business Cards"; "Default country code"
+  explained (hint + Scanning help); My card QR and icon settings moved to the My card edit screen.
+- **Store graphics** re-rendered in Blue with "Batch" mode (the 512 px icon waits for the owner's icon).
+- **App icon:** waiting for the owner to attach the image file.
