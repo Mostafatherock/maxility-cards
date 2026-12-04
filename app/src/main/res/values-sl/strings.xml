@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Siva</string>
     <string name="app_colour_wallpaper">Barve ozadja</string>
     <string name="app_colour_custom">Lastna barva</string>
+    <string name="pricing_title">Cenik</string>
+    <string name="pricing_price">Cena</string>
+    <string name="pricing_length">Trajanje</string>
+    <string name="pricing_30_days">30 dni</string>
+    <string name="pricing_1_year">1 leto</string>
+    <string name="pricing_forever">Za vedno</string>
+    <string name="pricing_cards">Nove vizitke</string>
+    <string name="pricing_cards_free">20 na mesec</string>
+    <string name="pricing_unlimited">Neomejeno</string>
+    <string name="pricing_no_prices">Cene so prikazane v Google Play v vaši valuti.</string>
+    <string name="pricing_see_plans">Prikaži pakete</string>
+    <string name="coming_soon">Kmalu</string>
+    <string name="info_ai_soon">Raziskave z UI in prepisi glasovnih zapiskov pridejo v poznejši posodobitvi. Do takrat vsak paket ponuja neomejeno vizitk, izvoz, polno deljenje in fotografije v polni velikosti, vse pa deluje na telefonu.</string>
 </resources>

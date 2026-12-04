@@ -579,4 +579,17 @@
     <string name="app_colour_grey">Grau</string>
     <string name="app_colour_wallpaper">Hintergrundfarben</string>
     <string name="app_colour_custom">Eigene Farbe</string>
+    <string name="pricing_title">Preise</string>
+    <string name="pricing_price">Preis</string>
+    <string name="pricing_length">Laufzeit</string>
+    <string name="pricing_30_days">30 Tage</string>
+    <string name="pricing_1_year">1 Jahr</string>
+    <string name="pricing_forever">Für immer</string>
+    <string name="pricing_cards">Neue Karten</string>
+    <string name="pricing_cards_free">20 pro Monat</string>
+    <string name="pricing_unlimited">Unbegrenzt</string>
+    <string name="pricing_no_prices">Die Preise werden bei Google Play in deiner Währung angezeigt.</string>
+    <string name="pricing_see_plans">Pläne ansehen</string>
+    <string name="coming_soon">Bald verfügbar</string>
+    <string name="info_ai_soon">KI-Recherchen und Sprachnotiz-Abschriften kommen mit einem späteren Update. Bis dahin bietet jeder Plan unbegrenzte Karten, Export, volles Teilen und Fotos in voller Größe und funktioniert komplett auf deinem Handy.</string>
 </resources>

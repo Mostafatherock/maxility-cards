@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Gri</string>
     <string name="app_colour_wallpaper">Duvar kâğıdı renkleri</string>
     <string name="app_colour_custom">Özel renk</string>
+    <string name="pricing_title">Fiyatlar</string>
+    <string name="pricing_price">Fiyat</string>
+    <string name="pricing_length">Süre</string>
+    <string name="pricing_30_days">30 gün</string>
+    <string name="pricing_1_year">1 yıl</string>
+    <string name="pricing_forever">Ömür boyu</string>
+    <string name="pricing_cards">Yeni kartlar</string>
+    <string name="pricing_cards_free">Ayda 20</string>
+    <string name="pricing_unlimited">Sınırsız</string>
+    <string name="pricing_no_prices">Fiyatlar Google Play\'de kendi para biriminizde gösterilir.</string>
+    <string name="pricing_see_plans">Planları gör</string>
+    <string name="coming_soon">Çok yakında</string>
+    <string name="info_ai_soon">Yapay zekâ araştırmaları ve sesli not dökümleri sonraki bir güncellemeyle gelecek. O zamana kadar her plan sınırsız kart, dışa aktarma, tam paylaşım ve tam boyutlu fotoğraf sunar ve her şey telefonunuzda çalışır.</string>
 </resources>

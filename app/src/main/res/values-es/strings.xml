@@ -579,4 +579,17 @@
     <string name="app_colour_grey">Gris</string>
     <string name="app_colour_wallpaper">Colores del fondo</string>
     <string name="app_colour_custom">Color personalizado</string>
+    <string name="pricing_title">Precios</string>
+    <string name="pricing_price">Precio</string>
+    <string name="pricing_length">Duración</string>
+    <string name="pricing_30_days">30 días</string>
+    <string name="pricing_1_year">1 año</string>
+    <string name="pricing_forever">Para siempre</string>
+    <string name="pricing_cards">Tarjetas nuevas</string>
+    <string name="pricing_cards_free">20 al mes</string>
+    <string name="pricing_unlimited">Ilimitadas</string>
+    <string name="pricing_no_prices">Los precios se muestran en Google Play, en tu moneda.</string>
+    <string name="pricing_see_plans">Ver planes</string>
+    <string name="coming_soon">Próximamente</string>
+    <string name="info_ai_soon">Las investigaciones con IA y las transcripciones de notas de voz llegarán en una actualización posterior. Hasta entonces, cada plan incluye tarjetas ilimitadas, exportación, uso compartido completo y fotos a tamaño completo, y funciona totalmente en tu teléfono.</string>
 </resources>

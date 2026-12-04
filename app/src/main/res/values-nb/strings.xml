@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Grå</string>
     <string name="app_colour_wallpaper">Bakgrunnsfarger</string>
     <string name="app_colour_custom">Egen farge</string>
+    <string name="pricing_title">Priser</string>
+    <string name="pricing_price">Pris</string>
+    <string name="pricing_length">Varighet</string>
+    <string name="pricing_30_days">30 dager</string>
+    <string name="pricing_1_year">1 år</string>
+    <string name="pricing_forever">For alltid</string>
+    <string name="pricing_cards">Nye kort</string>
+    <string name="pricing_cards_free">20 i måneden</string>
+    <string name="pricing_unlimited">Ubegrenset</string>
+    <string name="pricing_no_prices">Prisene vises på Google Play i din valuta.</string>
+    <string name="pricing_see_plans">Se abonnementer</string>
+    <string name="coming_soon">Kommer snart</string>
+    <string name="info_ai_soon">AI-research og transkribering av talenotater kommer i en senere oppdatering. Inntil da gir hvert abonnement ubegrensede kort, eksport, full deling og bilder i full størrelse, og alt fungerer på telefonen.</string>
 </resources>

@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Gri</string>
     <string name="app_colour_wallpaper">Culorile imaginii de fundal</string>
     <string name="app_colour_custom">Culoare personalizată</string>
+    <string name="pricing_title">Prețuri</string>
+    <string name="pricing_price">Preț</string>
+    <string name="pricing_length">Durată</string>
+    <string name="pricing_30_days">30 de zile</string>
+    <string name="pricing_1_year">1 an</string>
+    <string name="pricing_forever">Pe viață</string>
+    <string name="pricing_cards">Cărți noi</string>
+    <string name="pricing_cards_free">20 pe lună</string>
+    <string name="pricing_unlimited">Nelimitat</string>
+    <string name="pricing_no_prices">Prețurile sunt afișate pe Google Play, în moneda ta.</string>
+    <string name="pricing_see_plans">Vezi planurile</string>
+    <string name="coming_soon">În curând</string>
+    <string name="info_ai_soon">Cercetările cu AI și transcrierile notelor vocale vin într-o actualizare ulterioară. Până atunci, fiecare plan oferă cărți nelimitate, export, partajare completă și fotografii la dimensiune completă, și funcționează integral pe telefon.</string>
 </resources>

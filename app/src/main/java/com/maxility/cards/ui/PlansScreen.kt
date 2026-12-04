@@ -3,6 +3,7 @@ package com.maxility.cards.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Button
@@ -35,6 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material3.HorizontalDivider
+import com.maxility.cards.BuildConfig
 import androidx.compose.ui.unit.dp
 import com.maxility.cards.R
 import com.maxility.cards.billing.Monetization
@@ -59,7 +64,7 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
         Feature(stringResource(R.string.feat_export), true, stringResource(R.string.info_export)),
         Feature(stringResource(R.string.feat_share_full), true, stringResource(R.string.info_share)),
         Feature(stringResource(R.string.feat_gallery_full), true, stringResource(R.string.info_gallery)),
-        Feature(stringResource(R.string.feat_ai_starter), true, stringResource(R.string.info_ai_starter)),
+        aiPerk(),
     )
     Scaffold(
         topBar = {
@@ -126,8 +131,14 @@ fun PlansScreen(monetization: Monetization, onBack: () -> Unit, onAiPack: (() ->
     }
 }
 
-/** One line of a plan: its text, whether the plan includes it, and the (?) explanation. */
-private data class Feature(val text: String, val included: Boolean, val info: String? = null)
+/** One line of a plan: its text, whether the plan includes it, the (?) explanation, and "Coming soon" (red X). */
+private data class Feature(val text: String, val included: Boolean, val info: String? = null, val soon: Boolean = false)
+
+/** The AI starter perk: included once the AI update is out; until then a red X with "Coming soon". */
+@Composable
+private fun aiPerk(): Feature =
+    if (BuildConfig.AI_ENABLED) Feature(stringResource(R.string.feat_ai_starter), true, stringResource(R.string.info_ai_starter))
+    else Feature(stringResource(R.string.feat_ai_starter), false, stringResource(R.string.info_ai_soon), soon = true)
 
 @Composable
 private fun PlanCard(
@@ -167,17 +178,20 @@ private fun PlanCard(
                 }
                 Text(price, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
-            features.forEach { (text, included, info) ->
+            features.forEach { (text, included, info, soon) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        if (included) Icons.Filled.Check else Icons.Filled.Remove, null, Modifier.size(18.dp),
-                        tint = if (included) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                        when { included -> Icons.Filled.Check; soon -> Icons.Filled.Close; else -> Icons.Filled.Remove }, null, Modifier.size(18.dp),
+                        tint = when { included -> MaterialTheme.colorScheme.primary; soon -> MaterialTheme.colorScheme.error; else -> MaterialTheme.colorScheme.outline },
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text(
-                        text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f),
-                        color = if (included) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text, style = MaterialTheme.typography.bodyMedium,
+                            color = if (included) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                        )
+                        if (soon) Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    }
                     if (info != null) InfoButton(text, info)
                 }
             }
@@ -187,6 +201,100 @@ private fun PlanCard(
                 else OutlinedButton(onClick = onBuy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.plans_choose)) }
             }
         }
+    }
+}
+
+/** One cell of the Pricing table. */
+private sealed interface Cell {
+    data object Yes : Cell
+    data object No : Cell
+    data object Soon : Cell
+    data class Words(val text: String, val bold: Boolean = false) : Cell
+}
+
+/**
+ * Settings → Information → Pricing: the plans side by side (Free · Event Pass · Yearly · Lifetime). Uses the same
+ * texts and prices as the plans screen. Prices come from Google Play; without Play (APK copies) none are shown.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PricingScreen(monetization: Monetization, onBack: () -> Unit, onPlans: () -> Unit) {
+    val prices = monetization.billing?.prices.orEmpty()
+    fun price(p: Product): Cell = prices[p]?.let { Cell.Words(it, bold = true) } ?: Cell.Words("—")
+    val ai = aiPerk()
+    val unlimited = Cell.Words(stringResource(R.string.pricing_unlimited))
+    val rows: List<Triple<String, String?, List<Cell>>> = listOf(
+        Triple(stringResource(R.string.pricing_price), null, listOf(Cell.Words("$0", bold = true), price(Product.EVENT_PASS), price(Product.YEARLY), price(Product.LIFETIME))),
+        Triple(stringResource(R.string.pricing_length), null, listOf(Cell.Words("—"), Cell.Words(stringResource(R.string.pricing_30_days)), Cell.Words(stringResource(R.string.pricing_1_year)), Cell.Words(stringResource(R.string.pricing_forever)))),
+        Triple(stringResource(R.string.pricing_cards), stringResource(R.string.info_cards_free), listOf(Cell.Words(stringResource(R.string.pricing_cards_free)), unlimited, unlimited, unlimited)),
+        Triple(stringResource(R.string.feat_export), stringResource(R.string.info_export), listOf(Cell.No, Cell.Yes, Cell.Yes, Cell.Yes)),
+        Triple(stringResource(R.string.feat_share_full), stringResource(R.string.info_share), listOf(Cell.No, Cell.Yes, Cell.Yes, Cell.Yes)),
+        Triple(stringResource(R.string.feat_gallery_full), stringResource(R.string.info_gallery), listOf(Cell.No, Cell.Yes, Cell.Yes, Cell.Yes)),
+        Triple(ai.text, ai.info, listOf(Cell.No) + List(3) { if (ai.soon) Cell.Soon else Cell.Yes }),
+    )
+    val plans = listOf(R.string.plan_free, R.string.plan_event_pass, R.string.plan_yearly, R.string.plan_lifetime)
+    val currentColumn = when (monetization.plan) { Plan.Free -> 0; Plan.EventPass -> 1; Plan.Yearly -> 2; Plan.Lifetime -> 3 }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.pricing_title)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
+            )
+        },
+    ) { padding ->
+        Column(
+            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.paywall_subtitle), style = MaterialTheme.typography.bodyLarge)
+            SectionBox {
+                Column(Modifier.padding(vertical = 8.dp)) {
+                    Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.Bottom) {
+                        Spacer(Modifier.weight(1.5f))
+                        plans.forEachIndexed { i, plan ->
+                            Text(
+                                stringResource(plan), Modifier.weight(1f), textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+                                color = if (i == currentColumn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                    rows.forEach { (label, info, cells) ->
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        Row(Modifier.padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1.5f), verticalAlignment = Alignment.CenterVertically) {
+                                Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f, fill = false))
+                                if (info != null) InfoButton(label, info, Modifier.size(32.dp))
+                            }
+                            cells.forEach { cell -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { PricingCell(cell) } }
+                        }
+                    }
+                }
+            }
+            if (prices.isEmpty()) Text(stringResource(R.string.pricing_no_prices), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else Text(stringResource(R.string.plans_prices_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.paywall_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Button(onClick = onPlans, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(if (monetization.plan == Plan.Lifetime) R.string.pricing_see_plans else R.string.plans_choose))
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun PricingCell(cell: Cell) {
+    when (cell) {
+        Cell.Yes -> Icon(Icons.Filled.Check, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+        Cell.No -> Icon(Icons.Filled.Remove, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.outline)
+        Cell.Soon -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Filled.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+        }
+        is Cell.Words -> Text(
+            cell.text, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+            fontWeight = if (cell.bold) FontWeight.Bold else FontWeight.Normal,
+        )
     }
 }
 

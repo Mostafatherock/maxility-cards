@@ -578,4 +578,17 @@
     <string name="app_colour_grey">灰色</string>
     <string name="app_colour_wallpaper">桌布顏色</string>
     <string name="app_colour_custom">自訂顏色</string>
+    <string name="pricing_title">價格</string>
+    <string name="pricing_price">價格</string>
+    <string name="pricing_length">有效期</string>
+    <string name="pricing_30_days">30 天</string>
+    <string name="pricing_1_year">1 年</string>
+    <string name="pricing_forever">永久</string>
+    <string name="pricing_cards">新名片</string>
+    <string name="pricing_cards_free">每月 20 張</string>
+    <string name="pricing_unlimited">無限</string>
+    <string name="pricing_no_prices">價格以你的貨幣顯示在 Google Play 上。</string>
+    <string name="pricing_see_plans">查看方案</string>
+    <string name="coming_soon">即將推出</string>
+    <string name="info_ai_soon">AI 調研和語音備忘轉寫將在後續更新中推出。在此之前，每個方案都提供無限名片、匯出、完整分享和原尺寸照片，全部在你的手機上運作。</string>
 </resources>

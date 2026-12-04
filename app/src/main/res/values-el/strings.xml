@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Γκρι</string>
     <string name="app_colour_wallpaper">Χρώματα ταπετσαρίας</string>
     <string name="app_colour_custom">Προσαρμοσμένο χρώμα</string>
+    <string name="pricing_title">Τιμές</string>
+    <string name="pricing_price">Τιμή</string>
+    <string name="pricing_length">Διάρκεια</string>
+    <string name="pricing_30_days">30 ημέρες</string>
+    <string name="pricing_1_year">1 έτος</string>
+    <string name="pricing_forever">Για πάντα</string>
+    <string name="pricing_cards">Νέες κάρτες</string>
+    <string name="pricing_cards_free">20 τον μήνα</string>
+    <string name="pricing_unlimited">Απεριόριστες</string>
+    <string name="pricing_no_prices">Οι τιμές εμφανίζονται στο Google Play, στο νόμισμά σας.</string>
+    <string name="pricing_see_plans">Δείτε τα προγράμματα</string>
+    <string name="coming_soon">Έρχεται σύντομα</string>
+    <string name="info_ai_soon">Οι έρευνες AI και οι απομαγνητοφωνήσεις φωνητικών σημειώσεων έρχονται σε μεταγενέστερη ενημέρωση. Ως τότε, κάθε πρόγραμμα δίνει απεριόριστες κάρτες, εξαγωγή, πλήρη κοινοποίηση και φωτογραφίες σε πλήρες μέγεθος, και όλα λειτουργούν στο τηλέφωνό σας.</string>
 </resources>

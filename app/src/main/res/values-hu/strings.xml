@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Szürke</string>
     <string name="app_colour_wallpaper">Háttérkép színei</string>
     <string name="app_colour_custom">Egyéni szín</string>
+    <string name="pricing_title">Árak</string>
+    <string name="pricing_price">Ár</string>
+    <string name="pricing_length">Időtartam</string>
+    <string name="pricing_30_days">30 nap</string>
+    <string name="pricing_1_year">1 év</string>
+    <string name="pricing_forever">Örökre</string>
+    <string name="pricing_cards">Új kártyák</string>
+    <string name="pricing_cards_free">Havi 20</string>
+    <string name="pricing_unlimited">Korlátlan</string>
+    <string name="pricing_no_prices">Az árak a Google Playen láthatók, a saját pénznemedben.</string>
+    <string name="pricing_see_plans">Csomagok megtekintése</string>
+    <string name="coming_soon">Hamarosan</string>
+    <string name="info_ai_soon">Az MI-kutatások és a hangjegyzetek leirata egy későbbi frissítéssel érkezik. Addig minden csomag korlátlan kártyát, exportot, teljes megosztást és teljes méretű fotókat ad, és minden a telefonodon működik.</string>
 </resources>

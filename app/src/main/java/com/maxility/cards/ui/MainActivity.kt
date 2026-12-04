@@ -180,6 +180,7 @@ class MainActivity : AppCompatActivity() {
                             onPlans = { nav.navigate("plans") },
                             onInfo = { page -> nav.navigate("info/${page.name}") },
                             onBack = { nav.popBackStack() },
+                            onPricing = { nav.navigate("pricing") },
                             repo = repo, columns = app.columns, cloudSync = app.cloudSync,
                             openDialog = "scripts",
                         )
@@ -190,6 +191,7 @@ class MainActivity : AppCompatActivity() {
                             onPlans = { nav.navigate("plans") },
                             onInfo = { page -> nav.navigate("info/${page.name}") },
                             onBack = { nav.popBackStack() },
+                            onPricing = { nav.navigate("pricing") },
                             ai = app.ai,
                             onAiPack = { nav.navigate("aipack") },
                             repo = repo,
@@ -202,6 +204,9 @@ class MainActivity : AppCompatActivity() {
                             monetization = app.monetization, onBack = { nav.popBackStack() },
                             onAiPack = if (app.ai.available) ({ nav.navigate("aipack") }) else null,
                         )
+                    }
+                    composable("pricing") {
+                        PricingScreen(monetization = app.monetization, onBack = { nav.popBackStack() }, onPlans = { nav.navigate("plans") })
                     }
                     composable("aipack") {
                         AiPackScreen(ai = app.ai, billing = app.monetization.billing, onBack = { nav.popBackStack() })

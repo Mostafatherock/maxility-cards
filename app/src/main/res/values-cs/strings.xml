@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Šedá</string>
     <string name="app_colour_wallpaper">Barvy tapety</string>
     <string name="app_colour_custom">Vlastní barva</string>
+    <string name="pricing_title">Ceník</string>
+    <string name="pricing_price">Cena</string>
+    <string name="pricing_length">Platnost</string>
+    <string name="pricing_30_days">30 dní</string>
+    <string name="pricing_1_year">1 rok</string>
+    <string name="pricing_forever">Navždy</string>
+    <string name="pricing_cards">Nové vizitky</string>
+    <string name="pricing_cards_free">20 měsíčně</string>
+    <string name="pricing_unlimited">Neomezeně</string>
+    <string name="pricing_no_prices">Ceny jsou uvedeny na Google Play ve vaší měně.</string>
+    <string name="pricing_see_plans">Zobrazit tarify</string>
+    <string name="coming_soon">Již brzy</string>
+    <string name="info_ai_soon">AI průzkumy a přepisy hlasových poznámek přijdou v pozdější aktualizaci. Do té doby každý tarif nabízí neomezené vizitky, export, plné sdílení a fotky v plné velikosti a vše funguje přímo v telefonu.</string>
 </resources>

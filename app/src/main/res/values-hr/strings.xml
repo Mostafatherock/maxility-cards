@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Siva</string>
     <string name="app_colour_wallpaper">Boje pozadine</string>
     <string name="app_colour_custom">Vlastita boja</string>
+    <string name="pricing_title">Cjenik</string>
+    <string name="pricing_price">Cijena</string>
+    <string name="pricing_length">Trajanje</string>
+    <string name="pricing_30_days">30 dana</string>
+    <string name="pricing_1_year">1 godina</string>
+    <string name="pricing_forever">Zauvijek</string>
+    <string name="pricing_cards">Nove posjetnice</string>
+    <string name="pricing_cards_free">20 mjesečno</string>
+    <string name="pricing_unlimited">Neograničeno</string>
+    <string name="pricing_no_prices">Cijene su prikazane na Google Playu u vašoj valuti.</string>
+    <string name="pricing_see_plans">Prikaži planove</string>
+    <string name="coming_soon">Uskoro</string>
+    <string name="info_ai_soon">AI istraživanja i prijepisi glasovnih bilješki stižu u kasnijem ažuriranju. Do tada svaki plan nudi neograničen broj posjetnica, izvoz, potpuno dijeljenje i fotografije pune veličine, a sve radi na vašem telefonu.</string>
 </resources>

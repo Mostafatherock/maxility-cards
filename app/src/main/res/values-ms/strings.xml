@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Kelabu</string>
     <string name="app_colour_wallpaper">Warna kertas dinding</string>
     <string name="app_colour_custom">Warna tersuai</string>
+    <string name="pricing_title">Harga</string>
+    <string name="pricing_price">Harga</string>
+    <string name="pricing_length">Tempoh</string>
+    <string name="pricing_30_days">30 hari</string>
+    <string name="pricing_1_year">1 tahun</string>
+    <string name="pricing_forever">Selamanya</string>
+    <string name="pricing_cards">Kad baharu</string>
+    <string name="pricing_cards_free">20 sebulan</string>
+    <string name="pricing_unlimited">Tanpa had</string>
+    <string name="pricing_no_prices">Harga dipaparkan di Google Play dalam mata wang anda.</string>
+    <string name="pricing_see_plans">Lihat pelan</string>
+    <string name="coming_soon">Akan datang</string>
+    <string name="info_ai_soon">Penyelidikan AI dan transkripsi nota suara akan datang dalam kemas kini kemudian. Sehingga itu, setiap pelan memberi kad tanpa had, eksport, perkongsian penuh dan foto saiz penuh, dan semuanya berfungsi pada telefon anda.</string>
 </resources>

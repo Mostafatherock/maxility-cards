@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Grijs</string>
     <string name="app_colour_wallpaper">Achtergrondkleuren</string>
     <string name="app_colour_custom">Eigen kleur</string>
+    <string name="pricing_title">Prijzen</string>
+    <string name="pricing_price">Prijs</string>
+    <string name="pricing_length">Looptijd</string>
+    <string name="pricing_30_days">30 dagen</string>
+    <string name="pricing_1_year">1 jaar</string>
+    <string name="pricing_forever">Voor altijd</string>
+    <string name="pricing_cards">Nieuwe kaartjes</string>
+    <string name="pricing_cards_free">20 per maand</string>
+    <string name="pricing_unlimited">Onbeperkt</string>
+    <string name="pricing_no_prices">De prijzen staan in Google Play, in je eigen valuta.</string>
+    <string name="pricing_see_plans">Abonnementen bekijken</string>
+    <string name="coming_soon">Binnenkort</string>
+    <string name="info_ai_soon">AI-onderzoek en uitgeschreven spraaknotities komen in een latere update. Tot dan geeft elk abonnement onbeperkt kaartjes, export, volledig delen en foto’s op volledige grootte, en alles werkt op je telefoon.</string>
 </resources>

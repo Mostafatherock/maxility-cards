@@ -579,4 +579,17 @@
     <string name="app_colour_grey">Grigio</string>
     <string name="app_colour_wallpaper">Colori dello sfondo</string>
     <string name="app_colour_custom">Colore personalizzato</string>
+    <string name="pricing_title">Prezzi</string>
+    <string name="pricing_price">Prezzo</string>
+    <string name="pricing_length">Durata</string>
+    <string name="pricing_30_days">30 giorni</string>
+    <string name="pricing_1_year">1 anno</string>
+    <string name="pricing_forever">Per sempre</string>
+    <string name="pricing_cards">Nuovi biglietti</string>
+    <string name="pricing_cards_free">20 al mese</string>
+    <string name="pricing_unlimited">Illimitati</string>
+    <string name="pricing_no_prices">I prezzi sono indicati su Google Play, nella tua valuta.</string>
+    <string name="pricing_see_plans">Vedi i piani</string>
+    <string name="coming_soon">Prossimamente</string>
+    <string name="info_ai_soon">Le ricerche con IA e le trascrizioni dei messaggi vocali arriveranno con un prossimo aggiornamento. Fino ad allora, ogni piano offre biglietti illimitati, esportazione, condivisione completa e foto a grandezza piena, e funziona interamente sul telefono.</string>
 </resources>

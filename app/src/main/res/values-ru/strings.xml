@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Серый</string>
     <string name="app_colour_wallpaper">Цвета обоев</string>
     <string name="app_colour_custom">Свой цвет</string>
+    <string name="pricing_title">Цены</string>
+    <string name="pricing_price">Цена</string>
+    <string name="pricing_length">Срок</string>
+    <string name="pricing_30_days">30 дней</string>
+    <string name="pricing_1_year">1 год</string>
+    <string name="pricing_forever">Навсегда</string>
+    <string name="pricing_cards">Новые визитки</string>
+    <string name="pricing_cards_free">20 в месяц</string>
+    <string name="pricing_unlimited">Без ограничений</string>
+    <string name="pricing_no_prices">Цены указаны в Google Play в вашей валюте.</string>
+    <string name="pricing_see_plans">Посмотреть тарифы</string>
+    <string name="coming_soon">Скоро</string>
+    <string name="info_ai_soon">ИИ-исследования и расшифровка голосовых заметок появятся в следующем обновлении. До тех пор каждый тариф даёт безлимитные визитки, экспорт, полный обмен и фото в полном размере, а всё работает прямо на телефоне.</string>
 </resources>

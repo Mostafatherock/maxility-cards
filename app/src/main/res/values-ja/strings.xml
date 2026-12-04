@@ -578,4 +578,17 @@
     <string name="app_colour_grey">グレー</string>
     <string name="app_colour_wallpaper">壁紙の色</string>
     <string name="app_colour_custom">カスタムカラー</string>
+    <string name="pricing_title">料金</string>
+    <string name="pricing_price">価格</string>
+    <string name="pricing_length">期間</string>
+    <string name="pricing_30_days">30日間</string>
+    <string name="pricing_1_year">1年</string>
+    <string name="pricing_forever">永久</string>
+    <string name="pricing_cards">新しい名刺</string>
+    <string name="pricing_cards_free">月20枚</string>
+    <string name="pricing_unlimited">無制限</string>
+    <string name="pricing_no_prices">価格は Google Play でお住まいの通貨で表示されます。</string>
+    <string name="pricing_see_plans">プランを見る</string>
+    <string name="coming_soon">近日公開</string>
+    <string name="info_ai_soon">AI リサーチと音声メモの文字起こしは今後のアップデートで追加されます。それまでは、どのプランでも名刺の無制限登録、エクスポート、フル共有、フルサイズ写真が使え、すべてスマホ内で動作します。</string>
 </resources>

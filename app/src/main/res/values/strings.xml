@@ -605,4 +605,17 @@
     <string name="app_colour_grey">Grey</string>
     <string name="app_colour_wallpaper">Wallpaper colours</string>
     <string name="app_colour_custom">Custom colour</string>
+    <string name="pricing_title">Pricing</string>
+    <string name="pricing_price">Price</string>
+    <string name="pricing_length">Lasts</string>
+    <string name="pricing_30_days">30 days</string>
+    <string name="pricing_1_year">1 year</string>
+    <string name="pricing_forever">Forever</string>
+    <string name="pricing_cards">New cards</string>
+    <string name="pricing_cards_free">20 a month</string>
+    <string name="pricing_unlimited">Unlimited</string>
+    <string name="pricing_no_prices">Prices are shown on Google Play, in your currency.</string>
+    <string name="pricing_see_plans">See plans</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="info_ai_soon">AI researches and voice-note transcriptions come in a later update. Until then, every plan gives unlimited cards, export, full sharing and full-size photos, and works fully on your phone.</string>
 </resources>

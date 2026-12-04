@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Szary</string>
     <string name="app_colour_wallpaper">Kolory tapety</string>
     <string name="app_colour_custom">Własny kolor</string>
+    <string name="pricing_title">Cennik</string>
+    <string name="pricing_price">Cena</string>
+    <string name="pricing_length">Okres</string>
+    <string name="pricing_30_days">30 dni</string>
+    <string name="pricing_1_year">1 rok</string>
+    <string name="pricing_forever">Na zawsze</string>
+    <string name="pricing_cards">Nowe wizytówki</string>
+    <string name="pricing_cards_free">20 miesięcznie</string>
+    <string name="pricing_unlimited">Bez limitu</string>
+    <string name="pricing_no_prices">Ceny są widoczne w Google Play w Twojej walucie.</string>
+    <string name="pricing_see_plans">Zobacz plany</string>
+    <string name="coming_soon">Wkrótce</string>
+    <string name="info_ai_soon">Wyszukiwanie AI i transkrypcje notatek głosowych pojawią się w późniejszej aktualizacji. Do tego czasu każdy plan daje nielimitowane wizytówki, eksport, pełne udostępnianie i zdjęcia w pełnym rozmiarze, a wszystko działa na telefonie.</string>
 </resources>

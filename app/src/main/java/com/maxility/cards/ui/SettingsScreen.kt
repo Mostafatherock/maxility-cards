@@ -81,6 +81,7 @@ import com.maxility.cards.sync.CloudSync
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.Sell
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.data.ColumnPrefs
 import com.maxility.cards.util.Exporters
@@ -107,6 +108,7 @@ fun SettingsScreen(
     onPlans: () -> Unit,
     onInfo: (InfoPage) -> Unit,
     onBack: () -> Unit,
+    onPricing: () -> Unit = onPlans,
     ai: AiService? = null,
     onAiPack: () -> Unit = {},
     repo: CardRepository? = null,
@@ -294,8 +296,10 @@ fun SettingsScreen(
             // Information
             SettingsSectionTitle(stringResource(R.string.settings_section_info), stringResource(R.string.help_info))
             SectionBox {
-                InfoPage.entries.forEachIndexed { i, page ->
-                    SettingsRow(page.icon, stringResource(page.title), divider = i > 0, onClick = { onInfo(page) },
+                SettingsRow(Icons.Filled.Sell, stringResource(R.string.pricing_title), onClick = onPricing,
+                    trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
+                InfoPage.entries.forEachIndexed { _, page ->
+                    SettingsRow(page.icon, stringResource(page.title), divider = true, onClick = { onInfo(page) },
                         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
             }

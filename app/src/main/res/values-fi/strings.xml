@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Harmaa</string>
     <string name="app_colour_wallpaper">Taustakuvan värit</string>
     <string name="app_colour_custom">Oma väri</string>
+    <string name="pricing_title">Hinnat</string>
+    <string name="pricing_price">Hinta</string>
+    <string name="pricing_length">Kesto</string>
+    <string name="pricing_30_days">30 päivää</string>
+    <string name="pricing_1_year">1 vuosi</string>
+    <string name="pricing_forever">Ikuisesti</string>
+    <string name="pricing_cards">Uudet kortit</string>
+    <string name="pricing_cards_free">20 / kk</string>
+    <string name="pricing_unlimited">Rajaton</string>
+    <string name="pricing_no_prices">Hinnat näkyvät Google Playssa omassa valuutassasi.</string>
+    <string name="pricing_see_plans">Näytä tilaukset</string>
+    <string name="coming_soon">Tulossa pian</string>
+    <string name="info_ai_soon">Tekoälyhaut ja ääniviestien litteroinnit tulevat myöhemmässä päivityksessä. Siihen asti jokainen tilaus antaa rajattomasti kortteja, viennin, täyden jakamisen ja täysikokoiset kuvat, ja kaikki toimii puhelimessasi.</string>
 </resources>

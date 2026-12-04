@@ -578,4 +578,17 @@
     <string name="app_colour_grey">Сірий</string>
     <string name="app_colour_wallpaper">Кольори шпалер</string>
     <string name="app_colour_custom">Власний колір</string>
+    <string name="pricing_title">Ціни</string>
+    <string name="pricing_price">Ціна</string>
+    <string name="pricing_length">Термін</string>
+    <string name="pricing_30_days">30 днів</string>
+    <string name="pricing_1_year">1 рік</string>
+    <string name="pricing_forever">Назавжди</string>
+    <string name="pricing_cards">Нові візитки</string>
+    <string name="pricing_cards_free">20 на місяць</string>
+    <string name="pricing_unlimited">Без обмежень</string>
+    <string name="pricing_no_prices">Ціни вказано в Google Play у вашій валюті.</string>
+    <string name="pricing_see_plans">Переглянути тарифи</string>
+    <string name="coming_soon">Незабаром</string>
+    <string name="info_ai_soon">ШІ-дослідження та розшифровка голосових нотаток з’являться в наступному оновленні. Доти кожен тариф дає безлімітні візитки, експорт, повний обмін і фото в повному розмірі, а все працює просто на телефоні.</string>
 </resources>
