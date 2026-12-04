@@ -400,7 +400,7 @@
     <string name="export_ics">Acompanhamentos para a agenda (.ics)</string>
     <string name="export_ics_help">Um acompanhamento por cartão, a partir de amanhã às 10:00, a cada 15 minutos. Abre em qualquer agenda.</string>
     <string name="settings_save_gallery">Salvar fotos dos cartões na galeria</string>
-    <string name="settings_save_gallery_help">Uma cópia no álbum “Maxility”</string>
+    <string name="settings_save_gallery_help">Uma cópia no álbum “Business Cards”</string>
     <string name="sync_section">Sincronização na nuvem</string>
     <string name="sync_title">Sincronizar com o Google Drive</string>
     <string name="sync_recommended">Recomendado</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Escolher data</string>
     <string name="remind_clear">Remover lembrete</string>
     <string name="follow_ups">Retornos</string>
-    <string name="copy">Copiar</string>
-    <string name="follow_up_message">Mensagem de retorno</string>
-    <string name="message_templates">Modelos de mensagens</string>
-    <string name="message_templates_row">E-mails e mensagens de WhatsApp de retorno prontos</string>
-    <string name="message_templates_help">Estas palavras são preenchidas para cada cartão: {first name}, {name}, {company}, {event} (o projeto), {my name}, {my company} (do Meu cartão).</string>
-    <string name="tpl_nice_title">Prazer em conhecer</string>
-    <string name="tpl_nice_text">Olá {first name}, foi ótimo te conhecer na {event}. Como combinado, aqui estão meus contatos. Vamos manter contato! {my name}, {my company}</string>
-    <string name="tpl_info_title">Enviar informações</string>
-    <string name="tpl_info_text">Olá {first name}, obrigado pela visita na {event}. Vou mandar as informações que conversamos para a {company}. Qualquer dúvida, é só responder aqui. {my name}</string>
-    <string name="tpl_meeting_title">Propor reunião</string>
-    <string name="tpl_meeting_text">Olá {first name}, foi ótimo conversar na {event}. Você teria 20 minutos na semana que vem para uma ligação rápida sobre como podemos ajudar a {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Novo modelo</string>
-    <string name="tpl_add">Adicionar modelo</string>
-    <string name="tpl_reset">Voltar aos modelos originais</string>
     <string name="event_report">Relatório do evento</string>
     <string name="event_report_share">Compartilhar em PDF</string>
     <string name="event_report_leads">%1$d contatos</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Intensidade da imagem: %1$d%%</string>
     <string name="banner_crop">Ajustar o banner</string>
     <string name="banner_crop_help">Arraste para mover, use dois dedos para zoom.</string>
+    <string name="settings_country_hint">Para números impressos sem + ou 00</string>
+    <string name="help_country">Código de país padrão: alguns cartões imprimem os números sem código de país (ex.: 055 194 3286). O app adiciona o código deste país a esses números para que o WhatsApp e as ligações do exterior funcionem. Números que já começam com + ou 00 nunca são alterados.</string>
 </resources>

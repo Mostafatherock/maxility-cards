@@ -16,6 +16,8 @@ class MaxilityApp : Application() {
         super.onCreate()
         instance = this
         CrashReporter.install(this)
+        // Follow-up message templates were removed (2 Dec): drop the saved ones.
+        deleteSharedPreferences("templates")
         com.maxility.cards.notify.Notifications.createChannels(this)
         com.maxility.cards.notify.Notifications.scheduleBackupCheck(this)
         com.maxility.cards.notify.Notifications.setNews(settings.newsOn)

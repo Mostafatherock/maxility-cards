@@ -400,7 +400,7 @@
     <string name="export_ics">Nadviazania do kalendára (.ics)</string>
     <string name="export_ics_help">Jedno nadviazanie na vizitku, od zajtra 10:00, po 15 minútach. Otvorí sa v každom kalendári.</string>
     <string name="settings_save_gallery">Ukladať fotky vizitiek do galérie</string>
-    <string name="settings_save_gallery_help">Kópia v albume „Maxility“</string>
+    <string name="settings_save_gallery_help">Kópia v albume „Business Cards“</string>
     <string name="sync_section">Synchronizácia s cloudom</string>
     <string name="sync_title">Synchronizovať s Diskom Google</string>
     <string name="sync_recommended">Odporúčané</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Vybrať dátum</string>
     <string name="remind_clear">Odstrániť pripomenutie</string>
     <string name="follow_ups">Ozvať sa</string>
-    <string name="copy">Kopírovať</string>
-    <string name="follow_up_message">Správa po stretnutí</string>
-    <string name="message_templates">Šablóny správ</string>
-    <string name="message_templates_row">Pripravené e-maily a správy WhatsApp</string>
-    <string name="message_templates_help">Tieto slová sa vyplnia pri každej vizitke: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (z Mojej vizitky).</string>
-    <string name="tpl_nice_title">Rád som vás spoznal</string>
-    <string name="tpl_nice_text">Dobrý deň {first name}, rád som vás spoznal na {event}. Ako som sľúbil, posielam svoje kontakty. Zostaňme v kontakte! {my name}, {my company}</string>
-    <string name="tpl_info_title">Poslať informácie</string>
-    <string name="tpl_info_text">Dobrý deň {first name}, ďakujem za návštevu na {event}. Posielam informácie pre {company}, o ktorých sme hovorili. S otázkami stačí odpovedať. {my name}</string>
-    <string name="tpl_meeting_title">Návrh stretnutia</string>
-    <string name="tpl_meeting_text">Dobrý deň {first name}, rád som s vami hovoril na {event}. Mali by ste budúci týždeň 20 minút na krátky hovor o tom, ako môžeme pomôcť {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Nová šablóna</string>
-    <string name="tpl_add">Pridať šablónu</string>
-    <string name="tpl_reset">Obnoviť predvolené šablóny</string>
     <string name="event_report">Správa z podujatia</string>
     <string name="event_report_share">Zdieľať ako PDF</string>
     <string name="event_report_leads">Kontakty: %1$d</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Sila obrázka: %1$d %%</string>
     <string name="banner_crop">Orezať banner</string>
     <string name="banner_crop_help">Ťahaním posuniete, zovretím priblížite.</string>
+    <string name="settings_country_hint">Pre čísla bez + alebo 00</string>
+    <string name="help_country">Predvolený kód krajiny: niektoré vizitky uvádzajú čísla bez kódu krajiny (napr. 055 194 3286). Aplikácia k nim pridá kód tejto krajiny, aby fungoval WhatsApp a hovory zo zahraničia. Čísla, ktoré už začínajú + alebo 00, sa nikdy nemenia.</string>
 </resources>

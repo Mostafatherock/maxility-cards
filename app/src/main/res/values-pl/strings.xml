@@ -400,7 +400,7 @@
     <string name="export_ics">Kontakty do kalendarza (.ics)</string>
     <string name="export_ics_help">Jedno przypomnienie na wizytówkę, od jutra 10:00, co 15 minut. Otwiera się w każdym kalendarzu.</string>
     <string name="settings_save_gallery">Zapisuj zdjęcia wizytówek w galerii</string>
-    <string name="settings_save_gallery_help">Kopia w albumie „Maxility”</string>
+    <string name="settings_save_gallery_help">Kopia w albumie „Business Cards”</string>
     <string name="sync_section">Synchronizacja w chmurze</string>
     <string name="sync_title">Synchronizuj z Dyskiem Google</string>
     <string name="sync_recommended">Zalecane</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Wybierz datę</string>
     <string name="remind_clear">Usuń przypomnienie</string>
     <string name="follow_ups">Do kontaktu</string>
-    <string name="copy">Kopiuj</string>
-    <string name="follow_up_message">Wiadomość po spotkaniu</string>
-    <string name="message_templates">Szablony wiadomości</string>
-    <string name="message_templates_row">Gotowe e-maile i wiadomości WhatsApp</string>
-    <string name="message_templates_help">Te słowa są uzupełniane dla każdej wizytówki: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (z Mojej wizytówki).</string>
-    <string name="tpl_nice_title">Miło było poznać</string>
-    <string name="tpl_nice_text">Dzień dobry {first name}, miło było poznać się na {event}. Zgodnie z obietnicą przesyłam moje dane. Pozostańmy w kontakcie! {my name}, {my company}</string>
-    <string name="tpl_info_title">Wysyłka informacji</string>
-    <string name="tpl_info_text">Dzień dobry {first name}, dziękuję za odwiedziny na {event}. Przesyłam informacje dla {company}, o których rozmawialiśmy. W razie pytań proszę odpisać. {my name}</string>
-    <string name="tpl_meeting_title">Propozycja spotkania</string>
-    <string name="tpl_meeting_text">Dzień dobry {first name}, miło było porozmawiać na {event}. Czy znalazłby Pan/Pani 20 minut w przyszłym tygodniu na krótką rozmowę o tym, jak możemy pomóc {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Nowy szablon</string>
-    <string name="tpl_add">Dodaj szablon</string>
-    <string name="tpl_reset">Przywróć gotowe szablony</string>
     <string name="event_report">Raport z wydarzenia</string>
     <string name="event_report_share">Udostępnij jako PDF</string>
     <string name="event_report_leads">Kontakty: %1$d</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Intensywność obrazu: %1$d%%</string>
     <string name="banner_crop">Dopasuj baner</string>
     <string name="banner_crop_help">Przeciągnij, aby przesunąć, uszczypnij, aby powiększyć.</string>
+    <string name="settings_country_hint">Dla numerów bez + lub 00</string>
+    <string name="help_country">Domyślny kod kraju: niektóre wizytówki podają numery bez kodu kraju (np. 055 194 3286). Aplikacja dodaje do nich kod tego kraju, aby działały WhatsApp i połączenia z zagranicy. Numery zaczynające się już od + lub 00 nigdy nie są zmieniane.</string>
 </resources>

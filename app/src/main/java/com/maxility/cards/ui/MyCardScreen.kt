@@ -432,6 +432,16 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
             }
         }
         BannerEditor(c) { c = it }
+        // QR code and icon style (moved here from Settings, 4 Dec).
+        QrSizeControl(c, onChange = { c = it })
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_my_card_icons), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(if (c.brandIcons) R.string.icons_brand else R.string.icons_card),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            androidx.compose.material3.Switch(checked = c.brandIcons, onCheckedChange = { c = c.copy(brandIcons = it) })
+        }
         F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
         F(stringResource(R.string.col_title), c.title) { c = c.copy(title = it) }
         F(stringResource(R.string.col_company), c.company) { c = c.copy(company = it) }

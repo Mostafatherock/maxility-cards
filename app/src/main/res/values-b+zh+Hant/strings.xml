@@ -400,7 +400,7 @@
     <string name="export_ics">行事曆跟進事項（.ics）</string>
     <string name="export_ics_help">每張名片一個跟進，從明天 10:00 開始，每隔 15 分鐘。可在任何行事曆中開啟。</string>
     <string name="settings_save_gallery">將名片照片儲存到相簿</string>
-    <string name="settings_save_gallery_help">在「Maxility」相簿中儲存副本</string>
+    <string name="settings_save_gallery_help">在「Business Cards」相簿中儲存副本</string>
     <string name="sync_section">雲端同步</string>
     <string name="sync_title">與 Google 雲端硬碟同步</string>
     <string name="sync_recommended">推薦</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">選擇日期</string>
     <string name="remind_clear">移除提醒</string>
     <string name="follow_ups">待跟進</string>
-    <string name="copy">複製</string>
-    <string name="follow_up_message">跟進訊息</string>
-    <string name="message_templates">訊息範本</string>
-    <string name="message_templates_row">現成的跟進郵件和 WhatsApp 訊息</string>
-    <string name="message_templates_help">這些詞會按每張名片自動填寫：{first name}、{name}、{company}、{event}（專案）、{my name}、{my company}（來自我的名片）。</string>
-    <string name="tpl_nice_title">很高興認識您</string>
-    <string name="tpl_nice_text">{name}您好，很高興在{event}認識您。如約傳送我的聯絡方式，保持聯繫！{my company} {my name}</string>
-    <string name="tpl_info_title">傳送資料</string>
-    <string name="tpl_info_text">{name}您好，感謝您在{event}光臨。我會把為{company}討論的資料傳給您，有任何問題直接回覆即可。{my name}</string>
-    <string name="tpl_meeting_title">約見面</string>
-    <string name="tpl_meeting_text">{name}您好，很高興在{event}交流。下週能否撥 20 分鐘簡短通個電話，聊聊我們如何協助{company}？{my company} {my name}</string>
-    <string name="tpl_new_title">新範本</string>
-    <string name="tpl_add">新增範本</string>
-    <string name="tpl_reset">恢復預設範本</string>
     <string name="event_report">活動報告</string>
     <string name="event_report_share">以 PDF 分享</string>
     <string name="event_report_leads">%1$d 位潛在客戶</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">圖片強度：%1$d%%</string>
     <string name="banner_crop">裁剪橫幅</string>
     <string name="banner_crop_help">拖曳移動，雙指縮放。</string>
+    <string name="settings_country_hint">用於未印 + 或 00 的號碼</string>
+    <string name="help_country">預設國碼：有些名片上的電話號碼沒有國碼（如 055 194 3286）。應用會為這些號碼加上該國家的國碼，讓 WhatsApp 和從國外撥打都能使用。已以 + 或 00 開頭的號碼不會被更改。</string>
 </resources>

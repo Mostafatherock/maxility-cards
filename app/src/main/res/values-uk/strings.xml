@@ -400,7 +400,7 @@
     <string name="export_ics">Нагадування для календаря (.ics)</string>
     <string name="export_ics_help">По одному на візитку, з завтра 10:00, кожні 15 хвилин. Відкривається в будь-якому календарі.</string>
     <string name="settings_save_gallery">Зберігати фото візиток у галерею</string>
-    <string name="settings_save_gallery_help">Копія в альбомі «Maxility»</string>
+    <string name="settings_save_gallery_help">Копія в альбомі «Business Cards»</string>
     <string name="sync_section">Хмарна синхронізація</string>
     <string name="sync_title">Синхронізація з Google Диском</string>
     <string name="sync_recommended">Рекомендовано</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Вибрати дату</string>
     <string name="remind_clear">Видалити нагадування</string>
     <string name="follow_ups">Зв’язатися</string>
-    <string name="copy">Копіювати</string>
-    <string name="follow_up_message">Повідомлення після зустрічі</string>
-    <string name="message_templates">Шаблони повідомлень</string>
-    <string name="message_templates_row">Готові листи й повідомлення WhatsApp</string>
-    <string name="message_templates_help">Ці слова підставляються для кожної візитки: {first name}, {name}, {company}, {event} (проєкт), {my name}, {my company} (з Моєї візитки).</string>
-    <string name="tpl_nice_title">Радий знайомству</string>
-    <string name="tpl_nice_text">Вітаю, {first name}! Був радий познайомитися на {event}. Як і обіцяв, надсилаю свої контакти. Будьмо на зв’язку! {my name}, {my company}</string>
-    <string name="tpl_info_title">Надіслати інформацію</string>
-    <string name="tpl_info_text">Вітаю, {first name}! Дякую, що завітали до нас на {event}. Надсилаю інформацію для {company}, про яку ми говорили. Якщо будуть питання, просто дайте відповідь. {my name}</string>
-    <string name="tpl_meeting_title">Запропонувати зустріч</string>
-    <string name="tpl_meeting_text">Вітаю, {first name}! Було приємно поспілкуватися на {event}. Чи знайдеться у вас 20 хвилин наступного тижня на короткий дзвінок про те, як ми можемо допомогти {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Новий шаблон</string>
-    <string name="tpl_add">Додати шаблон</string>
-    <string name="tpl_reset">Повернути готові шаблони</string>
     <string name="event_report">Звіт про захід</string>
     <string name="event_report_share">Надіслати PDF</string>
     <string name="event_report_leads">Контактів: %1$d</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Яскравість зображення: %1$d%%</string>
     <string name="banner_crop">Обрізати банер</string>
     <string name="banner_crop_help">Перетягніть, щоб зсунути, зведіть пальці для масштабу.</string>
+    <string name="settings_country_hint">Для номерів без + або 00</string>
+    <string name="help_country">Код країни за замовчуванням: на деяких візитках номери надруковано без коду країни (напр., 055 194 3286). Застосунок додає до них код цієї країни, щоб працювали WhatsApp і дзвінки з-за кордону. Номери, що вже починаються з + або 00, ніколи не змінюються.</string>
 </resources>

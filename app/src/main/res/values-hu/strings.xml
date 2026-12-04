@@ -400,7 +400,7 @@
     <string name="export_ics">Követések naptárba (.ics)</string>
     <string name="export_ics_help">Kártyánként egy követés holnap 10:00-tól, 15 perces közökkel. Bármely naptárban megnyílik.</string>
     <string name="settings_save_gallery">Kártyafotók mentése a galériába</string>
-    <string name="settings_save_gallery_help">Másolat a „Maxility” albumban</string>
+    <string name="settings_save_gallery_help">Másolat a „Business Cards” albumban</string>
     <string name="sync_section">Felhőszinkronizálás</string>
     <string name="sync_title">Szinkronizálás a Google Drive-val</string>
     <string name="sync_recommended">Ajánlott</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Dátum választása</string>
     <string name="remind_clear">Emlékeztető törlése</string>
     <string name="follow_ups">Utókövetés</string>
-    <string name="copy">Másolás</string>
-    <string name="follow_up_message">Utókövető üzenet</string>
-    <string name="message_templates">Üzenetsablonok</string>
-    <string name="message_templates_row">Kész utókövető e-mailek és WhatsApp-üzenetek</string>
-    <string name="message_templates_help">Ezek a szavak minden kártyánál kitöltődnek: {first name}, {name}, {company}, {event} (a projekt), {my name}, {my company} (a saját kártyáról).</string>
-    <string name="tpl_nice_title">Örültem a találkozásnak</string>
-    <string name="tpl_nice_text">Kedves {first name}! Örültem, hogy megismerhettem a(z) {event} rendezvényen. Ahogy ígértem, küldöm az elérhetőségeimet. Tartsuk a kapcsolatot! {my name}, {my company}</string>
-    <string name="tpl_info_title">Információ küldése</string>
-    <string name="tpl_info_text">Kedves {first name}! Köszönöm, hogy benézett a(z) {event} rendezvényen. Küldöm a megbeszélt információkat a(z) {company} részére. Kérdés esetén csak válaszoljon. {my name}</string>
-    <string name="tpl_meeting_title">Találkozó kérése</string>
-    <string name="tpl_meeting_text">Kedves {first name}! Örültem a beszélgetésnek a(z) {event} rendezvényen. Lenne jövő héten 20 perce egy rövid hívásra arról, hogyan segíthetünk a(z) {company} cégnek? {my name}, {my company}</string>
-    <string name="tpl_new_title">Új sablon</string>
-    <string name="tpl_add">Sablon hozzáadása</string>
-    <string name="tpl_reset">Vissza a kész sablonokhoz</string>
     <string name="event_report">Rendezvényjelentés</string>
     <string name="event_report_share">Megosztás PDF-ként</string>
     <string name="event_report_leads">%1$d kapcsolat</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Kép erőssége: %1$d%%</string>
     <string name="banner_crop">Szalag kivágása</string>
     <string name="banner_crop_help">Húzza a mozgatáshoz, csípje össze a nagyításhoz.</string>
+    <string name="settings_country_hint">A + vagy 00 nélküli számokhoz</string>
+    <string name="help_country">Alapértelmezett országkód: egyes kártyákon a számok országkód nélkül szerepelnek (pl. 055 194 3286). Az app ezekhez hozzáadja ennek az országnak a kódját, hogy a WhatsApp és a külföldi hívások működjenek. A + vagy 00 kezdetű számokat soha nem módosítja.</string>
 </resources>

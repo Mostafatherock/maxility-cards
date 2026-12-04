@@ -195,7 +195,6 @@ fun CardDetailScreen(
     val custom = remember(card, editKey) { mutableStateMapOf<Long, String>().apply { putAll(card.customValues) } }
     var showPhoto by remember { mutableStateOf<String?>(null) }
     var reminding by remember { mutableStateOf(false) }
-    var messaging by remember { mutableStateOf(false) }
     if (reminding) ReminderDialog(card, onDismiss = { reminding = false }, onPick = { at ->
         reminding = false
         scope.launch {
@@ -207,7 +206,6 @@ fun CardDetailScreen(
     var pickingProject by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     val projectName = projects.firstOrNull { it.project.id == card.projectId }?.project?.name
-    if (messaging) FollowUpMessageSheet(card, projectName, phoneRegion) { messaging = false }
     var ownAiReading by remember { mutableStateOf(false) }
     if (ownAiReading) com.maxility.cards.ownkey.ReadWithAiDialog(card, phoneRegion, onApply = { updated ->
         scope.launch { repo.update(updated); original = updated }
@@ -332,11 +330,6 @@ fun CardDetailScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.add_to_contacts)) }, leadingIcon = { Icon(Icons.Filled.PersonAdd, null) },
                                 onClick = { menu = false; Exporters.addToContacts(context, card) },
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.follow_up_message)) },
-                                leadingIcon = { Icon(Icons.AutoMirrored.Filled.Send, null) },
-                                onClick = { menu = false; messaging = true },
                             )
                             DropdownMenuItem(
                                 text = { Text(if (card.remindAt > 0) stringResource(R.string.reminder_set_for, reminderLabel(card.remindAt)) else stringResource(R.string.remind_me)) },

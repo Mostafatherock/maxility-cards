@@ -400,7 +400,7 @@
     <string name="export_ics">Opfølgninger til kalenderen (.ics)</string>
     <string name="export_ics_help">Én opfølgning pr. kort, fra i morgen kl. 10, med 15 minutters mellemrum. Åbner i alle kalendere.</string>
     <string name="settings_save_gallery">Gem kortbilleder i galleriet</string>
-    <string name="settings_save_gallery_help">En kopi i albummet “Maxility”</string>
+    <string name="settings_save_gallery_help">En kopi i albummet “Business Cards”</string>
     <string name="sync_section">Cloudsynkronisering</string>
     <string name="sync_title">Synkroniser med Google Drev</string>
     <string name="sync_recommended">Anbefalet</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Vælg dato</string>
     <string name="remind_clear">Fjern påmindelse</string>
     <string name="follow_ups">Opfølgninger</string>
-    <string name="copy">Kopiér</string>
-    <string name="follow_up_message">Opfølgningsbesked</string>
-    <string name="message_templates">Beskedskabeloner</string>
-    <string name="message_templates_row">Færdige opfølgningsmails og WhatsApp-beskeder</string>
-    <string name="message_templates_help">Disse ord udfyldes for hvert kort: {first name}, {name}, {company}, {event} (projektet), {my name}, {my company} (fra Mit kort).</string>
-    <string name="tpl_nice_title">Rart at møde dig</string>
-    <string name="tpl_nice_text">Hej {first name}, det var rart at møde dig på {event}. Som lovet får du her mine oplysninger. Lad os holde kontakten! {my name}, {my company}</string>
-    <string name="tpl_info_title">Send information</string>
-    <string name="tpl_info_text">Hej {first name}, tak for besøget på {event}. Jeg sender de oplysninger, vi talte om, til {company}. Har du spørgsmål, så svar bare her. {my name}</string>
-    <string name="tpl_meeting_title">Foreslå et møde</string>
-    <string name="tpl_meeting_text">Hej {first name}, godt at tale med dig på {event}. Har du 20 minutter i næste uge til et kort opkald om, hvordan vi kan hjælpe {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Ny skabelon</string>
-    <string name="tpl_add">Tilføj skabelon</string>
-    <string name="tpl_reset">Tilbage til standardskabeloner</string>
     <string name="event_report">Eventrapport</string>
     <string name="event_report_share">Del som PDF</string>
     <string name="event_report_leads">%1$d leads</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Billedstyrke: %1$d %%</string>
     <string name="banner_crop">Tilpas banneret</string>
     <string name="banner_crop_help">Træk for at flytte, knib for at zoome.</string>
+    <string name="settings_country_hint">Til numre uden + eller 00</string>
+    <string name="help_country">Standardlandekode: nogle kort skriver numre uden landekode (f.eks. 055 194 3286). Appen tilføjer dette lands kode til de numre, så WhatsApp og opkald fra udlandet virker. Numre, der allerede starter med + eller 00, ændres aldrig.</string>
 </resources>

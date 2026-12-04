@@ -427,7 +427,7 @@
     <string name="export_ics">Follow-ups for a calendar (.ics)</string>
     <string name="export_ics_help">One follow-up per card, from tomorrow 10:00, 15 minutes apart. Opens in any calendar.</string>
     <string name="settings_save_gallery">Save card photos to Gallery</string>
-    <string name="settings_save_gallery_help">A copy in the “Maxility” album</string>
+    <string name="settings_save_gallery_help">A copy in the “Business Cards” album</string>
     <string name="sync_section">Cloud sync</string>
     <string name="sync_title">Sync with Google Drive</string>
     <string name="sync_recommended">Recommended</string>
@@ -529,20 +529,6 @@
     <string name="remind_pick_date">Pick a date</string>
     <string name="remind_clear">Remove reminder</string>
     <string name="follow_ups">Follow-ups</string>
-    <string name="copy">Copy</string>
-    <string name="follow_up_message">Follow-up message</string>
-    <string name="message_templates">Message templates</string>
-    <string name="message_templates_row">Ready-made follow-up emails and WhatsApp messages</string>
-    <string name="message_templates_help">These words are filled in for each card: {first name}, {name}, {company}, {event} (the project), {my name}, {my company} (from My card).</string>
-    <string name="tpl_nice_title">Nice to meet you</string>
-    <string name="tpl_nice_text">Hi {first name}, it was great meeting you at {event}. As promised, here are my details. Let\'s stay in touch! {my name}, {my company}</string>
-    <string name="tpl_info_title">Send information</string>
-    <string name="tpl_info_text">Hi {first name}, thanks for stopping by at {event}. I\'ll send you the information we talked about for {company}. Any questions, just reply here. {my name}</string>
-    <string name="tpl_meeting_title">Ask for a meeting</string>
-    <string name="tpl_meeting_text">Hi {first name}, great talking at {event}. Would you have 20 minutes next week for a short call about how we can help {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">New template</string>
-    <string name="tpl_add">Add template</string>
-    <string name="tpl_reset">Back to the ready-made templates</string>
     <string name="event_report">Event report</string>
     <string name="event_report_share">Share as PDF</string>
     <string name="event_report_leads">%1$d leads</string>
@@ -605,4 +591,6 @@
     <string name="banner_opacity">Image strength: %1$d%%</string>
     <string name="banner_crop">Fit the banner</string>
     <string name="banner_crop_help">Drag to move, pinch to zoom.</string>
+    <string name="settings_country_hint">Used for numbers printed without + or 00</string>
+    <string name="help_country">Default country code: some cards print phone numbers without a country code (e.g. 055 194 3286). The app adds this country\'s code to those numbers so WhatsApp and calls from abroad work. Numbers that already start with + or 00 are never changed.</string>
 </resources>

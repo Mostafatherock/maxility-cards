@@ -9,7 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Copies card photos to the phone's Gallery, in a "Maxility" album (Pictures/Maxility). No permission needed on Android 10+. */
+/** Copies card photos to the phone's Gallery, in a "Business Cards" album (Pictures/Business Cards; the same name in every app language). No permission needed on Android 10+. */
 object GallerySaver {
     suspend fun save(context: Context, vararg paths: String) = withContext(Dispatchers.IO) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return@withContext // older phones would need a storage permission
@@ -20,7 +20,7 @@ object GallerySaver {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, f.name)
                     put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                    put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Maxility")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Business Cards")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val cr = context.contentResolver

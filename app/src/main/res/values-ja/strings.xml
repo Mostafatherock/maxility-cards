@@ -400,7 +400,7 @@
     <string name="export_ics">カレンダー用フォローアップ（.ics）</string>
     <string name="export_ics_help">名刺ごとに1件、明日10:00から15分間隔。どのカレンダーでも開けます。</string>
     <string name="settings_save_gallery">名刺の写真をギャラリーに保存</string>
-    <string name="settings_save_gallery_help">「Maxility」アルバムにコピー</string>
+    <string name="settings_save_gallery_help">「Business Cards」アルバムにコピー</string>
     <string name="sync_section">クラウド同期</string>
     <string name="sync_title">Googleドライブと同期</string>
     <string name="sync_recommended">おすすめ</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">日付を選択</string>
     <string name="remind_clear">リマインドを削除</string>
     <string name="follow_ups">フォローアップ</string>
-    <string name="copy">コピー</string>
-    <string name="follow_up_message">フォローアップメッセージ</string>
-    <string name="message_templates">メッセージのテンプレート</string>
-    <string name="message_templates_row">すぐ使えるフォローアップのメールとWhatsAppメッセージ</string>
-    <string name="message_templates_help">次の語は名刺ごとに置き換わります：{first name}、{name}、{company}、{event}（プロジェクト）、{my name}、{my company}（マイカードから）。</string>
-    <string name="tpl_nice_title">お会いできて光栄です</string>
-    <string name="tpl_nice_text">{name}様　先日は{event}でお会いでき、ありがとうございました。お約束どおり連絡先をお送りします。今後ともよろしくお願いいたします。{my company} {my name}</string>
-    <string name="tpl_info_title">資料のご案内</string>
-    <string name="tpl_info_text">{name}様　{event}ではブースにお立ち寄りいただき、ありがとうございました。お話しした{company}様向けの資料をお送りします。ご不明な点はこちらにご返信ください。{my name}</string>
-    <string name="tpl_meeting_title">打ち合わせのお願い</string>
-    <string name="tpl_meeting_text">{name}様　{event}ではお話しいただきありがとうございました。来週、{company}様のお役に立てる点について20分ほどお電話でお話しできればと存じますが、ご都合はいかがでしょうか。{my company} {my name}</string>
-    <string name="tpl_new_title">新しいテンプレート</string>
-    <string name="tpl_add">テンプレートを追加</string>
-    <string name="tpl_reset">既定のテンプレートに戻す</string>
     <string name="event_report">イベントレポート</string>
     <string name="event_report_share">PDFで共有</string>
     <string name="event_report_leads">リード %1$d件</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">画像の濃さ: %1$d%%</string>
     <string name="banner_crop">バナーを調整</string>
     <string name="banner_crop_help">ドラッグで移動、ピンチで拡大。</string>
+    <string name="settings_country_hint">+ や 00 のない番号に使用</string>
+    <string name="help_country">既定の国番号：国番号なしで電話番号が印刷された名刺があります（例：055 194 3286）。アプリはその番号にこの国の国番号を付けるので、WhatsAppや海外からの通話が使えます。+ や 00 で始まる番号は変更しません。</string>
 </resources>

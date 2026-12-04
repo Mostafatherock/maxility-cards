@@ -400,7 +400,7 @@
     <string name="export_ics">Susulan untuk kalendar (.ics)</string>
     <string name="export_ics_help">Satu susulan bagi setiap kad, dari esok 10:00, selang 15 minit. Dibuka dalam mana-mana kalendar.</string>
     <string name="settings_save_gallery">Simpan foto kad ke Galeri</string>
-    <string name="settings_save_gallery_help">Salinan dalam album “Maxility”</string>
+    <string name="settings_save_gallery_help">Salinan dalam album “Business Cards”</string>
     <string name="sync_section">Penyegerakan awan</string>
     <string name="sync_title">Segerak dengan Google Drive</string>
     <string name="sync_recommended">Disyorkan</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Pilih tarikh</string>
     <string name="remind_clear">Buang peringatan</string>
     <string name="follow_ups">Susulan</string>
-    <string name="copy">Salin</string>
-    <string name="follow_up_message">Mesej susulan</string>
-    <string name="message_templates">Templat mesej</string>
-    <string name="message_templates_row">E-mel dan mesej WhatsApp susulan siap</string>
-    <string name="message_templates_help">Perkataan ini diisi untuk setiap kad: {first name}, {name}, {company}, {event} (projek), {my name}, {my company} (daripada Kad saya).</string>
-    <string name="tpl_nice_title">Gembira bertemu</string>
-    <string name="tpl_nice_text">Hai {first name}, gembira dapat bertemu anda di {event}. Seperti dijanji, ini butiran saya. Mari terus berhubung! {my name}, {my company}</string>
-    <string name="tpl_info_title">Hantar maklumat</string>
-    <string name="tpl_info_text">Hai {first name}, terima kasih kerana singgah di {event}. Saya akan hantar maklumat yang dibincangkan untuk {company}. Ada soalan, balas sahaja di sini. {my name}</string>
-    <string name="tpl_meeting_title">Minta mesyuarat</string>
-    <string name="tpl_meeting_text">Hai {first name}, seronok berbual di {event}. Adakah anda ada 20 minit minggu depan untuk panggilan ringkas tentang cara kami boleh membantu {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Templat baharu</string>
-    <string name="tpl_add">Tambah templat</string>
-    <string name="tpl_reset">Kembali ke templat asal</string>
     <string name="event_report">Laporan acara</string>
     <string name="event_report_share">Kongsi sebagai PDF</string>
     <string name="event_report_leads">%1$d prospek</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Kekuatan imej: %1$d%%</string>
     <string name="banner_crop">Muatkan sepanduk</string>
     <string name="banner_crop_help">Seret untuk alih, cubit untuk zum.</string>
+    <string name="settings_country_hint">Untuk nombor tanpa + atau 00</string>
+    <string name="help_country">Kod negara lalai: sesetengah kad mencetak nombor tanpa kod negara (cth. 055 194 3286). Aplikasi menambah kod negara ini pada nombor tersebut supaya WhatsApp dan panggilan dari luar negara berfungsi. Nombor yang sudah bermula dengan + atau 00 tidak akan diubah.</string>
 </resources>

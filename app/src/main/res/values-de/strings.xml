@@ -401,7 +401,7 @@
     <string name="export_ics">Nachfass-Termine für den Kalender (.ics)</string>
     <string name="export_ics_help">Ein Termin pro Karte, ab morgen 10:00, im 15-Minuten-Abstand. Öffnet in jedem Kalender.</string>
     <string name="settings_save_gallery">Kartenfotos in der Galerie speichern</string>
-    <string name="settings_save_gallery_help">Eine Kopie im Album „Maxility“</string>
+    <string name="settings_save_gallery_help">Eine Kopie im Album „Business Cards“</string>
     <string name="sync_section">Cloud-Synchronisierung</string>
     <string name="sync_title">Mit Google Drive synchronisieren</string>
     <string name="sync_recommended">Empfohlen</string>
@@ -503,20 +503,6 @@
     <string name="remind_pick_date">Datum wählen</string>
     <string name="remind_clear">Erinnerung entfernen</string>
     <string name="follow_ups">Nachfassen</string>
-    <string name="copy">Kopieren</string>
-    <string name="follow_up_message">Nachfass-Nachricht</string>
-    <string name="message_templates">Nachrichtenvorlagen</string>
-    <string name="message_templates_row">Fertige Nachfass-E-Mails und WhatsApp-Nachrichten</string>
-    <string name="message_templates_help">Diese Wörter werden für jede Karte ausgefüllt: {first name}, {name}, {company}, {event} (das Projekt), {my name}, {my company} (aus Meine Karte).</string>
-    <string name="tpl_nice_title">Schön, Sie kennenzulernen</string>
-    <string name="tpl_nice_text">Hallo {first name}, es war schön, Sie bei {event} kennenzulernen. Wie versprochen hier meine Kontaktdaten. Lassen Sie uns in Kontakt bleiben! {my name}, {my company}</string>
-    <string name="tpl_info_title">Infos senden</string>
-    <string name="tpl_info_text">Hallo {first name}, danke für Ihren Besuch bei {event}. Ich schicke Ihnen die besprochenen Informationen für {company}. Bei Fragen antworten Sie einfach hier. {my name}</string>
-    <string name="tpl_meeting_title">Termin vorschlagen</string>
-    <string name="tpl_meeting_text">Hallo {first name}, schön, dass wir bei {event} gesprochen haben. Hätten Sie nächste Woche 20 Minuten für ein kurzes Gespräch, wie wir {company} helfen können? {my name}, {my company}</string>
-    <string name="tpl_new_title">Neue Vorlage</string>
-    <string name="tpl_add">Vorlage hinzufügen</string>
-    <string name="tpl_reset">Zurück zu den fertigen Vorlagen</string>
     <string name="event_report">Messebericht</string>
     <string name="event_report_share">Als PDF teilen</string>
     <string name="event_report_leads">%1$d Kontakte</string>
@@ -579,4 +565,6 @@
     <string name="banner_opacity">Bildstärke: %1$d %%</string>
     <string name="banner_crop">Banner zuschneiden</string>
     <string name="banner_crop_help">Ziehen zum Verschieben, mit zwei Fingern zoomen.</string>
+    <string name="settings_country_hint">Für Nummern ohne + oder 00</string>
+    <string name="help_country">Standard-Ländervorwahl: Manche Karten drucken Nummern ohne Ländervorwahl (z. B. 055 194 3286). Die App ergänzt bei diesen Nummern die Vorwahl dieses Landes, damit WhatsApp und Anrufe aus dem Ausland funktionieren. Nummern, die schon mit + oder 00 beginnen, werden nie geändert.</string>
 </resources>

@@ -400,7 +400,7 @@
     <string name="export_ics">Uppföljningar för kalendern (.ics)</string>
     <string name="export_ics_help">En uppföljning per kort, från i morgon 10:00, med 15 minuters mellanrum. Öppnas i alla kalendrar.</string>
     <string name="settings_save_gallery">Spara kortfoton i galleriet</string>
-    <string name="settings_save_gallery_help">En kopia i albumet ”Maxility”</string>
+    <string name="settings_save_gallery_help">En kopia i albumet ”Business Cards”</string>
     <string name="sync_section">Molnsynk</string>
     <string name="sync_title">Synka med Google Drive</string>
     <string name="sync_recommended">Rekommenderas</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Välj datum</string>
     <string name="remind_clear">Ta bort påminnelse</string>
     <string name="follow_ups">Uppföljningar</string>
-    <string name="copy">Kopiera</string>
-    <string name="follow_up_message">Uppföljningsmeddelande</string>
-    <string name="message_templates">Meddelandemallar</string>
-    <string name="message_templates_row">Färdiga uppföljningsmejl och WhatsApp-meddelanden</string>
-    <string name="message_templates_help">De här orden fylls i för varje kort: {first name}, {name}, {company}, {event} (projektet), {my name}, {my company} (från Mitt kort).</string>
-    <string name="tpl_nice_title">Trevligt att träffas</string>
-    <string name="tpl_nice_text">Hej {first name}, trevligt att träffas på {event}. Som utlovat kommer här mina uppgifter. Vi hörs! {my name}, {my company}</string>
-    <string name="tpl_info_title">Skicka information</string>
-    <string name="tpl_info_text">Hej {first name}, tack för besöket på {event}. Jag skickar informationen vi pratade om för {company}. Har du frågor är det bara att svara här. {my name}</string>
-    <string name="tpl_meeting_title">Föreslå ett möte</string>
-    <string name="tpl_meeting_text">Hej {first name}, kul att vi pratades vid på {event}. Har du 20 minuter nästa vecka för ett kort samtal om hur vi kan hjälpa {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Ny mall</string>
-    <string name="tpl_add">Lägg till mall</string>
-    <string name="tpl_reset">Tillbaka till färdiga mallar</string>
     <string name="event_report">Eventrapport</string>
     <string name="event_report_share">Dela som PDF</string>
     <string name="event_report_leads">%1$d leads</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Bildstyrka: %1$d %%</string>
     <string name="banner_crop">Beskär bannern</string>
     <string name="banner_crop_help">Dra för att flytta, nyp för att zooma.</string>
+    <string name="settings_country_hint">För nummer utan + eller 00</string>
+    <string name="help_country">Standardlandsnummer: vissa kort skriver nummer utan landsnummer (t.ex. 055 194 3286). Appen lägger till landets nummer på dem så att WhatsApp och samtal från utlandet fungerar. Nummer som redan börjar med + eller 00 ändras aldrig.</string>
 </resources>

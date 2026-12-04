@@ -400,7 +400,7 @@
     <string name="export_ics">Nadaljevanja za koledar (.ics)</string>
     <string name="export_ics_help">Eno nadaljevanje na vizitko, od jutri ob 10:00, na 15 minut. Odpre se v vsakem koledarju.</string>
     <string name="settings_save_gallery">Shrani fotografije vizitk v galerijo</string>
-    <string name="settings_save_gallery_help">Kopija v albumu »Maxility«</string>
+    <string name="settings_save_gallery_help">Kopija v albumu »Business Cards«</string>
     <string name="sync_section">Sinhronizacija v oblak</string>
     <string name="sync_title">Sinhroniziraj z Google Drive</string>
     <string name="sync_recommended">Priporočeno</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Izberi datum</string>
     <string name="remind_clear">Odstrani opomnik</string>
     <string name="follow_ups">Za nadaljevanje</string>
-    <string name="copy">Kopiraj</string>
-    <string name="follow_up_message">Sporočilo po srečanju</string>
-    <string name="message_templates">Predloge sporočil</string>
-    <string name="message_templates_row">Pripravljena e-poštna in WhatsApp sporočila</string>
-    <string name="message_templates_help">Te besede se izpolnijo za vsako vizitko: {first name}, {name}, {company}, {event} (projekt), {my name}, {my company} (iz Moje vizitke).</string>
-    <string name="tpl_nice_title">Lepo vas je bilo spoznati</string>
-    <string name="tpl_nice_text">Pozdravljeni {first name}, lepo vas je bilo spoznati na {event}. Kot obljubljeno, pošiljam svoje podatke. Ostaniva v stiku! {my name}, {my company}</string>
-    <string name="tpl_info_title">Pošlji informacije</string>
-    <string name="tpl_info_text">Pozdravljeni {first name}, hvala za obisk na {event}. Pošiljam informacije za {company}, o katerih sva govorila. Za vprašanja kar odgovorite. {my name}</string>
-    <string name="tpl_meeting_title">Predlog sestanka</string>
-    <string name="tpl_meeting_text">Pozdravljeni {first name}, lepo je bilo govoriti na {event}. Bi imeli naslednji teden 20 minut za kratek klic o tem, kako lahko pomagamo {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Nova predloga</string>
-    <string name="tpl_add">Dodaj predlogo</string>
-    <string name="tpl_reset">Nazaj na privzete predloge</string>
     <string name="event_report">Poročilo dogodka</string>
     <string name="event_report_share">Deli kot PDF</string>
     <string name="event_report_leads">Stiki: %1$d</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Moč slike: %1$d %%</string>
     <string name="banner_crop">Prilagodi pasico</string>
     <string name="banner_crop_help">Povlecite za premik, uščipnite za povečavo.</string>
+    <string name="settings_country_hint">Za številke brez + ali 00</string>
+    <string name="help_country">Privzeta koda države: nekatere vizitke navajajo številke brez kode države (npr. 055 194 3286). Aplikacija jim doda kodo te države, da delujeta WhatsApp in klicanje iz tujine. Številk, ki se že začnejo s + ali 00, nikoli ne spremeni.</string>
 </resources>

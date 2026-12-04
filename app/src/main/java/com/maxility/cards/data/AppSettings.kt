@@ -39,7 +39,7 @@ class AppSettings(context: Context) {
         phoneRegion = region; prefs.edit().putString("phoneRegion", region).apply()
     }
 
-    /** Also save a copy of each card photo to the phone's Gallery ("Maxility" album). */
+    /** Also save a copy of each card photo to the phone's Gallery ("Business Cards" album). */
     /** Follow-up and backup reminders (local notifications). */
     var remindersOn by mutableStateOf(prefs.getBoolean("remindersOn", true))
         private set

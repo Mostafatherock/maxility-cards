@@ -400,7 +400,7 @@
     <string name="export_ics">Υπενθυμίσεις για ημερολόγιο (.ics)</string>
     <string name="export_ics_help">Μία υπενθύμιση ανά κάρτα, από αύριο 10:00, ανά 15 λεπτά. Ανοίγει σε κάθε ημερολόγιο.</string>
     <string name="settings_save_gallery">Αποθήκευση φωτογραφιών στη συλλογή</string>
-    <string name="settings_save_gallery_help">Αντίγραφο στο άλμπουμ «Maxility»</string>
+    <string name="settings_save_gallery_help">Αντίγραφο στο άλμπουμ «Business Cards»</string>
     <string name="sync_section">Συγχρονισμός cloud</string>
     <string name="sync_title">Συγχρονισμός με Google Drive</string>
     <string name="sync_recommended">Προτείνεται</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Επιλογή ημερομηνίας</string>
     <string name="remind_clear">Κατάργηση υπενθύμισης</string>
     <string name="follow_ups">Για επικοινωνία</string>
-    <string name="copy">Αντιγραφή</string>
-    <string name="follow_up_message">Μήνυμα επικοινωνίας</string>
-    <string name="message_templates">Πρότυπα μηνυμάτων</string>
-    <string name="message_templates_row">Έτοιμα email και μηνύματα WhatsApp</string>
-    <string name="message_templates_help">Αυτές οι λέξεις συμπληρώνονται για κάθε κάρτα: {first name}, {name}, {company}, {event} (το έργο), {my name}, {my company} (από την κάρτα σας).</string>
-    <string name="tpl_nice_title">Χάρηκα για τη γνωριμία</string>
-    <string name="tpl_nice_text">Γεια σας {first name}, χάρηκα πολύ που γνωριστήκαμε στην {event}. Όπως υποσχέθηκα, σας στέλνω τα στοιχεία μου. Ας μείνουμε σε επαφή! {my name}, {my company}</string>
-    <string name="tpl_info_title">Αποστολή πληροφοριών</string>
-    <string name="tpl_info_text">Γεια σας {first name}, ευχαριστώ για την επίσκεψη στην {event}. Σας στέλνω τις πληροφορίες που συζητήσαμε για την {company}. Για ερωτήσεις, απαντήστε εδώ. {my name}</string>
-    <string name="tpl_meeting_title">Πρόταση συνάντησης</string>
-    <string name="tpl_meeting_text">Γεια σας {first name}, χάρηκα για τη συζήτηση στην {event}. Θα είχατε 20 λεπτά την επόμενη εβδομάδα για μια σύντομη κλήση για το πώς μπορούμε να βοηθήσουμε την {company}; {my name}, {my company}</string>
-    <string name="tpl_new_title">Νέο πρότυπο</string>
-    <string name="tpl_add">Προσθήκη προτύπου</string>
-    <string name="tpl_reset">Επαναφορά έτοιμων προτύπων</string>
     <string name="event_report">Αναφορά εκδήλωσης</string>
     <string name="event_report_share">Κοινοποίηση ως PDF</string>
     <string name="event_report_leads">%1$d επαφές</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Ένταση εικόνας: %1$d%%</string>
     <string name="banner_crop">Προσαρμογή banner</string>
     <string name="banner_crop_help">Σύρετε για μετακίνηση, τσιμπήστε για ζουμ.</string>
+    <string name="settings_country_hint">Για αριθμούς χωρίς + ή 00</string>
+    <string name="help_country">Προεπιλεγμένος κωδικός χώρας: ορισμένες κάρτες γράφουν αριθμούς χωρίς κωδικό χώρας (π.χ. 055 194 3286). Η εφαρμογή προσθέτει σε αυτούς τον κωδικό αυτής της χώρας, ώστε να λειτουργούν το WhatsApp και οι κλήσεις από το εξωτερικό. Οι αριθμοί που ξεκινούν ήδη με + ή 00 δεν αλλάζουν ποτέ.</string>
 </resources>

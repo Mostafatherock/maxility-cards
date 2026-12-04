@@ -400,7 +400,7 @@
     <string name="export_ics">Takvim için takipler (.ics)</string>
     <string name="export_ics_help">Her kart için bir takip, yarın 10:00’dan itibaren 15 dakika arayla. Her takvimde açılır.</string>
     <string name="settings_save_gallery">Kart fotoğraflarını galeriye kaydet</string>
-    <string name="settings_save_gallery_help">“Maxility” albümünde bir kopya</string>
+    <string name="settings_save_gallery_help">“Business Cards” albümünde bir kopya</string>
     <string name="sync_section">Bulut eşitleme</string>
     <string name="sync_title">Google Drive ile eşitle</string>
     <string name="sync_recommended">Önerilen</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Tarih seç</string>
     <string name="remind_clear">Hatırlatıcıyı kaldır</string>
     <string name="follow_ups">Takipler</string>
-    <string name="copy">Kopyala</string>
-    <string name="follow_up_message">Takip mesajı</string>
-    <string name="message_templates">Mesaj şablonları</string>
-    <string name="message_templates_row">Hazır takip e-postaları ve WhatsApp mesajları</string>
-    <string name="message_templates_help">Bu kelimeler her kart için doldurulur: {first name}, {name}, {company}, {event} (proje), {my name}, {my company} (Kartım’dan).</string>
-    <string name="tpl_nice_title">Tanıştığımıza memnun oldum</string>
-    <string name="tpl_nice_text">Merhaba {first name}, {event} etkinliğinde tanıştığımıza çok sevindim. Söz verdiğim gibi iletişim bilgilerim aşağıda. İletişimde kalalım! {my name}, {my company}</string>
-    <string name="tpl_info_title">Bilgi gönder</string>
-    <string name="tpl_info_text">Merhaba {first name}, {event} etkinliğinde uğradığınız için teşekkürler. {company} için konuştuğumuz bilgileri gönderiyorum. Sorunuz olursa buradan yanıtlayın. {my name}</string>
-    <string name="tpl_meeting_title">Toplantı iste</string>
-    <string name="tpl_meeting_text">Merhaba {first name}, {event} etkinliğindeki sohbetimiz çok iyiydi. Gelecek hafta {company} için nasıl yardımcı olabileceğimizi konuşmak üzere 20 dakikalık kısa bir görüşme yapabilir miyiz? {my name}, {my company}</string>
-    <string name="tpl_new_title">Yeni şablon</string>
-    <string name="tpl_add">Şablon ekle</string>
-    <string name="tpl_reset">Hazır şablonlara dön</string>
     <string name="event_report">Etkinlik raporu</string>
     <string name="event_report_share">PDF olarak paylaş</string>
     <string name="event_report_leads">%1$d kişi</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Görsel yoğunluğu: %%%1$d</string>
     <string name="banner_crop">Banner\'ı kırp</string>
     <string name="banner_crop_help">Taşımak için sürükleyin, yakınlaştırmak için iki parmak kullanın.</string>
+    <string name="settings_country_hint">+ veya 00 olmadan yazılmış numaralar için</string>
+    <string name="help_country">Varsayılan ülke kodu: bazı kartlarda numaralar ülke kodu olmadan yazılır (ör. 055 194 3286). Uygulama bu numaralara bu ülkenin kodunu ekler; böylece WhatsApp ve yurt dışından aramalar çalışır. Zaten + veya 00 ile başlayan numaralar asla değiştirilmez.</string>
 </resources>

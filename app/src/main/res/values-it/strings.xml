@@ -401,7 +401,7 @@
     <string name="export_ics">Follow-up per il calendario (.ics)</string>
     <string name="export_ics_help">Un follow-up per biglietto, da domani alle 10:00, ogni 15 minuti. Si apre in qualsiasi calendario.</string>
     <string name="settings_save_gallery">Salva le foto nella galleria</string>
-    <string name="settings_save_gallery_help">Una copia nell’album «Maxility»</string>
+    <string name="settings_save_gallery_help">Una copia nell’album «Business Cards»</string>
     <string name="sync_section">Sincronizzazione cloud</string>
     <string name="sync_title">Sincronizza con Google Drive</string>
     <string name="sync_recommended">Consigliato</string>
@@ -503,20 +503,6 @@
     <string name="remind_pick_date">Scegli una data</string>
     <string name="remind_clear">Rimuovi promemoria</string>
     <string name="follow_ups">Da ricontattare</string>
-    <string name="copy">Copia</string>
-    <string name="follow_up_message">Messaggio di follow-up</string>
-    <string name="message_templates">Modelli di messaggio</string>
-    <string name="message_templates_row">E-mail e messaggi WhatsApp di follow-up pronti</string>
-    <string name="message_templates_help">Queste parole vengono compilate per ogni biglietto: {first name}, {name}, {company}, {event} (il progetto), {my name}, {my company} (dal tuo biglietto).</string>
-    <string name="tpl_nice_title">Piacere di conoscerti</string>
-    <string name="tpl_nice_text">Ciao {first name}, è stato un piacere conoscerti a {event}. Come promesso, ecco i miei contatti. Restiamo in contatto! {my name}, {my company}</string>
-    <string name="tpl_info_title">Invio informazioni</string>
-    <string name="tpl_info_text">Ciao {first name}, grazie per essere passato a {event}. Ti invio le informazioni di cui abbiamo parlato per {company}. Per domande, rispondi pure qui. {my name}</string>
-    <string name="tpl_meeting_title">Proporre un incontro</string>
-    <string name="tpl_meeting_text">Ciao {first name}, è stato bello parlare a {event}. Avresti 20 minuti la prossima settimana per una breve chiamata su come possiamo aiutare {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Nuovo modello</string>
-    <string name="tpl_add">Aggiungi modello</string>
-    <string name="tpl_reset">Torna ai modelli originali</string>
     <string name="event_report">Report dell’evento</string>
     <string name="event_report_share">Condividi in PDF</string>
     <string name="event_report_leads">%1$d contatti</string>
@@ -579,4 +565,6 @@
     <string name="banner_opacity">Intensità immagine: %1$d%%</string>
     <string name="banner_crop">Adatta il banner</string>
     <string name="banner_crop_help">Trascina per spostare, pizzica per ingrandire.</string>
+    <string name="settings_country_hint">Per i numeri stampati senza + o 00</string>
+    <string name="help_country">Prefisso internazionale predefinito: alcuni biglietti riportano i numeri senza prefisso (es. 055 194 3286). L’app aggiunge a quei numeri il prefisso di questo paese, così WhatsApp e le chiamate dall’estero funzionano. I numeri che iniziano già con + o 00 non vengono mai modificati.</string>
 </resources>

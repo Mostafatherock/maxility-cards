@@ -400,7 +400,7 @@
     <string name="export_ics">Напоминания для календаря (.ics)</string>
     <string name="export_ics_help">По одному на визитку, с завтра 10:00, каждые 15 минут. Открывается в любом календаре.</string>
     <string name="settings_save_gallery">Сохранять фото визиток в галерею</string>
-    <string name="settings_save_gallery_help">Копия в альбоме «Maxility»</string>
+    <string name="settings_save_gallery_help">Копия в альбоме «Business Cards»</string>
     <string name="sync_section">Облачная синхронизация</string>
     <string name="sync_title">Синхронизация с Google Диском</string>
     <string name="sync_recommended">Рекомендуется</string>
@@ -502,20 +502,6 @@
     <string name="remind_pick_date">Выбрать дату</string>
     <string name="remind_clear">Удалить напоминание</string>
     <string name="follow_ups">Связаться</string>
-    <string name="copy">Копировать</string>
-    <string name="follow_up_message">Сообщение после встречи</string>
-    <string name="message_templates">Шаблоны сообщений</string>
-    <string name="message_templates_row">Готовые письма и сообщения WhatsApp</string>
-    <string name="message_templates_help">Эти слова подставляются для каждой визитки: {first name}, {name}, {company}, {event} (проект), {my name}, {my company} (из Моей визитки).</string>
-    <string name="tpl_nice_title">Рад знакомству</string>
-    <string name="tpl_nice_text">Здравствуйте, {first name}! Был рад познакомиться на {event}. Как и обещал, отправляю свои контакты. Будем на связи! {my name}, {my company}</string>
-    <string name="tpl_info_title">Отправить информацию</string>
-    <string name="tpl_info_text">Здравствуйте, {first name}! Спасибо, что зашли к нам на {event}. Отправляю информацию для {company}, о которой мы говорили. Если будут вопросы, просто ответьте. {my name}</string>
-    <string name="tpl_meeting_title">Предложить встречу</string>
-    <string name="tpl_meeting_text">Здравствуйте, {first name}! Было приятно пообщаться на {event}. Найдётся ли у вас 20 минут на следующей неделе для короткого звонка о том, чем мы можем помочь {company}? {my name}, {my company}</string>
-    <string name="tpl_new_title">Новый шаблон</string>
-    <string name="tpl_add">Добавить шаблон</string>
-    <string name="tpl_reset">Вернуть готовые шаблоны</string>
     <string name="event_report">Отчёт о мероприятии</string>
     <string name="event_report_share">Отправить PDF</string>
     <string name="event_report_leads">Контактов: %1$d</string>
@@ -578,4 +564,6 @@
     <string name="banner_opacity">Яркость изображения: %1$d%%</string>
     <string name="banner_crop">Обрезать баннер</string>
     <string name="banner_crop_help">Перетащите, чтобы сдвинуть, сведите пальцы для масштаба.</string>
+    <string name="settings_country_hint">Для номеров без + или 00</string>
+    <string name="help_country">Код страны по умолчанию: на некоторых визитках номера напечатаны без кода страны (например, 055 194 3286). Приложение добавляет к ним код этой страны, чтобы работали WhatsApp и звонки из-за границы. Номера, которые уже начинаются с + или 00, никогда не меняются.</string>
 </resources>

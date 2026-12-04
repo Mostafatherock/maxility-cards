@@ -151,14 +151,15 @@ fun SettingsScreen(
             }
 
             // Scanning
-            SettingsSectionTitle(stringResource(R.string.settings_section_scanning), stringResource(R.string.help_scanning)) { ScanAnimation() }
+            SettingsSectionTitle(stringResource(R.string.settings_section_scanning), stringResource(R.string.help_scanning) + "\n\n" + stringResource(R.string.help_country)) { ScanAnimation() }
             SectionBox {
                 SettingsRow(Icons.Filled.PhotoCamera, stringResource(R.string.settings_start_title),
                     stringResource(if (settings.startOnCamera) R.string.start_camera else R.string.start_home), onClick = { dialog = "start" })
                 SettingsRow(Icons.Filled.PanTool, stringResource(R.string.settings_skip_title),
                     stringResource(if (settings.skipSide == SkipSide.Right) R.string.side_right else R.string.side_left),
                     divider = true, onClick = { dialog = "skip" })
-                SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title), countryLabel(settings.phoneRegion),
+                SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title),
+                    countryLabel(settings.phoneRegion) + "\n" + stringResource(R.string.settings_country_hint),
                     divider = true, onClick = { dialog = "country" })
                 SettingsRow(Icons.Filled.Language, stringResource(R.string.settings_languages_title),
                     cardLanguagesLabel(settings.cardScripts), divider = true, onClick = { dialog = "scripts" })
@@ -171,20 +172,6 @@ fun SettingsScreen(
                         ownKey?.let { "${it.provider.label} · ${it.model}" } ?: stringResource(R.string.own_ai_not_set),
                         divider = true, onClick = { dialog = "ownai" })
                 }
-            }
-
-            // My card
-            SettingsSectionTitle(stringResource(R.string.settings_section_my_card), stringResource(R.string.help_my_card)) { QrAnimation() }
-            SectionBox {
-                val card = myCard.card
-                SettingsRow(Icons.Filled.QrCode, stringResource(R.string.settings_my_card_qr),
-                    if (card.qrVisible) stringResource(R.string.settings_qr_shown, card.qrSize.coerceIn(25, 100)) else stringResource(R.string.settings_qr_hidden),
-                    onClick = { dialog = "qr" })
-                SettingsRow(Icons.Filled.Textsms, stringResource(R.string.message_templates), stringResource(R.string.message_templates_row),
-                    divider = true, onClick = { dialog = "templates" })
-                SettingsRow(Icons.Filled.Palette, stringResource(R.string.settings_my_card_icons),
-                    stringResource(if (card.brandIcons) R.string.icons_brand else R.string.icons_card),
-                    divider = true, onClick = { dialog = "icons" })
             }
 
             // Notifications
@@ -436,17 +423,6 @@ fun SettingsScreen(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
-        )
-        "templates" -> MessageTemplatesDialog { dialog = null }
-        "icons" -> ChoiceDialog(
-            stringResource(R.string.settings_my_card_icons), stringResource(R.string.settings_my_card_icons_help),
-            listOf(false to stringResource(R.string.icons_card), true to stringResource(R.string.icons_brand)),
-            myCard.card.brandIcons, onDismiss = { dialog = null }) { myCard.save(myCard.card.copy(brandIcons = it)) }
-        "qr" -> AlertDialog(
-            onDismissRequest = { dialog = null },
-            title = { Text(stringResource(R.string.settings_my_card_qr)) },
-            text = { QrSizeControl(myCard.card, onChange = myCard::save) },
             confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
         )
     }
