@@ -624,4 +624,5 @@
     <string name="feedback_sent">Grazie! Il tuo messaggio è stato inviato.</string>
     <string name="feedback_failed">Invio non riuscito. Controlla la connessione a internet e riprova.</string>
     <string name="feedback_privacy">Inviato con la versione dell’app, la versione di Android e il modello del telefono. Nient’altro dal tuo telefono.</string>
+    <string name="feedback_unavailable">Non è possibile inviare feedback da questa versione dell’app. Scrivi a support@maxility.com.</string>
 </resources>

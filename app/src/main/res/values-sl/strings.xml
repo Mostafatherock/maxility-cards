@@ -623,4 +623,5 @@
     <string name="feedback_sent">Hvala! Tvoje sporočilo je bilo poslano.</string>
     <string name="feedback_failed">Pošiljanje ni uspelo. Preveri internetno povezavo in poskusi znova.</string>
     <string name="feedback_privacy">Pošlje se z različico aplikacije, različico Androida in modelom telefona. Nič drugega s tvojega telefona.</string>
+    <string name="feedback_unavailable">Iz te različice aplikacije ni mogoče poslati povratnih informacij. Piši na support@maxility.com.</string>
 </resources>

@@ -623,4 +623,5 @@
     <string name="feedback_sent">ありがとうございます！メッセージを送信しました。</string>
     <string name="feedback_failed">送信できませんでした。インターネット接続を確認してもう一度お試しください。</string>
     <string name="feedback_privacy">アプリのバージョン、Android のバージョン、端末の機種と一緒に送信されます。それ以外の情報は送信されません。</string>
+    <string name="feedback_unavailable">このバージョンのアプリからはフィードバックを送信できません。support@maxility.com までメールでお送りください。</string>
 </resources>

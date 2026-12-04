@@ -623,4 +623,5 @@
     <string name="feedback_sent">Dziękujemy! Twoja wiadomość została wysłana.</string>
     <string name="feedback_failed">Nie udało się wysłać. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="feedback_privacy">Wysyłane z wersją aplikacji, wersją Androida i modelem telefonu. Nic więcej z Twojego telefonu.</string>
+    <string name="feedback_unavailable">Z tej wersji aplikacji nie można wysłać opinii. Napisz na support@maxility.com.</string>
 </resources>

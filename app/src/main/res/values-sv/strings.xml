@@ -623,4 +623,5 @@
     <string name="feedback_sent">Tack! Ditt meddelande har skickats.</string>
     <string name="feedback_failed">Det gick inte att skicka. Kontrollera internetanslutningen och försök igen.</string>
     <string name="feedback_privacy">Skickas med appversion, Android-version och telefonmodell. Inget annat från din telefon.</string>
+    <string name="feedback_unavailable">Feedback kan inte skickas från den här versionen av appen. Mejla support@maxility.com.</string>
 </resources>

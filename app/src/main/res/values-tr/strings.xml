@@ -623,4 +623,5 @@
     <string name="feedback_sent">Teşekkürler! Mesajın gönderildi.</string>
     <string name="feedback_failed">Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.</string>
     <string name="feedback_privacy">Uygulama sürümü, Android sürümü ve telefon modeliyle birlikte gönderilir. Telefonundan başka hiçbir şey gönderilmez.</string>
+    <string name="feedback_unavailable">Bu uygulama sürümünden geri bildirim gönderilemez. Lütfen support@maxility.com adresine yaz.</string>
 </resources>

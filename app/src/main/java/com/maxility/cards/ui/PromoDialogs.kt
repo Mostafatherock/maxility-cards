@@ -103,13 +103,13 @@ fun FeedbackDialog(onDismiss: () -> Unit) {
     var message by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    var sent by remember { mutableStateOf<Boolean?>(null) }
+    var sent by remember { mutableStateOf<Feedback.Result?>(null) }
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(stringResource(R.string.feedback_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (sent == true) {
+                if (sent == Feedback.Result.Sent) {
                     Text(stringResource(R.string.feedback_sent), style = MaterialTheme.typography.bodyLarge)
                 } else {
                     OutlinedTextField(
@@ -126,12 +126,13 @@ fun FeedbackDialog(onDismiss: () -> Unit) {
                     )
                     Text(stringResource(R.string.feedback_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (busy) CircularProgressIndicator()
-                    if (sent == false) Text(stringResource(R.string.feedback_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (sent == Feedback.Result.Offline) Text(stringResource(R.string.feedback_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (sent == Feedback.Result.Unavailable) Text(stringResource(R.string.feedback_unavailable), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         },
         confirmButton = {
-            if (sent == true) TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
+            if (sent == Feedback.Result.Sent) TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
             else TextButton(
                 enabled = !busy && message.isNotBlank(),
                 onClick = {
@@ -143,6 +144,6 @@ fun FeedbackDialog(onDismiss: () -> Unit) {
                 },
             ) { Text(stringResource(R.string.feedback_send)) }
         },
-        dismissButton = { if (sent != true) TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { if (sent != Feedback.Result.Sent) TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.cancel)) } },
     )
 }

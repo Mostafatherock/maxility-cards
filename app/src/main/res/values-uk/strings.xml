@@ -623,4 +623,5 @@
     <string name="feedback_sent">Дякуємо! Ваше повідомлення надіслано.</string>
     <string name="feedback_failed">Не вдалося надіслати. Перевірте підключення до інтернету та спробуйте ще раз.</string>
     <string name="feedback_privacy">Надсилається разом із версією застосунку, версією Android і моделлю телефона. Більше нічого з вашого телефона.</string>
+    <string name="feedback_unavailable">З цієї версії застосунку не можна надіслати відгук. Напишіть на support@maxility.com.</string>
 </resources>

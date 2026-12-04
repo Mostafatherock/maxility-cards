@@ -623,4 +623,5 @@
     <string name="feedback_sent">Mulțumim! Mesajul tău a fost trimis.</string>
     <string name="feedback_failed">Nu s-a putut trimite. Verifică conexiunea la internet și încearcă din nou.</string>
     <string name="feedback_privacy">Se trimite cu versiunea aplicației, versiunea Android și modelul telefonului. Nimic altceva de pe telefonul tău.</string>
+    <string name="feedback_unavailable">Feedbackul nu poate fi trimis din această versiune a aplicației. Scrie la support@maxility.com.</string>
 </resources>

@@ -623,4 +623,5 @@
     <string name="feedback_sent">Ευχαριστούμε! Το μήνυμά σας στάλθηκε.</string>
     <string name="feedback_failed">Η αποστολή απέτυχε. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="feedback_privacy">Αποστέλλεται μαζί με την έκδοση της εφαρμογής, την έκδοση Android και το μοντέλο του τηλεφώνου. Τίποτα άλλο από το τηλέφωνό σας.</string>
+    <string name="feedback_unavailable">Δεν είναι δυνατή η αποστολή σχολίων από αυτή την έκδοση της εφαρμογής. Γράψτε στο support@maxility.com.</string>
 </resources>

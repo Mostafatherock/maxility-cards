@@ -623,4 +623,5 @@
     <string name="feedback_sent">Bedankt! Je bericht is verstuurd.</string>
     <string name="feedback_failed">Versturen lukt niet. Controleer je internetverbinding en probeer het opnieuw.</string>
     <string name="feedback_privacy">Wordt verstuurd met de appversie, Android-versie en het telefoonmodel. Verder niets van je telefoon.</string>
+    <string name="feedback_unavailable">Feedback versturen kan niet vanuit deze versie van de app. Mail naar support@maxility.com.</string>
 </resources>

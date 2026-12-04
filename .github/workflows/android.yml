@@ -58,7 +58,11 @@ jobs:
           else
             echo "No signing key in Secrets: using the temporary debug key"
           fi
-          if [ -n "$GOOGLE_SERVICES_JSON" ]; then echo "$GOOGLE_SERVICES_JSON" > app/google-services.json; echo "AI features on"; fi
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json; echo "Firebase settings added (promo codes, feedback)"
+          else
+            echo "::warning::No GOOGLE_SERVICES_JSON secret: promo codes and feedback won't work in this build"
+          fi
       - name: Build APK
         env:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}

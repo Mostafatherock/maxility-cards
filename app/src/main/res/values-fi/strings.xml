@@ -623,4 +623,5 @@
     <string name="feedback_sent">Kiitos! Viestisi on lähetetty.</string>
     <string name="feedback_failed">Lähetys ei onnistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="feedback_privacy">Lähetetään sovelluksen version, Android-version ja puhelinmallin kanssa. Ei mitään muuta puhelimestasi.</string>
+    <string name="feedback_unavailable">Palautetta ei voi lähettää tästä sovelluksen versiosta. Lähetä sähköpostia osoitteeseen support@maxility.com.</string>
 </resources>

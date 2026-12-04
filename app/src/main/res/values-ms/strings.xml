@@ -623,4 +623,5 @@
     <string name="feedback_sent">Terima kasih! Mesej anda telah dihantar.</string>
     <string name="feedback_failed">Tidak dapat dihantar. Semak sambungan internet dan cuba lagi.</string>
     <string name="feedback_privacy">Dihantar bersama versi aplikasi, versi Android dan model telefon. Tiada apa-apa lagi dari telefon anda.</string>
+    <string name="feedback_unavailable">Maklum balas tidak boleh dihantar dari versi aplikasi ini. Sila e-mel support@maxility.com.</string>
 </resources>

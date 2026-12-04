@@ -623,4 +623,5 @@
     <string name="feedback_sent">謝謝！你的留言已傳送。</string>
     <string name="feedback_failed">傳送失敗。請檢查網路連線後再試一次。</string>
     <string name="feedback_privacy">會連同應用程式版本、Android 版本和手機型號一起傳送，不會傳送手機上的其他內容。</string>
+    <string name="feedback_unavailable">此版本的應用程式無法傳送意見回饋。請寄電子郵件至 support@maxility.com。</string>
 </resources>

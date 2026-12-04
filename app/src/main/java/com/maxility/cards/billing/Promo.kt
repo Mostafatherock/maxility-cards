@@ -131,8 +131,10 @@ class PromoCodes(private val context: Context) {
 
 /** The feedback form: saved to Firestore `feedback` (read in the Firebase console). */
 object Feedback {
-    suspend fun send(context: Context, message: String, email: String): Boolean {
-        if (!Cloud.available(context)) return false
+    enum class Result { Sent, Offline, Unavailable }
+
+    suspend fun send(context: Context, message: String, email: String): Result {
+        if (!Cloud.available(context)) return Result.Unavailable
         return try {
             val uid = Cloud.uid()
             // Without a connection Firestore keeps the message and sends it later, so waiting is capped.
@@ -149,9 +151,9 @@ object Feedback {
                     "language" to Locale.getDefault().toLanguageTag(),
                 ),
             ).await() }
-            true
+            Result.Sent
         } catch (e: Exception) {
-            false
+            Result.Offline
         }
     }
 }

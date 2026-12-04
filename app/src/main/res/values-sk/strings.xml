@@ -623,4 +623,5 @@
     <string name="feedback_sent">Ďakujeme! Vaša správa bola odoslaná.</string>
     <string name="feedback_failed">Odoslanie zlyhalo. Skontrolujte pripojenie na internet a skúste to znova.</string>
     <string name="feedback_privacy">Odošle sa s verziou aplikácie, verziou Androidu a modelom telefónu. Nič iné z vášho telefónu.</string>
+    <string name="feedback_unavailable">Z tejto verzie aplikácie nemožno odoslať spätnú väzbu. Napíšte na support@maxility.com.</string>
 </resources>

@@ -623,4 +623,5 @@
     <string name="feedback_sent">Köszönjük! Az üzeneted elküldtük.</string>
     <string name="feedback_failed">A küldés nem sikerült. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
     <string name="feedback_privacy">Az alkalmazás verziójával, az Android verziójával és a telefon típusával együtt küldjük. Mást nem a telefonodról.</string>
+    <string name="feedback_unavailable">Az alkalmazás ezen verziójából nem küldhető visszajelzés. Írj a support@maxility.com címre.</string>
 </resources>
