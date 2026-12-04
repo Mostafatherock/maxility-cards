@@ -896,5 +896,7 @@ Some cards list 6+ numbers; the app keeps 5 and can drop the important one (e.g.
   "UAE | KSA | QATAR | OMAN" kept out of the address, address lines next to the address kept), with tests.
 - **Small changes:** follow-up message templates removed; Gallery album "Business Cards"; "Default country code"
   explained (hint + Scanning help); My card QR and icon settings moved to the My card edit screen.
-- **Store graphics** re-rendered in Blue with "Batch" mode (the 512 px icon waits for the owner's icon).
-- **App icon:** waiting for the owner to attach the image file.
+- **Store graphics** re-rendered in Blue with "Batch" mode; the 512 px icon now comes from the owner's design.
+- **App icon** (status: test): the owner's design redrawn as vector shapes (`tools/app-icon/make_icon.py`): adaptive
+  icon with a black background and the card in front, themed one-colour icon (Android 13+), Play Store 512 px icon as a
+  full black square, logo with transparent corners in `website/`. No white corners anywhere.
