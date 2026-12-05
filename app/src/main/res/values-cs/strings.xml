@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Z této verze aplikace nelze odeslat zpětnou vazbu. Napište na support@maxility.com.</string>
     <string name="scan_hold_still">Držte telefon v klidu…</string>
     <string name="scan_glare">Na kartě je odlesk: trochu ji nakloňte</string>
-    <string name="photo_larger_upgrade">Chcete obrázek větší? Přejděte na vyšší plán</string>
 </resources>

@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Az alkalmazás ezen verziójából nem küldhető visszajelzés. Írj a support@maxility.com címre.</string>
     <string name="scan_hold_still">Tartsa mozdulatlanul…</string>
     <string name="scan_glare">Tükröződés a kártyán: döntse meg kicsit</string>
-    <string name="photo_larger_upgrade">Nagyobban szeretné látni a képet? Váltson nagyobb csomagra</string>
 </resources>

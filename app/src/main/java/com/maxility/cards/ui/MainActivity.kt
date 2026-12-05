@@ -217,7 +217,6 @@ class MainActivity : AppCompatActivity() {
                             ai = app.ai,
                             userBusiness = app.settings.userBusiness,
                             onAiPack = { nav.navigate("aipack") },
-                            onPlans = { nav.navigate("plans") },
                         )
                     }
                 }

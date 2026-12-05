@@ -653,5 +653,4 @@
     <string name="feedback_unavailable">Feedback can’t be sent from this version of the app. Please email support@maxility.com.</string>
     <string name="scan_hold_still">Hold still…</string>
     <string name="scan_glare">Glare on the card: tilt it a little</string>
-    <string name="photo_larger_upgrade">Want to see the image larger? Upgrade</string>
 </resources>

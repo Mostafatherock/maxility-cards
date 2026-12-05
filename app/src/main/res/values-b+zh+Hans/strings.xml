@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">此版本的应用无法发送反馈。请发邮件至 support@maxility.com。</string>
     <string name="scan_hold_still">请保持不动…</string>
     <string name="scan_glare">名片有反光：请稍微倾斜</string>
-    <string name="photo_larger_upgrade">想查看更大的图片？请升级</string>
 </resources>

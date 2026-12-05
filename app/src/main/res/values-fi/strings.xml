@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Palautetta ei voi lähettää tästä sovelluksen versiosta. Lähetä sähköpostia osoitteeseen support@maxility.com.</string>
     <string name="scan_hold_still">Pidä puhelin paikallaan…</string>
     <string name="scan_glare">Kortissa heijastus: kallista sitä hieman</string>
-    <string name="photo_larger_upgrade">Haluatko nähdä kuvan isompana? Päivitä</string>
 </resources>

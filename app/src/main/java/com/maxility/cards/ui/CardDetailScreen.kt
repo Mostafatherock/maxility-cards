@@ -145,8 +145,6 @@ fun CardDetailScreen(
     ai: AiService? = null,
     userBusiness: String = "",
     onAiPack: () -> Unit = {},
-    /** Opens the plans (free plan: "Want to see the image larger? Upgrade"). */
-    onPlans: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -509,10 +507,7 @@ fun CardDetailScreen(
 
     showPhoto?.let { path ->
         val photos = listOf(card.imagePath, card.backImagePath).filter { it.isNotEmpty() }
-        // Free plan in the Google Play version: small photo + upgrade line (owner 5 Dec).
-        if (!fullShare && com.maxility.cards.BuildConfig.STORE_EDITION)
-            SmallPhotoDialog(photos, onUpgrade = { showPhoto = null; onPlans() }, onClose = { showPhoto = null })
-        else PhotoViewer(photos, startIndex = photos.indexOf(path).coerceAtLeast(0), secure = !fullShare, onClose = { showPhoto = null })
+        PhotoViewer(photos, startIndex = photos.indexOf(path).coerceAtLeast(0), secure = !fullShare, onClose = { showPhoto = null })
     }
 
     if (pickingProject) {

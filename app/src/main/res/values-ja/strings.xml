@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">このバージョンのアプリからはフィードバックを送信できません。support@maxility.com までメールでお送りください。</string>
     <string name="scan_hold_still">そのまま動かさないでください…</string>
     <string name="scan_glare">名刺が反射しています：少し傾けてください</string>
-    <string name="photo_larger_upgrade">画像を大きく表示しますか？アップグレード</string>
 </resources>

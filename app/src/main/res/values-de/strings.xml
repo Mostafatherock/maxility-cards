@@ -627,5 +627,4 @@
     <string name="feedback_unavailable">Feedback kann aus dieser Version der App nicht gesendet werden. Bitte schreib an support@maxility.com.</string>
     <string name="scan_hold_still">Ruhig halten…</string>
     <string name="scan_glare">Spiegelung auf der Karte: etwas neigen</string>
-    <string name="photo_larger_upgrade">Bild größer sehen? Upgrade</string>
 </resources>

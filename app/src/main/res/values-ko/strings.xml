@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">이 버전의 앱에서는 피드백을 보낼 수 없습니다. support@maxility.com으로 이메일을 보내 주세요.</string>
     <string name="scan_hold_still">움직이지 마세요…</string>
     <string name="scan_glare">명함에 빛 반사: 조금 기울이세요</string>
-    <string name="photo_larger_upgrade">이미지를 크게 보시겠어요? 업그레이드</string>
 </resources>

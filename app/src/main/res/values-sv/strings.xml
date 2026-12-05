@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Feedback kan inte skickas från den här versionen av appen. Mejla support@maxility.com.</string>
     <string name="scan_hold_still">Håll telefonen stilla…</string>
     <string name="scan_glare">Reflex på kortet: luta det lite</string>
-    <string name="photo_larger_upgrade">Vill du se bilden större? Uppgradera</string>
 </resources>

@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Iz ove verzije aplikacije ne mogu se slati povratne informacije. Piši na support@maxility.com.</string>
     <string name="scan_hold_still">Držite mirno…</string>
     <string name="scan_glare">Odsjaj na kartici: malo je nagnite</string>
-    <string name="photo_larger_upgrade">Želite veću sliku? Nadogradite</string>
 </resources>

@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Из этой версии приложения нельзя отправить отзыв. Напишите на support@maxility.com.</string>
     <string name="scan_hold_still">Не двигайте телефон…</string>
     <string name="scan_glare">Блик на визитке: слегка наклоните её</string>
-    <string name="photo_larger_upgrade">Хотите увидеть изображение крупнее? Перейдите на тариф выше</string>
 </resources>

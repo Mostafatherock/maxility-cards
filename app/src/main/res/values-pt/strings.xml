@@ -627,5 +627,4 @@
     <string name="feedback_unavailable">Não é possível enviar comentários a partir desta versão da app. Escreva para support@maxility.com.</string>
     <string name="scan_hold_still">Mantenha imóvel…</string>
     <string name="scan_glare">Reflexo no cartão: incline-o um pouco</string>
-    <string name="photo_larger_upgrade">Quer ver a imagem maior? Faça upgrade</string>
 </resources>

@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Feedback kan ikke sendes fra denne version af appen. Skriv til support@maxility.com.</string>
     <string name="scan_hold_still">Hold telefonen stille…</string>
     <string name="scan_glare">Genskin på kortet: vip det lidt</string>
-    <string name="photo_larger_upgrade">Vil du se billedet større? Opgrader</string>
 </resources>

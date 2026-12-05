@@ -626,5 +626,4 @@
     <string name="feedback_unavailable">Δεν είναι δυνατή η αποστολή σχολίων από αυτή την έκδοση της εφαρμογής. Γράψτε στο support@maxility.com.</string>
     <string name="scan_hold_still">Κρατήστε σταθερά…</string>
     <string name="scan_glare">Αντανάκλαση στην κάρτα: γείρετέ τη λίγο</string>
-    <string name="photo_larger_upgrade">Θέλετε να δείτε την εικόνα μεγαλύτερη; Αναβάθμιση</string>
 </resources>
