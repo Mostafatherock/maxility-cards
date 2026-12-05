@@ -88,6 +88,8 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec (to test); several frames, edge flattening, clean-up still to do | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
+| [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
+| [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | Idea | ~0.05–0.1M |
 
 <a id="scan-reliability"></a>
 
@@ -117,6 +119,36 @@ button for Google's Document Scanner on hard cards. App in Arabic: owner said ye
 
 Built 5 Dec, then taken out the same day: the owner wanted to see how it looks first, and no picture could be
 shown, so the card photo stays full size and full resolution for every plan (free plan: screenshots blocked).
+
+<a id="ai-card-reading"></a>
+
+## AI card reading (like Covve): right the first time (owner 5 Dec, App server chat)
+
+Covve read the owner's hardest card exactly on the first scan. It uses a vision AI that looks at the whole card
+like a person (icon = WhatsApp, stylised word = company, two big lines = one name). Our offline reading (phone
+OCR + rules) can't match that on unusual designs. Card reading only: voice notes and research stay off.
+
+1. **Private proof first:** run Gemini on the owner's 19 card photos and show the results (needs a free Gemini
+   key from Google AI Studio, given through the secure form).
+2. **If good:** AI card reading on the current free Firebase plan with Firebase AI Logic (Gemini free tier, a
+   daily limit for the whole project, roughly a few hundred to ~1,000 requests a day). Owner and trusted
+   testers only. Offline reading stays as the backup.
+3. **Before the public launch:** Gemini paid tier (the free tier may let Google use the card details), Blaze plan
+   with a $10–20 monthly budget limit, privacy policy and data safety updated. About 0.1 cent or less per card.
+
+Open decision: AI on every scan for all plans (inside the card limits), or only when the offline reading looks
+poor, or paid plans only. Note: the "~1,600 researches a month" figure is the free Google Search allowance for
+lead research, not credits for scanning.
+
+<a id="usage-analytics"></a>
+
+## Usage tracking and conversions (owner 5 Dec)
+
+Google Analytics for Firebase (GA4 for apps, free, works on the Spark plan) plus Crashlytics, store edition
+only. Active users, retention, funnels and key events (first scan → 5th card → plans viewed → promo code /
+purchase), feature use, retakes and edits after a scan, crashes. Never any card contents. Settings switch
+"Share usage statistics"; privacy policy and data safety updated. Owner: turn on Google Analytics for the
+Firebase project.
 
 <a id="tap-to-contact"></a>
 
