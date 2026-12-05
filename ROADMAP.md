@@ -86,6 +86,35 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Pricing: free plan, Event Pass, Yearly, Lifetime](#pricing) | Built | n/a |
 | [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
+| [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec (to test); several frames, edge flattening, clean-up still to do | ~0.2–0.4M |
+| [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Built 5 Dec (to test) | ~0.05–0.1M |
+
+<a id="scan-reliability"></a>
+
+## Scan reliability: same card, same result (owner 4–5 Dec)
+
+Built 5 Dec (to test on the phone):
+
+- No "This card contains …" language notice and no "X numbers detected, X not read" warnings.
+- A new shot replaces the reading; two shots are never added together.
+- "Card languages" removed from Settings; Arabic is always read and kept only when it is real Arabic.
+- Icons in front of lines (read as random letters) are stripped; a name over two lines is joined; social
+  handles on the back become Facebook / Instagram / LinkedIn; spaced-out websites are joined.
+- Camera: best quality; after the shutter it waits up to 1.5 s for the phone to be still and the picture
+  sharp ("Hold still…"); glare hint ("Glare on the card: tilt it a little"); the card outline turns the app
+  colour when ready; a line sweeps over the photo while reading (still with "Remove animations").
+- Tests from the owner's card layouts, with made-up details.
+
+Still to do: read several frames, find the card's edges and flatten it, clean the picture before reading,
+an outline that snaps to the card's corners. Open decision: the app itself in Arabic.
+
+<a id="free-photo-size"></a>
+
+## Free plan: smaller card photo + "see it larger" upgrade (owner 5 Dec)
+
+Google Play version, free plan: the card photo opens small and at low resolution, with "Want to see the image
+larger? Upgrade" (opens the plans). Screenshots blocked. Paid plans, promo codes and the personal edition keep
+the full viewer; the after-scan check stays full size.
 
 <a id="tap-to-contact"></a>
 
