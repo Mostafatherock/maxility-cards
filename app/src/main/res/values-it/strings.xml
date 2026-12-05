@@ -172,7 +172,6 @@
     <string name="voice_memo">Nota vocale</string>
     <string name="voice_recorded">Nota vocale registrata ✓ (tocca per rifare)</string>
     <string name="settings_languages_title">Lingue dei biglietti</string>
-    <string name="settings_languages_help">I biglietti in alfabeto latino (inglese, tedesco, francese, spagnolo…) e in cinese vengono sempre letti. Leggi anche:</string>
     <string name="language_ready">Lingua scaricata e pronta</string>
     <string name="duplicate_title">Già scansionato</string>
     <string name="duplicate_saved_on">Salvato il %1$s</string>

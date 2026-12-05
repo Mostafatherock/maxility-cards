@@ -16,7 +16,7 @@ Met someone at an exhibition? Snap their business card and hand it straight back
 • Several cards in a row with batch scan, front and back, one-handed
 • QR codes, digital (vCard) cards and NFC cards / phones, or import a card photo
 • Social profiles, even when the card only shows the logo next to the handle
-• Reads cards in English, German, French, Spanish, Portuguese, Italian and more, plus Chinese and Arabic
+• Reads cards in English, German, French, Spanish, Portuguese, Italian and more
 
 🎙️ NOTES AND TAGS ON THE SPOT
 • After each scan, tag the lead (Hot, Warm, Cold or your own) and record a voice note or type a quick note

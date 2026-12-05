@@ -9,7 +9,6 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognizer
-import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
@@ -21,14 +20,6 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
-
-/**
- * Writing systems that need their own reader. Chinese is bundled and always read (with ML Kit);
- * Arabic (Tesseract, bundled model) is read when switched on in Settings → Card languages.
- */
-enum class CardScript(val bundled: Boolean) {
-    Chinese(true), Arabic(false);
-}
 
 /**
  * What was read from one side of a card. [languages]: languages found (language codes, e.g. "zh", "de");
@@ -60,17 +51,12 @@ data class ScanResult(
  * round-trip: a typical card is read in well under a second.
  */
 class CardScanner(
-    /** Extra writing systems switched on in Settings (Arabic). */
-    private val extraScripts: () -> Set<CardScript> = { emptySet() },
     /** Optional logo / phone-icon reader (bundled model); null reads cards exactly as before. */
     private val icons: IconDetector? = null,
-    /** Arabic reader (Tesseract); null when it couldn't be set up. */
-    private val arabic: () -> ArabicReader? = { null },
     /** Default country (Settings), used to check that phone numbers are real. */
     private val region: () -> String? = { null },
 ) {
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    private val chinese: TextRecognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val barcodeScanner = BarcodeScanning.getClient(
         BarcodeScannerOptions.Builder()
             .setBarcodeFormats(
@@ -93,26 +79,13 @@ class CardScanner(
         val start = System.currentTimeMillis()
         val image = InputImage.fromBitmap(bitmap, rotationDegrees)
         val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
-        // Latin and Chinese readers run side by side; the Chinese result is kept when the card has Han characters.
-        val latin = async { textRecognizer.process(image).await() }
-        val zh = async { runCatching { chinese.process(image).await() }.getOrNull() }
-        val arabicLines = async(kotlinx.coroutines.Dispatchers.Default) {
-            if (CardScript.Arabic in extraScripts()) arabic()?.read(if (rotationDegrees == 0) bitmap else rotate(bitmap, rotationDegrees)).orEmpty() else emptyList()
-        }
-        val zhText = zh.await()
-        val latinText = latin.await()
-        // With Chinese on the card, the Chinese reader's lines are added to the Latin reader's (which is better at
-        // Latin text), so a Chinese card never makes the English lines worse.
-        val hasHan = zhText != null && HAN.containsMatchIn(zhText.text)
-        val texts: List<Text> = listOfNotNull(latinText, zhText?.takeIf { hasHan })
-        val ar = arabicLines.await()
-        val (languages0, unreadable) = languagesOf(texts, CardScript.Arabic in extraScripts())
-        val languages = if (ar.isNotEmpty()) languages0 + "ar" else languages0
+        // Only the Latin-letter reader (English, French, German, Spanish, Turkish, Malay ...). The Chinese and
+        // Arabic readers were taken out (owner 5 Dec): on English cards they turned icons and logos into made-up
+        // lines ("团", phone numbers backwards) that replaced the real ones.
+        val latinText = textRecognizer.process(image).await()
+        val texts: List<Text> = listOf(latinText)
+        val (languages, unreadable) = languagesOf(texts, false)
         var lines = linesOf(latinText)
-        if (hasHan) {
-            val han = linesOf(zhText!!).filter { HAN.containsMatchIn(it.text) }
-            lines = lines.filterNot { l -> han.any { h -> overlaps(h, l) } } + han
-        }
         // Little text read (pale, pressed or glossy card, or held sideways): try a contrast-boosted copy, then
         // the photo turned 90° / 270°, and keep whichever reads the most.
         if (lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } < 4) {
@@ -121,8 +94,6 @@ class CardScanner(
                 if (alt.sumOf { it.text.length } > lines.sumOf { it.text.length } * 1.3) lines = alt
             }
         }
-        // Arabic lines replace whatever the Latin reader made of the same spot.
-        if (ar.isNotEmpty()) lines = lines.filterNot { l -> ar.any { a -> overlaps(a, l) } } + ar
         // Logos next to handles / numbers (Instagram + "@name", WhatsApp + number) become labels the parser understands.
         icons?.let { d ->
             val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
@@ -130,7 +101,7 @@ class CardScanner(
             )
             lines = runCatching { d.label(lines, upright) }.getOrDefault(lines)
         }
-        SideScan(lines, barcodeJob.await(), (texts.map { it.text } + ar.map { it.text }).joinToString("\n"), System.currentTimeMillis() - start, languages, unreadable)
+        SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start, languages, unreadable)
     }
 
     suspend fun scan(bitmap: Bitmap, rotationDegrees: Int, customFields: List<String> = emptyList()): ScanResult =
@@ -230,7 +201,6 @@ class CardScanner(
         private val HANGUL = Regex("[\\uAC00-\\uD7AF\\u1100-\\u11FF]")
         private val DEVANAGARI = Regex("[\\u0900-\\u097F]")
         private val KANA = Regex("[\\u3040-\\u30FF]")
-        private val ARABIC = ArabicReader.ARABIC
         private val HAN = Regex("[\\u4E00-\\u9FFF\\u3400-\\u4DBF]")
         private val URL_IN_TEXT = Regex("""(?i)\b(https?://\S+|www\.\S+)""")
 

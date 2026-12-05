@@ -171,7 +171,6 @@
     <string name="voice_memo">Φωνητική σημείωση</string>
     <string name="voice_recorded">Η φωνητική σημείωση ηχογραφήθηκε ✓ (πατήστε για επανάληψη)</string>
     <string name="settings_languages_title">Γλώσσες καρτών</string>
-    <string name="settings_languages_help">Οι κάρτες με λατινικό αλφάβητο (αγγλικά, γερμανικά, γαλλικά, ισπανικά…) και στα κινέζικα διαβάζονται πάντα. Επίσης:</string>
     <string name="language_ready">Η γλώσσα λήφθηκε και είναι έτοιμη</string>
     <string name="duplicate_title">Έχει ήδη σαρωθεί</string>
     <string name="duplicate_saved_on">Αποθηκεύτηκε στις %1$s</string>

@@ -198,7 +198,6 @@
     <string name="voice_memo">Voice memo</string>
     <string name="voice_recorded">Voice memo recorded ✓ (tap to redo)</string>
     <string name="settings_languages_title">Card languages</string>
-    <string name="settings_languages_help">Cards in Latin-alphabet languages (English, German, French, Spanish…) and Chinese are always read. Also read:</string>
     <string name="language_ready">Language downloaded and ready</string>
     <string name="duplicate_title">Already scanned</string>
     <string name="duplicate_saved_on">Saved on %1$s</string>

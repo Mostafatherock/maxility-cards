@@ -171,7 +171,6 @@
     <string name="voice_memo">Talenote</string>
     <string name="voice_recorded">Talenote optaget ✓ (tryk for at gøre om)</string>
     <string name="settings_languages_title">Sprog på kort</string>
-    <string name="settings_languages_help">Kort med latinske bogstaver (engelsk, tysk, fransk, spansk…) og kinesisk læses altid. Læs også:</string>
     <string name="language_ready">Sproget er downloadet og klar</string>
     <string name="duplicate_title">Allerede scannet</string>
     <string name="duplicate_saved_on">Gemt %1$s</string>

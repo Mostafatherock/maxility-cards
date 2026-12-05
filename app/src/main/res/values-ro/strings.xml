@@ -171,7 +171,6 @@
     <string name="voice_memo">Notă vocală</string>
     <string name="voice_recorded">Notă vocală înregistrată ✓ (atingeți pentru a reface)</string>
     <string name="settings_languages_title">Limbile cărților de vizită</string>
-    <string name="settings_languages_help">Cărțile în alfabet latin (engleză, germană, franceză, spaniolă…) și în chineză sunt citite mereu. Citește și:</string>
     <string name="language_ready">Limba a fost descărcată și e gata</string>
     <string name="duplicate_title">Deja scanată</string>
     <string name="duplicate_saved_on">Salvată pe %1$s</string>

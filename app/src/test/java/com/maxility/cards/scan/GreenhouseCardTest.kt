@@ -53,17 +53,6 @@ class GreenhouseCardTest {
 class ArabicCheckTest {
     private fun line(t: String) = OcrLine(t, 20, 0, 0)
 
-    @Test
-    fun logoNoiseIsNotArabic() {
-        val noise = listOf(line("لأمناصسمم 2") to 62f, line("عامدم غامعمؤدعنام") to 58f, line("أوطنام 7") to 60f)
-        assertEquals(emptyList<OcrLine>(), ArabicReader.realArabic(noise))
-    }
-
-    @Test
-    fun realArabicIsKept() {
-        val real = listOf(line("شركة النسمة للتجارة") to 66f, line("مدير المبيعات") to 70f, line("لأمناصسمم") to 58f)
-        assertEquals(listOf("شركة النسمة للتجارة", "مدير المبيعات"), ArabicReader.realArabic(real).map { it.text })
-    }
 }
 
 class CountCheckTest {

@@ -817,8 +817,15 @@ object CardParser {
             // Not a handle / link line ("maxility.mena", "/company/maxility", "maxility_mena").
             if (text.contains('@') || text.contains('/') || text.contains('_') || Regex("""\.[a-z]""").containsMatchIn(text)) return@firstOrNull false
             val squashed = text.lowercase().filter { it.isLetterOrDigit() }
-            squashed.isNotEmpty() && (squashed.startsWith(stem) || stem.startsWith(squashed))
+            // At least 3 letters: a logo letter ("M") is not the company "maxility" (owner 5 Dec).
+            squashed.length >= 3 && (squashed.startsWith(stem) || stem.startsWith(squashed))
         }?.let { return lines[it].text.trim().trimEnd('.') to it }
+        // A stylised logo the reader got slightly wrong ("Nailty" for maxility.com): the domain's spelling wins.
+        candidates.firstOrNull { i ->
+            val squashed = lines[i].text.lowercase().filter { it.isLetter() }
+            squashed.length >= 4 && stem.length >= 5 && !lines[i].text.contains('@') && !lines[i].text.contains('/') &&
+                editDistance(squashed, stem) <= stem.length * 0.4
+        }?.let { return stem.replaceFirstChar { it.uppercase() } to it }
         return stem.replaceFirstChar { it.uppercase() } to null
     }
 
@@ -826,6 +833,16 @@ object CardParser {
      * A name printed over two lines in the same large type ("Mostafa" / "Fathy"): the line right above or below
      * is joined when one of the two is a single word, both look like a name and the type is the same size.
      */
+    private fun editDistance(a: String, b: String): Int {
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1); cur[0] = i
+            for (j in 1..b.length) cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+            prev = cur
+        }
+        return prev[b.length]
+    }
+
     private fun joinNameLines(lines: List<OcrLine>, nameIdx: Int, free: List<Int>): String {
         val name = lines[nameIdx]
         val words = name.text.trim().split(Regex("""\s+""")).size
@@ -836,7 +853,8 @@ object CardParser {
             val otherWords = other.text.trim().split(Regex("""\s+""")).size
             if (minOf(words, otherWords) != 1 || words + otherWords > 4) return false
             if (name.height <= 0 || other.height <= 0) return false
-            return kotlin.math.abs(name.height - other.height) <= name.height * 0.2
+            // Letters below the line ("y" in "Fathy") make one line a little taller, so a third is allowed.
+            return kotlin.math.abs(name.height - other.height) <= maxOf(name.height, other.height) * 0.35
         }
         return when {
             fits(nameIdx - 1) -> lines[nameIdx - 1].text.trim() + " " + name.text.trim()

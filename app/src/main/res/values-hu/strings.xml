@@ -171,7 +171,6 @@
     <string name="voice_memo">Hangjegyzet</string>
     <string name="voice_recorded">Hangjegyzet felvéve ✓ (koppintson az újrafelvételhez)</string>
     <string name="settings_languages_title">Névjegyek nyelvei</string>
-    <string name="settings_languages_help">A latin betűs (angol, német, francia, spanyol…) és a kínai kártyák mindig beolvashatók. Beolvasás még:</string>
     <string name="language_ready">A nyelv letöltve, használatra kész</string>
     <string name="duplicate_title">Már beolvasva</string>
     <string name="duplicate_saved_on">Mentve: %1$s</string>

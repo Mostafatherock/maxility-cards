@@ -104,4 +104,26 @@ class OwnerCardsTest {
         assertEquals("Walid Nasser", card.name)
         assertEquals(listOf("sales19@plastico.gr"), card.emails)
     }
+
+    @Test
+    fun logoLetterIsNotTheCompany() {
+        val card = CardParser.parse(
+            listOf(l("Karim", 64), l("Haddad", 80), l("General Manager", 32), l("+971 58 111 2222"),
+                l("karim@brightline.com"), l("www.brightline.com"), l("M", 40)),
+            region = "AE",
+        )
+        assertEquals("Brightline", card.company)
+        // "Haddad" is taller in the reader's box (descender / different shot): still one name.
+        assertEquals("Karim Haddad", card.name)
+    }
+
+    @Test
+    fun misreadLogoTakesTheDomainSpelling() {
+        val card = CardParser.parse(
+            listOf(l("Karim Haddad", 64), l("General Manager", 32), l("+971 58 111 2222"), l("karim@brightline.com"), l("Brigtine", 50)),
+            region = "AE",
+        )
+        assertEquals("Brightline", card.company)
+    }
+
 }

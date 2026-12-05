@@ -171,7 +171,6 @@
     <string name="voice_memo">语音备注</string>
     <string name="voice_recorded">语音备注已录制 ✓（点按重录）</string>
     <string name="settings_languages_title">名片语言</string>
-    <string name="settings_languages_help">拉丁字母（英语、德语、法语、西班牙语等）和中文名片始终可识别。另外识别：</string>
     <string name="language_ready">语言已下载，可以使用</string>
     <string name="duplicate_title">已扫描过</string>
     <string name="duplicate_saved_on">保存于 %1$s</string>

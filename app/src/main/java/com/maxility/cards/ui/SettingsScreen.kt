@@ -19,7 +19,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.maxility.cards.R
-import com.maxility.cards.scan.CardScript
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.material3.Checkbox

@@ -171,7 +171,6 @@
     <string name="voice_memo">Talenotat</string>
     <string name="voice_recorded">Talenotat tatt opp ✓ (trykk for å gjøre om)</string>
     <string name="settings_languages_title">Språk på kort</string>
-    <string name="settings_languages_help">Kort med latinske bokstaver (engelsk, tysk, fransk, spansk…) og kinesisk leses alltid. Les også:</string>
     <string name="language_ready">Språket er lastet ned og klart</string>
     <string name="duplicate_title">Allerede skannet</string>
     <string name="duplicate_saved_on">Lagret %1$s</string>

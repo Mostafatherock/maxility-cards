@@ -138,7 +138,6 @@ import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Duplicates
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.scan.CardScanner
-import com.maxility.cards.scan.CardScript
 import com.maxility.cards.scan.ScanResult
 import com.maxility.cards.scan.SideScan
 import kotlinx.coroutines.Deferred
@@ -196,11 +195,8 @@ fun ScanScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
-    // The Arabic reader is set up only when a card is read with Arabic switched on.
-    val arabicReader = remember { lazy { com.maxility.cards.scan.ArabicReader.create(context) } }
-    // Arabic is always read (no Card languages setting any more, owner 4 Dec); its lines are kept only when
-    // they pass the "real Arabic" check, so cards without Arabic don't get made-up Arabic.
-    val scanner = remember { CardScanner({ setOf(CardScript.Arabic) }, IconDetector.load(context), { arabicReader.value }, { settings.phoneRegion }) }
+    // Latin letters only (owner 5 Dec: no Arabic / Chinese reading, they spoiled English cards).
+    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }

@@ -171,7 +171,6 @@
     <string name="voice_memo">Spraaknotitie</string>
     <string name="voice_recorded">Spraaknotitie opgenomen ✓ (tik om opnieuw te doen)</string>
     <string name="settings_languages_title">Talen van kaartjes</string>
-    <string name="settings_languages_help">Kaarten in het Latijnse schrift (Engels, Duits, Frans, Spaans…) en Chinees worden altijd gelezen. Ook lezen:</string>
     <string name="language_ready">Taal gedownload en klaar</string>
     <string name="duplicate_title">Al gescand</string>
     <string name="duplicate_saved_on">Opgeslagen op %1$s</string>

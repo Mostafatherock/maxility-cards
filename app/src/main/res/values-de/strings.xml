@@ -172,7 +172,6 @@
     <string name="voice_memo">Sprachnotiz</string>
     <string name="voice_recorded">Sprachnotiz aufgenommen ✓ (zum Wiederholen tippen)</string>
     <string name="settings_languages_title">Kartensprachen</string>
-    <string name="settings_languages_help">Karten in lateinischer Schrift (Englisch, Deutsch, Französisch, Spanisch…) und Chinesisch werden immer gelesen. Zusätzlich lesen:</string>
     <string name="language_ready">Sprache heruntergeladen und bereit</string>
     <string name="duplicate_title">Bereits gescannt</string>
     <string name="duplicate_saved_on">Gespeichert am %1$s</string>

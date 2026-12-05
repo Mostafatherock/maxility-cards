@@ -130,11 +130,7 @@ dependencies {
     // On-device ML Kit, models bundled in the APK: no download, works offline, fast.
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
-    // Extra card languages, downloaded by Google Play services only when switched on in Settings.
-    // Chinese and Japanese readers are bundled (~4 MB each per phone type), so they work offline from the first scan.
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-    // Arabic card reading (offline Tesseract 4; the Arabic model is in assets/tessdata)
-    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0")
+    // Latin-letter reading only (owner 5 Dec: Chinese and Arabic readers removed).
     implementation("com.google.android.gms:play-services-base:18.11.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
 

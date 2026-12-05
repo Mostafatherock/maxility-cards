@@ -172,7 +172,6 @@
     <string name="voice_memo">Nota de voz</string>
     <string name="voice_recorded">Nota de voz grabada ✓ (toca para repetir)</string>
     <string name="settings_languages_title">Idiomas de las tarjetas</string>
-    <string name="settings_languages_help">Las tarjetas en alfabeto latino (inglés, alemán, francés, español…) y en chino se leen siempre. Leer también:</string>
     <string name="language_ready">Idioma descargado y listo</string>
     <string name="duplicate_title">Ya escaneada</string>
     <string name="duplicate_saved_on">Guardada el %1$s</string>

@@ -171,7 +171,6 @@
     <string name="voice_memo">Hlasová poznámka</string>
     <string name="voice_recorded">Hlasová poznámka nahrána ✓ (klepnutím nahrajete znovu)</string>
     <string name="settings_languages_title">Jazyky vizitek</string>
-    <string name="settings_languages_help">Vizitky v latince (angličtina, němčina, francouzština, španělština…) a v čínštině se čtou vždy. Číst také:</string>
     <string name="language_ready">Jazyk je stažený a připravený</string>
     <string name="duplicate_title">Už naskenováno</string>
     <string name="duplicate_saved_on">Uloženo %1$s</string>
