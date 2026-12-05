@@ -87,7 +87,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec (to test); several frames, edge flattening, clean-up still to do | ~0.2–0.4M |
-| [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Built 5 Dec (to test) | ~0.05–0.1M |
+| [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 
 <a id="scan-reliability"></a>
 
@@ -106,15 +106,15 @@ Built 5 Dec (to test on the phone):
 - Tests from the owner's card layouts, with made-up details.
 
 Still to do: read several frames, find the card's edges and flatten it, clean the picture before reading,
-an outline that snaps to the card's corners. Open decision: the app itself in Arabic.
+an outline that snaps to the card's corners. Proposal: our own edge finder on our camera, plus a "Scanner"
+button for Google's Document Scanner on hard cards. App in Arabic: owner said yes (5 Dec), ~0.2–0.35M, waiting for "Go".
 
 <a id="free-photo-size"></a>
 
 ## Free plan: smaller card photo + "see it larger" upgrade (owner 5 Dec)
 
-Google Play version, free plan: the card photo opens small and at low resolution, with "Want to see the image
-larger? Upgrade" (opens the plans). Screenshots blocked. Paid plans, promo codes and the personal edition keep
-the full viewer; the after-scan check stays full size.
+Built 5 Dec, then taken out the same day: the owner wanted to see how it looks first, and no picture could be
+shown, so the card photo stays full size and full resolution for every plan (free plan: screenshots blocked).
 
 <a id="tap-to-contact"></a>
 
