@@ -113,6 +113,8 @@ object CardParser {
         "street", "st.", "road", "rd.", "rd ", "avenue", "ave", "blvd", "boulevard", "lane", "drive", "building",
         "bldg", "tower", "floor", "flr", "suite", "office no", "office #", "unit", "p.o", "po box", "p.o.box",
         "box ", "zip", "district", "plaza", "center", "centre", "city", "dubai", "abu dhabi", "sharjah", "riyadh",
+        "ajman", "umm al quwain", "umm al qaiwain", "ras al khaimah", "fujairah", "al ain", "jebel ali", "deira",
+        "bur dubai", "musaffah", "khor fakkan", "kalba", "dammam", "khobar", "makkah", "medina", "salalah",
         "jeddah", "doha", "kuwait", "cairo", "manama", "muscat", "amman", "beirut", "london", "new york",
         "uae", "u.a.e", "united arab emirates", "saudi", "ksa", "qatar", "egypt", "usa", "united kingdom",
         // German
@@ -237,6 +239,20 @@ object CardParser {
         val serviceLines = clean.indices.filter { !consumed[it] && isServices(clean[it].text) }
         serviceLines.forEach { consumed[it] = true }
         val services = serviceLines.joinToString("; ") { cleanServices(clean[it].text) }
+
+        // --- The brand word, repeated on the card -------------------------------------
+        // A word that comes back in the email / website ("sanaartsuae", "sanaartsuae@gmail.com",
+        // "www.sana-arts.com") is the brand: a line that is only that word is its social handle (icon in
+        // front), never the person's name (owner 5 Dec).
+        val stems = brandStems(emails, websites)
+        if (stems.isNotEmpty()) clean.forEachIndexed { i, line ->
+            if (consumed[i]) return@forEachIndexed
+            val (label, token) = handleToken(line.text) ?: return@forEachIndexed
+            val squashed = token.lowercase().filter { it.isLetterOrDigit() }
+            if (stems.none { st -> squashed.startsWith(st) || (squashed.length >= 5 && st.startsWith(squashed)) }) return@forEachIndexed
+            social += label?.let { SOCIAL_LABELS[it.lowercase()] + token } ?: "@$token"
+            consumed[i] = true
+        }
 
         // --- Remaining lines: title, company, address, name -------------------------
         val candidates = clean.indices.filter { !consumed[it] }
@@ -449,6 +465,9 @@ object CardParser {
         // One stray letter before a number, an email, a website or a handle ("C +971…", "Q www…").
         val m = Regex("""^(\p{L})\s+(?=[+(\d]|www\.|https?://|[\w.%+-]+@|/|[a-z0-9]+[._][a-z0-9])""").find(t)
         if (m != null && m.groupValues[1].lowercase()[0] !in LABEL_LETTERS) t = t.substring(m.value.length)
+        // A capital that isn't a word ("A", "I") or a label, before lowercase text: the pin icon ("Q al madar 3").
+        val pin = Regex("""^([B-HJ-Z])\s+(?=[a-z])""").find(t)
+        if (pin != null && pin.groupValues[1].lowercase()[0] !in LABEL_LETTERS) t = t.substring(pin.value.length)
         return t
     }
 
@@ -833,6 +852,36 @@ object CardParser {
      * A name printed over two lines in the same large type ("Mostafa" / "Fathy"): the line right above or below
      * is joined when one of the two is a single word, both look like a name and the type is the same size.
      */
+    /** The brand's letters from the email (its domain, or the name before @ for Gmail etc.) and the website. */
+    private fun brandStems(emails: Set<String>, websites: Set<String>): Set<String> = buildSet {
+        emails.forEach { e ->
+            val local = e.substringBefore('@'); val domain = e.substringAfter('@').substringBefore('.')
+            add(if (domain in FREE_MAIL) local else domain)
+        }
+        websites.forEach { add(hostOf(it).substringBefore('.')) }
+    }.map { st -> st.filter { it.isLetterOrDigit() } }.filter { it.length >= 4 }.toSet()
+
+    /**
+     * A line that is one handle-like word, maybe after an icon read as a letter / symbol or a platform word:
+     * "O sanaartsuae", "Instagram sanaartsuae", "sanaartsuae". Returns the platform word (if any) and the word.
+     */
+    private fun handleToken(text: String): Pair<String?, String>? {
+        val words = text.trim().split(Regex("""\s+""")).toMutableList()
+        var label: String? = null
+        if (words.size == 2) {
+            val first = words[0].trimEnd(':')
+            when {
+                first.lowercase() in SOCIAL_LABELS -> { label = first; words.removeAt(0) }
+                first.length == 1 || first.none { it.isLetterOrDigit() } -> words.removeAt(0)
+            }
+        }
+        val token = words.singleOrNull()?.removePrefix("@") ?: return null
+        if (!Regex("""[A-Za-z][A-Za-z0-9._]{3,39}""").matches(token)) return null
+        // Handles are printed in lowercase or with . _ digits; "Karim" / "KARIM" is a name even if the email is karim@gmail.com.
+        if (label == null && token != token.lowercase() && token.none { it == '.' || it == '_' || it.isDigit() }) return null
+        return label to token
+    }
+
     private fun editDistance(a: String, b: String): Int {
         var prev = IntArray(b.length + 1) { it }
         for (i in 1..a.length) {

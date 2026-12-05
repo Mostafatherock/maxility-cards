@@ -126,4 +126,37 @@ class OwnerCardsTest {
         assertEquals("Brightline", card.company)
     }
 
+    /**
+     * Owner's example (5 Dec): name alone in big type at the top, then WhatsApp / phone / Instagram / email /
+     * website / pin icons. The brand word repeats (handle, email, website), so it is never the name.
+     */
+    private fun brandCard(vararg icons: String) = listOf(
+        l("RAHIM", 60), l("Business Development Executive"),
+        l(icons[0] + "055 111 22 33"), l(icons[0] + "055 44 555 66"), l(icons[1] + "06 777 88 99"),
+        l(icons[2] + "lunacraftsuae"), l(icons[3] + "lunacraftsuae@gmail.com"), l("www.luna-crafts.com"),
+        l(icons[4] + "al nahda 2, umm al quwain"),
+    )
+
+    @Test
+    fun repeatedBrandWordIsNeverTheName() {
+        for (icons in listOf(arrayOf("", "", "", "", ""), arrayOf("© ", "L ", "O ", "= ", "Q "), arrayOf("WhatsApp ", "", "Instagram ", "", ""))) {
+            val card = CardParser.parse(brandCard(*icons), region = "AE")
+            assertEquals("Rahim", card.name)
+            assertEquals("Business Development Executive", card.title)
+            assertEquals(3, card.phones.size)
+            assertEquals(listOf("lunacraftsuae@gmail.com"), card.emails)
+            assertTrue(card.social.toString(), card.social.single().endsWith("lunacraftsuae"))
+            assertEquals("al nahda 2, umm al quwain", card.address)
+        }
+    }
+
+    @Test
+    fun nameThatIsAlsoTheEmailStaysTheName() {
+        val card = CardParser.parse(
+            listOf(l("Karim", 64), l("Haddad", 64), l("Sales Manager", 30), l("+971 50 123 4567"), l("karimhaddad@gmail.com")),
+            region = "AE",
+        )
+        assertEquals("Karim Haddad", card.name)
+        assertTrue(card.social.toString(), card.social.isEmpty())
+    }
 }
