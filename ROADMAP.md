@@ -18,7 +18,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Design: apply new theme (do before the fixes), design guide, restyle screens](#design) | Done: all screens restyled (to test on phone) | ~0.35–0.65M |
 | [Scan window: "now scan the back" message; NFC mode without the camera](#scan-window) | Done (to test on phone) | ~0.02–0.04M |
 | [More than 5 numbers on a card](#more-phones) | To do: waiting for an example card | ~0.04–0.08M |
-| Arabic card reading | Postponed (owner, 28 Nov) | ~0.1–0.2M |
+| Arabic / Chinese card reading | Removed 5 Dec (owner): Latin letters only | n/a |
 
 **Next features**
 
@@ -104,6 +104,8 @@ Built 5 Dec (to test on the phone):
   sharp ("Hold still…"); glare hint ("Glare on the card: tilt it a little"); the card outline turns the app
   colour when ready; a line sweeps over the photo while reading (still with "Remove animations").
 - Tests from the owner's card layouts, with made-up details.
+- Latin letters only (owner 5 Dec): the Arabic and Chinese card readers were removed. On English cards they
+  turned icons into made-up lines (phone numbers backwards, "团") that replaced the real ones.
 
 Still to do: read several frames, find the card's edges and flatten it, clean the picture before reading,
 an outline that snaps to the card's corners. Proposal: our own edge finder on our camera, plus a "Scanner"
