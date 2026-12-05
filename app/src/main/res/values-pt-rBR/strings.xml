@@ -624,4 +624,7 @@
     <string name="feedback_failed">Não foi possível enviar. Verifique sua conexão com a internet e tente de novo.</string>
     <string name="feedback_privacy">Enviado com a versão do app, a versão do Android e o modelo do celular. Nada mais do seu celular.</string>
     <string name="feedback_unavailable">Não é possível enviar feedback por esta versão do app. Escreva para support@maxility.com.</string>
+    <string name="scan_hold_still">Fique parado…</string>
+    <string name="scan_glare">Reflexo no cartão: incline um pouco</string>
+    <string name="photo_larger_upgrade">Quer ver a imagem maior? Faça upgrade</string>
 </resources>

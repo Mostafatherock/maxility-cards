@@ -625,4 +625,7 @@
     <string name="feedback_failed">Envoi impossible. Vérifiez votre connexion internet et réessayez.</string>
     <string name="feedback_privacy">Envoyé avec la version de l’app, la version d’Android et le modèle du téléphone. Rien d’autre de votre téléphone.</string>
     <string name="feedback_unavailable">Impossible d’envoyer un avis depuis cette version de l’app. Écrivez à support@maxility.com.</string>
+    <string name="scan_hold_still">Ne bougez pas…</string>
+    <string name="scan_glare">Reflet sur la carte : inclinez-la un peu</string>
+    <string name="photo_larger_upgrade">Voir l\'image en plus grand ? Passez à la version supérieure</string>
 </resources>

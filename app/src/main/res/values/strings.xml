@@ -651,4 +651,7 @@
     <string name="feedback_failed">Couldn’t send. Check your internet connection and try again.</string>
     <string name="feedback_privacy">Sent together with the app version, Android version and phone model. Nothing else from your phone.</string>
     <string name="feedback_unavailable">Feedback can’t be sent from this version of the app. Please email support@maxility.com.</string>
+    <string name="scan_hold_still">Hold still…</string>
+    <string name="scan_glare">Glare on the card: tilt it a little</string>
+    <string name="photo_larger_upgrade">Want to see the image larger? Upgrade</string>
 </resources>

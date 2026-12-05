@@ -145,6 +145,7 @@ object CardParser {
     /** [customFields] are the names of the user's own fields; labelled lines ("Sister company: ABC") fill them. */
     fun parse(lines: List<OcrLine>, customFields: List<String> = emptyList(), region: String? = null): ParsedCard {
         val clean = lines.map { it.copy(text = cleanLine(it.text.trim())) }.filter { it.text.isNotEmpty() }
+            .let { withoutBrandIcons(it) }
         val doubtful = mutableSetOf<String>()
         val consumed = BooleanArray(clean.size)
 
@@ -167,7 +168,8 @@ object CardParser {
             if (found.isNotEmpty()) {
                 social += found
                 // The whole line was social links/handles (plus maybe a label).
-                val rest = SOCIAL_URL.replace(line.text, " ").replace(HANDLE, " ")
+                val rest = SOCIAL_URL.replace(line.text, " ").replace(HANDLE, " ").replace(LINKEDIN_COMPANY, " ")
+                    .replace(LINKEDIN_SHORT, " ").replace(BARE_HANDLE) { m -> if ("@" + m.value in found) " " else m.value }
                     .replace(SOCIAL_LABEL_WORDS, " ").filter { it.isLetterOrDigit() }
                 if (rest.length <= 3) consumed[i] = true
             }
@@ -285,7 +287,7 @@ object CardParser {
         return ParsedCard(
             doubtful = doubtful,
             group = group,
-            name = nameIdx?.let { toNiceCase(clean[it].text) } ?: "",
+            name = nameIdx?.let { toNiceCase(joinNameLines(clean, nameIdx, candidates.filter { it !in used && it != companyIdx })) } ?: "",
             title = titleIdx?.let { clean[it].text } ?: "",
             company = company,
             phones = phones.ranked(),
@@ -422,9 +424,46 @@ object CardParser {
 
     private val WORD = Regex("""[\p{L}0-9|]+""")
 
-    /** Arabic-Indic and Persian digits → 0-9, and look-alike fixes in ordinary words. */
+    /** Letters that label a line ("T +971…", "M: …", "E: …", "W: …"), so they are never taken for an icon. */
+    private val LABEL_LETTERS = setOf('t', 'm', 'f', 'd', 'o', 'p', 'h', 'e', 'w')
+    private val HAN_CHAR = Regex("""\p{IsHan}""")
+
+    /** "w w w . s a n d h i l l . c o m" (letters printed with spaces between them) → "www.sandhill.com". */
+    private fun joinSpacedLetters(text: String): String {
+        val parts = text.trim().split(Regex("""\s+"""))
+        if (parts.size < 8 || parts.count { it.length == 1 } < parts.size * 0.85) return text
+        return parts.joinToString("")
+    }
+
+    /**
+     * The small icons in front of contact lines (phone, envelope, globe, pin, Instagram…) are read as a stray letter
+     * or symbol ("Q www…", "© +971…", "团/company/…"), and a different one on each shot. They are removed here so
+     * every shot reads the same. Labels such as "T", "M", "F" and ordinary words ("A subsidiary of") stay.
+     */
+    private fun withoutIcons(text: String): String {
+        var t = text.trim()
+        // A single Han character glued in front of Latin text on a Latin line ("团/company/x").
+        if (HAN_CHAR.findAll(t).count() == 1) t = t.replace(Regex("""(^|\s)\p{IsHan}(?=[/A-Za-z@])"""), "$1")
+        // Symbols in front of the text ("© +971…", "• www…", "☎ 050…").
+        t = t.replace(Regex("""^[^\p{L}\p{N}+(@/#\s]{1,2}\s*"""), "")
+        // One stray letter before a number, an email, a website or a handle ("C +971…", "Q www…").
+        val m = Regex("""^(\p{L})\s+(?=[+(\d]|www\.|https?://|[\w.%+-]+@|/|[a-z0-9]+[._][a-z0-9])""").find(t)
+        if (m != null && m.groupValues[1].lowercase()[0] !in LABEL_LETTERS) t = t.substring(m.value.length)
+        return t
+    }
+
+    /** "name@site,com" / "name@site . com" → "name@site.com" when the line has an "@" but no readable email. */
+    private fun mendEmail(text: String): String {
+        if (!text.contains('@') || EMAIL.containsMatchIn(text)) return text
+        val mended = text.replace(Regex("""(@[A-Za-z0-9\-]+)\s*[,·]\s*([A-Za-z]{2,})"""), "$1.$2")
+            .replace(Regex("""(@[A-Za-z0-9\-.]+?)\s+\.\s*([A-Za-z]{2,})"""), "$1.$2")
+        return if (EMAIL.containsMatchIn(mended)) mended else text
+    }
+
+    /** Arabic-Indic and Persian digits → 0-9, icons in front removed, and look-alike fixes in ordinary words. */
     internal fun cleanLine(text: String): String {
-        val digits = buildString { text.forEach { c -> append(when (c) { in '٠'..'٩' -> '0' + (c - '٠'); in '۰'..'۹' -> '0' + (c - '۰'); else -> c }) } }
+        val converted = buildString { text.forEach { c -> append(when (c) { in '٠'..'٩' -> '0' + (c - '٠'); in '۰'..'۹' -> '0' + (c - '۰'); else -> c }) } }
+        val digits = mendEmail(withoutIcons(joinSpacedLetters(converted)))
         if (EMAIL.containsMatchIn(digits) || URL.containsMatchIn(digits)) return digits
         return WORD.replace(digits) { m -> if (m.value.any { it.isLetter() } && m.value.count { it.isDigit() } <= 1) fixWord(m.value) else m.value }
     }
@@ -572,6 +611,20 @@ object CardParser {
     )
     private val HANDLE = Regex("""(?<![\w.@])@([A-Za-z0-9_.]{2,40})\b""")
     private val LINKEDIN_SHORT = Regex("""(?i)(?<![\w/])in/([A-Za-z0-9_\-]{2,60})""")
+    /** "/company/maxility", "in/company/maxility" (LinkedIn company page printed without the domain). */
+    private val LINKEDIN_COMPANY = Regex("""(?i)(?<![\w.])(?:in)?/company/([A-Za-z0-9_\-]{2,60})""")
+    /** A handle printed without "@" next to its icon: "maxility.mena", "maxility_mena". */
+    private val BARE_HANDLE = Regex("""(?<![\w@/.])([a-z][a-z0-9]*(?:[._][a-z0-9]+)+)(?![\w@/])""")
+
+    /** Handles without "@" on a line that is only handles / social links (e.g. a row of icons + names). */
+    private fun bareHandles(text: String): List<String> {
+        val tokens = text.trim().split(Regex("""\s+"""))
+        val handles = tokens.filter { t -> BARE_HANDLE.matchEntire(t) != null && !looksLikeWebsite(t) }
+        if (handles.isEmpty()) return emptyList()
+        val others = tokens.filter { it !in handles }
+        val allSocial = others.all { t -> LINKEDIN_COMPANY.containsMatchIn(t) || SOCIAL_URL.containsMatchIn(t) || HANDLE.containsMatchIn(t) || LINKEDIN_SHORT.containsMatchIn(t) }
+        return if (allSocial && (handles.size >= 2 || others.isNotEmpty())) handles.map { "@$it" } else emptyList()
+    }
 
     private fun findSocial(text: String): List<String> {
         val out = mutableListOf<String>()
@@ -582,12 +635,14 @@ object CardParser {
         }
         if (out.isNotEmpty()) return out
         if (EMAIL.containsMatchIn(text)) return out
-        LINKEDIN_SHORT.find(text)?.let { out += "https://linkedin.com/in/${it.groupValues[1]}" }
+        LINKEDIN_COMPANY.findAll(text).forEach { out += "https://linkedin.com/company/${it.groupValues[1]}" }
+        if (out.isEmpty()) LINKEDIN_SHORT.find(text)?.let { out += "https://linkedin.com/in/${it.groupValues[1]}" }
         LABELLED_HANDLE.findAll(text).forEach { m ->
             val base = SOCIAL_LABELS[m.groupValues[1].lowercase()] ?: return@forEach
             out += base + m.groupValues[2].trimEnd('.')
         }
-        if (out.isEmpty()) HANDLE.findAll(text).forEach { out += "@" + it.groupValues[1].trimEnd('.') }
+        if (out.none { it.startsWith("https://instagram") || it.startsWith("https://x.com") || it.startsWith("https://tiktok") }) HANDLE.findAll(text).forEach { out += "@" + it.groupValues[1].trimEnd('.') }
+        out += bareHandles(text)
         return out.distinct()
     }
 
@@ -758,10 +813,57 @@ object CardParser {
         val stem = domain.substringBefore('.').lowercase()
         // Prefer a line on the card whose letters match the domain (e.g. "ACME Corp" for acme.com).
         candidates.firstOrNull { i ->
-            val squashed = lines[i].text.lowercase().filter { it.isLetterOrDigit() }
+            val text = lines[i].text.trim().trimEnd('.')
+            // Not a handle / link line ("maxility.mena", "/company/maxility", "maxility_mena").
+            if (text.contains('@') || text.contains('/') || text.contains('_') || Regex("""\.[a-z]""").containsMatchIn(text)) return@firstOrNull false
+            val squashed = text.lowercase().filter { it.isLetterOrDigit() }
             squashed.isNotEmpty() && (squashed.startsWith(stem) || stem.startsWith(squashed))
-        }?.let { return lines[it].text to it }
+        }?.let { return lines[it].text.trim().trimEnd('.') to it }
         return stem.replaceFirstChar { it.uppercase() } to null
+    }
+
+    /**
+     * A name printed over two lines in the same large type ("Mostafa" / "Fathy"): the line right above or below
+     * is joined when one of the two is a single word, both look like a name and the type is the same size.
+     */
+    private fun joinNameLines(lines: List<OcrLine>, nameIdx: Int, free: List<Int>): String {
+        val name = lines[nameIdx]
+        val words = name.text.trim().split(Regex("""\s+""")).size
+        fun fits(i: Int): Boolean {
+            if (i !in free || i == nameIdx) return false
+            val other = lines[i]
+            if (!isNameLike(other.text) || isTitle(other.text) || isCompany(other.text)) return false
+            val otherWords = other.text.trim().split(Regex("""\s+""")).size
+            if (minOf(words, otherWords) != 1 || words + otherWords > 4) return false
+            if (name.height <= 0 || other.height <= 0) return false
+            return kotlin.math.abs(name.height - other.height) <= name.height * 0.2
+        }
+        return when {
+            fits(nameIdx - 1) -> lines[nameIdx - 1].text.trim() + " " + name.text.trim()
+            fits(nameIdx + 1) -> name.text.trim() + " " + lines[nameIdx + 1].text.trim()
+            else -> name.text
+        }
+    }
+
+    /**
+     * An icon glued to a handle ("Amaxility.mena", "Omaxility_mena") when the card's email / website shows the
+     * brand ("maxility"): the extra first letter is dropped.
+     */
+    private fun withoutBrandIcons(lines: List<OcrLine>): List<OcrLine> {
+        val stems = lines.flatMap { l ->
+            EMAIL.findAll(l.text).map { it.value.substringAfter('@').substringBefore('.') }.toList() +
+                URL.findAll(l.text).map { hostOf(it.value).substringBefore('.') }.toList()
+        }.map { it.lowercase() }.filter { it.length >= 4 && it !in FREE_MAIL }.distinct()
+        if (stems.isEmpty()) return lines
+        return lines.map { line ->
+            if (EMAIL.containsMatchIn(line.text)) return@map line
+            val fixed = line.text.split(" ").joinToString(" ") { token ->
+                val lower = token.lowercase()
+                val stem = stems.firstOrNull { st -> !lower.startsWith(st) && !lower.startsWith("@$st") && lower.length > st.length + 1 && lower.drop(1).startsWith(st) }
+                if (stem != null && (token.drop(1).contains('.') || token.drop(1).contains('_'))) token.drop(1) else token
+            }
+            line.copy(text = fixed)
+        }
     }
 
     /** "JOHN SMITH" -> "John Smith"; leaves mixed case (e.g. "McDonald") alone. */

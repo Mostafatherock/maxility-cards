@@ -624,4 +624,7 @@
     <string name="feedback_failed">Kunne ikke sende. Sjekk internettforbindelsen og prøv igjen.</string>
     <string name="feedback_privacy">Sendes med appversjon, Android-versjon og telefonmodell. Ingenting annet fra telefonen din.</string>
     <string name="feedback_unavailable">Tilbakemelding kan ikke sendes fra denne versjonen av appen. Skriv til support@maxility.com.</string>
+    <string name="scan_hold_still">Hold telefonen stille…</string>
+    <string name="scan_glare">Gjenskinn på kortet: vipp det litt</string>
+    <string name="photo_larger_upgrade">Vil du se bildet større? Oppgrader</string>
 </resources>

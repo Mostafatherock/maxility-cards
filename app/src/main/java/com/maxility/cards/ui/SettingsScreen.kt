@@ -170,8 +170,6 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title),
                     countryLabel(settings.phoneRegion) + "\n" + stringResource(R.string.settings_country_hint),
                     divider = true, onClick = { dialog = "country" })
-                SettingsRow(Icons.Filled.Language, stringResource(R.string.settings_languages_title),
-                    cardLanguagesLabel(settings.cardScripts), divider = true, onClick = { dialog = "scripts" })
                 SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.settings_save_gallery), stringResource(R.string.settings_save_gallery_help),
                     divider = true, onClick = { settings.updateSaveToGallery(!settings.saveToGallery) },
                     trailing = { Switch(checked = settings.saveToGallery, onCheckedChange = { settings.updateSaveToGallery(it) }) })
@@ -421,30 +419,6 @@ fun SettingsScreen(
             stringResource(R.string.settings_skip_title), stringResource(R.string.settings_skip_help),
             SkipSide.entries.map { it to stringResource(if (it == SkipSide.Right) R.string.side_right else R.string.side_left) },
             settings.skipSide, onDismiss = { dialog = null }) { settings.updateSkipSide(it) }
-        "scripts" -> AlertDialog(
-            onDismissRequest = { dialog = null },
-            title = { Text(stringResource(R.string.settings_languages_title)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.settings_languages_help), style = MaterialTheme.typography.bodyMedium)
-                    Spacer(Modifier.height(8.dp))
-                    CardScript.entries.filterNot { it.bundled }.forEach { script ->
-                        val on = script in settings.cardScripts
-                        Row(
-                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
-                                settings.setCardScript(script, !on)
-                            },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Checkbox(checked = on, onCheckedChange = null)
-                            Spacer(Modifier.width(10.dp))
-                            Text(scriptName(script))
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
-        )
     }
 }
 
@@ -489,17 +463,6 @@ fun planLabel(plan: Plan) = when (plan) {
     Plan.EventPass -> R.string.plan_event_pass
     Plan.Yearly -> R.string.plan_yearly
     Plan.Lifetime -> R.string.plan_lifetime
-}
-
-/** "Latin, 中文, 日本語" plus any downloaded extras. */
-private fun cardLanguagesLabel(extra: Set<CardScript>): String =
-    (listOf("Latin (English, Deutsch, Español…)", "中文") + extra.filterNot { it.bundled }.map { scriptName(it).substringBefore(" (") })
-        .joinToString(", ")
-
-/** Names shown in their own script, so they're recognisable whatever the app language. */
-private fun scriptName(script: CardScript) = when (script) {
-    CardScript.Chinese -> "中文 (Chinese)"
-    CardScript.Arabic -> "العربية (Arabic)"
 }
 
 /** "🇦🇪 United Arab Emirates (+971)" */

@@ -365,26 +365,8 @@ private fun ExtractedSummary(card: CardEntity, readMillis: Long, doubtful: Set<S
         card.qrCodes.forEach { add(("QR: " + if (it.length > 60) it.take(60) + "…" else it) to false) }
     }
     Column {
-        rows.forEach { (t, check) ->
-            Text(
-                if (check) "⚠ $t" else t, style = MaterialTheme.typography.bodySmall,
-                color = if (check) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified,
-            )
-        }
-        if (doubtful.isNotEmpty()) Text(stringResource(R.string.scan_check_marked), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-        val counts = remember(card.id, card.rawText, card.phones, card.emails, card.websites) {
-            com.maxility.cards.scan.CardParser.countCheck(card.rawText, card.phones.map { it.number }, card.emails, card.websites)
-        }
-        counts.forEach { c ->
-            Text(
-                "⚠ " + when (c.field) {
-                    "phones" -> stringResource(R.string.review_count_phones, c.seen, c.read)
-                    "emails" -> stringResource(R.string.review_count_emails, c.seen, c.read)
-                    else -> stringResource(R.string.review_count_websites, c.seen, c.read)
-                },
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error,
-            )
-        }
+        rows.forEach { (t, _) -> Text(t, style = MaterialTheme.typography.bodySmall) }
+        // No warning lines here (owner, 4 Dec): "Check fields against the photo" is there to fix anything.
         if (rows.isEmpty()) Text(stringResource(R.string.no_details_found), style = MaterialTheme.typography.bodySmall)
         Text(
             stringResource(R.string.read_in, "%.1f".format(readMillis / 1000.0)),

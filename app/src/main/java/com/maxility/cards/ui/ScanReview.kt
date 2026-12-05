@@ -93,9 +93,8 @@ fun ScanReviewDialog(
             add(ReviewField("address", labels.getValue("address"), card.address))
         }
     }
-    val counts = remember(card.id) {
-        CardParser.countCheck(card.rawText, card.phones.map { it.number }, card.emails, card.websites)
-    }
+    // No "X seen, Y read" warnings (owner, 4 Dec): they sounded sure while being wrong.
+    val counts = emptyList<CardParser.CountCheck>()
     var focused by remember { mutableStateOf<Int?>(null) }
 
     fun save() {

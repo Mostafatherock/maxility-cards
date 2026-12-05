@@ -138,6 +138,7 @@ import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Duplicates
 import com.maxility.cards.data.CardRepository
 import com.maxility.cards.scan.CardScanner
+import com.maxility.cards.scan.CardScript
 import com.maxility.cards.scan.ScanResult
 import com.maxility.cards.scan.SideScan
 import kotlinx.coroutines.Deferred
@@ -182,8 +183,6 @@ fun ScanScreen(
     monetization: Monetization,
     onOpenList: () -> Unit,
     onSaved: (Long) -> Unit,
-    /** Opens Settings → Card languages (from the "can't be read" message). */
-    onCardLanguages: () -> Unit = {},
     /** Opens the plans screen (batch scanning is a paid feature in the Google Play version). */
     onPlans: () -> Unit = {},
 ) {
@@ -199,14 +198,17 @@ fun ScanScreen(
 
     // The Arabic reader is set up only when a card is read with Arabic switched on.
     val arabicReader = remember { lazy { com.maxility.cards.scan.ArabicReader.create(context) } }
-    val scanner = remember { CardScanner({ settings.cardScripts }, IconDetector.load(context), { arabicReader.value }, { settings.phoneRegion }) }
+    // Arabic is always read (no Card languages setting any more, owner 4 Dec); its lines are kept only when
+    // they pass the "real Arabic" check, so cards without Arabic don't get made-up Arabic.
+    val scanner = remember { CardScanner({ setOf(CardScript.Arabic) }, IconDetector.load(context), { arabicReader.value }, { settings.phoneRegion }) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }
     var torch by remember { mutableStateOf(false) }
     val imageCapture = remember {
         ImageCapture.Builder()
-            .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+            // Best quality over speed: a sharper photo reads better (owner 4 Dec).
+            .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
             // ~8 MP: only the card area is kept (cropped to the frame), so the saved card is sharp
             // and text reading works on the card alone.
             .setResolutionSelector(
@@ -217,6 +219,13 @@ fun ScanScreen(
             .build()
     }
     var camera by remember { mutableStateOf<Camera?>(null) }
+    // Sharp / still / glare, from the preview and the phone's movement: the photo waits for a good moment.
+    val quality = remember { ShotQuality(context) }
+    /** Shutter pressed, waiting (briefly) for the phone to be still and the picture sharp. */
+    var holding by remember { mutableStateOf(false) }
+    var shooting by remember { mutableStateOf(false) }
+    /** The photo being read, shown under the sweep line. */
+    var readingPhoto by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(torch, camera) { camera?.cameraControl?.enableTorch(torch) }
 
     val cardsDir = remember { File(context.filesDir, "cards") }
@@ -229,8 +238,6 @@ fun ScanScreen(
     val activeProject = projects.firstOrNull { it.project.id == settings.activeProjectId }?.project
     var pickingProject by remember { mutableStateOf(false) }
     var paywall by remember { mutableStateOf<PaywallReason?>(null) }
-    /** "Scan again to improve": the card the next scan is merged into, and whether it is a brand-new card. */
-    var improving by remember { mutableStateOf<Pair<CardEntity, Boolean>?>(null) }
     var reviewOpen by remember { mutableStateOf(false) }
     /** Card to open once the upgrade offer is closed. */
     var openAfterPaywall by remember { mutableStateOf<Long?>(null) }
@@ -254,14 +261,6 @@ fun ScanScreen(
         if (settings.saveToGallery) GallerySaver.save(context, frontPath, backPath)
         (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
         val saved = card.copy(id = id)
-        improving?.let { (first, wasNew) ->
-            improving = null
-            val merged = Duplicates.improve(first, saved)
-            repo.update(merged)
-            repo.delete(saved, keepFiles = setOf(merged.imagePath, merged.backImagePath))
-            state = ScanState.Done(merged.id, merged, result.copy(card = result.card.copy(doubtful = emptySet())), duplicate = null, isNew = wasNew)
-            return
-        }
         val duplicate = Duplicates.findMatch(saved, repo.getAll())
         state = ScanState.Done(id, saved, result, duplicate)
     }
@@ -298,11 +297,17 @@ fun ScanScreen(
 
     // Each batch card works like a normal scan: front, then back or "No back", then the next card.
     fun captureBatch() {
+        if (shooting) return
+        shooting = true
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
                 focusCenter(camera)
+                holding = true
+                quality.awaitReady()
+                holding = false
                 val (full, rotation) = imageCapture.takeInMemory(context)
+                shooting = false
                 val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
                 val pending = batchFront
                 if (pending == null) {
@@ -318,6 +323,8 @@ fun ScanScreen(
                 }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
+            } finally {
+                holding = false; shooting = false
             }
         }
     }
@@ -414,7 +421,16 @@ fun ScanScreen(
                 }
                 .addOnCompleteListener { proxy.close() }
         }
+        // Card / batch: every preview frame is measured for sharpness and glare.
+        if (mode == CaptureMode.Card || mode == CaptureMode.Batch) analysis.setAnalyzer(analysisExecutor) { proxy ->
+            runCatching { quality.analyze(proxy) }
+            proxy.close()
+        }
         onDispose { analysis.clearAnalyzer() }
+    }
+    DisposableEffect(mode, hasCamera) {
+        if (hasCamera && (mode == CaptureMode.Card || mode == CaptureMode.Batch)) quality.start()
+        onDispose { quality.stop() }
     }
 
     // NFC mode: tap an NFC business card, tag or phone.
@@ -441,10 +457,12 @@ fun ScanScreen(
     val importPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return@rememberLauncherForActivityResult }
+        readingPhoto = null
         state = ScanState.Reading
         scope.launch {
             try {
                 val bitmap = withContext(Dispatchers.IO) { decodePhoto(context, uri) } ?: error(context.getString(R.string.read_failed))
+                readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                 val path = CardScanner.saveImage(cardsDir, bitmap, 0)
                 val side = scanner.read(bitmap, 0)
                 saveScan(scanner.combine(listOf(side), customFields.map { it.name }), path, "")
@@ -459,15 +477,22 @@ fun ScanScreen(
         if (current !is ScanState.Ready && current !is ScanState.AwaitingBack) return
         // Free plan used up (after one grace card): offer the Event Pass instead of scanning.
         if (current is ScanState.Ready && !monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
+        if (shooting) return
+        shooting = true
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
                 focusCenter(camera)
+                // Up to 1.5 s for the phone to be still and the picture sharp ("Hold still"), then shoot anyway.
+                holding = true
+                quality.awaitReady()
+                holding = false
                 val (full, rotation) = imageCapture.takeInMemory(context)
                 // Keep only the card inside the frame (upright, full resolution).
                 val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
                 if (current is ScanState.AwaitingBack) {
                     // Back side: read it, then combine with the (already read) front.
+                    readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     state = ScanState.Reading
                     val backPath = async { CardScanner.saveImage(cardsDir, bitmap, 0, suffix = "_back") }
                     val back = scanner.read(bitmap, 0)
@@ -481,12 +506,15 @@ fun ScanScreen(
                 }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
+            } finally {
+                holding = false; shooting = false
             }
         }
     }
 
     fun skipBack() {
         val current = state as? ScanState.AwaitingBack ?: return
+        readingPhoto = current.preview
         state = ScanState.Reading
         scope.launch {
             try {
@@ -517,7 +545,13 @@ fun ScanScreen(
                     if (mode == CaptureMode.Nfc) { camera = null; return@addListener }
                     camera = runCatching {
                         if (mode == CaptureMode.Qr) provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
-                        else provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                        else runCatching {
+                            // Preview + photo + frame check; phones that can't run all three skip the check.
+                            provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture, analysis)
+                        }.getOrElse {
+                            provider.unbindAll()
+                            provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                        }
                     }.getOrNull()
                 }, ContextCompat.getMainExecutor(context))
             }
@@ -542,7 +576,13 @@ fun ScanScreen(
             projectName = activeProject?.name,
             onPickProject = { pickingProject = true },
             onShutter = { if (mode == CaptureMode.Batch) captureBatch() else capture() },
-            shutterEnabled = hasCamera && (state is ScanState.Ready || state is ScanState.AwaitingBack),
+            shutterEnabled = hasCamera && !shooting && (state is ScanState.Ready || state is ScanState.AwaitingBack),
+            frameReady = quality.ready,
+            hint = when {
+                holding -> stringResource(R.string.scan_hold_still)
+                quality.glare -> stringResource(R.string.scan_glare)
+                else -> null
+            },
             mode = mode,
             onMode = { m ->
                 if (state !is ScanState.Ready) return@ScanControls
@@ -586,7 +626,7 @@ fun ScanScreen(
 
         when (val s = state) {
             is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
-            ScanState.Reading -> ReadingOverlay()
+            ScanState.Reading -> ReadingOverlay(readingPhoto)
             is ScanState.Done -> if (s.duplicate != null) DuplicateDialog(
                 existing = s.duplicate,
                 projectName = projects.firstOrNull { it.project.id == s.duplicate.projectId }?.project?.name,
@@ -612,7 +652,7 @@ fun ScanScreen(
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
                 tagOptions = tagOptions,
-                notice = languageNotice(s.result.languages, s.result.unreadable, onCardLanguages, s.result.littleRead),
+                notice = littleReadNotice(s.result.littleRead),
                 doubtful = s.result.card.doubtful,
                 extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty()) ({
                     var reading by remember(s.cardId) {
@@ -643,11 +683,6 @@ fun ScanScreen(
                     }
                 },
                 onReview = { reviewOpen = true },
-                onScanAgain = {
-                    // Keep this card; the next shot of it is merged in (never replaces what was read).
-                    improving = s.card to s.isNew
-                    state = ScanState.Ready
-                },
                 onRetake = {
                     // Retake removes only a brand-new card; a merged card is kept as it was.
                     scope.launch { if (s.isNew) repo.delete(s.card); state = ScanState.Ready }
@@ -675,13 +710,6 @@ fun ScanScreen(
             ScanState.Ready -> {}
         }
 
-        if (state is ScanState.Ready && improving != null) {
-            Text(
-                stringResource(R.string.scan_again_hint), color = Color.White, style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 104.dp, start = 24.dp, end = 24.dp)
-                    .background(Color(0xCC000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
-            )
-        }
         // Free cards left this month (store edition only).
         if (state is ScanState.Ready) {
             Box(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp)) {
@@ -787,6 +815,10 @@ internal fun ScanControls(
     showNfc: Boolean = false,
     nfcOff: Boolean = false,
     onImport: () -> Unit = {},
+    /** Sharp and still: the card outline turns the app colour. */
+    frameReady: Boolean = false,
+    /** "Hold still…" / "Tilt the card a little" under the frame. */
+    hint: String? = null,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Card-shaped guide (business cards are ~1.75:1). Everything outside it is darkened, so it's
@@ -810,7 +842,11 @@ internal fun ScanControls(
         if (mode != CaptureMode.Nfc) Box(
             Modifier.align(Alignment.Center).fillMaxWidth(if (mode == CaptureMode.Qr) 0.62f else 0.88f)
                 .aspectRatio(if (mode == CaptureMode.Qr) 1f else 1.75f)
-                .border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(10.dp))
+                .border(
+                    if (frameReady && mode != CaptureMode.Qr) 3.dp else 2.dp,
+                    if (frameReady && mode != CaptureMode.Qr) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.9f),
+                    RoundedCornerShape(10.dp),
+                )
         )
         // Mode switch just below the frame: Card · QR code · NFC (NFC only on phones that have it).
         val modes = CaptureMode.entries.filter { it != CaptureMode.Nfc || showNfc }
@@ -843,7 +879,9 @@ internal fun ScanControls(
             }
         }
         if (mode == CaptureMode.Card || mode == CaptureMode.Batch) Text(
-            stringResource(R.string.fit_card), color = Color.White, style = MaterialTheme.typography.bodySmall,
+            hint ?: stringResource(R.string.fit_card), color = if (hint != null) Color(0xFFFFD54F) else Color.White,
+            style = if (hint != null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodySmall,
+            fontWeight = if (hint != null) FontWeight.SemiBold else null,
             modifier = Modifier.align(Alignment.Center).offset(y = frameHeight / 2 + 16.dp),
         )
 
@@ -903,20 +941,43 @@ private fun darkButton() = IconButtonDefaults.filledIconButtonColors(
     containerColor = Color.Black.copy(alpha = 0.45f), contentColor = Color.White,
 )
 
+/**
+ * While the card is read: the photo in the frame with a line sweeping over it (only while reading really
+ * happens). With the phone's "Remove animations" on, the line stays still.
+ */
 @Composable
-internal fun ReadingOverlay() {
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
-        Column(
-            Modifier.background(Color(0xE6000000), RoundedCornerShape(16.dp)).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+internal fun ReadingOverlay(photo: ImageBitmap? = null) {
+    val still = reduceMotion()
+    val sweep = if (still) 0.5f else {
+        val t = rememberInfiniteTransition(label = "sweep")
+        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "sweep").value
+    }
+    val accent = MaterialTheme.colorScheme.primary
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(
+                Modifier.fillMaxWidth(0.88f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp))
+                    .border(3.dp, accent, RoundedCornerShape(10.dp)),
+            ) {
+                if (photo != null) Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Canvas(Modifier.fillMaxSize()) {
+                    val y = size.height * sweep
+                    drawRect(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(Color.Transparent, accent.copy(alpha = 0.35f)), startY = y - 60.dp.toPx(), endY = y,
+                        ),
+                        topLeft = Offset(0f, (y - 60.dp.toPx()).coerceAtLeast(0f)),
+                        size = androidx.compose.ui.geometry.Size(size.width, minOf(60.dp.toPx(), y)),
+                    )
+                    drawLine(accent, Offset(0f, y), Offset(size.width, y), strokeWidth = 3.dp.toPx())
+                }
+            }
+            Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.CheckCircle, null, tint = Color(0xFF4CD964))
                 Spacer(Modifier.size(8.dp))
                 Text(stringResource(R.string.photo_taken), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
-            Spacer(Modifier.height(12.dp))
-            CircularProgressIndicator(color = Color.White)
         }
     }
 }
@@ -1029,36 +1090,14 @@ private fun NfcWaiting(nfcOff: Boolean, modifier: Modifier = Modifier) {
 }
 
 /**
- * After a scan: "This card contains Chinese" (languages other than English), or, when part of the card
- * couldn't be read, a hint to download its language in Settings → Card languages.
+ * After a scan, only when very little was read: "retake?". (No "This card contains …" language notice: it named
+ * languages that weren't on the card, owner 4 Dec.)
  */
-private fun languageNotice(languages: Set<String>, unreadable: Boolean, onCardLanguages: () -> Unit, littleRead: Boolean = false): (@Composable () -> Unit)? {
-    if (littleRead) return {
+private fun littleReadNotice(littleRead: Boolean): (@Composable () -> Unit)? {
+    if (!littleRead) return null
+    return {
         Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(10.dp)) {
             Text(stringResource(R.string.scan_little_read), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
-        }
-    }
-    if (languages.isEmpty() && !unreadable) return null
-    return {
-        val names = languages.map { code ->
-            java.util.Locale.forLanguageTag(code).getDisplayLanguage(java.util.Locale.getDefault()).replaceFirstChar { it.titlecase() }
-        }.filter { it.isNotBlank() }
-        Surface(
-            color = if (unreadable) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
-            shape = RoundedCornerShape(10.dp),
-        ) {
-            Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Translate, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        if (unreadable) stringResource(R.string.card_unreadable)
-                        else stringResource(R.string.card_contains, names.joinToString(", ")),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-                if (unreadable) TextButton(onClick = onCardLanguages) { Text(stringResource(R.string.open_card_languages)) }
-            }
         }
     }
 }

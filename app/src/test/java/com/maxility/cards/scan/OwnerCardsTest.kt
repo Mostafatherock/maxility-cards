@@ -1,0 +1,107 @@
+package com.maxility.cards.scan
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The owner's sample cards (5 Dec), with made-up names and numbers in the same layouts. The lines are what the
+ * phone's reader gave (or would give) on two different shots: the small icons in front of lines come out as
+ * random letters ("A", "O", "@", "M", "团"), different each time. Both shots must give the same result.
+ */
+class OwnerCardsTest {
+    private fun l(text: String, h: Int = 30) = OcrLine(text, height = h)
+
+    // Front: name over two lines in large type, icons before every contact line, logo text on the dark half.
+    // Back: three social handles on one line, each with its platform icon in front.
+    private val shot1 = listOf(
+        l("Karim", 64), l("Haddad", 64), l("General Manager", 32),
+        l("+971 58 111 2222"), l("+971 55 333 4444"),
+        l("M karim@brightline.com"), l("Q www.brightline.com"), l("United Arab Emirates"),
+        l("Brightline.", 50), l("Growth, measured everywhere", 18),
+        l("@brightlineLmena 团/company/brightline"),
+    )
+    private val shot2 = listOf(
+        l("Karim", 64), l("Haddad", 64), l("General Manager", 32),
+        l("+971 58 111 2222"), l("+971 55 333 4444"),
+        l("karim@brightline.com"), l("www.brightline.com"), l("United Arab Emirates"),
+        l("Brightline.", 50), l("Growth, measured everywhere", 18),
+        l("Abrightline.mena Obrightline_mena in/company/brightline"),
+    )
+
+    @Test
+    fun ownCardSameEveryTime() {
+        for (shot in listOf(shot1, shot2)) {
+            val card = CardParser.parse(shot, region = "AE")
+            println(card)
+            assertEquals("Karim Haddad", card.name)
+            assertEquals("General Manager", card.title)
+            assertEquals("Brightline", card.company)
+            assertEquals(listOf("karim@brightline.com"), card.emails)
+            assertEquals(listOf("www.brightline.com"), card.websites)
+            assertEquals(2, card.phones.size)
+            assertTrue(card.address, card.address.contains("United Arab Emirates"))
+            assertTrue(card.social.toString(), card.social.any { it.contains("linkedin.com/company/brightline") })
+            assertFalse(card.title.contains("brightline", ignoreCase = true))
+        }
+        val second = CardParser.parse(shot2, region = "AE")
+        assertTrue(second.social.toString(), "@brightline.mena" in second.social && "@brightline_mena" in second.social)
+    }
+
+    @Test
+    fun spacedOutWebsiteIsJoined() {
+        val card = CardParser.parse(
+            listOf(l("SAMIR DHANUKA", 40), l("Marketing Manager"), l("+971 50 222 0396"), l("marketing@sandhill.ae"), l("w w w . s a n d h i l l . c o m")),
+            region = "AE",
+        )
+        assertEquals(listOf("www.sandhill.com"), card.websites)
+        assertEquals("Samir Dhanuka", card.name)
+    }
+
+    @Test
+    fun companyWithLlcIsNotJoinedToName() {
+        val card = CardParser.parse(
+            listOf(l("CRYSTAL GLOW", 34), l("DECOR WORKS L.L.C", 20), l("+971 50 111 2233"), l("crystalglow@gmail.com"), l("Ajman, UAE")),
+            region = "AE",
+        )
+        assertFalse(card.name, card.name.contains("Decor", ignoreCase = true))
+        assertTrue(card.company, card.company.contains("DECOR WORKS", ignoreCase = true))
+    }
+
+    @Test
+    fun singleLetterLabelsStay() {
+        val card = CardParser.parse(listOf(l("Rami Saleh", 40), l("T : +971 4 823 9533"), l("M : +971 56 654 4743")), region = "AE")
+        assertEquals(2, card.phones.size)
+    }
+
+    @Test
+    fun iconLettersRemoved() {
+        assertEquals("+971 58 111 2222", CardParser.cleanLine("C +971 58 111 2222"))
+        assertEquals("/company/brightline", CardParser.cleanLine("团/company/brightline"))
+        assertEquals("www.sandhill.com", CardParser.cleanLine("w w w . s a n d h i l l . c o m"))
+        assertEquals("A subsidiary of Haji Group", CardParser.cleanLine("A subsidiary of Haji Group"))
+        assertEquals("T +971 4 885 1234", CardParser.cleanLine("T +971 4 885 1234"))
+    }
+
+    @Test
+    fun samePhonesPrintedTwiceAreSavedOnce() {
+        val card = CardParser.parse(
+            listOf(l("C +971 50 111 2233"), l("+971 50 444 5566"), l("CRYSTAL GLOW", 30), l("DECOR WORKS L.L.C", 20),
+                l("+971 50 111 2233"), l("+971 50 444 5566"), l("crystalglow@gmail.com"), l("Ajman, UAE")),
+            region = "AE",
+        )
+        assertEquals(2, card.phones.size)
+    }
+
+    @Test
+    fun mobLabelWithNumberWithoutSpaces() {
+        val card = CardParser.parse(
+            listOf(l("Walid Nasser", 36), l("Sales Director - MENA & AFRICA"), l("mob. +201021160268"), l("sales19@plastico.gr"), l("Plastico S.A. | Plastic Piping Systems")),
+            region = "AE",
+        )
+        assertEquals(1, card.phones.size)
+        assertEquals("Walid Nasser", card.name)
+        assertEquals(listOf("sales19@plastico.gr"), card.emails)
+    }
+}

@@ -624,4 +624,7 @@
     <string name="feedback_failed">Lähetys ei onnistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="feedback_privacy">Lähetetään sovelluksen version, Android-version ja puhelinmallin kanssa. Ei mitään muuta puhelimestasi.</string>
     <string name="feedback_unavailable">Palautetta ei voi lähettää tästä sovelluksen versiosta. Lähetä sähköpostia osoitteeseen support@maxility.com.</string>
+    <string name="scan_hold_still">Pidä puhelin paikallaan…</string>
+    <string name="scan_glare">Kortissa heijastus: kallista sitä hieman</string>
+    <string name="photo_larger_upgrade">Haluatko nähdä kuvan isompana? Päivitä</string>
 </resources>
