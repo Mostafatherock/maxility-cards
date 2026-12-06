@@ -5,9 +5,24 @@ import com.maxility.cards.data.Location
 import com.maxility.cards.data.Phone
 import com.maxility.cards.data.ranked
 
-/** One line of OCR output. [height] is the text height in pixels (bigger text = likely name/company). */
-/** One line read from the card; [left] / [top] give its position in the upright photo (-1 when unknown). */
-data class OcrLine(val text: String, val height: Int = 0, val left: Int = -1, val top: Int = -1)
+/**
+ * One line read from the card. [height]: text height in pixels (bigger text = likely name/company); [left] / [top]:
+ * its position in the upright photo (-1 when unknown); [width]: its width in pixels (0 when unknown);
+ * [conf]: how sure the reader was (0–1; 1 when unknown).
+ */
+data class OcrLine(
+    val text: String, val height: Int = 0, val left: Int = -1, val top: Int = -1,
+    val conf: Float = 1f, val width: Int = 0,
+) {
+    /**
+     * Writing the phone can't read (Arabic, Korean, a script font) comes out as letters the reader is unsure of.
+     * Such a line never becomes a name, title, company or address (owner 7 Dec: unreadable writing must not
+     * break the card). Lines with a digit, "@" or "." are still used for numbers, emails and websites.
+     */
+    val unsure: Boolean get() = conf < UNSURE && text.none { it.isDigit() || it == '@' || it == '.' }
+
+    companion object { const val UNSURE = 0.45f }
+}
 
 data class ParsedCard(
     val name: String = "",
@@ -255,7 +270,14 @@ object CardParser {
         }
 
         // --- Remaining lines: title, company, address, name -------------------------
-        val candidates = clean.indices.filter { !consumed[it] }
+        // Unreadable writing (see OcrLine.unsure) is left out of every text field; it stays in the raw text.
+        // On a card in two languages (Chinese + English), the English lines fill the fields and the Chinese
+        // ones go to Other info; a Chinese-only card uses its Chinese lines.
+        val readable = clean.indices.filter { !consumed[it] && !clean[it].unsure }
+        val latin = readable.filter { HAN_CHAR.findAll(clean[it].text).count() < 2 }
+        val hanOnly = readable.filter { it !in latin }
+        val bilingual = latin.any { isNameLike(clean[it].text) } && hanOnly.isNotEmpty()
+        val candidates = if (bilingual) latin else readable
 
         val titleIdx = candidates.firstOrNull { isTitle(clean[it].text) }
         val companyByKeyword = candidates.firstOrNull { it != titleIdx && isCompany(clean[it].text) }
@@ -289,10 +311,10 @@ object CardParser {
         }
 
         // --- Everything left over goes to "Other info", so nothing on the card is lost ------------
-        val otherInfo = candidates
-            .filter { it !in used && it != nameIdx && it != companyIdx }
+        val otherInfo = (candidates.filter { it !in used && it != nameIdx && it != companyIdx } + (if (bilingual) hanOnly else emptyList()))
+            .sorted()
             .map { clean[it].text }
-            .filter { t -> t.count { it.isLetterOrDigit() } >= 3 }
+            .filter { t -> t.count { it.isLetterOrDigit() } >= 3 || HAN_CHAR.findAll(t).count() >= 2 }
             .let { if (countries.isEmpty()) it else it + ("Countries: " + countries.joinToString(", ")) }
             .joinToString("\n")
 
@@ -753,10 +775,16 @@ object CardParser {
     private fun isTitle(text: String): Boolean {
         if (text.length > 60 || text.count { it.isDigit() } > 1) return false
         if (containsWord(text, TITLE_WORDS)) return true
+        if (HAN_CHAR.containsMatchIn(text) && !CN_COMPANY.any { text.contains(it) } && CN_TITLE.any { text.contains(it) }) return true
         return text.lowercase().split(Regex("""[^\p{L}]+""")).any { w -> w.length > 7 && TITLE_SUFFIXES.any { w.endsWith(it) } }
     }
 
-    private fun isCompany(text: String): Boolean = text.length <= 60 && containsWord(text, COMPANY_WORDS)
+    private fun isCompany(text: String): Boolean =
+        text.length <= 60 && (containsWord(text, COMPANY_WORDS) || CN_COMPANY.any { text.contains(it) })
+
+    /** Chinese company and job-title words (matched inside the text: Chinese has no spaces). */
+    private val CN_COMPANY = listOf("有限公司", "公司", "集团", "股份", "企业", "工厂", "事务所", "银行", "大学", "医院", "研究院", "中心")
+    private val CN_TITLE = listOf("总经理", "经理", "总监", "董事长", "董事", "主任", "主管", "工程师", "总裁", "经理人", "销售", "顾问", "设计师", "会计", "律师", "教授", "博士", "创始人", "代表", "助理", "部长", "院长", "秘书")
 
     /** German street names are compounds ("Hauptstraße", "Marienplatz", "Goetheweg"). */
     private val ADDRESS_SUFFIXES = listOf("straße", "strasse", "platz", "allee", "gasse", "weg", "ring", "damm", "ufer")
@@ -794,6 +822,9 @@ object CardParser {
         if (words.size !in 1..5) return false
         if (text.any { it.isDigit() } || text.contains('@')) return false
         val letters = text.count { it.isLetter() }
+        // Chinese names are two to four characters.
+        val han = HAN_CHAR.findAll(text).count()
+        if (han >= 2) return han <= 4 && han == letters && words.size == 1 && !isCompany(text) && !isTitle(text)
         if (letters < 3 || letters < text.length * 0.7) return false
         return true
     }

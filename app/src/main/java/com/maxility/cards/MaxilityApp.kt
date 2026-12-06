@@ -24,7 +24,11 @@ class MaxilityApp : Application() {
         com.maxility.cards.util.Analytics.init(this)
         remote // fetch Remote Config early
         ai // set up early so Google Play purchases made before a restart are confirmed
+        nano.start() // Gemini Nano on phones that have it (downloads it if needed, no question to the user)
     }
+
+    /** Gemini Nano, the AI built into some newer phones; does nothing on phones without it. */
+    val nano: com.maxility.cards.scan.NanoReader by lazy { com.maxility.cards.scan.NanoReader() }
 
     val repository: CardRepository by lazy {
         AppDatabase.get(this).let { CardRepository(it.cardDao(), it.projectDao(), it.customFieldDao()) }

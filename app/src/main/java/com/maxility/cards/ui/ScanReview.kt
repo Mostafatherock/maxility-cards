@@ -59,6 +59,8 @@ import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.Phone
 import com.maxility.cards.scan.CardParser
 import com.maxility.cards.scan.OcrLine
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import java.io.File
 
 /** One editable line of the review step. [group] is "name", "phones", "emails", … (matches the doubtful keys). */
@@ -96,6 +98,36 @@ fun ScanReviewDialog(
     // No "X seen, Y read" warnings (owner, 4 Dec): they sounded sure while being wrong.
     val counts = emptyList<CardParser.CountCheck>()
     var focused by remember { mutableStateOf<Int?>(null) }
+    /** A line tapped on the card photo, waiting for the user to pick its field. */
+    var tapped by remember { mutableStateOf<OcrLine?>(null) }
+
+    /** Puts [text] in field group [g]: replaces a single field; for numbers, emails and websites fills an empty one or adds one. */
+    fun useAs(g: String, text: String) {
+        val value = when (g) {
+            "emails" -> text.replace(" ", "").lowercase()
+            "websites" -> text.replace(" ", "").lowercase()
+            else -> text
+        }
+        when (g) {
+            "phones", "emails", "websites" -> {
+                val empty = fields.indexOfFirst { it.group == g && it.value.isBlank() }
+                if (empty >= 0) fields[empty] = fields[empty].copy(value = value)
+                else {
+                    val at = fields.indexOfLast { it.group == g }.let { if (it < 0) fields.indexOfFirst { f -> f.group == "address" } else it + 1 }
+                    fields.add(at.coerceIn(0, fields.size), ReviewField(g, labels.getValue(g), value))
+                }
+            }
+            "address" -> {
+                // An address often spans several lines: a tapped line is added to it.
+                val i = fields.indexOfFirst { it.group == g }
+                if (i >= 0) fields[i] = fields[i].copy(value = listOf(fields[i].value.trim(), value).filter { it.isNotEmpty() }.joinToString(", "))
+            }
+            else -> {
+                val i = fields.indexOfFirst { it.group == g }
+                if (i >= 0) fields[i] = fields[i].copy(value = value)
+            }
+        }
+    }
 
     fun save() {
         val byGroup = fields.groupBy { it.group }
@@ -120,12 +152,40 @@ fun ScanReviewDialog(
                     Button(onClick = ::save) { Text(stringResource(R.string.save)) }
                 }
                 val focusValue = focused?.let { fields.getOrNull(it) }
-                ZoomedPhoto(card.imagePath, lines, focusValue, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+                ZoomedPhoto(
+                    card.imagePath, lines, focusValue, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    // Tap to fix: on the whole card, tapping a line offers to put it in a field; on a zoomed field,
+                    // tapping shows the whole card again.
+                    onTapLine = { tapped = it },
+                    onTapZoomed = { focused = null; focusManager.clearFocus() },
+                )
+                tapped?.let { line ->
+                    val text = CardParser.cleanLine(line.text).trim()
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { tapped = null },
+                        title = { Text(stringResource(R.string.review_use_as)) },
+                        text = {
+                            Column {
+                                Text("“$text”", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
+                                listOf("name", "title", "company", "phones", "emails", "websites", "address").forEach { g ->
+                                    TextButton(onClick = {
+                                        useAs(g, text)
+                                        tapped = null
+                                    }, modifier = Modifier.fillMaxWidth()) { Text(labels.getValue(g), modifier = Modifier.fillMaxWidth()) }
+                                }
+                            }
+                        },
+                        confirmButton = {},
+                        dismissButton = { TextButton(onClick = { tapped = null }) { Text(stringResource(R.string.cancel)) } },
+                    )
+                }
                 Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(stringResource(R.string.review_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (lines.any { it.left >= 0 && it.width > 0 }) Text(stringResource(R.string.review_tap_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     counts.forEach { c ->
                         val text = when (c.field) {
                             "phones" -> stringResource(R.string.review_count_phones, c.seen, c.read)
@@ -165,7 +225,10 @@ fun ScanReviewDialog(
 
 /** The card photo, zoomed to the line where [field] was read (whole card when it can't be found). */
 @Composable
-private fun ZoomedPhoto(path: String, lines: List<OcrLine>, field: ReviewField?, modifier: Modifier = Modifier) {
+private fun ZoomedPhoto(
+    path: String, lines: List<OcrLine>, field: ReviewField?, modifier: Modifier = Modifier,
+    onTapLine: (OcrLine) -> Unit = {}, onTapZoomed: () -> Unit = {},
+) {
     val loaded = remember(path) {
         runCatching {
             if (path.isEmpty() || !File(path).exists()) return@runCatching null
@@ -179,19 +242,50 @@ private fun ZoomedPhoto(path: String, lines: List<OcrLine>, field: ReviewField?,
     val (image, fullW, fullH) = loaded
     val line = field?.let { lineFor(it, lines) }?.takeIf { it.left >= 0 && it.top >= 0 && it.left < fullW && it.top < fullH }
     val outline = MaterialTheme.colorScheme.primary
+    // Lines that can be tapped (their place and width are known).
+    val tappable = remember(lines, fullW, fullH) { lines.filter { it.left >= 0 && it.top >= 0 && it.width > 0 && it.left < fullW && it.top < fullH } }
     Box(
-        modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(10.dp)).background(Color.Black).clipToBounds(),
+        modifier.fillMaxWidth().height(if (line == null && tappable.isNotEmpty()) 200.dp else 150.dp)
+            .clip(RoundedCornerShape(10.dp)).background(Color.Black).clipToBounds()
+            .pointerInput(line, tappable) {
+                detectTapGestures { tap ->
+                    if (line != null) { onTapZoomed(); return@detectTapGestures }
+                    val fit = minOf(size.width.toFloat() / image.width, size.height.toFloat() / image.height)
+                    val toImage = image.width.toFloat() / fullW
+                    val ox = (size.width - image.width * fit) / 2; val oy = (size.height - image.height * fit) / 2
+                    // The tap in the photo's own pixels.
+                    val x = (tap.x - ox) / fit / toImage; val y = (tap.y - oy) / fit / toImage
+                    val slack = 24.dp.toPx() / fit / toImage
+                    tappable.minByOrNull { l ->
+                        val dx = maxOf(l.left - x, 0f, x - (l.left + l.width)); val dy = maxOf(l.top - y, 0f, y - (l.top + maxOf(l.height, 1)))
+                        dx * dx + dy * dy
+                    }?.takeIf { l ->
+                        x >= l.left - slack && x <= l.left + l.width + slack && y >= l.top - slack && y <= l.top + maxOf(l.height, 1) + slack
+                    }?.let(onTapLine)
+                }
+            },
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val toImage = image.width.toFloat() / fullW
             val fit = minOf(size.width / image.width, size.height / image.height)
             if (line == null) {
                 val w = image.width * fit; val h = image.height * fit
-                drawImage(image, dstOffset = IntOffset(((size.width - w) / 2).toInt(), ((size.height - h) / 2).toInt()), dstSize = IntSize(w.toInt(), h.toInt()))
+                val ox = (size.width - w) / 2; val oy = (size.height - h) / 2
+                drawImage(image, dstOffset = IntOffset(ox.toInt(), oy.toInt()), dstSize = IntSize(w.toInt(), h.toInt()))
+                // A light frame around each line that can be tapped.
+                val k = fit * toImage
+                tappable.forEach { l ->
+                    drawRoundRect(
+                        outline.copy(alpha = 0.55f), Offset(ox + l.left * k - 2f, oy + l.top * k - 2f),
+                        androidx.compose.ui.geometry.Size(l.width * k + 4f, maxOf(l.height, 1) * k + 4f),
+                        androidx.compose.ui.geometry.CornerRadius(3f), style = Stroke(width = 1.5f),
+                    )
+                }
             } else {
                 // The line's box in the decoded image; its width is guessed from the text when not known.
                 val h = maxOf(line.height, 12) * toImage
-                val textW = (field.value.length.coerceAtLeast(6) * h * 0.55f).coerceAtMost(image.width.toFloat())
+                val textW = if (line.width > 0) line.width * toImage
+                else (field.value.length.coerceAtLeast(6) * h * 0.55f).coerceAtMost(image.width.toFloat())
                 val box = Rect(Offset(line.left * toImage, line.top * toImage), androidx.compose.ui.geometry.Size(textW, h))
                 val scale = minOf(size.width / (box.width * 1.25f), size.height / (box.height * 3.5f)).coerceAtLeast(fit)
                 val dx = size.width / 2 - box.center.x * scale

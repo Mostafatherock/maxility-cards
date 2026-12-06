@@ -21,6 +21,7 @@ android {
 
     defaultConfig {
         applicationId = "com.maxility.cards"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 35
         // Goes up by itself with every CI build (GitHub's run number), so each new APK installs over the last one.
@@ -92,7 +93,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions {
+        jvmTarget = "17"
+        // Gemini Nano (com.google.mlkit:genai-prompt) is built with a newer Kotlin; let this compiler read it.
+        freeCompilerArgs += "-Xskip-metadata-version-check"
+    }
     // The icon model is memory-mapped, so it must be stored uncompressed.
     androidResources { noCompress += "tflite" }
     buildFeatures {
@@ -132,6 +137,13 @@ dependencies {
 
     // On-device ML Kit, models bundled in the APK: no download, works offline, fast.
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Chinese cards: used only when a card has Chinese writing on it (CardScanner.chineseLines).
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    // Google's document scanner (Settings → Scanning): edges, straightening, shadow removal. Runs in Google Play
+    // services, so it adds almost nothing to the app and works on any phone with Play services.
+    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
+    // Gemini Nano on phones that have it (Android AICore); phones without it skip it (scan/NanoReader.kt).
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
     // Latin-letter reading only (owner 5 Dec: Chinese and Arabic readers removed).
     implementation("com.google.android.gms:play-services-base:18.11.1")
@@ -179,5 +191,8 @@ dependencies {
     implementation("com.googlecode.libphonenumber:libphonenumber:9.0.44")
 
     testImplementation("junit:junit:4.13.2")
+    // Reader accuracy test on made-up cards (androidTest, run by .github/workflows/reader-accuracy.yml).
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
     testImplementation("org.json:json:20240303") // real org.json for unit tests (Android's is a stub)
 }

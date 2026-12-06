@@ -85,6 +85,7 @@ import com.maxility.cards.data.AppSettings
 import com.maxility.cards.data.SkipSide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -197,8 +198,8 @@ fun ScanScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
-    // Latin letters only (owner 5 Dec: no Arabic / Chinese reading, they spoiled English cards).
-    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }, ai = { MaxilityApp.instance.cardAi.read(it) }) }
+    // Latin letters on every card; the Chinese reader only joins when a card has Chinese writing (owner 7 Dec).
+    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }, ai = { MaxilityApp.instance.cardAi.read(it) }, nano = MaxilityApp.instance.nano) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }
@@ -242,6 +243,23 @@ fun ScanScreen(
     val configuration = LocalConfiguration.current
     val screenAspect = configuration.screenWidthDp.toFloat() / configuration.screenHeightDp.coerceAtLeast(1)
 
+    /**
+     * The photo of the card (cropped to the frame), plus up to two more taken straight after it, within 1.2 s, so
+     * the reader can keep what the photos agree on (CardScanner.read / FrameVote).
+     */
+    suspend fun shootCard(): Pair<Bitmap, List<Bitmap>> {
+        val (full, rotation) = imageCapture.takeInMemory(context)
+        val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
+        val extras = mutableListOf<Bitmap>()
+        withTimeoutOrNull(1200) {
+            repeat(2) {
+                val (f, r) = imageCapture.takeInMemory(context)
+                extras += withContext(Dispatchers.Default) { CardScanner.cropToFrame(f, r, screenAspect) }
+            }
+        }
+        return bitmap to extras.toList()
+    }
+
     /** Saves a scanned contact (card photo, QR, NFC or imported photo), then shows the memo pop-up. */
     suspend fun saveScan(result: ScanResult, frontPath: String, backPath: String) {
         val p = result.card
@@ -271,6 +289,8 @@ fun ScanScreen(
     }
 
     var mode by remember { mutableStateOf(CaptureMode.Card) }
+    /** Google's document scanner couldn't start on this phone: use the app's camera for this visit. */
+    var googleUnavailable by remember { mutableStateOf(false) }
     // Batch mode: cards shot one after another, read in the background, reviewed together.
     val batch = remember { mutableStateListOf<BatchItem>() }
     var reviewing by remember { mutableStateOf(false) }
@@ -304,18 +324,17 @@ fun ScanScreen(
                 holding = true
                 quality.awaitReady()
                 holding = false
-                val (full, rotation) = imageCapture.takeInMemory(context)
+                val (bitmap, extras) = shootCard()
                 shooting = false
-                val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
                 val pending = batchFront
                 if (pending == null) {
-                    val front = async { runCatching { scanner.read(bitmap, 0) } }
+                    val front = async { runCatching { scanner.read(bitmap, 0, extras) } }
                     val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
                     val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     batchFront = ScanState.AwaitingBack(front, frontPath, preview)
                 } else {
                     batchFront = null
-                    val back = async { runCatching { scanner.read(bitmap, 0) }.getOrNull() }
+                    val back = async { runCatching { scanner.read(bitmap, 0, extras) }.getOrNull() }
                     val backPath = async { CardScanner.saveImage(cardsDir, bitmap, 0, suffix = "_back") }
                     addBatchCard(pending, back, backPath)
                 }
@@ -470,8 +489,52 @@ fun ScanScreen(
         }
     }
 
+    // Google's document scanner (Settings → Scanning): it finds the card's edges, straightens it and takes the
+    // photo itself. Page 1 is the front, page 2 (optional) the back. If it can't start (no Google Play services,
+    // module not downloaded yet), the app's own camera is used.
+    val googleScan = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
+        val pages = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages.orEmpty()
+        if (res.resultCode != Activity.RESULT_OK || pages.isEmpty()) return@rememberLauncherForActivityResult
+        readingPhoto = null
+        state = ScanState.Reading
+        scope.launch {
+            try {
+                val bitmaps = pages.take(2).mapNotNull { withContext(Dispatchers.IO) { decodePhoto(context, it.imageUri) } }
+                if (bitmaps.isEmpty()) error(context.getString(R.string.read_failed))
+                readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmaps[0]).asImageBitmap() }
+                val frontPath = CardScanner.saveImage(cardsDir, bitmaps[0], 0)
+                val backPath = bitmaps.getOrNull(1)?.let { CardScanner.saveImage(cardsDir, it, 0, suffix = "_back") }.orEmpty()
+                val sides = bitmaps.map { scanner.read(it, 0) }
+                saveScan(scanner.combine(sides, customFields.map { it.name }), frontPath, backPath)
+            } catch (e: Exception) {
+                state = ScanState.Failed(e.message ?: context.getString(R.string.read_failed))
+            }
+        }
+    }
+
+    /** Opens Google's document scanner; false when it can't start (then the app's camera is used). */
+    fun startGoogleScanner(onUnavailable: () -> Unit) {
+        val activity = context as? Activity ?: return onUnavailable()
+        val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
+            .setGalleryImportAllowed(false)
+            .setPageLimit(2)
+            .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+            .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER)
+            .build()
+        runCatching {
+            com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options).getStartScanIntent(activity)
+                .addOnSuccessListener { sender -> googleScan.launch(androidx.activity.result.IntentSenderRequest.Builder(sender).build()) }
+                .addOnFailureListener { onUnavailable() }
+        }.onFailure { onUnavailable() }
+    }
+
     fun capture() {
         val current = state
+        if (current is ScanState.Ready && settings.googleScanner && !googleUnavailable) {
+            if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
+            startGoogleScanner { googleUnavailable = true; capture() }
+            return
+        }
         if (current !is ScanState.Ready && current !is ScanState.AwaitingBack) return
         // Free plan used up (after one grace card): offer the Event Pass instead of scanning.
         if (current is ScanState.Ready && !monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
@@ -485,19 +548,18 @@ fun ScanScreen(
                 holding = true
                 quality.awaitReady()
                 holding = false
-                val (full, rotation) = imageCapture.takeInMemory(context)
-                // Keep only the card inside the frame (upright, full resolution).
-                val bitmap = withContext(Dispatchers.Default) { CardScanner.cropToFrame(full, rotation, screenAspect) }
+                // Keep only the card inside the frame (upright, full resolution); up to two more photos to compare.
+                val (bitmap, extras) = shootCard()
                 if (current is ScanState.AwaitingBack) {
                     // Back side: read it, then combine with the (already read) front.
                     readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     state = ScanState.Reading
                     val backPath = async { CardScanner.saveImage(cardsDir, bitmap, 0, suffix = "_back") }
-                    val back = scanner.read(bitmap, 0)
+                    val back = scanner.read(bitmap, 0, extras)
                     finish(current, back, backPath.await())
                 } else {
                     // Front side: start reading straight away while the card is flipped.
-                    val front = async { runCatching { scanner.read(bitmap, 0) } }
+                    val front = async { runCatching { scanner.read(bitmap, 0, extras) } }
                     val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
                     val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     state = ScanState.AwaitingBack(front, frontPath, preview)
@@ -650,7 +712,7 @@ fun ScanScreen(
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
                 tagOptions = tagOptions,
-                notice = littleReadNotice(s.result.littleRead),
+                notice = littleReadNotice(s.result.littleRead, s.result.unreadable),
                 doubtful = s.result.card.doubtful,
                 extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty()) ({
                     var reading by remember(s.cardId) {
@@ -1088,14 +1150,18 @@ private fun NfcWaiting(nfcOff: Boolean, modifier: Modifier = Modifier) {
 }
 
 /**
- * After a scan, only when very little was read: "retake?". (No "This card contains …" language notice: it named
- * languages that weren't on the card, owner 4 Dec.)
+ * After a scan: "retake?" when very little was read, or "part of this card couldn't be read" when a good part of it
+ * is writing the phone can't read offline (it names no language: the old notice named languages that weren't on
+ * the card, owner 4 Dec).
  */
-private fun littleReadNotice(littleRead: Boolean): (@Composable () -> Unit)? {
-    if (!littleRead) return null
+private fun littleReadNotice(littleRead: Boolean, unreadable: Boolean = false): (@Composable () -> Unit)? {
+    if (!littleRead && !unreadable) return null
     return {
         Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(10.dp)) {
-            Text(stringResource(R.string.scan_little_read), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
+            Text(
+                stringResource(if (littleRead) R.string.scan_little_read else R.string.scan_part_unreadable),
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp),
+            )
         }
     }
 }

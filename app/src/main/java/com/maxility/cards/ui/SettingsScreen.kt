@@ -12,6 +12,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -78,6 +79,8 @@ import androidx.activity.result.IntentSenderRequest
 import android.text.format.DateUtils
 import com.maxility.cards.sync.CloudSync
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Sell
@@ -169,6 +172,9 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title),
                     countryLabel(settings.phoneRegion) + "\n" + stringResource(R.string.settings_country_hint),
                     divider = true, onClick = { dialog = "country" })
+                SettingsRow(Icons.Filled.DocumentScanner, stringResource(R.string.settings_google_scanner), stringResource(R.string.settings_google_scanner_help),
+                    divider = true, onClick = { settings.updateGoogleScanner(!settings.googleScanner) },
+                    trailing = { Switch(checked = settings.googleScanner, onCheckedChange = { settings.updateGoogleScanner(it) }) })
                 SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.settings_save_gallery), stringResource(R.string.settings_save_gallery_help),
                     divider = true, onClick = { settings.updateSaveToGallery(!settings.saveToGallery) },
                     trailing = { Switch(checked = settings.saveToGallery, onCheckedChange = { settings.updateSaveToGallery(it) }) })
@@ -309,6 +315,15 @@ fun SettingsScreen(
                     SettingsRow(page.icon, stringResource(page.title), divider = true, onClick = { onInfo(page) },
                         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
+                // Whether this phone has Gemini Nano (the AI built into some newer phones), used for reading cards.
+                val nano by com.maxility.cards.MaxilityApp.instance.nano.status.collectAsState()
+                SettingsRow(Icons.Filled.Memory, stringResource(R.string.nano_title), stringResource(when (nano) {
+                    com.maxility.cards.scan.NanoReader.Status.Ready -> R.string.nano_ready
+                    com.maxility.cards.scan.NanoReader.Status.Downloading -> R.string.nano_downloading
+                    com.maxility.cards.scan.NanoReader.Status.Downloadable -> R.string.nano_downloadable
+                    com.maxility.cards.scan.NanoReader.Status.Checking -> R.string.nano_checking
+                    com.maxility.cards.scan.NanoReader.Status.NotOnPhone -> R.string.nano_not_on_phone
+                }), divider = true)
                 SettingsRow(Icons.Filled.Feedback, stringResource(R.string.feedback_title), stringResource(R.string.feedback_row_help),
                     divider = true, onClick = {
                         val u = com.maxility.cards.MaxilityApp.instance.remote.feedbackUrl

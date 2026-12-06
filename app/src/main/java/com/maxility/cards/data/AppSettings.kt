@@ -53,6 +53,17 @@ class AppSettings(context: Context) {
     val lastBackupAt: Long get() = prefs.getLong("lastBackupAt", 0L)
     fun markBackedUp() { prefs.edit().putLong("lastBackupAt", System.currentTimeMillis()).apply() }
 
+    /**
+     * Take card photos with Google's document scanner (finds the card's edges, straightens it, removes shadows)
+     * instead of the app's own camera. Off by default; the app's camera is used when the scanner isn't available.
+     */
+    var googleScanner by mutableStateOf(prefs.getBoolean("googleScanner", false))
+        private set
+
+    fun updateGoogleScanner(on: Boolean) {
+        googleScanner = on; prefs.edit().putBoolean("googleScanner", on).apply()
+    }
+
     var saveToGallery by mutableStateOf(prefs.getBoolean("saveToGallery", false))
         private set
 
