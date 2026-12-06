@@ -24,11 +24,10 @@ initializeApp();
 setGlobalOptions({ region: REGION, maxInstances: 10 });
 
 /**
- * transcribe and research need GEMINI_API_KEY in Secret Manager. The Firebase CLI asks for every secret the code
- * declares, even with --only, so a deploy that leaves those two out sets SKIP_GEMINI=1 (server-deploy.yml) and the
- * secret isn't declared. Deployed functions always run without SKIP_GEMINI, so nothing changes at run time.
+ * transcribe and research read GEMINI_API_KEY from Secret Manager. It is named on those two functions only (not a
+ * defineSecret param, which the Firebase CLI asks for on every deploy), so other functions deploy without it.
  */
-const GEMINI_API_KEY = process.env.SKIP_GEMINI === "1" ? null : defineSecret("GEMINI_API_KEY");
+const GEMINI_SECRET = "GEMINI_API_KEY";
 /** Claude key (Anthropic "Public beta" workspace), in Google Cloud Secret Manager. Never in the app. */
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 /** In production only the real app (App Check) may call; the local emulator skips the check. */
@@ -36,7 +35,7 @@ const ENFORCE_APP_CHECK = process.env.FUNCTIONS_EMULATOR !== "true";
 
 let server: Server | null = null;
 function srv(): Server {
-  if (!server) server = new Server(getFirestore(), new GooglePlayVerifier(), () => new GeminiClient(GEMINI_API_KEY?.value() ?? ""));
+  if (!server) server = new Server(getFirestore(), new GooglePlayVerifier(), () => new GeminiClient(process.env[GEMINI_SECRET] ?? ""));
   return server;
 }
 
@@ -64,7 +63,7 @@ async function run<T>(name: string, f: () => Promise<T>): Promise<T> {
   }
 }
 
-const callable = { enforceAppCheck: ENFORCE_APP_CHECK, secrets: GEMINI_API_KEY ? [GEMINI_API_KEY] : [] };
+const callable = { enforceAppCheck: ENFORCE_APP_CHECK, secrets: [GEMINI_SECRET] };
 const light = { enforceAppCheck: ENFORCE_APP_CHECK };
 
 export const getBalance = onCall(light, (req) => run("getBalance", () => srv().balance(uidOf(req))));
