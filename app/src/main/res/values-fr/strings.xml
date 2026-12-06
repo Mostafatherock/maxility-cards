@@ -221,7 +221,7 @@
     <string name="next">Suivant</string>
     <string name="get_started">Commencer</string>
     <string name="onb1_title">Scannez en une seconde</string>
-    <string name="onb1_text">Photographiez la carte et rendez-la aussitôt. Nom, numéros, e-mails, sites et codes QR sont lus sur votre téléphone, même hors ligne.</string>
+    <string name="onb1_text">Photographiez la carte et rendez-la aussitôt. Nom, téléphones, e-mails, sites web et codes QR sont lus en quelques secondes, même hors ligne.</string>
     <string name="onb2_title">Taguez, notez</string>
     <string name="onb2_text">Après chaque scan, taguez le contact (Chaud, Tiède, Froid ou vos propres tags) et enregistrez un mémo vocal ou tapez une note.</string>
     <string name="onb3_title">Organisez chaque salon</string>
@@ -590,7 +590,7 @@
     <string name="pricing_no_prices">Les prix sont affichés sur Google Play, dans votre devise.</string>
     <string name="pricing_see_plans">Voir les offres</string>
     <string name="coming_soon">Bientôt disponible</string>
-    <string name="info_ai_soon">Les recherches IA et les transcriptions de notes vocales arriveront dans une prochaine mise à jour. D’ici là, chaque offre inclut des cartes illimitées, l’export, le partage complet et les photos en taille réelle, et fonctionne entièrement sur votre téléphone.</string>
+    <string name="info_ai_soon">Les recherches IA et la transcription des notes vocales arrivent dans une prochaine mise à jour. En attendant, chaque formule offre des cartes illimitées, l’export, le partage complet et les photos en taille réelle.</string>
     <string name="review_title">Vérifier la carte</string>
     <string name="review_button">Comparer les champs avec la photo</string>
     <string name="review_hint">Touchez un champ : la photo zoome là où il a été lu. Corrigez ce qui diffère.</string>
@@ -626,4 +626,6 @@
     <string name="feedback_unavailable">Impossible d’envoyer un avis depuis cette version de l’app. Écrivez à support@maxility.com.</string>
     <string name="scan_hold_still">Ne bougez pas…</string>
     <string name="scan_glare">Reflet sur la carte : inclinez-la un peu</string>
+    <string name="update_available">Nouvelle version disponible</string>
+    <string name="update_download">Télécharger</string>
 </resources>

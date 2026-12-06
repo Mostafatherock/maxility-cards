@@ -220,7 +220,7 @@
     <string name="next">Tovább</string>
     <string name="get_started">Kezdés</string>
     <string name="onb1_title">Beolvasás egy másodperc alatt</string>
-    <string name="onb1_text">Fotózza le a névjegyet, és máris adja vissza. A nevet, telefonszámokat, e-maileket, weboldalakat és QR-kódokat a telefon olvassa be, internet nélkül is.</string>
+    <string name="onb1_text">Fotózza le a kártyát, és adja vissza azonnal. A név, a telefonszámok, az e-mailek, a webhelyek és a QR-kódok másodpercek alatt beolvasódnak, offline is.</string>
     <string name="onb2_title">Címke és jegyzet</string>
     <string name="onb2_text">Minden beolvasás után címkézze fel a kapcsolatot (Forró, Langyos, Hideg vagy saját), és vegyen fel hangjegyzetet vagy írjon rövid jegyzetet.</string>
     <string name="onb3_title">Minden rendezvény rendben</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Az árak a Google Playen láthatók, a saját pénznemedben.</string>
     <string name="pricing_see_plans">Csomagok megtekintése</string>
     <string name="coming_soon">Hamarosan</string>
-    <string name="info_ai_soon">Az MI-kutatások és a hangjegyzetek leirata egy későbbi frissítéssel érkezik. Addig minden csomag korlátlan kártyát, exportot, teljes megosztást és teljes méretű fotókat ad, és minden a telefonodon működik.</string>
+    <string name="info_ai_soon">Az MI-kutatások és a hangjegyzetek átírása egy későbbi frissítéssel érkeznek. Addig minden csomag korlátlan kártyát, exportálást, teljes megosztást és teljes méretű fotókat ad.</string>
     <string name="review_title">Kártya ellenőrzése</string>
     <string name="review_button">Mezők összevetése a fotóval</string>
     <string name="review_hint">Koppints egy mezőre: a fotó odanagyít, ahonnan beolvasta. Javítsd, ami eltér.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Az alkalmazás ezen verziójából nem küldhető visszajelzés. Írj a support@maxility.com címre.</string>
     <string name="scan_hold_still">Tartsa mozdulatlanul…</string>
     <string name="scan_glare">Tükröződés a kártyán: döntse meg kicsit</string>
+    <string name="update_available">Új verzió érhető el</string>
+    <string name="update_download">Letöltés</string>
 </resources>

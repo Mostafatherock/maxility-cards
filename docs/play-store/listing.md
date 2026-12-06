@@ -9,7 +9,7 @@ Replace anything in [BRACKETS]. Character limits are Google Play's.
 
 **Full description** (max 4000), launch version (AI switched off):
 
-Met someone at an exhibition? Snap their business card and hand it straight back. Maxility Cards reads it in about a second, on your phone, even without internet.
+Met someone at an exhibition? Snap their business card and hand it straight back. Maxility Cards reads it in seconds, and still works without internet.
 
 ⚡ FAST, OFFLINE SCANNING
 • Name, title, company, phone numbers, emails, websites, address and services

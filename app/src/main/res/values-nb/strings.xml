@@ -220,7 +220,7 @@
     <string name="next">Neste</string>
     <string name="get_started">Kom i gang</string>
     <string name="onb1_title">Skann på et sekund</string>
-    <string name="onb1_text">Ta bilde av kortet og gi det tilbake med en gang. Navn, telefoner, e-post, nettsteder og QR-koder leses på telefonen, også uten nett.</string>
+    <string name="onb1_text">Ta bilde av kortet og gi det rett tilbake. Navn, telefoner, e-poster, nettsteder og QR-koder leses på sekunder, også uten nett.</string>
     <string name="onb2_title">Tagg og noter</string>
     <string name="onb2_text">Etter hver skanning tagger du kontakten (Varm, Lunken, Kald eller egne) og tar opp et talenotat eller skriver et kort notat.</string>
     <string name="onb3_title">Orden på hvert arrangement</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Prisene vises på Google Play i din valuta.</string>
     <string name="pricing_see_plans">Se abonnementer</string>
     <string name="coming_soon">Kommer snart</string>
-    <string name="info_ai_soon">AI-research og transkribering av talenotater kommer i en senere oppdatering. Inntil da gir hvert abonnement ubegrensede kort, eksport, full deling og bilder i full størrelse, og alt fungerer på telefonen.</string>
+    <string name="info_ai_soon">AI-research og transkribering av talenotater kommer i en senere oppdatering. Inntil da gir alle abonnementer ubegrensede kort, eksport, full deling og bilder i full størrelse.</string>
     <string name="review_title">Sjekk kortet</string>
     <string name="review_button">Sammenlign feltene med bildet</string>
     <string name="review_hint">Trykk på et felt: bildet zoomer inn der det ble lest. Rett det som avviker.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Tilbakemelding kan ikke sendes fra denne versjonen av appen. Skriv til support@maxility.com.</string>
     <string name="scan_hold_still">Hold telefonen stille…</string>
     <string name="scan_glare">Gjenskinn på kortet: vipp det litt</string>
+    <string name="update_available">Ny versjon tilgjengelig</string>
+    <string name="update_download">Last ned</string>
 </resources>

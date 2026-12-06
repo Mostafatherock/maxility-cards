@@ -221,7 +221,7 @@
     <string name="next">Avanti</string>
     <string name="get_started">Inizia</string>
     <string name="onb1_title">Scansiona in un attimo</string>
-    <string name="onb1_text">Fotografa il biglietto e restituiscilo subito. Nome, numeri, email, siti e codici QR vengono letti sul telefono, anche offline.</string>
+    <string name="onb1_text">Fotografa il biglietto e restituiscilo subito. Nome, telefoni, email, siti web e codici QR vengono letti in pochi secondi, anche offline.</string>
     <string name="onb2_title">Tagga e annota</string>
     <string name="onb2_text">Dopo ogni scansione, tagga il contatto (Caldo, Tiepido, Freddo o i tuoi) e registra una nota vocale o scrivi una nota veloce.</string>
     <string name="onb3_title">Organizza ogni fiera</string>
@@ -590,7 +590,7 @@
     <string name="pricing_no_prices">I prezzi sono indicati su Google Play, nella tua valuta.</string>
     <string name="pricing_see_plans">Vedi i piani</string>
     <string name="coming_soon">Prossimamente</string>
-    <string name="info_ai_soon">Le ricerche con IA e le trascrizioni dei messaggi vocali arriveranno con un prossimo aggiornamento. Fino ad allora, ogni piano offre biglietti illimitati, esportazione, condivisione completa e foto a grandezza piena, e funziona interamente sul telefono.</string>
+    <string name="info_ai_soon">Le ricerche con IA e le trascrizioni delle note vocali arriveranno con un aggiornamento successivo. Fino ad allora, ogni piano offre biglietti illimitati, esportazione, condivisione completa e foto a dimensione piena.</string>
     <string name="review_title">Controlla il biglietto</string>
     <string name="review_button">Confronta i campi con la foto</string>
     <string name="review_hint">Tocca un campo: la foto si ingrandisce dove è stato letto. Correggi ciò che non corrisponde.</string>
@@ -626,4 +626,6 @@
     <string name="feedback_unavailable">Non è possibile inviare feedback da questa versione dell’app. Scrivi a support@maxility.com.</string>
     <string name="scan_hold_still">Tieni fermo…</string>
     <string name="scan_glare">Riflesso sul biglietto: inclinalo un po\'</string>
+    <string name="update_available">Nuova versione disponibile</string>
+    <string name="update_download">Scarica</string>
 </resources>

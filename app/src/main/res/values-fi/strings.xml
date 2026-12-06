@@ -220,7 +220,7 @@
     <string name="next">Seuraava</string>
     <string name="get_started">Aloita</string>
     <string name="onb1_title">Skannaa sekunnissa</string>
-    <string name="onb1_text">Kuvaa kortti ja anna se heti takaisin. Nimi, puhelimet, sähköpostit, verkkosivut ja QR-koodit luetaan puhelimessa, myös ilman verkkoa.</string>
+    <string name="onb1_text">Kuvaa kortti ja anna se heti takaisin. Nimi, puhelinnumerot, sähköpostit, verkkosivut ja QR-koodit luetaan sekunneissa, myös ilman yhteyttä.</string>
     <string name="onb2_title">Tunniste ja muistiinpano</string>
     <string name="onb2_text">Lisää jokaisen skannauksen jälkeen kontaktille tunniste (Kuuma, Lämmin, Kylmä tai omasi) ja nauhoita äänimuistiinpano tai kirjoita lyhyt muistiinpano.</string>
     <string name="onb3_title">Jokainen tapahtuma järjestyksessä</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Hinnat näkyvät Google Playssa omassa valuutassasi.</string>
     <string name="pricing_see_plans">Näytä tilaukset</string>
     <string name="coming_soon">Tulossa pian</string>
-    <string name="info_ai_soon">Tekoälyhaut ja ääniviestien litteroinnit tulevat myöhemmässä päivityksessä. Siihen asti jokainen tilaus antaa rajattomasti kortteja, viennin, täyden jakamisen ja täysikokoiset kuvat, ja kaikki toimii puhelimessasi.</string>
+    <string name="info_ai_soon">Tekoälyhaut ja ääniviestien litteroinnit tulevat myöhemmässä päivityksessä. Siihen asti jokainen tilaus tarjoaa rajattomasti kortteja, viennin, täyden jakamisen ja täysikokoiset kuvat.</string>
     <string name="review_title">Tarkista kortti</string>
     <string name="review_button">Vertaa kenttiä kuvaan</string>
     <string name="review_hint">Napauta kenttää: kuva zoomaa kohtaan, josta se luettiin. Korjaa erot.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Palautetta ei voi lähettää tästä sovelluksen versiosta. Lähetä sähköpostia osoitteeseen support@maxility.com.</string>
     <string name="scan_hold_still">Pidä puhelin paikallaan…</string>
     <string name="scan_glare">Kortissa heijastus: kallista sitä hieman</string>
+    <string name="update_available">Uusi versio saatavilla</string>
+    <string name="update_download">Lataa</string>
 </resources>

@@ -220,7 +220,7 @@
     <string name="next">Nästa</string>
     <string name="get_started">Kom igång</string>
     <string name="onb1_title">Skanna på en sekund</string>
-    <string name="onb1_text">Fotografera kortet och lämna tillbaka det direkt. Namn, telefoner, e-post, webbplatser och QR-koder läses på telefonen, även offline.</string>
+    <string name="onb1_text">Fota kortet och ge tillbaka det direkt. Namn, telefonnummer, e-post, webbplatser och QR-koder läses på några sekunder, även offline.</string>
     <string name="onb2_title">Tagga och anteckna</string>
     <string name="onb2_text">Tagga kontakten efter varje skanning (Het, Ljummen, Kall eller egna) och spela in en röstanteckning eller skriv en snabb anteckning.</string>
     <string name="onb3_title">Ordning på varje evenemang</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Priserna visas på Google Play i din valuta.</string>
     <string name="pricing_see_plans">Visa planer</string>
     <string name="coming_soon">Kommer snart</string>
-    <string name="info_ai_soon">AI-research och utskrift av röstanteckningar kommer i en senare uppdatering. Till dess ger varje plan obegränsat antal kort, export, full delning och foton i full storlek, och allt fungerar på telefonen.</string>
+    <string name="info_ai_soon">AI-research och transkribering av röstanteckningar kommer i en senare uppdatering. Fram till dess ger alla abonnemang obegränsat med kort, export, full delning och foton i full storlek.</string>
     <string name="review_title">Kontrollera kortet</string>
     <string name="review_button">Jämför fälten med fotot</string>
     <string name="review_hint">Tryck på ett fält: fotot zoomar in där det lästes. Rätta det som skiljer sig.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Feedback kan inte skickas från den här versionen av appen. Mejla support@maxility.com.</string>
     <string name="scan_hold_still">Håll telefonen stilla…</string>
     <string name="scan_glare">Reflex på kortet: luta det lite</string>
+    <string name="update_available">Ny version tillgänglig</string>
+    <string name="update_download">Ladda ner</string>
 </resources>

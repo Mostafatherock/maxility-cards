@@ -14,7 +14,8 @@ import java.util.Locale
 
 /**
  * Private crash reports: if the app crashes, the details are saved on the phone only. On the next
- * launch the user is asked whether to email the report. Nothing is sent automatically.
+ * launch the user is asked whether to email the report. (Firebase Crashlytics, where set up, also
+ * receives a technical report automatically; see the privacy policy.)
  */
 object CrashReporter {
     private fun file(context: Context) = File(context.filesDir, "last_crash.txt")

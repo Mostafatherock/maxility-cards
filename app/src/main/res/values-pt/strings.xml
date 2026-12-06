@@ -221,7 +221,7 @@
     <string name="next">Seguinte</string>
     <string name="get_started">Começar</string>
     <string name="onb1_title">Digitalize num segundo</string>
-    <string name="onb1_text">Fotografe o cartão e devolva-o logo. Nome, telefones, e-mails, sites e códigos QR são lidos no telemóvel, mesmo offline.</string>
+    <string name="onb1_text">Fotografe o cartão e devolva-o logo. Nome, telefones, e-mails, sites e códigos QR são lidos em segundos, mesmo offline.</string>
     <string name="onb2_title">Etiquete e anote</string>
     <string name="onb2_text">Depois de cada digitalização, etiquete o contacto (Quente, Morno, Frio ou as suas) e grave uma nota de voz ou escreva uma nota rápida.</string>
     <string name="onb3_title">Organize cada evento</string>
@@ -590,7 +590,7 @@
     <string name="pricing_no_prices">Os preços são apresentados no Google Play, na sua moeda.</string>
     <string name="pricing_see_plans">Ver planos</string>
     <string name="coming_soon">Brevemente</string>
-    <string name="info_ai_soon">As pesquisas com IA e as transcrições de notas de voz chegam numa atualização futura. Até lá, cada plano oferece cartões ilimitados, exportação, partilha completa e fotos em tamanho real, e funciona totalmente no seu telemóvel.</string>
+    <string name="info_ai_soon">As pesquisas com IA e as transcrições de notas de voz chegam numa atualização posterior. Até lá, todos os planos dão cartões ilimitados, exportação, partilha completa e fotos em tamanho real.</string>
     <string name="review_title">Verificar o cartão</string>
     <string name="review_button">Comparar os campos com a foto</string>
     <string name="review_hint">Toque num campo: a foto amplia onde foi lido. Corrija o que for diferente.</string>
@@ -626,4 +626,6 @@
     <string name="feedback_unavailable">Não é possível enviar comentários a partir desta versão da app. Escreva para support@maxility.com.</string>
     <string name="scan_hold_still">Mantenha imóvel…</string>
     <string name="scan_glare">Reflexo no cartão: incline-o um pouco</string>
+    <string name="update_available">Nova versão disponível</string>
+    <string name="update_download">Transferir</string>
 </resources>

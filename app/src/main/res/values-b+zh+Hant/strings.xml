@@ -220,7 +220,7 @@
     <string name="next">下一步</string>
     <string name="get_started">開始使用</string>
     <string name="onb1_title">一秒掃描</string>
-    <string name="onb1_text">拍下名片，馬上歸還。姓名、電話、電子郵件、網站和 QR 碼都在手機上讀取，離線也能用。</string>
+    <string name="onb1_text">拍下名片即可立即歸還。姓名、電話、電郵、網站和 QR 碼幾秒內即可讀取，離線也能用。</string>
     <string name="onb2_title">標籤和備註</string>
     <string name="onb2_text">每次掃描後，為聯絡人加上標籤（熱、溫、冷或自訂），並錄製語音備註或輸入簡短備註。</string>
     <string name="onb3_title">每場活動都井然有序</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">價格以你的貨幣顯示在 Google Play 上。</string>
     <string name="pricing_see_plans">查看方案</string>
     <string name="coming_soon">即將推出</string>
-    <string name="info_ai_soon">AI 調研和語音備忘轉寫將在後續更新中推出。在此之前，每個方案都提供無限名片、匯出、完整分享和原尺寸照片，全部在你的手機上運作。</string>
+    <string name="info_ai_soon">AI 調研和語音備忘轉寫將在後續更新中推出。在此之前，每個方案都提供無限名片、匯出、完整分享和原尺寸相片。</string>
     <string name="review_title">檢查名片</string>
     <string name="review_button">對照照片檢查欄位</string>
     <string name="review_hint">點按欄位，照片會放大到讀取位置。修正不一致的內容。</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">此版本的應用程式無法傳送意見回饋。請寄電子郵件至 support@maxility.com。</string>
     <string name="scan_hold_still">請保持不動…</string>
     <string name="scan_glare">名片有反光：請稍微傾斜</string>
+    <string name="update_available">有新版本可用</string>
+    <string name="update_download">下載</string>
 </resources>

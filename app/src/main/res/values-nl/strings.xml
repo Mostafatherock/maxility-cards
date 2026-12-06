@@ -220,7 +220,7 @@
     <string name="next">Volgende</string>
     <string name="get_started">Aan de slag</string>
     <string name="onb1_title">Scan in een seconde</string>
-    <string name="onb1_text">Fotografeer het kaartje en geef het meteen terug. Naam, telefoons, e-mails, websites en QR-codes worden op je telefoon gelezen, ook offline.</string>
+    <string name="onb1_text">Fotografeer het kaartje en geef het meteen terug. Naam, telefoonnummers, e-mails, websites en QR-codes worden binnen seconden gelezen, ook offline.</string>
     <string name="onb2_title">Taggen en noteren</string>
     <string name="onb2_text">Tag na elke scan het contact (Warm, Lauw, Koud of je eigen tags) en neem een spraaknotitie op of typ een korte notitie.</string>
     <string name="onb3_title">Elk evenement georganiseerd</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">De prijzen staan in Google Play, in je eigen valuta.</string>
     <string name="pricing_see_plans">Abonnementen bekijken</string>
     <string name="coming_soon">Binnenkort</string>
-    <string name="info_ai_soon">AI-onderzoek en uitgeschreven spraaknotities komen in een latere update. Tot dan geeft elk abonnement onbeperkt kaartjes, export, volledig delen en foto’s op volledige grootte, en alles werkt op je telefoon.</string>
+    <string name="info_ai_soon">AI-onderzoek en het uitschrijven van spraaknotities komen in een latere update. Tot dan biedt elk abonnement onbeperkt kaartjes, exporteren, volledig delen en foto\'s op volle grootte.</string>
     <string name="review_title">Kaartje controleren</string>
     <string name="review_button">Velden met de foto vergelijken</string>
     <string name="review_hint">Tik op een veld: de foto zoomt in op waar het gelezen is. Verbeter wat afwijkt.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Feedback versturen kan niet vanuit deze versie van de app. Mail naar support@maxility.com.</string>
     <string name="scan_hold_still">Stil houden…</string>
     <string name="scan_glare">Weerspiegeling op de kaart: kantel hem iets</string>
+    <string name="update_available">Nieuwe versie beschikbaar</string>
+    <string name="update_download">Downloaden</string>
 </resources>

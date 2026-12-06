@@ -221,7 +221,7 @@
     <string name="next">Weiter</string>
     <string name="get_started">Los geht’s</string>
     <string name="onb1_title">In Sekunden gescannt</string>
-    <string name="onb1_text">Karte fotografieren und sofort zurückgeben. Name, Nummern, E-Mails, Websites und QR-Codes werden auf deinem Handy gelesen, auch offline.</string>
+    <string name="onb1_text">Karte fotografieren und sofort zurückgeben. Name, Telefonnummern, E-Mails, Websites und QR-Codes werden in Sekunden gelesen, auch offline.</string>
     <string name="onb2_title">Taggen und notieren</string>
     <string name="onb2_text">Nach jedem Scan den Kontakt taggen (Heiß, Warm, Kalt oder eigene Tags) und eine Sprachnotiz aufnehmen oder kurz etwas notieren.</string>
     <string name="onb3_title">Jede Messe im Griff</string>
@@ -590,7 +590,7 @@
     <string name="pricing_no_prices">Die Preise werden bei Google Play in deiner Währung angezeigt.</string>
     <string name="pricing_see_plans">Pläne ansehen</string>
     <string name="coming_soon">Bald verfügbar</string>
-    <string name="info_ai_soon">KI-Recherchen und Sprachnotiz-Abschriften kommen mit einem späteren Update. Bis dahin bietet jeder Plan unbegrenzte Karten, Export, volles Teilen und Fotos in voller Größe und funktioniert komplett auf deinem Handy.</string>
+    <string name="info_ai_soon">KI-Recherchen und das Abschreiben von Sprachnotizen kommen mit einem späteren Update. Bis dahin bietet jeder Tarif unbegrenzt Karten, Export, volles Teilen und Fotos in voller Größe.</string>
     <string name="review_title">Karte prüfen</string>
     <string name="review_button">Felder mit dem Foto vergleichen</string>
     <string name="review_hint">Tippe auf ein Feld: Das Foto zoomt an die Stelle, an der es gelesen wurde. Korrigiere, was abweicht.</string>
@@ -626,4 +626,6 @@
     <string name="feedback_unavailable">Feedback kann aus dieser Version der App nicht gesendet werden. Bitte schreib an support@maxility.com.</string>
     <string name="scan_hold_still">Ruhig halten…</string>
     <string name="scan_glare">Spiegelung auf der Karte: etwas neigen</string>
+    <string name="update_available">Neue Version verfügbar</string>
+    <string name="update_download">Herunterladen</string>
 </resources>

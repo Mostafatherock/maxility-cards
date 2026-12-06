@@ -220,7 +220,7 @@
     <string name="next">Další</string>
     <string name="get_started">Začít</string>
     <string name="onb1_title">Sken za sekundu</string>
-    <string name="onb1_text">Vyfoťte vizitku a hned ji vraťte. Jméno, telefony, e-maily, weby a QR kódy se čtou v telefonu, i bez internetu.</string>
+    <string name="onb1_text">Vyfoťte vizitku a hned ji vraťte. Jméno, telefony, e-maily, weby a QR kódy se načtou během pár sekund, i offline.</string>
     <string name="onb2_title">Štítek a poznámka</string>
     <string name="onb2_text">Po každém skenu kontakt označte štítkem (Horký, Vlažný, Studený nebo vlastní) a nahrajte hlasovou poznámku nebo napište krátkou poznámku.</string>
     <string name="onb3_title">Každá akce v pořádku</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Ceny jsou uvedeny na Google Play ve vaší měně.</string>
     <string name="pricing_see_plans">Zobrazit tarify</string>
     <string name="coming_soon">Již brzy</string>
-    <string name="info_ai_soon">AI průzkumy a přepisy hlasových poznámek přijdou v pozdější aktualizaci. Do té doby každý tarif nabízí neomezené vizitky, export, plné sdílení a fotky v plné velikosti a vše funguje přímo v telefonu.</string>
+    <string name="info_ai_soon">AI průzkumy a přepisy hlasových poznámek přijdou v pozdější aktualizaci. Do té doby každý tarif nabízí neomezené vizitky, export, plné sdílení a fotky v plné velikosti.</string>
     <string name="review_title">Zkontrolovat vizitku</string>
     <string name="review_button">Porovnat pole s fotkou</string>
     <string name="review_hint">Klepněte na pole: fotka se přiblíží tam, kde bylo přečteno. Opravte, co nesedí.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Z této verze aplikace nelze odeslat zpětnou vazbu. Napište na support@maxility.com.</string>
     <string name="scan_hold_still">Držte telefon v klidu…</string>
     <string name="scan_glare">Na kartě je odlesk: trochu ji nakloňte</string>
+    <string name="update_available">Je k dispozici nová verze</string>
+    <string name="update_download">Stáhnout</string>
 </resources>

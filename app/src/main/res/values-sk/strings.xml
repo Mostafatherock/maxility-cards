@@ -220,7 +220,7 @@
     <string name="next">Ďalej</string>
     <string name="get_started">Začať</string>
     <string name="onb1_title">Sken za sekundu</string>
-    <string name="onb1_text">Odfoťte vizitku a hneď ju vráťte. Meno, telefóny, e-maily, weby a QR kódy sa čítajú v telefóne, aj bez internetu.</string>
+    <string name="onb1_text">Odfoťte vizitku a hneď ju vráťte. Meno, telefóny, e-maily, weby a QR kódy sa načítajú za pár sekúnd, aj offline.</string>
     <string name="onb2_title">Štítok a poznámka</string>
     <string name="onb2_text">Po každom skene kontakt označte štítkom (Horúci, Vlažný, Studený alebo vlastný) a nahrajte hlasovú poznámku alebo napíšte krátku poznámku.</string>
     <string name="onb3_title">Každé podujatie v poriadku</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Ceny sú uvedené na Google Play vo vašej mene.</string>
     <string name="pricing_see_plans">Zobraziť tarify</string>
     <string name="coming_soon">Už čoskoro</string>
-    <string name="info_ai_soon">AI prieskumy a prepisy hlasových poznámok prídu v neskoršej aktualizácii. Dovtedy každý tarif ponúka neobmedzené vizitky, export, plné zdieľanie a fotky v plnej veľkosti a všetko funguje priamo v telefóne.</string>
+    <string name="info_ai_soon">AI prieskumy a prepisy hlasových poznámok prídu v neskoršej aktualizácii. Dovtedy každý program ponúka neobmedzené vizitky, export, úplné zdieľanie a fotky v plnej veľkosti.</string>
     <string name="review_title">Skontrolovať vizitku</string>
     <string name="review_button">Porovnať polia s fotkou</string>
     <string name="review_hint">Ťuknite na pole: fotka sa priblíži tam, kde bolo prečítané. Opravte, čo nesedí.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Z tejto verzie aplikácie nemožno odoslať spätnú väzbu. Napíšte na support@maxility.com.</string>
     <string name="scan_hold_still">Držte telefón v pokoji…</string>
     <string name="scan_glare">Na karte je odlesk: trochu ju nakloňte</string>
+    <string name="update_available">K dispozícii je nová verzia</string>
+    <string name="update_download">Stiahnuť</string>
 </resources>

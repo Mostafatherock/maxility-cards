@@ -122,7 +122,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         company,
     )
     InfoPage.Terms -> if (!ai) launchTerms() else listOf(
-        "Last updated: 27 November 2026",
+        "Last updated: 7 December 2026",
         "These terms apply to the Maxility Cards app, provided by $company (\"we\"). By using the app you agree to them.",
         "## The app",
         "The app reads business cards on your phone and stores them there. Free use is limited to a number of new cards per month; " +
@@ -153,11 +153,19 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Last updated: 27 November 2026",
         "This policy explains how the Maxility Cards app, provided by $company, handles information. Contact: $email.",
         "## The short version",
-        "Business cards you scan, their photos, your notes and voice notes are stored only on your phone. " +
-            "Nothing leaves your phone unless you choose to export or share it, or you use an AI feature.",
+        "Business cards you scan, their photos, your notes and voice notes are stored on your phone. " +
+            "A card's photo is sent to be read by AI when you scan it; otherwise nothing leaves your phone unless you choose to export or share it, or you use an AI feature.",
         "## Information on your phone",
-        "Card photos, contact details read from cards, fields, tags, notes and voice notes are stored in the app's private storage. " +
-            "Text and QR codes are read on the phone (Google ML Kit).",
+        "Card photos, contact details read from cards, fields, tags, notes and voice notes are stored in the app's private storage.",
+        "## Reading cards",
+        "When you scan a card and the phone is online, its photo is sent to our server (Google Firebase, EU, Belgium), which passes it to " +
+        "Anthropic's Claude AI to read the name, title, company, numbers, emails, websites and address. We use Anthropic's paid service, " +
+        "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
+        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit).",
+        "## Usage statistics and crash reports",
+        "The app creates an anonymous ID with Google Firebase (not linked to your name or email) and uses Google Analytics for Firebase to count " +
+        "which screens are opened, and Firebase Crashlytics to receive a technical report (app version, phone model, Android version, error) if the app crashes. " +
+        "They contain no cards or contacts.",
         "## AI features (optional)",
         "If you use AI features you create an account with your email address (or Google sign-in). We store your email, your AI Pack " +
             "purchases and how many researches and voice notes you have left, on Google Firebase servers in the EU (Belgium).",
@@ -168,8 +176,6 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Research looks up public information about a person only when you tap it. It does not read LinkedIn profiles.",
         "## Purchases",
         "Payments are handled by Google Play. We receive confirmation of what you bought, not your payment details.",
-        "## Crash reports",
-        "If the app crashes, a technical report (app version, phone model, error) is saved on the phone and only sent if you choose to email it.",
         "## Your rights",
         "You can delete your AI account at any time in the app (Settings), or by writing to $email. This deletes your email and balances " +
             "from our server. You can ask us what we store about you and have it corrected. Cards on your phone are deleted by deleting them " +
@@ -214,14 +220,23 @@ private fun launchTerms(): List<String> = listOf(
 
 /** Privacy policy for the launch without AI: only promo codes and feedback go online. */
 private fun launchPrivacy(): List<String> = listOf(
-    "Last updated: 4 December 2026",
+    "Last updated: 7 December 2026",
     "This policy explains how the Maxility Cards app, provided by $company, handles information. Contact: $email.",
     "## The short version",
-    "Business cards you scan, their photos, your notes and voice notes are stored only on your phone. " +
-        "Nothing leaves your phone unless you choose to export, share or back it up, enter a promo code or send feedback.",
+    "Business cards you scan, their photos, your notes and voice notes are stored on your phone. " +
+        "A card's photo is sent to be read by AI when you scan it (see \"Reading cards\"); otherwise nothing leaves your phone unless " +
+        "you choose to export, share or back it up, enter a promo code or send feedback.",
     "## Information on your phone",
-    "Card photos, contact details read from cards, fields, tags, notes and voice notes are stored in the app's private storage. " +
-        "Text and QR codes are read on the phone (Google ML Kit, Tesseract for Arabic).",
+    "Card photos, contact details read from cards, fields, tags, notes and voice notes are stored in the app's private storage.",
+    "## Reading cards",
+    "When you scan a card and the phone is online, its photo is sent to our server (Google Firebase, EU, Belgium), which passes it to " +
+        "Anthropic's Claude AI to read the name, title, company, numbers, emails, websites and address. We use Anthropic's paid service, " +
+        "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
+        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit).",
+    "## Usage statistics and crash reports",
+    "The app creates an anonymous ID with Google Firebase (not linked to your name or email) and uses Google Analytics for Firebase to count " +
+        "which screens are opened, and Firebase Crashlytics to receive a technical report (app version, phone model, Android version, error) if the app crashes. " +
+        "They contain no cards or contacts.",
     "## Promo codes and feedback",
     "No sign-in is needed. When you enter a promo code or send feedback, the app creates an anonymous ID with Google Firebase " +
         "(servers in the EU, Belgium). It is not linked to your name or email.",
@@ -234,8 +249,6 @@ private fun launchPrivacy(): List<String> = listOf(
         "Exporting or sharing sends data only where you choose.",
     "## Purchases",
     "When paid plans open, payments are handled by Google Play. We receive confirmation of what you bought, not your payment details.",
-    "## Crash reports",
-    "If the app crashes, a technical report (app version, phone model, error) is saved on the phone and only sent if you choose to email it.",
     "## AI features",
     "AI features are planned for a later update. This policy will be updated before they start.",
     "## Your rights",

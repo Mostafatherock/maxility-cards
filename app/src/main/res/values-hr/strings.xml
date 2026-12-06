@@ -220,7 +220,7 @@
     <string name="next">Dalje</string>
     <string name="get_started">Započni</string>
     <string name="onb1_title">Skeniranje u sekundi</string>
-    <string name="onb1_text">Fotografirajte posjetnicu i odmah je vratite. Ime, telefoni, e-pošta, web-stranice i QR kodovi čitaju se na telefonu, i bez interneta.</string>
+    <string name="onb1_text">Fotografirajte posjetnicu i odmah je vratite. Ime, telefoni, e-pošta, web-stranice i QR kodovi čitaju se za nekoliko sekundi, čak i izvan mreže.</string>
     <string name="onb2_title">Oznaka i bilješka</string>
     <string name="onb2_text">Nakon svakog skeniranja kontaktu dodajte oznaku (Vruć, Mlak, Hladan ili vlastitu) i snimite glasovnu bilješku ili napišite kratku bilješku.</string>
     <string name="onb3_title">Svaki događaj uredno</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Cijene su prikazane na Google Playu u vašoj valuti.</string>
     <string name="pricing_see_plans">Prikaži planove</string>
     <string name="coming_soon">Uskoro</string>
-    <string name="info_ai_soon">AI istraživanja i prijepisi glasovnih bilješki stižu u kasnijem ažuriranju. Do tada svaki plan nudi neograničen broj posjetnica, izvoz, potpuno dijeljenje i fotografije pune veličine, a sve radi na vašem telefonu.</string>
+    <string name="info_ai_soon">AI istraživanja i prijepisi glasovnih bilješki stižu u kasnijem ažuriranju. Do tada svaki paket daje neograničene posjetnice, izvoz, potpuno dijeljenje i fotografije pune veličine.</string>
     <string name="review_title">Provjeri posjetnicu</string>
     <string name="review_button">Usporedi polja s fotografijom</string>
     <string name="review_hint">Dodirnite polje: fotografija se približi mjestu gdje je pročitano. Ispravite ono što se razlikuje.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Iz ove verzije aplikacije ne mogu se slati povratne informacije. Piši na support@maxility.com.</string>
     <string name="scan_hold_still">Držite mirno…</string>
     <string name="scan_glare">Odsjaj na kartici: malo je nagnite</string>
+    <string name="update_available">Dostupna je nova verzija</string>
+    <string name="update_download">Preuzmi</string>
 </resources>

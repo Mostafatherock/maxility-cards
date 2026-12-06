@@ -220,7 +220,7 @@
     <string name="next">Naprej</string>
     <string name="get_started">Začni</string>
     <string name="onb1_title">Skeniranje v sekundi</string>
-    <string name="onb1_text">Fotografirajte vizitko in jo takoj vrnite. Ime, telefoni, e-pošta, spletne strani in kode QR se preberejo v telefonu, tudi brez povezave.</string>
+    <string name="onb1_text">Fotografirajte vizitko in jo takoj vrnite. Ime, telefonske številke, e-pošta, spletna mesta in kode QR se preberejo v nekaj sekundah, tudi brez povezave.</string>
     <string name="onb2_title">Oznaka in opomba</string>
     <string name="onb2_text">Po vsakem skeniranju kontaktu dodajte oznako (Vroč, Mlačen, Hladen ali lastno) in posnemite glasovno opombo ali napišite kratko opombo.</string>
     <string name="onb3_title">Vsak dogodek urejen</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Cene so prikazane v Google Play v vaši valuti.</string>
     <string name="pricing_see_plans">Prikaži pakete</string>
     <string name="coming_soon">Kmalu</string>
-    <string name="info_ai_soon">Raziskave z UI in prepisi glasovnih zapiskov pridejo v poznejši posodobitvi. Do takrat vsak paket ponuja neomejeno vizitk, izvoz, polno deljenje in fotografije v polni velikosti, vse pa deluje na telefonu.</string>
+    <string name="info_ai_soon">Raziskave z UI in prepisi glasovnih zapiskov pridejo v poznejši posodobitvi. Do takrat vsak paket ponuja neomejene vizitke, izvoz, polno deljenje in fotografije v polni velikosti.</string>
     <string name="review_title">Preveri vizitko</string>
     <string name="review_button">Primerjaj polja s fotografijo</string>
     <string name="review_hint">Tapnite polje: fotografija se približa mestu, kjer je bilo prebrano. Popravite, kar se razlikuje.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Iz te različice aplikacije ni mogoče poslati povratnih informacij. Piši na support@maxility.com.</string>
     <string name="scan_hold_still">Držite pri miru…</string>
     <string name="scan_glare">Odsev na kartici: malo jo nagnite</string>
+    <string name="update_available">Na voljo je nova različica</string>
+    <string name="update_download">Prenesi</string>
 </resources>

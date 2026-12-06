@@ -29,6 +29,8 @@ import java.io.FileOutputStream
 class SideScan(
     val lines: List<OcrLine>, val barcodes: List<Barcode>, val text: String, val millis: Long,
     val languages: Set<String> = emptySet(), val unreadable: Boolean = false,
+    /** The fields read by AI (server), null when this side was read on the phone only. */
+    val ai: ParsedCard? = null,
 )
 
 data class ScanResult(
@@ -55,6 +57,8 @@ class CardScanner(
     private val icons: IconDetector? = null,
     /** Default country (Settings), used to check that phone numbers are real. */
     private val region: () -> String? = { null },
+    /** AI card reading (ai/CardAi.kt); returns null to keep the phone's reading. Runs alongside it. */
+    private val ai: (suspend (Bitmap) -> ParsedCard?)? = null,
 ) {
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     private val barcodeScanner = BarcodeScanning.getClient(
@@ -78,6 +82,14 @@ class CardScanner(
     suspend fun read(bitmap: Bitmap, rotationDegrees: Int): SideScan = coroutineScope {
         val start = System.currentTimeMillis()
         val image = InputImage.fromBitmap(bitmap, rotationDegrees)
+        val aiJob = ai?.let { reader ->
+            async {
+                val upright = if (rotationDegrees == 0) bitmap else Bitmap.createBitmap(
+                    bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(rotationDegrees.toFloat()) }, true,
+                )
+                runCatching { reader(upright) }.getOrNull()
+            }
+        }
         val barcodeJob = async { runCatching { barcodeScanner.process(image).await() }.getOrDefault(emptyList()) }
         // Only the Latin-letter reader (English, French, German, Spanish, Turkish, Malay ...). The Chinese and
         // Arabic readers were taken out (owner 5 Dec): on English cards they turned icons and logos into made-up
@@ -101,7 +113,10 @@ class CardScanner(
             )
             lines = runCatching { d.label(lines, upright) }.getOrDefault(lines)
         }
-        SideScan(lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start, languages, unreadable)
+        SideScan(
+            lines, barcodeJob.await(), texts.joinToString("\n") { it.text }, System.currentTimeMillis() - start, languages, unreadable,
+            ai = aiJob?.await(),
+        )
     }
 
     suspend fun scan(bitmap: Bitmap, rotationDegrees: Int, customFields: List<String> = emptyList()): ScanResult =
@@ -110,6 +125,8 @@ class CardScanner(
     /** Treats the front and back as one card: all text is parsed together, QR codes from both sides kept. */
     fun combine(sides: List<SideScan>, customFields: List<String> = emptyList()): ScanResult {
         var parsed = CardParser.parse(sides.flatMap { it.lines }, customFields, region())
+        // AI read the front: its fields replace the phone's guesses (custom fields still come from the phone).
+        sides.firstOrNull()?.ai?.let { front -> parsed = withAi(front, sides.drop(1).mapNotNull { it.ai }, parsed) }
         val qr = mutableListOf<String>()
         for (b in sides.flatMap { it.barcodes }) {
             when (b.valueType) {
@@ -131,10 +148,28 @@ class CardScanner(
         return ScanResult(
             parsed, qr.distinct(), rawText, sides.sumOf { it.millis },
             languages = sides.flatMap { it.languages }.toSet(), unreadable = sides.any { it.unreadable },
-            littleRead = sides.isNotEmpty() && sides.any { it.lines.isNotEmpty() || it.barcodes.isEmpty() } &&
+            littleRead = sides.isNotEmpty() && sides.none { it.ai != null } && sides.any { it.lines.isNotEmpty() || it.barcodes.isEmpty() } &&
                 sides.sumOf { s -> s.lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } } < 3 && sides.all { it.barcodes.isEmpty() },
             frontLines = sides.firstOrNull()?.lines.orEmpty(),
         )
+    }
+
+    /** The AI's front-side fields, with anything only on the back added, keeping the phone's custom fields. */
+    private fun withAi(front: ParsedCard, backs: List<ParsedCard>, phone: ParsedCard): ParsedCard {
+        var c = front
+        for (b in backs) {
+            fun pick(a: String, x: String) = a.ifBlank { x }
+            c = c.copy(
+                name = pick(c.name, b.name), title = pick(c.title, b.title), company = pick(c.company, b.company),
+                phones = (c.phones + b.phones).distinctBy { it.number.filter(Char::isDigit) },
+                emails = (c.emails + b.emails).distinctBy { it.lowercase() },
+                websites = (c.websites + b.websites).distinctBy { it.lowercase().removePrefix("https://").removePrefix("http://").removePrefix("www.").trimEnd('/') },
+                social = (c.social + b.social).distinct(),
+                address = pick(c.address, b.address), services = pick(c.services, b.services),
+                otherInfo = listOf(c.otherInfo, b.otherInfo).filter { it.isNotBlank() }.joinToString("\n"),
+            )
+        }
+        return c.copy(custom = phone.custom)
     }
 
     /** A vCard/MeCard QR code is exact data, so use it to fill anything the OCR missed. */

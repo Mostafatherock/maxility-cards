@@ -1,5 +1,7 @@
 package com.maxility.cards.ui
 
+import com.maxility.cards.MaxilityApp
+
 import com.maxility.cards.R
 import com.maxility.cards.scan.IconDetector
 import com.maxility.cards.util.GallerySaver
@@ -196,7 +198,7 @@ fun ScanScreen(
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
     // Latin letters only (owner 5 Dec: no Arabic / Chinese reading, they spoiled English cards).
-    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }) }
+    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }, ai = { MaxilityApp.instance.cardAi.read(it) }) }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }

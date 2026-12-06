@@ -220,7 +220,7 @@
     <string name="next">Næste</string>
     <string name="get_started">Kom i gang</string>
     <string name="onb1_title">Scan på et sekund</string>
-    <string name="onb1_text">Tag et foto af kortet, og giv det straks tilbage. Navn, telefoner, e-mails, websites og QR-koder læses på telefonen, også offline.</string>
+    <string name="onb1_text">Tag et billede af kortet, og giv det straks tilbage. Navn, telefoner, e-mails, websites og QR-koder læses på få sekunder, også offline.</string>
     <string name="onb2_title">Tag og noter</string>
     <string name="onb2_text">Tag kontakten efter hver scanning (Varm, Lun, Kold eller dine egne) og optag en talenote eller skriv en hurtig note.</string>
     <string name="onb3_title">Styr på hvert event</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Priserne vises på Google Play i din valuta.</string>
     <string name="pricing_see_plans">Se abonnementer</string>
     <string name="coming_soon">Kommer snart</string>
-    <string name="info_ai_soon">AI-research og udskrift af stemmenoter kommer i en senere opdatering. Indtil da giver hvert abonnement ubegrænsede kort, eksport, fuld deling og fotos i fuld størrelse, og alt virker på din telefon.</string>
+    <string name="info_ai_soon">AI-research og transskription af stemmenoter kommer i en senere opdatering. Indtil da giver alle abonnementer ubegrænsede kort, eksport, fuld deling og billeder i fuld størrelse.</string>
     <string name="review_title">Tjek kortet</string>
     <string name="review_button">Sammenlign felterne med billedet</string>
     <string name="review_hint">Tryk på et felt: billedet zoomer ind, hvor det blev læst. Ret det, der afviger.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Feedback kan ikke sendes fra denne version af appen. Skriv til support@maxility.com.</string>
     <string name="scan_hold_still">Hold telefonen stille…</string>
     <string name="scan_glare">Genskin på kortet: vip det lidt</string>
+    <string name="update_available">Ny version tilgængelig</string>
+    <string name="update_download">Hent</string>
 </resources>

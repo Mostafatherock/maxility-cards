@@ -247,7 +247,7 @@
     <string name="next">Next</string>
     <string name="get_started">Get started</string>
     <string name="onb1_title">Scan in a second</string>
-    <string name="onb1_text">Snap the card and hand it straight back. Name, phones, emails, websites and QR codes are read on your phone, even offline.</string>
+    <string name="onb1_text">Snap the card and hand it straight back. Name, phones, emails, websites and QR codes are read in seconds, even offline.</string>
     <string name="onb2_title">Tag it, note it</string>
     <string name="onb2_text">After each scan, tag the lead (Hot, Warm, Cold or your own) and record a voice note or type a quick note.</string>
     <string name="onb3_title">Organize every event</string>
@@ -616,7 +616,7 @@
     <string name="pricing_no_prices">Prices are shown on Google Play, in your currency.</string>
     <string name="pricing_see_plans">See plans</string>
     <string name="coming_soon">Coming soon</string>
-    <string name="info_ai_soon">AI researches and voice-note transcriptions come in a later update. Until then, every plan gives unlimited cards, export, full sharing and full-size photos, and works fully on your phone.</string>
+    <string name="info_ai_soon">AI researches and voice-note transcriptions come in a later update. Until then, every plan gives unlimited cards, export, full sharing and full-size photos.</string>
     <string name="review_title">Check the card</string>
     <string name="review_button">Check fields against the photo</string>
     <string name="review_hint">Tap a field: the photo zooms to where it was read. Fix anything that differs.</string>
@@ -652,4 +652,6 @@
     <string name="feedback_unavailable">Feedback can’t be sent from this version of the app. Please email support@maxility.com.</string>
     <string name="scan_hold_still">Hold still…</string>
     <string name="scan_glare">Glare on the card: tilt it a little</string>
+    <string name="update_available">New version available</string>
+    <string name="update_download">Download</string>
 </resources>

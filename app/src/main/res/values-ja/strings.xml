@@ -220,7 +220,7 @@
     <string name="next">次へ</string>
     <string name="get_started">はじめる</string>
     <string name="onb1_title">一瞬でスキャン</string>
-    <string name="onb1_text">名刺を撮ってすぐにお返しできます。氏名、電話、メール、ウェブサイト、QRコードは端末上で読み取るので、オフラインでも使えます。</string>
+    <string name="onb1_text">名刺を撮ってすぐに返せます。名前、電話番号、メール、ウェブサイト、QRコードを数秒で読み取ります。オフラインでも使えます。</string>
     <string name="onb2_title">タグとメモ</string>
     <string name="onb2_text">スキャンのたびにタグ（ホット、ウォーム、コールドや独自のタグ）を付け、ボイスメモを録音するか短いメモを入力できます。</string>
     <string name="onb3_title">イベントごとに整理</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">価格は Google Play でお住まいの通貨で表示されます。</string>
     <string name="pricing_see_plans">プランを見る</string>
     <string name="coming_soon">近日公開</string>
-    <string name="info_ai_soon">AI リサーチと音声メモの文字起こしは今後のアップデートで追加されます。それまでは、どのプランでも名刺の無制限登録、エクスポート、フル共有、フルサイズ写真が使え、すべてスマホ内で動作します。</string>
+    <string name="info_ai_soon">AI リサーチと音声メモの文字起こしは今後のアップデートで追加されます。それまでは、どのプランでも名刺は無制限、エクスポート、すべての共有、フルサイズの写真が使えます。</string>
     <string name="review_title">名刺を確認</string>
     <string name="review_button">写真と項目を見比べる</string>
     <string name="review_hint">項目をタップすると、読み取った位置に写真が拡大されます。違う箇所を直してください。</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">このバージョンのアプリからはフィードバックを送信できません。support@maxility.com までメールでお送りください。</string>
     <string name="scan_hold_still">そのまま動かさないでください…</string>
     <string name="scan_glare">名刺が反射しています：少し傾けてください</string>
+    <string name="update_available">新しいバージョンがあります</string>
+    <string name="update_download">ダウンロード</string>
 </resources>

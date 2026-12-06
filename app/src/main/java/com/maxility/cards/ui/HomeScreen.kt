@@ -112,6 +112,7 @@ fun HomeScreen(
         }
         item {
             Column(Modifier.offset(y = (-24).dp).padding(horizontal = 16.dp)) {
+                RemoteBanners(com.maxility.cards.MaxilityApp.instance.remote)
                 Button(
                     onClick = onScan,
                     modifier = Modifier.fillMaxWidth().height(60.dp),

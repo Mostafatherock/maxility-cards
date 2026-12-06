@@ -220,7 +220,7 @@
     <string name="next">İleri</string>
     <string name="get_started">Başlayın</string>
     <string name="onb1_title">Bir saniyede tarayın</string>
-    <string name="onb1_text">Kartın fotoğrafını çekin ve hemen geri verin. Ad, telefonlar, e-postalar, web siteleri ve QR kodları telefonunuzda, çevrimdışı bile okunur.</string>
+    <string name="onb1_text">Kartın fotoğrafını çekip hemen geri verin. İsim, telefonlar, e-postalar, web siteleri ve QR kodları saniyeler içinde okunur, çevrimdışı bile.</string>
     <string name="onb2_title">Etiketle, not al</string>
     <string name="onb2_text">Her taramadan sonra kişiyi etiketleyin (Sıcak, Ilık, Soğuk veya kendi etiketleriniz) ve sesli not kaydedin ya da kısa bir not yazın.</string>
     <string name="onb3_title">Her etkinlik düzenli</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Fiyatlar Google Play\'de kendi para biriminizde gösterilir.</string>
     <string name="pricing_see_plans">Planları gör</string>
     <string name="coming_soon">Çok yakında</string>
-    <string name="info_ai_soon">Yapay zekâ araştırmaları ve sesli not dökümleri sonraki bir güncellemeyle gelecek. O zamana kadar her plan sınırsız kart, dışa aktarma, tam paylaşım ve tam boyutlu fotoğraf sunar ve her şey telefonunuzda çalışır.</string>
+    <string name="info_ai_soon">Yapay zekâ araştırmaları ve sesli not dökümleri sonraki bir güncellemeyle gelecek. O zamana kadar her plan sınırsız kart, dışa aktarma, tam paylaşım ve tam boyutlu fotoğraflar sunar.</string>
     <string name="review_title">Kartı kontrol et</string>
     <string name="review_button">Alanları fotoğrafla karşılaştır</string>
     <string name="review_hint">Bir alana dokunun: fotoğraf okunduğu yere yakınlaşır. Farklı olanı düzeltin.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Bu uygulama sürümünden geri bildirim gönderilemez. Lütfen support@maxility.com adresine yaz.</string>
     <string name="scan_hold_still">Sabit tutun…</string>
     <string name="scan_glare">Kartta parlama var: biraz eğin</string>
+    <string name="update_available">Yeni sürüm mevcut</string>
+    <string name="update_download">İndir</string>
 </resources>

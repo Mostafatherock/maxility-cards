@@ -17,7 +17,13 @@ check. Cards are never sent to us; only promo codes and the feedback form go to 
   - *App info and performance → Other:* app version, Android version, phone model, language with feedback / promo codes.
   - Encrypted in transit: yes. Deletion: on request to support@maxility.com.
   Plus Google Play purchases (handled by Google) and the ML Kit / Firebase SDK diagnostics noted below.
-- **Data shared:** none.
+  - *Photos* (since 7 Dec 2026, AI card reading): the card photo is sent to our server and Anthropic (Claude) to read
+    the fields, then discarded. Purpose: app functionality. Processed ephemerally: yes. Not optional while online
+    (the phone reader is used offline).
+  - *App activity → App interactions:* screen views (Google Analytics for Firebase). Purpose: analytics.
+  - *App info and performance → Crash logs:* Firebase Crashlytics. Purpose: analytics (stability).
+  - *Device or other IDs:* the anonymous Firebase ID also ties scans (time, reader used, cost), analytics and crash reports.
+- **Data shared:** none (Firebase, Google Analytics, Crashlytics and Anthropic act as our processors).
 - **Google Drive sync** goes to the user's own Drive; we receive nothing.
 - **Account deletion URL:** not needed (no accounts) until the AI update.
 - **App access:** everything works without login.
@@ -49,10 +55,10 @@ Only when the user uses the optional AI features or the email & website check.
   the web: `https://[YOUR-DOMAIN]/delete-account.html` (Play requires this URL).
 
 ### Not collected
-- Cards, photos, notes, voice notes and everything else stay on the phone.
+- Cards, notes, voice notes and everything else stay on the phone (card photos are read by AI, see above, and not kept).
 - **Google Drive sync** uploads to the user's own Drive (app has access only to its own files); we receive
   nothing, so it isn't "collected" by us. Mention it in the privacy policy (done).
-- **Crash reports:** only sent by the user, by email from their own email app.
+- **Crash reports:** Crashlytics (collected, see above); the phone's own report is only sent by the user by email.
 
 ## Permissions declared
 - `CAMERA`: scan business cards.

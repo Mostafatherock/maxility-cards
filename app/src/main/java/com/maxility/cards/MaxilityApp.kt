@@ -21,6 +21,8 @@ class MaxilityApp : Application() {
         com.maxility.cards.notify.Notifications.createChannels(this)
         com.maxility.cards.notify.Notifications.scheduleBackupCheck(this)
         com.maxility.cards.notify.Notifications.setNews(settings.newsOn)
+        com.maxility.cards.util.Analytics.init(this)
+        remote // fetch Remote Config early
         ai // set up early so Google Play purchases made before a restart are confirmed
     }
 
@@ -33,6 +35,10 @@ class MaxilityApp : Application() {
     val myCard: MyCardStore by lazy { MyCardStore(this) }
     val ai: AiService by lazy { AiService(this, monetization.billing) { monetization.updateAdmin(it) } }
     val cloudSync: CloudSync by lazy { CloudSync(this) }
+    /** Owner settings from Firebase Remote Config (kill switch, banner, new version, links). */
+    val remote: com.maxility.cards.util.RemoteSettings by lazy { com.maxility.cards.util.RemoteSettings(this) }
+    /** AI card reading through the server; falls back to the phone silently. */
+    val cardAi: com.maxility.cards.ai.CardAi by lazy { com.maxility.cards.ai.CardAi(this, remote) }
 
     companion object {
         lateinit var instance: MaxilityApp

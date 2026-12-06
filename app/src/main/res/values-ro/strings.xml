@@ -220,7 +220,7 @@
     <string name="next">Înainte</string>
     <string name="get_started">Începeți</string>
     <string name="onb1_title">Scanare într-o secundă</string>
-    <string name="onb1_text">Fotografiați cartea și dați-o imediat înapoi. Numele, telefoanele, e-mailurile, site-urile și codurile QR sunt citite pe telefon, chiar și offline.</string>
+    <string name="onb1_text">Fotografiați cartea de vizită și dați-o înapoi imediat. Numele, telefoanele, e-mailurile, site-urile și codurile QR sunt citite în câteva secunde, chiar și offline.</string>
     <string name="onb2_title">Etichetă și notă</string>
     <string name="onb2_text">După fiecare scanare, etichetați contactul (Fierbinte, Călduț, Rece sau proprii) și înregistrați o notă vocală sau scrieți o notă scurtă.</string>
     <string name="onb3_title">Fiecare eveniment organizat</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Prețurile sunt afișate pe Google Play, în moneda ta.</string>
     <string name="pricing_see_plans">Vezi planurile</string>
     <string name="coming_soon">În curând</string>
-    <string name="info_ai_soon">Cercetările cu AI și transcrierile notelor vocale vin într-o actualizare ulterioară. Până atunci, fiecare plan oferă cărți nelimitate, export, partajare completă și fotografii la dimensiune completă, și funcționează integral pe telefon.</string>
+    <string name="info_ai_soon">Cercetările AI și transcrierea notelor vocale vin într-o actualizare ulterioară. Până atunci, fiecare plan oferă cărți de vizită nelimitate, export, partajare completă și fotografii la dimensiune completă.</string>
     <string name="review_title">Verifică cartea de vizită</string>
     <string name="review_button">Compară câmpurile cu fotografia</string>
     <string name="review_hint">Atinge un câmp: fotografia se mărește unde a fost citit. Corectează ce diferă.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Feedbackul nu poate fi trimis din această versiune a aplicației. Scrie la support@maxility.com.</string>
     <string name="scan_hold_still">Țineți nemișcat…</string>
     <string name="scan_glare">Reflexie pe card: înclinați-l puțin</string>
+    <string name="update_available">Versiune nouă disponibilă</string>
+    <string name="update_download">Descarcă</string>
 </resources>

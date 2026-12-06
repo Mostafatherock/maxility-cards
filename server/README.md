@@ -14,6 +14,8 @@ everything else in the app stays on the phone.
 | `transcribe` | app | Voice note → transcript, summary, tags, stage, follow-up date (Gemini). Up to 2 min = 1 voice note |
 | `research` | app | Lead research with Google Search (Gemini): person, company, why they matter, talking points, follow-up message, Hot/Warm/Cold, sources |
 | `cardCheck` | app (free, no account) | Does the card's email domain accept mail, does the website load (catches scanning mistakes) |
+| `readCard` | app (anonymous account is enough) | Card photo → name, title, company, phones, emails, websites, address (Claude Haiku). Checks the kill switch, the user's allowance, `aiUsers` overrides and the daily budget cap; otherwise tells the app to read on the phone. Logs every scan |
+| `logScan` | app | Logs a scan read on the phone without the server (offline, call failed, AI switched off) |
 | `deleteAccount` | app | Deletes the user's balances and sign-in account |
 | `playNotifications` | Pub/Sub `play-notifications` | Refunds / chargebacks remove what's left of that purchase |
 | `budgetGuard` | Pub/Sub `budget-alerts` | Pauses AI when the month's cost reaches `monthlyBudget`, resumes next month |
@@ -134,3 +136,41 @@ Each code works once per phone (also after reinstalling). Who used a code: colle
 
 **Read feedback:** Firestore Database → collection `feedback` (message, reply email if given, app version, phone model,
 language, time). Nobody can read it from the app.
+
+
+## AI card reading (7 Dec 2026)
+
+**Claude key:** Google Cloud console (console.cloud.google.com), project **maxility-cards** → menu → **Security → Secret Manager**
+→ **+ Create secret** → Name **`ANTHROPIC_API_KEY`** → Secret value: the key from the Anthropic Console ("Public beta" workspace)
+→ **Create secret**. It is read only by the server; it is never in the app or the repository.
+
+**Limits (Remote Config, Firebase console → Run → Remote Config):** the app and the server read the same parameters.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `ai_scan_enabled` | true | Kill switch: false = every scan is read on the phone |
+| `free_ai_scans_first_30_days` | 60 | Free users, first 30 days after their first AI scan |
+| `free_ai_scans_per_month` | 10 | Free users after that, per Dubai calendar month |
+| `event_pass_ai_fair_use` | 300 | During an Event Pass or promo code (e.g. GITEX26) |
+| `ai_budget_usd` | 7 | Total AI budget for the period below (US dollars) |
+| `ai_budget_start` / `ai_budget_end` | 2026-12-07 / 2026-12-13 | Budget period, Dubai dates, both included. Outside it, scans are read on the phone |
+| `promo_codes_enabled` | true | Shows "Enter promo code" in the app |
+| `banner_message` | (empty) | Message at the top of the home screen |
+| `latest_version_code` / `update_url` | 0 / (empty) | Above the installed version: "New version available" with a Download button to `update_url` (https) |
+| `feedback_url` | (empty) | When set (https), Send feedback opens this page instead of the form |
+
+Daily cap = (budget − spent before today) ÷ days left including today, so unspent money rolls over.
+
+**One user:** Firestore → collection `aiUsers` → document = the user's ID → `aiDisabled` (boolean) true switches AI off for
+them; `aiLimit` (number) replaces their allowance. User IDs are in `scans` and `aiUsage`.
+
+**Logs:** `scans/{id}` one per scan (uid, time, reader `ai`/`phone`, reason, cost in dollars, ms, tokens); `aiUsage/{uid}` per
+user totals; `aiBudget/{start}` spend per day.
+
+## Deploy from GitHub
+
+One-time: Google Cloud console → **IAM & Admin → Service accounts** → **+ Create service account** (name `github-deploy`) →
+roles **Firebase Admin**, **Cloud Functions Admin**, **Service Account User**, **Secret Manager Admin**, **Editor** → Done →
+open it → **Keys → Add key → JSON**. In GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**,
+name **`FIREBASE_SERVICE_ACCOUNT`**, paste the whole file, then delete the file from your computer.
+Then **Actions → AI server deploy → Run workflow** (tests run first).

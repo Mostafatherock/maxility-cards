@@ -310,7 +310,10 @@ fun PricingScreen(monetization: Monetization, onBack: () -> Unit, onPlans: () ->
 @Composable
 fun PromoBox(monetization: Monetization, onEnter: () -> Unit) {
     val open = monetization.paymentsOpen
+    // Remote Config promo_codes_enabled = false hides the button (an active promo still shows its end date).
+    val codes = com.maxility.cards.MaxilityApp.instance.remote.promoCodesEnabled
     if (open && !monetization.onPromo) {
+        if (!codes) return
         TextButton(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
         return
     }
@@ -323,7 +326,8 @@ fun PromoBox(monetization: Monetization, onEnter: () -> Unit) {
         } else if (!open) {
             Text(stringResource(R.string.payments_soon_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (open) TextButton(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
+        if (!codes) Unit
+        else if (open) TextButton(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
         else Button(onClick = onEnter, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.promo_enter)) }
     }
 }

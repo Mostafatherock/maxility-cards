@@ -221,7 +221,7 @@
     <string name="next">Siguiente</string>
     <string name="get_started">Empezar</string>
     <string name="onb1_title">Escanea en un segundo</string>
-    <string name="onb1_text">Haz la foto y devuelve la tarjeta al instante. Nombre, teléfonos, emails, webs y códigos QR se leen en tu teléfono, incluso sin conexión.</string>
+    <string name="onb1_text">Haz una foto a la tarjeta y devuélvela al momento. Nombre, teléfonos, correos, webs y códigos QR se leen en segundos, incluso sin conexión.</string>
     <string name="onb2_title">Etiqueta y anota</string>
     <string name="onb2_text">Tras cada escaneo, etiquete el contacto (Caliente, Tibio, Frío o los suyos) y grabe una nota de voz o escriba una nota rápida.</string>
     <string name="onb3_title">Organiza cada evento</string>
@@ -590,7 +590,7 @@
     <string name="pricing_no_prices">Los precios se muestran en Google Play, en tu moneda.</string>
     <string name="pricing_see_plans">Ver planes</string>
     <string name="coming_soon">Próximamente</string>
-    <string name="info_ai_soon">Las investigaciones con IA y las transcripciones de notas de voz llegarán en una actualización posterior. Hasta entonces, cada plan incluye tarjetas ilimitadas, exportación, uso compartido completo y fotos a tamaño completo, y funciona totalmente en tu teléfono.</string>
+    <string name="info_ai_soon">Las investigaciones con IA y las transcripciones de notas de voz llegarán en una actualización posterior. Hasta entonces, todos los planes incluyen tarjetas ilimitadas, exportación, uso compartido completo y fotos a tamaño completo.</string>
     <string name="review_title">Revisar la tarjeta</string>
     <string name="review_button">Comparar los campos con la foto</string>
     <string name="review_hint">Toca un campo: la foto se acerca a donde se leyó. Corrige lo que no coincida.</string>
@@ -626,4 +626,6 @@
     <string name="feedback_unavailable">No se pueden enviar comentarios desde esta versión de la app. Escribe a support@maxility.com.</string>
     <string name="scan_hold_still">No te muevas…</string>
     <string name="scan_glare">Reflejo en la tarjeta: inclínala un poco</string>
+    <string name="update_available">Nueva versión disponible</string>
+    <string name="update_download">Descargar</string>
 </resources>

@@ -10,7 +10,10 @@ plugins {
 // Firebase (AI features) is configured by app/google-services.json, downloaded from the Firebase console.
 // It is in the repository (or comes from the GOOGLE_SERVICES_JSON secret in CI); without it the app builds and
 // runs normally, but promo codes, feedback and push messages don't work. AI stays off unless -Pai.enabled=true.
-if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
 
 android {
     namespace = "com.maxility.cards"
@@ -150,6 +153,10 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-functions")
+    // Owner settings without an update (util/RemoteSettings.kt), usage events (util/Analytics.kt), crash reports.
+    implementation("com.google.firebase:firebase-config")
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics")
     implementation("com.google.firebase:firebase-messaging")
     // Promo codes and the feedback form (no sign-in: an anonymous Firebase account per phone).
     implementation("com.google.firebase:firebase-firestore")

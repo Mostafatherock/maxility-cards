@@ -87,7 +87,7 @@ fun PaywallDialog(monetization: Monetization, reason: PaywallReason, onDismiss: 
                 )
             }
         },
-        confirmButton = { if (monetization.storeEdition) TextButton(onClick = { promoOpen = true }) { Text(stringResource(R.string.promo_enter)) } },
+        confirmButton = { if (monetization.storeEdition && com.maxility.cards.MaxilityApp.instance.remote.promoCodesEnabled) TextButton(onClick = { promoOpen = true }) { Text(stringResource(R.string.promo_enter)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) } },
     )
 }

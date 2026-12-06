@@ -220,7 +220,7 @@
     <string name="next">Επόμενο</string>
     <string name="get_started">Ξεκινήστε</string>
     <string name="onb1_title">Σάρωση σε ένα δευτερόλεπτο</string>
-    <string name="onb1_text">Φωτογραφίστε την κάρτα και επιστρέψτε την αμέσως. Όνομα, τηλέφωνα, email, ιστότοποι και κωδικοί QR διαβάζονται στο τηλέφωνο, ακόμη και χωρίς σύνδεση.</string>
+    <string name="onb1_text">Φωτογραφίστε την κάρτα και επιστρέψτε την αμέσως. Όνομα, τηλέφωνα, email, ιστότοποι και κωδικοί QR διαβάζονται σε δευτερόλεπτα, ακόμη και εκτός σύνδεσης.</string>
     <string name="onb2_title">Ετικέτα και σημείωση</string>
     <string name="onb2_text">Μετά από κάθε σάρωση, βάλτε ετικέτα στην επαφή (Ζεστή, Χλιαρή, Κρύα ή δική σας) και ηχογραφήστε φωνητική σημείωση ή γράψτε μια σύντομη σημείωση.</string>
     <string name="onb3_title">Κάθε εκδήλωση οργανωμένη</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Οι τιμές εμφανίζονται στο Google Play, στο νόμισμά σας.</string>
     <string name="pricing_see_plans">Δείτε τα προγράμματα</string>
     <string name="coming_soon">Έρχεται σύντομα</string>
-    <string name="info_ai_soon">Οι έρευνες AI και οι απομαγνητοφωνήσεις φωνητικών σημειώσεων έρχονται σε μεταγενέστερη ενημέρωση. Ως τότε, κάθε πρόγραμμα δίνει απεριόριστες κάρτες, εξαγωγή, πλήρη κοινοποίηση και φωτογραφίες σε πλήρες μέγεθος, και όλα λειτουργούν στο τηλέφωνό σας.</string>
+    <string name="info_ai_soon">Οι έρευνες AI και οι απομαγνητοφωνήσεις φωνητικών σημειώσεων έρχονται σε επόμενη ενημέρωση. Μέχρι τότε, κάθε πρόγραμμα δίνει απεριόριστες κάρτες, εξαγωγή, πλήρη κοινοποίηση και φωτογραφίες σε πλήρες μέγεθος.</string>
     <string name="review_title">Έλεγχος κάρτας</string>
     <string name="review_button">Σύγκριση πεδίων με τη φωτογραφία</string>
     <string name="review_hint">Πατήστε ένα πεδίο: η φωτογραφία μεγεθύνει εκεί που διαβάστηκε. Διορθώστε ό,τι διαφέρει.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Δεν είναι δυνατή η αποστολή σχολίων από αυτή την έκδοση της εφαρμογής. Γράψτε στο support@maxility.com.</string>
     <string name="scan_hold_still">Κρατήστε σταθερά…</string>
     <string name="scan_glare">Αντανάκλαση στην κάρτα: γείρετέ τη λίγο</string>
+    <string name="update_available">Διατίθεται νέα έκδοση</string>
+    <string name="update_download">Λήψη</string>
 </resources>

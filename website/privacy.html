@@ -9,15 +9,16 @@
 <main class="policy">
 <p><a href="index.html">← Maxility Cards</a></p>
 <h1>Privacy policy</h1>
-<p><em>Last updated: 4 December 2026</em></p>
+<p><em>Last updated: 7 December 2026</em></p>
 <p>This policy explains how the Maxility Cards Android app (“the app”), provided by <strong>Maxility</strong>,
 United Arab Emirates (“we”), handles information. Contact: <a href="mailto:support@maxility.com">support@maxility.com</a>.</p>
 
 <h2>The short version</h2>
 <ul>
-  <li>Business cards you scan, their photos, your notes and voice notes are stored <strong>only on your phone</strong>.</li>
-  <li>Nothing leaves your phone unless you choose to: export or share, or back up to your own Google Drive.</li>
-  <li>The current version has <strong>no accounts and no AI features</strong>; your cards are never sent to us.</li>
+  <li>Business cards you scan, their photos, your notes and voice notes are stored <strong>on your phone</strong>.</li>
+  <li>When you scan a card online, its photo is sent to be read by AI (Anthropic’s Claude) and is not kept; see “Reading cards”.</li>
+  <li>Otherwise nothing leaves your phone unless you choose to: export or share, or back up to your own Google Drive.</li>
+  <li>No account is needed: the app uses an anonymous ID for scans, usage statistics and crash reports.</li>
   <li>Only if you enter a promo code or send feedback does the app send us the few details listed under
       “Promo codes and feedback”.</li>
   <li>We do not sell or share your data, and there are no ads.</li>
@@ -25,8 +26,7 @@ United Arab Emirates (“we”), handles information. Contact: <a href="mailto:s
 
 <h2>Information on your phone</h2>
 <ul>
-  <li><strong>Camera and imported photos:</strong> photos of business cards. Text, QR codes and the small logos next to
-      handles and numbers are read on the phone (Google ML Kit and a model built into the app). Photos are saved in the app’s
+  <li><strong>Camera and imported photos:</strong> photos of business cards (read as described under “Reading cards”). Photos are saved in the app’s
       private storage, and in your Gallery only if you switch that on.</li>
   <li><strong>Contact details from cards:</strong> names, job titles, companies, phone numbers, emails, addresses,
       websites and social profiles printed on cards you scan, plus fields, tags, stages and notes you add.</li>
@@ -67,13 +67,25 @@ work once released; we will update this policy and tell you in the app before th
 “Maxility Cards” folder in <strong>your own</strong> Google Drive. The app can only see the files it created there. We do not
 receive a copy.</p>
 
+<h2>Reading cards</h2>
+<ul>
+  <li>When you scan a card and the phone is online, the photo is sent to our server (Google Firebase, EU, Belgium), which passes it to
+      <strong>Anthropic’s Claude AI</strong> to read the name, title, company, phone numbers, emails, websites and address.
+      We use Anthropic’s paid service, under which the photo is not used to train AI models.</li>
+  <li>We do not keep the photo on our server. We log that a scan was made: the time, the anonymous ID, whether AI or the phone read it,
+      and its cost, so we can keep the service within its limits.</li>
+  <li>When you are offline, or AI isn’t available, the card is read on the phone (Google ML Kit and a model built into the app).</li>
+</ul>
+
 <h2>Purchases</h2>
 <p>Paid plans can’t be bought yet; until then they are unlocked with promo codes. When they open, payments are handled by Google Play. We receive confirmation of what you bought (for example an Event Pass),
 not your payment details.</p>
 
-<h2>Crash reports</h2>
-<p>If the app crashes, a technical report (app version, phone model, Android version, error details) is saved on the phone. It is
-only sent if you choose “Send report”, by email from your own email app. It contains no cards or contacts.</p>
+<h2>Usage statistics and crash reports</h2>
+<p>The app creates an anonymous ID with Google Firebase (not linked to your name or email). It uses Google Analytics for Firebase
+to count which screens are opened, and Firebase Crashlytics to receive a technical report (app version, phone model, Android
+version, error details) if the app crashes. A crash report is also saved on the phone, and you can choose “Send report” to email it.
+None of these contain cards or contacts.</p>
 
 <h2>Permissions</h2>
 <ul>
@@ -81,7 +93,7 @@ only sent if you choose “Send report”, by email from your own email app. It 
   <li><strong>Microphone:</strong> only when you record a voice note.</li>
   <li><strong>NFC:</strong> only on the NFC capture screen.</li>
   <li><strong>Contacts:</strong> only if you choose “Save to phone contacts” when exporting.</li>
-  <li><strong>Internet:</strong> Google Play purchases, Google Drive sync and Google library updates (and, after the AI update, the AI features and the email/website check).</li>
+  <li><strong>Internet:</strong> reading cards with AI, usage statistics and crash reports, Google Play purchases, Google Drive sync and Google library updates (and, after the AI update, the other AI features and the email/website check).</li>
 </ul>
 
 <h2>Sharing and export</h2>

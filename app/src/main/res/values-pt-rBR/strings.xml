@@ -220,7 +220,7 @@
     <string name="next">Próximo</string>
     <string name="get_started">Começar</string>
     <string name="onb1_title">Escaneie em um segundo</string>
-    <string name="onb1_text">Fotografe o cartão e devolva na hora. Nome, telefones, e-mails, sites e códigos QR são lidos no seu celular, mesmo off-line.</string>
+    <string name="onb1_text">Fotografe o cartão e devolva na hora. Nome, telefones, e-mails, sites e QR codes são lidos em segundos, mesmo offline.</string>
     <string name="onb2_title">Marque e anote</string>
     <string name="onb2_text">Depois de cada cartão, marque o contato (Quente, Morno, Frio ou suas tags) e grave uma nota de voz ou digite uma nota rápida.</string>
     <string name="onb3_title">Organize cada evento</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Os preços aparecem no Google Play, na sua moeda.</string>
     <string name="pricing_see_plans">Ver planos</string>
     <string name="coming_soon">Em breve</string>
-    <string name="info_ai_soon">As pesquisas com IA e as transcrições de notas de voz chegam em uma atualização futura. Até lá, cada plano oferece cartões ilimitados, exportação, compartilhamento completo e fotos em tamanho real, e funciona totalmente no seu celular.</string>
+    <string name="info_ai_soon">As pesquisas com IA e as transcrições de notas de voz chegam em uma atualização futura. Até lá, todos os planos oferecem cartões ilimitados, exportação, compartilhamento completo e fotos em tamanho real.</string>
     <string name="review_title">Conferir o cartão</string>
     <string name="review_button">Comparar os campos com a foto</string>
     <string name="review_hint">Toque em um campo: a foto amplia onde ele foi lido. Corrija o que estiver diferente.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Não é possível enviar feedback por esta versão do app. Escreva para support@maxility.com.</string>
     <string name="scan_hold_still">Fique parado…</string>
     <string name="scan_glare">Reflexo no cartão: incline um pouco</string>
+    <string name="update_available">Nova versão disponível</string>
+    <string name="update_download">Baixar</string>
 </resources>

@@ -201,7 +201,7 @@ fun SettingsScreen(
                         else -> stringResource(planLabel(monetization.plan))
                     },
                     onClick = onPlans, trailing = { TextButton(onClick = onPlans) { Text(stringResource(R.string.see_plans)) } })
-                if (monetization.storeEdition && !monetization.admin) SettingsRow(Icons.Filled.Redeem, stringResource(R.string.promo_enter), stringResource(R.string.promo_row_help),
+                if (monetization.storeEdition && !monetization.admin && com.maxility.cards.MaxilityApp.instance.remote.promoCodesEnabled) SettingsRow(Icons.Filled.Redeem, stringResource(R.string.promo_enter), stringResource(R.string.promo_row_help),
                     divider = true, onClick = { dialog = "promo" })
                 if (ai != null && ai.available) {
                     LaunchedEffect(ai.signedIn) { ai.refreshBalance() }
@@ -310,7 +310,10 @@ fun SettingsScreen(
                         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
                 SettingsRow(Icons.Filled.Feedback, stringResource(R.string.feedback_title), stringResource(R.string.feedback_row_help),
-                    divider = true, onClick = { dialog = "feedback" })
+                    divider = true, onClick = {
+                        val u = com.maxility.cards.MaxilityApp.instance.remote.feedbackUrl
+                        if (u.startsWith("https://")) runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) } else dialog = "feedback"
+                    })
             }
             Text(
                 stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),

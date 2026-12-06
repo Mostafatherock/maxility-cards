@@ -220,7 +220,7 @@
     <string name="next">Dalej</string>
     <string name="get_started">Zaczynamy</string>
     <string name="onb1_title">Skan w sekundę</string>
-    <string name="onb1_text">Zrób zdjęcie wizytówki i od razu ją oddaj. Imię, telefony, e-maile, strony i kody QR są odczytywane w telefonie, nawet offline.</string>
+    <string name="onb1_text">Zrób zdjęcie wizytówki i od razu ją oddaj. Imię i nazwisko, telefony, e-maile, strony i kody QR są odczytywane w kilka sekund, także offline.</string>
     <string name="onb2_title">Otaguj i zanotuj</string>
     <string name="onb2_text">Po każdym skanie otaguj kontakt (Gorący, Ciepły, Zimny lub własne) i nagraj notatkę głosową albo wpisz krótką notatkę.</string>
     <string name="onb3_title">Każde wydarzenie uporządkowane</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Ceny są widoczne w Google Play w Twojej walucie.</string>
     <string name="pricing_see_plans">Zobacz plany</string>
     <string name="coming_soon">Wkrótce</string>
-    <string name="info_ai_soon">Wyszukiwanie AI i transkrypcje notatek głosowych pojawią się w późniejszej aktualizacji. Do tego czasu każdy plan daje nielimitowane wizytówki, eksport, pełne udostępnianie i zdjęcia w pełnym rozmiarze, a wszystko działa na telefonie.</string>
+    <string name="info_ai_soon">Wyszukiwanie AI i transkrypcja notatek głosowych pojawią się w późniejszej aktualizacji. Do tego czasu każdy plan daje nielimitowane wizytówki, eksport, pełne udostępnianie i zdjęcia w pełnym rozmiarze.</string>
     <string name="review_title">Sprawdź wizytówkę</string>
     <string name="review_button">Porównaj pola ze zdjęciem</string>
     <string name="review_hint">Dotknij pola: zdjęcie przybliży miejsce, z którego je odczytano. Popraw różnice.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Z tej wersji aplikacji nie można wysłać opinii. Napisz na support@maxility.com.</string>
     <string name="scan_hold_still">Nie ruszaj telefonem…</string>
     <string name="scan_glare">Odblask na wizytówce: przechyl ją lekko</string>
+    <string name="update_available">Dostępna jest nowa wersja</string>
+    <string name="update_download">Pobierz</string>
 </resources>

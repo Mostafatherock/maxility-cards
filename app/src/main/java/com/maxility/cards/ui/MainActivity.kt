@@ -106,6 +106,12 @@ class MainActivity : AppCompatActivity() {
                 }
                 signInLink?.let { link -> AiCompleteSignIn(app.ai, link) { signInLink = null } }
                 val nav = rememberNavController()
+                // screen_view for every screen (util/Analytics.kt).
+                androidx.compose.runtime.DisposableEffect(nav) {
+                    val l = androidx.navigation.NavController.OnDestinationChangedListener { _, d, _ -> com.maxility.cards.util.Analytics.screen(d.route) }
+                    nav.addOnDestinationChangedListener(l)
+                    onDispose { nav.removeOnDestinationChangedListener(l) }
+                }
                 openCard?.let { id -> LaunchedEffect(id) { nav.navigate("card/$id"); openCard = null } }
                 fun goScan() { if (!nav.popBackStack("scan", inclusive = false)) nav.navigate("scan") }
                 fun goTab(route: String) {

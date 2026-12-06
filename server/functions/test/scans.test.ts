@@ -18,7 +18,7 @@ class FakeReader implements CardReaderAi {
     this.calls++;
     if (this.fail) throw new Error("down");
     return {
-      fields: { name: "Jane Doe", title: "CEO", company: "Acme", phones: [{ number: "+971 50 000 0000", kind: "mobile" }],
+      fields: { name: "Jane Doe", title: "CEO", company: "Acme", phones: [{ number: "+971 50 000 0000", label: "Mobile" }],
         emails: ["jane@acme.test"], websites: ["acme.test"], address: "", social: [], services: "", otherInfo: "" },
       inputTokens: 2000, outputTokens: 400, cost: 0.0004, model: "claude-haiku-5-5",
     };

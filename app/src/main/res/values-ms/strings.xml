@@ -220,7 +220,7 @@
     <string name="next">Seterusnya</string>
     <string name="get_started">Mula</string>
     <string name="onb1_title">Imbas dalam sesaat</string>
-    <string name="onb1_text">Ambil foto kad dan pulangkan serta-merta. Nama, telefon, e-mel, laman web dan kod QR dibaca pada telefon anda, walaupun luar talian.</string>
+    <string name="onb1_text">Ambil gambar kad dan terus pulangkannya. Nama, telefon, e-mel, laman web dan kod QR dibaca dalam beberapa saat, walaupun di luar talian.</string>
     <string name="onb2_title">Tag dan nota</string>
     <string name="onb2_text">Selepas setiap imbasan, tag kenalan (Panas, Suam, Sejuk atau tag anda sendiri) dan rakam nota suara atau taip nota ringkas.</string>
     <string name="onb3_title">Setiap acara tersusun</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Harga dipaparkan di Google Play dalam mata wang anda.</string>
     <string name="pricing_see_plans">Lihat pelan</string>
     <string name="coming_soon">Akan datang</string>
-    <string name="info_ai_soon">Penyelidikan AI dan transkripsi nota suara akan datang dalam kemas kini kemudian. Sehingga itu, setiap pelan memberi kad tanpa had, eksport, perkongsian penuh dan foto saiz penuh, dan semuanya berfungsi pada telefon anda.</string>
+    <string name="info_ai_soon">Penyelidikan AI dan transkripsi nota suara akan datang dalam kemas kini kemudian. Sehingga itu, setiap pelan memberi kad tanpa had, eksport, perkongsian penuh dan foto saiz penuh.</string>
     <string name="review_title">Semak kad</string>
     <string name="review_button">Bandingkan medan dengan foto</string>
     <string name="review_hint">Ketik medan: foto zum ke tempat ia dibaca. Betulkan yang berbeza.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Maklum balas tidak boleh dihantar dari versi aplikasi ini. Sila e-mel support@maxility.com.</string>
     <string name="scan_hold_still">Pegang dengan stabil…</string>
     <string name="scan_glare">Silau pada kad: condongkan sedikit</string>
+    <string name="update_available">Versi baharu tersedia</string>
+    <string name="update_download">Muat turun</string>
 </resources>

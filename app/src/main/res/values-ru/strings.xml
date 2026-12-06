@@ -220,7 +220,7 @@
     <string name="next">Далее</string>
     <string name="get_started">Начать</string>
     <string name="onb1_title">Сканирование за секунду</string>
-    <string name="onb1_text">Сфотографируйте визитку и сразу верните её. Имя, телефоны, почта, сайты и QR-коды распознаются прямо на телефоне, даже без интернета.</string>
+    <string name="onb1_text">Сфотографируйте визитку и сразу верните её. Имя, телефоны, почта, сайты и QR-коды распознаются за секунды, даже без интернета.</string>
     <string name="onb2_title">Теги и заметки</string>
     <string name="onb2_text">После каждого скана добавьте теги (Горячий, Тёплый, Холодный или свои) и запишите голосовую заметку или коротко напишите.</string>
     <string name="onb3_title">Порядок на каждом мероприятии</string>
@@ -589,7 +589,7 @@
     <string name="pricing_no_prices">Цены указаны в Google Play в вашей валюте.</string>
     <string name="pricing_see_plans">Посмотреть тарифы</string>
     <string name="coming_soon">Скоро</string>
-    <string name="info_ai_soon">ИИ-исследования и расшифровка голосовых заметок появятся в следующем обновлении. До тех пор каждый тариф даёт безлимитные визитки, экспорт, полный обмен и фото в полном размере, а всё работает прямо на телефоне.</string>
+    <string name="info_ai_soon">ИИ-исследования и расшифровка голосовых заметок появятся в одном из следующих обновлений. А пока любой тариф даёт безлимитные визитки, экспорт, полный доступ к отправке и фото в полном размере.</string>
     <string name="review_title">Проверить визитку</string>
     <string name="review_button">Сверить поля с фото</string>
     <string name="review_hint">Нажмите на поле: фото приблизится к месту, где оно прочитано. Исправьте расхождения.</string>
@@ -625,4 +625,6 @@
     <string name="feedback_unavailable">Из этой версии приложения нельзя отправить отзыв. Напишите на support@maxility.com.</string>
     <string name="scan_hold_still">Не двигайте телефон…</string>
     <string name="scan_glare">Блик на визитке: слегка наклоните её</string>
+    <string name="update_available">Доступна новая версия</string>
+    <string name="update_download">Скачать</string>
 </resources>

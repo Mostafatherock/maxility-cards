@@ -124,7 +124,7 @@ export const CardFields = z.object({
   name: z.string(),
   title: z.string(),
   company: z.string(),
-  phones: z.array(z.object({ number: z.string(), kind: z.enum(["mobile", "office", "fax", "other"]) })),
+  phones: z.array(z.object({ number: z.string(), label: z.enum(["Mobile", "WhatsApp", "Office", "Direct", "Fax", "Phone", "Home", "Toll-free"]) })),
   emails: z.array(z.string()),
   websites: z.array(z.string()),
   address: z.string(),
@@ -137,7 +137,7 @@ export type CardFields = z.infer<typeof CardFields>;
 export const CARD_PROMPT = `This is a photo of a business card. Read it and fill in the fields exactly as printed.
 - name: the person's full name (not the company, not a slogan). title: their job title.
 - company: the company name; if it only appears in a logo, use the spelling from the email domain or website.
-- phones: every phone number with its country code if printed; kind from its label or icon (mobile, office, fax, other).
+- phones: every phone number with its country code if printed; label from its printed label or icon (Mobile, WhatsApp, Office, Direct, Fax, Home, Toll-free; Phone when unknown).
 - emails, websites: every one, without "mailto:" or labels. social: profile links or @handles, with the platform if known (e.g. "instagram.com/name").
 - address: the full postal address on one line. services: what the company does, if listed.
 - otherInfo: any remaining text that doesn't fit a field (not the fields above repeated).
