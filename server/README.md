@@ -167,6 +167,13 @@ them; `aiLimit` (number) replaces their allowance. User IDs are in `scans` and `
 **Logs:** `scans/{id}` one per scan (uid, time, reader `ai`/`phone`, reason, cost in dollars, ms, tokens); `aiUsage/{uid}` per
 user totals; `aiBudget/{start}` spend per day.
 
+## AI on/off switch
+
+Until launch, AI is **off** on the server (6 Dec 2026): `config/app.aiPaused = true` in Firestore. Every AI call
+(card reading, voice notes, lead research) is refused for everyone, admins included; card scans are read on the
+phone and logged with reason `disabled`. To switch it: GitHub → **Actions → AI on/off switch → Run workflow** →
+choose `on` or `off`, or change `aiPaused` by hand in the Firebase console (Firestore → `config` → `app`).
+
 ## Deploy from GitHub
 
 One-time: Google Cloud console → **IAM & Admin → Service accounts** → **+ Create service account** (name `github-deploy`) →

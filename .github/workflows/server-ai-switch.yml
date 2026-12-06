@@ -1,0 +1,53 @@
+name: AI on/off switch
+
+# Runs by hand (Actions → AI on/off switch → Run workflow). Sets the server's kill switch
+# config/app.aiPaused in Firestore: "off" stops every AI feature on the server (card reading, voice notes,
+# lead research) for everyone, admins included; "on" lets AI run again within its limits and budget.
+# The same field can be changed by hand in the Firebase console (Firestore → config → app → aiPaused).
+on:
+  workflow_dispatch:
+    inputs:
+      ai:
+        description: AI on the server
+        type: choice
+        options: ["off", "on"]
+        default: "off"
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/functions
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/functions/package-lock.json
+      - run: npm ci
+      - name: Service account
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Add the FIREBASE_SERVICE_ACCOUNT secret first (server/README.md)"; exit 1; fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+      - name: Set the switch
+        env:
+          AI: ${{ inputs.ai }}
+        run: |
+          node -e '
+            const { initializeApp } = require("firebase-admin/app");
+            const { getFirestore } = require("firebase-admin/firestore");
+            initializeApp({ projectId: "maxility-cards" });
+            const paused = process.env.AI !== "on";
+            const ref = getFirestore().doc("config/app");
+            ref.set({ aiPaused: paused }, { merge: true })
+              .then(() => ref.get())
+              .then((d) => console.log("config/app.aiPaused is now", d.get("aiPaused"), paused ? "(AI off)" : "(AI on)"));
+          '
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
