@@ -51,6 +51,12 @@ service cloud.firestore {
         && request.resource.data.email is string && request.resource.data.email.size() <= 200
         && request.resource.data.at == request.time;
     }
+    // AI card reading (functions/src/scans.ts): scans, aiUsage, aiBudget are written by the server only;
+    // aiUsers/{uid} ({ aiDisabled: true } or { aiLimit: n }) is set by the owner in the console. None readable from the app.
+    match /scans/{id} { allow read, write: if false; }
+    match /aiUsage/{uid} { allow read, write: if false; }
+    match /aiUsers/{uid} { allow read, write: if false; }
+    match /aiBudget/{id} { allow read, write: if false; }
     match /{document=**} {
       allow read, write: if false;
     }

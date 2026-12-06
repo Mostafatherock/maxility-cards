@@ -1,6 +1,6 @@
 /**
  * Maxility Cards AI server (Firebase Cloud Functions, region europe-west1).
- * Every function needs a signed-in user (email link or Google) and, when deployed, App Check
+ * Every function needs a signed-in user (email link or Google; readCard/logScan accept the anonymous account) and, when deployed, App Check
  * (only the real app can call). See server/README.md for setup and deployment.
  */
 import { initializeApp } from "firebase-admin/app";
@@ -16,11 +16,16 @@ import { AppError, Server } from "./handlers";
 import { GooglePlayVerifier } from "./play";
 import { GeminiClient } from "./gemini";
 import { checkCard } from "./cardcheck";
+import { ClaudeCardReader } from "./cardread";
+import { loadLimits } from "./remoteconfig";
+import { ScanService, ReadCardRequest, LogScanRequest } from "./scans";
 
 initializeApp();
 setGlobalOptions({ region: REGION, maxInstances: 10 });
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
+/** Claude key (Anthropic "Public beta" workspace), in Google Cloud Secret Manager. Never in the app. */
+const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 /** In production only the real app (App Check) may call; the local emulator skips the check. */
 const ENFORCE_APP_CHECK = process.env.FUNCTIONS_EMULATOR !== "true";
 
@@ -28,6 +33,12 @@ let server: Server | null = null;
 function srv(): Server {
   if (!server) server = new Server(getFirestore(), new GooglePlayVerifier(), () => new GeminiClient(GEMINI_API_KEY.value()));
   return server;
+}
+
+let scans: ScanService | null = null;
+function scanSrv(): ScanService {
+  if (!scans) scans = new ScanService(getFirestore(), () => new ClaudeCardReader(ANTHROPIC_API_KEY.value()), () => loadLimits());
+  return scans;
 }
 
 function uidOf(req: CallableRequest<unknown>): string {
@@ -72,10 +83,22 @@ export const research = onCall({ ...callable, timeoutSeconds: 120 }, (req) =>
 export const cardCheck = onCall({ ...light, timeoutSeconds: 20 }, (req) =>
   run("cardCheck", () => checkCard(req.data as { email?: string; website?: string })));
 
+/**
+ * Reads a business card photo with AI (anonymous sign-in is enough). When AI can't be used (limit, daily cap,
+ * budget, switched off, error) it says so and the app reads the card on the phone; every scan is logged.
+ */
+export const readCard = onCall({ ...light, secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 40, memory: "512MiB" }, (req) =>
+  run("readCard", () => scanSrv().readCard(uidOf(req), req.data as ReadCardRequest)));
+
+/** Logs a scan the app read on the phone without the server (no internet, the call failed, AI switched off). */
+export const logScan = onCall(light, (req) =>
+  run("logScan", () => scanSrv().logScan(uidOf(req), req.data as LogScanRequest)));
+
 export const deleteAccount = onCall(light, (req) =>
   run("deleteAccount", async () => {
     const uid = uidOf(req);
     await srv().deleteUserData(uid);
+    await scanSrv().deleteUser(uid);
     await getAuth().deleteUser(uid);
     return { deleted: true };
   }));

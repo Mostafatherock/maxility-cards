@@ -1,0 +1,44 @@
+name: AI server deploy
+
+# Runs by hand (Actions → AI server deploy → Run workflow). Needs the repository secret
+# FIREBASE_SERVICE_ACCOUNT (a Google Cloud service-account key, JSON; see server/README.md → Deploy from GitHub).
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: What to deploy (firebase deploy --only)
+        default: functions:readCard,functions:logScan,functions:deleteAccount,firestore:rules
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/functions
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/functions/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:emulator
+      - name: Service account
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Add the FIREBASE_SERVICE_ACCOUNT secret first (server/README.md)"; exit 1; fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+      - name: Deploy
+        working-directory: server
+        run: npx --prefix functions firebase deploy --only "${{ inputs.only }}" --project maxility-cards --force --non-interactive
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
