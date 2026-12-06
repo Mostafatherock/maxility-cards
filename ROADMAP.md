@@ -70,7 +70,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 
 | Feature | Status | Estimate |
 |---|---|---|
-| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | Built + 45 tests; waiting for owner setup (Blaze, Gemini key, Play products) | ~0.8–1.2M (server + app) |
+| [AI server: Firebase (Belgium) + email sign-in (needed first)](#relay-script) | Built + tests; 7 Dec: AI card reading with Claude Haiku (readCard, limits, $7 budget 7–13 Dec, scan log) built, waiting for deploy (secret ANTHROPIC_API_KEY + FIREBASE_SERVICE_ACCOUNT, server/README.md) | ~0.8–1.2M (server + app) |
 | [AI Pack $4.99 (slider: researches / voice notes) + 3 + 3 starter with each purchase](#ai-credits) | Built (with the AI server) | included in AI server |
 | [AI transcription of voice notes](#ai-transcription) | Built (to test live) | ~0.2–0.4M |
 | [Research this lead](#research-lead) | Built (to test live) | ~0.3–0.5M |
@@ -89,7 +89,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec (to test); several frames, edge flattening, clean-up still to do | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
-| [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | Idea | ~0.05–0.1M |
+| [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
 
 <a id="scan-reliability"></a>
 
