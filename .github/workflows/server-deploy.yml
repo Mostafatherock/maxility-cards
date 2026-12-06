@@ -41,7 +41,10 @@ jobs:
         env:
           # Leave the Gemini secret out unless transcribe / research (or all functions) are deployed.
           SKIP_GEMINI: ${{ (contains(inputs.only, 'transcribe') || contains(inputs.only, 'research') || inputs.only == 'functions' || !contains(inputs.only, 'functions:')) && '0' || '1' }}
-        run: npx --prefix functions firebase deploy --only "${{ inputs.only }}" --project maxility-cards --force --non-interactive
+        # The CLI passes only functions/.env* values to the code it inspects, so the setting goes there (not committed).
+        run: |
+          if [ "$SKIP_GEMINI" = "1" ]; then echo "SKIP_GEMINI=1" > functions/.env.maxility-cards; fi
+          npx --prefix functions firebase deploy --only "${{ inputs.only }}" --project maxility-cards --force --non-interactive
       - name: Remove key
         if: always()
         run: rm -f "$RUNNER_TEMP/sa.json"
