@@ -38,6 +38,9 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
       - name: Deploy
         working-directory: server
+        env:
+          # Leave the Gemini secret out unless transcribe / research (or all functions) are deployed.
+          SKIP_GEMINI: ${{ (contains(inputs.only, 'transcribe') || contains(inputs.only, 'research') || inputs.only == 'functions' || !contains(inputs.only, 'functions:')) && '0' || '1' }}
         run: npx --prefix functions firebase deploy --only "${{ inputs.only }}" --project maxility-cards --force --non-interactive
       - name: Remove key
         if: always()
