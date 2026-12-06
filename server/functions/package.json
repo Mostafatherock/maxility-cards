@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run test/ledger.test.ts test/gemini.test.ts test/cardcheck.test.ts test/cardread.test.ts",
-    "test:emulator": "firebase emulators:exec --project demo-maxility --only firestore \"vitest run\"",
+    "test:emulator": "firebase emulators:exec --project demo-maxility --only firestore \"vitest run --no-file-parallelism\"",
     "deploy": "firebase deploy --only functions,firestore"
   },
   "dependencies": {
