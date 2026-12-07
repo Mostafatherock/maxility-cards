@@ -49,4 +49,18 @@ class ReaderFixesTest {
         assertEquals("Responsabile Acquisti", card.title)
         assertEquals("Ferrara Alimentari S.r.l.", card.company)
     }
+
+    @Test fun splitDomainsJoined() {
+        assertEquals("www.desertroseevents.com", CardParser.mendDomain("www.desertroseevents. com"))
+        assertEquals("james@whitfieldcole.com", CardParser.mendDomain("james@whitfieldcole. com"))
+        assertEquals("lumiere-cosmetiques.fr", CardParser.mendDomain("lumiere-cosmetiques,fr"))
+        assertEquals("cobaltrobotics.io", CardParser.mendDomain("cobaltrobotics. io"))
+        assertEquals("Paris, France", CardParser.mendDomain("Paris, France"))
+        assertEquals("Office 12, Dubai", CardParser.mendDomain("Office 12, Dubai"))
+    }
+
+    @Test fun splitWebsiteReadAsWebsite() {
+        val card = CardParser.parse(listOf(OcrLine("Michael Brooks", 60), OcrLine("mbrooks@cobaltrobotics.io", 25), OcrLine("cobaltrobotics. io", 25)), region = "US")
+        assertEquals(listOf("cobaltrobotics.io"), card.websites.map { it.removePrefix("https://").removePrefix("http://") })
+    }
 }

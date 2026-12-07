@@ -506,10 +506,20 @@ object CardParser {
         return if (EMAIL.containsMatchIn(mended)) mended else text
     }
 
+    /**
+     * A website or email the reader split at its dot: "www.site. com", "name@site. io" (space after the dot) and
+     * "site-name,fr" (comma for the dot) become "www.site.com", "name@site.io", "site-name.fr". Only before a
+     * usual ending (com, io, fr…), so "Paris, France" stays as it is.
+     */
+    internal fun mendDomain(text: String): String =
+        Regex("""([A-Za-z0-9-]{2,})(\.\s+|,)([a-z]{2,11})\b""").replace(text) { m ->
+            if (m.groupValues[3] in COMMON_TLDS) "${m.groupValues[1]}.${m.groupValues[3]}" else m.value
+        }
+
     /** Arabic-Indic and Persian digits → 0-9, icons in front removed, and look-alike fixes in ordinary words. */
     internal fun cleanLine(text: String): String {
         val converted = buildString { text.forEach { c -> append(when (c) { in '٠'..'٩' -> '0' + (c - '٠'); in '۰'..'۹' -> '0' + (c - '۰'); else -> c }) } }
-        val digits = mendEmail(withoutIcons(joinSpacedLetters(converted)))
+        val digits = mendEmail(mendDomain(withoutIcons(joinSpacedLetters(converted))))
         if (EMAIL.containsMatchIn(digits) || URL.containsMatchIn(digits)) return digits
         return WORD.replace(digits) { m -> if (m.value.any { it.isLetter() } && m.value.count { it.isDigit() } <= 1) fixWord(m.value) else m.value }
     }

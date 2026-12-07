@@ -142,7 +142,12 @@ class CardScanner(
         // Chinese writing: the Latin reader leaves it as unsure lines. Read it with the Chinese reader and put
         // its lines (two or more characters) in place of those unsure lines.
         var chinese = false
-        if (lines.count { it.unsure && it.text.count(Char::isLetter) >= 2 } >= 2 || HAN.containsMatchIn(latinText.text)) {
+        // Also when the Latin reader found only numbers, emails and websites: a card all in Chinese (the Latin
+        // reader returns nothing for the Chinese lines). Arabic-only cards give no Chinese lines, so nothing changes.
+        val onlyContacts = lines.isNotEmpty() && lines.none { l ->
+            l.text.count(Char::isLetter) >= 4 && '@' !in l.text && !Regex("""[a-z0-9]\.[a-z]{2,}""").containsMatchIn(l.text.lowercase())
+        }
+        if (lines.count { it.unsure && it.text.count(Char::isLetter) >= 2 } >= 2 || HAN.containsMatchIn(latinText.text) || onlyContacts) {
             val cn = runCatching { chineseLines(image, lines) }.getOrDefault(emptyList())
             if (cn.isNotEmpty()) {
                 chinese = true
