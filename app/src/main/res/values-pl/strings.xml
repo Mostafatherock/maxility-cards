@@ -627,4 +627,15 @@
     <string name="scan_glare">Odblask na wizytówce: przechyl ją lekko</string>
     <string name="update_available">Dostępna jest nowa wersja</string>
     <string name="update_download">Pobierz</string>
+    <string name="settings_google_scanner">Skaner dokumentów Google</string>
+    <string name="settings_google_scanner_help">Znajduje krawędzie wizytówki, prostuje ją i usuwa cienie. Wyłączony: aparat aplikacji.</string>
+    <string name="review_tap_hint">Coś się nie zgadza lub brakuje? Dotknij tekstu na zdjęciu wizytówki i wybierz pole.</string>
+    <string name="review_use_as">Wstaw ten tekst do</string>
+    <string name="nano_title">AI na urządzeniu (Gemini Nano)</string>
+    <string name="nano_ready">Dostępne: pomaga czytać wizytówki, na telefonie, offline</string>
+    <string name="nano_downloading">Pobieranie na ten telefon…</string>
+    <string name="nano_downloadable">Dostępne na tym telefonie, czeka na pobranie</string>
+    <string name="nano_checking">Sprawdzanie…</string>
+    <string name="nano_not_on_phone">Brak na tym telefonie: wizytówki są czytane jak zwykle</string>
+    <string name="scan_part_unreadable">Część tej wizytówki jest w piśmie, którego telefon nie odczyta offline. Sprawdź pola lub dotknij tekstu na zdjęciu, aby je wypełnić.</string>
 </resources>

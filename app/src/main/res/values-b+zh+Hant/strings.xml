@@ -627,4 +627,15 @@
     <string name="scan_glare">名片有反光：請稍微傾斜</string>
     <string name="update_available">有新版本可用</string>
     <string name="update_download">下載</string>
+    <string name="settings_google_scanner">Google 文件掃描器</string>
+    <string name="settings_google_scanner_help">找出名片邊緣，將其擺正並去除陰影。關閉：使用應用程式內建的相機。</string>
+    <string name="review_tap_hint">有錯誤或遺漏？輕觸名片照片上的文字並選擇欄位。</string>
+    <string name="review_use_as">將此文字放入</string>
+    <string name="nano_title">裝置端 AI（Gemini Nano）</string>
+    <string name="nano_ready">可用：在手機上離線協助辨識名片</string>
+    <string name="nano_downloading">正在下載到這支手機…</string>
+    <string name="nano_downloadable">這支手機可用，等待下載</string>
+    <string name="nano_checking">正在檢查…</string>
+    <string name="nano_not_on_phone">這支手機不支援：名片照常辨識</string>
+    <string name="scan_part_unreadable">這張名片的部分文字手機無法離線辨識。請檢查各欄位，或輕觸照片上的文字來填寫。</string>
 </resources>

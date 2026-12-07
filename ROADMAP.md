@@ -86,10 +86,34 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Pricing: free plan, Event Pass, Yearly, Lifetime](#pricing) | Built | n/a |
 | [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
-| [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec (to test); several frames, edge flattening, clean-up still to do | ~0.2–0.4M |
+| [Best offline card reader](#best-reader) | Built 7 Dec (to test on the S20 / S24) | ~0.7–1.0M |
+| [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec; several frames and straightening done 7 Dec (best-reader) | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
 | [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
+
+<a id="best-reader"></a>
+
+## Best offline card reader (owner Go 7 Dec)
+
+The phone reads every card, offline and free. Server AI is off (`config/app.aiPaused = true`) until the app is on
+Google Play, where App Check works; the personal edition keeps its own-key AI as before.
+
+- **Several photos per side:** up to two more photos are taken right after the first (within 1.2 s); what they
+  agree on is kept, so icon letters that change from shot to shot drop out (`scan/FrameVote.kt`).
+- **Straightening:** a card tilted more than 4° is turned upright by the text's angle and read again.
+- **Unreadable writing never breaks a card:** lines the reader is unsure of (Arabic, Korean, script fonts) never
+  become name, title, company or address; a notice says part of the card couldn't be read offline.
+- **Chinese only when present:** the Chinese reader joins only when a card has Chinese writing (two or more
+  characters per line, four in all), never on English cards. Two-language cards: English in the fields, Chinese in
+  Other info; Chinese-only cards: Chinese fields.
+- **Google's document scanner** (Settings → Scanning, off by default): edges, straightening, shadow removal.
+- **Tap to fix:** in the review step, tap a line on the card photo and choose its field.
+- **Gemini Nano** (phones that have it, no question to the user; others skip it): sorts the text into fields; every
+  value must appear in what the phone read, so it can't invent anything. Status in Settings → Information.
+- **Accuracy test:** 24 made-up cards (tilt, glare, blur, dark, Chinese, Arabic, icons) read by the real reader in an
+  emulator; Actions → Reader accuracy shows per-field results for one photo and three photos.
+- Arabic offline (Tesseract) stays out: it spoiled English cards on 5 Dec.
 
 <a id="scan-reliability"></a>
 

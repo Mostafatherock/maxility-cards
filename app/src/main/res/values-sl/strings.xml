@@ -627,4 +627,15 @@
     <string name="scan_glare">Odsev na kartici: malo jo nagnite</string>
     <string name="update_available">Na voljo je nova različica</string>
     <string name="update_download">Prenesi</string>
+    <string name="settings_google_scanner">Googlov optični bralnik dokumentov</string>
+    <string name="settings_google_scanner_help">Najde robove vizitke, jo poravna in odstrani sence. Izklopljeno: kamera aplikacije.</string>
+    <string name="review_tap_hint">Je kaj narobe ali manjka? Tapnite besedilo na fotografiji vizitke in izberite polje.</string>
+    <string name="review_use_as">Vstavi to besedilo v</string>
+    <string name="nano_title">UI v napravi (Gemini Nano)</string>
+    <string name="nano_ready">Na voljo: pomaga brati vizitke, v telefonu, brez povezave</string>
+    <string name="nano_downloading">Prenaša se v ta telefon…</string>
+    <string name="nano_downloadable">Na voljo v tem telefonu, čaka na prenos</string>
+    <string name="nano_checking">Preverjanje…</string>
+    <string name="nano_not_on_phone">Ni v tem telefonu: vizitke se berejo kot običajno</string>
+    <string name="scan_part_unreadable">Del vizitke je v pisavi, ki je telefon brez povezave ne more prebrati. Preverite polja ali jih izpolnite s tapom na besedilo na fotografiji.</string>
 </resources>

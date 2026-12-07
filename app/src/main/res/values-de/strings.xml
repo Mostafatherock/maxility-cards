@@ -628,4 +628,15 @@
     <string name="scan_glare">Spiegelung auf der Karte: etwas neigen</string>
     <string name="update_available">Neue Version verfügbar</string>
     <string name="update_download">Herunterladen</string>
+    <string name="settings_google_scanner">Google-Dokumentenscanner</string>
+    <string name="settings_google_scanner_help">Findet die Kartenränder, richtet sie gerade aus und entfernt Schatten. Aus: die eigene Kamera der App.</string>
+    <string name="review_tap_hint">Etwas falsch oder fehlt? Tippen Sie den Text auf dem Kartenfoto an und wählen Sie das Feld.</string>
+    <string name="review_use_as">Diesen Text einfügen in</string>
+    <string name="nano_title">KI auf dem Gerät (Gemini Nano)</string>
+    <string name="nano_ready">Verfügbar: hilft beim Lesen von Karten, auf dem Telefon, offline</string>
+    <string name="nano_downloading">Wird auf dieses Telefon geladen…</string>
+    <string name="nano_downloadable">Auf diesem Telefon verfügbar, wartet auf den Download</string>
+    <string name="nano_checking">Wird geprüft…</string>
+    <string name="nano_not_on_phone">Nicht auf diesem Telefon: Karten werden wie gewohnt gelesen</string>
+    <string name="scan_part_unreadable">Ein Teil dieser Karte ist in einer Schrift, die das Telefon offline nicht lesen kann. Prüfen Sie die Felder oder tippen Sie den Text auf dem Foto an, um sie zu füllen.</string>
 </resources>

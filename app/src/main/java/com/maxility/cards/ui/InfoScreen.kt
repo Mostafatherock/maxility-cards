@@ -110,7 +110,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Version ${BuildConfig.VERSION_NAME}",
         "## Credits",
         "Icon recognition trained with Font Awesome Free icons by Fonticons, Inc. (CC BY 4.0, fontawesome.com). " +
-            "Brand logos are trademarks of their owners. Card reading by Google ML Kit; Arabic by Tesseract (Apache License 2.0). Font: IBM Plex Sans (SIL Open Font License).",
+            "Brand logos are trademarks of their owners. Card reading by Google ML Kit (text, Chinese, document scanner) and, on phones that have it, Gemini Nano. Font: IBM Plex Sans (SIL Open Font License).",
     )
     InfoPage.Legal -> listOf(
         "## Provider",
@@ -161,7 +161,9 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "When you scan a card and the phone is online, its photo is sent to our server (Google Firebase, EU, Belgium), which passes it to " +
         "Anthropic's Claude AI to read the name, title, company, numbers, emails, websites and address. We use Anthropic's paid service, " +
         "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
-        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit).",
+        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit). " +
+        "On phones that have it, Gemini Nano, the AI built into the phone, helps sort the text into fields; it runs on the phone and nothing is sent. " +
+        "Google's document scanner, if you switch it on, also runs on the phone (in Google Play services).",
         "## Usage statistics and crash reports",
         "The app creates an anonymous ID with Google Firebase (not linked to your name or email) and uses Google Analytics for Firebase to count " +
         "which screens are opened, and Firebase Crashlytics to receive a technical report (app version, phone model, Android version, error) if the app crashes. " +
@@ -232,7 +234,9 @@ private fun launchPrivacy(): List<String> = listOf(
     "When you scan a card and the phone is online, its photo is sent to our server (Google Firebase, EU, Belgium), which passes it to " +
         "Anthropic's Claude AI to read the name, title, company, numbers, emails, websites and address. We use Anthropic's paid service, " +
         "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
-        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit).",
+        "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit). " +
+        "On phones that have it, Gemini Nano, the AI built into the phone, helps sort the text into fields; it runs on the phone and nothing is sent. " +
+        "Google's document scanner, if you switch it on, also runs on the phone (in Google Play services).",
     "## Usage statistics and crash reports",
     "The app creates an anonymous ID with Google Firebase (not linked to your name or email) and uses Google Analytics for Firebase to count " +
         "which screens are opened, and Firebase Crashlytics to receive a technical report (app version, phone model, Android version, error) if the app crashes. " +

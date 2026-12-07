@@ -35,7 +35,7 @@ More:
 Planned features are in [ROADMAP.md](ROADMAP.md); store texts in `docs/play-store/`.
 
 **Languages:** the app is in 28 languages (follows the phone's language). Cards in any Latin-alphabet language,
-Chinese is read built in; Arabic can be switched on in Settings → Card languages (offline, Tesseract). Voice memos can be dictated in the phone's language or a chosen one.
+Latin-letter cards are read on the phone; Chinese is read only when a card has Chinese writing; writing the phone can't read offline (e.g. Arabic) never fills a field, and the user is told. Voice memos can be dictated in the phone's language or a chosen one.
 
 ## Install
 
@@ -86,7 +86,7 @@ Open the folder in Android Studio to run on a device.
 
 ## Notes / limits
 
-- OCR: Latin-script and Chinese cards with ML Kit; Arabic with Tesseract 4 (switch on in Settings → Card languages).
+- OCR: ML Kit (Latin letters; Chinese only when present), up to three photos per side compared (FrameVote), tilt straightened; optional Google document scanner; Gemini Nano sorts fields on phones that have it (scan/NanoReader.kt). Accuracy on made-up cards: Actions → Reader accuracy.
 - Speech-to-text uses the phone's speech service; for offline use, download the language in
   *Settings → Google → Voice → Offline speech recognition*.
 - The release APK is signed with a debug key, so it is fine for personal use. Use your own key before publishing.

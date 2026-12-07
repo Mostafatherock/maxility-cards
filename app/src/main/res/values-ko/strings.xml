@@ -627,4 +627,15 @@
     <string name="scan_glare">명함에 빛 반사: 조금 기울이세요</string>
     <string name="update_available">새 버전을 사용할 수 있습니다</string>
     <string name="update_download">다운로드</string>
+    <string name="settings_google_scanner">Google 문서 스캐너</string>
+    <string name="settings_google_scanner_help">명함의 가장자리를 찾아 바르게 펴고 그림자를 없앱니다. 끔: 앱 자체 카메라.</string>
+    <string name="review_tap_hint">틀리거나 빠진 것이 있나요? 명함 사진에서 해당 글자를 탭하고 항목을 고르세요.</string>
+    <string name="review_use_as">이 텍스트를 넣을 곳</string>
+    <string name="nano_title">기기 내 AI(Gemini Nano)</string>
+    <string name="nano_ready">사용 가능: 휴대전화에서 오프라인으로 명함 읽기를 도움</string>
+    <string name="nano_downloading">이 휴대전화에 다운로드 중…</string>
+    <string name="nano_downloadable">이 휴대전화에서 사용 가능, 다운로드 대기 중</string>
+    <string name="nano_checking">확인 중…</string>
+    <string name="nano_not_on_phone">이 휴대전화에는 없음: 명함은 평소처럼 읽힙니다</string>
+    <string name="scan_part_unreadable">이 명함의 일부는 휴대전화가 오프라인으로 읽을 수 없는 글자입니다. 항목을 확인하거나 사진의 글자를 탭해 채우세요.</string>
 </resources>

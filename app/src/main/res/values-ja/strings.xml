@@ -627,4 +627,15 @@
     <string name="scan_glare">名刺が反射しています：少し傾けてください</string>
     <string name="update_available">新しいバージョンがあります</string>
     <string name="update_download">ダウンロード</string>
+    <string name="settings_google_scanner">Google ドキュメント スキャナ</string>
+    <string name="settings_google_scanner_help">名刺の端を見つけてまっすぐにし、影を取り除きます。オフ：アプリのカメラ。</string>
+    <string name="review_tap_hint">間違いや抜けがありますか？名刺の写真の文字をタップして項目を選んでください。</string>
+    <string name="review_use_as">このテキストの入れ先</string>
+    <string name="nano_title">端末上の AI（Gemini Nano）</string>
+    <string name="nano_ready">利用可能：スマートフォン上でオフラインで名刺の読み取りを補助</string>
+    <string name="nano_downloading">このスマートフォンにダウンロード中…</string>
+    <string name="nano_downloadable">このスマートフォンで利用可能、ダウンロード待ち</string>
+    <string name="nano_checking">確認中…</string>
+    <string name="nano_not_on_phone">このスマートフォンにはありません：名刺は通常どおり読み取られます</string>
+    <string name="scan_part_unreadable">この名刺の一部は、スマートフォンがオフラインで読めない文字です。項目を確認するか、写真の文字をタップして入力してください。</string>
 </resources>

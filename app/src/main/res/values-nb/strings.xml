@@ -627,4 +627,15 @@
     <string name="scan_glare">Gjenskinn på kortet: vipp det litt</string>
     <string name="update_available">Ny versjon tilgjengelig</string>
     <string name="update_download">Last ned</string>
+    <string name="settings_google_scanner">Googles dokumentskanner</string>
+    <string name="settings_google_scanner_help">Finner kortets kanter, retter det opp og fjerner skygger. Av: appens eget kamera.</string>
+    <string name="review_tap_hint">Noe feil eller mangler? Trykk på teksten på kortbildet og velg feltet.</string>
+    <string name="review_use_as">Sett denne teksten i</string>
+    <string name="nano_title">KI på enheten (Gemini Nano)</string>
+    <string name="nano_ready">Tilgjengelig: hjelper med å lese kort, på telefonen, uten nett</string>
+    <string name="nano_downloading">Lastes ned til denne telefonen…</string>
+    <string name="nano_downloadable">Tilgjengelig på denne telefonen, venter på nedlasting</string>
+    <string name="nano_checking">Sjekker…</string>
+    <string name="nano_not_on_phone">Ikke på denne telefonen: kort leses som vanlig</string>
+    <string name="scan_part_unreadable">En del av kortet er i en skrift telefonen ikke kan lese uten nett. Sjekk feltene, eller trykk på teksten på bildet for å fylle dem ut.</string>
 </resources>

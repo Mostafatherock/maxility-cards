@@ -627,4 +627,15 @@
     <string name="scan_glare">Tükröződés a kártyán: döntse meg kicsit</string>
     <string name="update_available">Új verzió érhető el</string>
     <string name="update_download">Letöltés</string>
+    <string name="settings_google_scanner">Google dokumentumszkenner</string>
+    <string name="settings_google_scanner_help">Megkeresi a névjegykártya széleit, kiegyenesíti és eltávolítja az árnyékokat. Ki: az alkalmazás saját kamerája.</string>
+    <string name="review_tap_hint">Valami hibás vagy hiányzik? Koppintson a szövegre a kártya fotóján, és válassza ki a mezőt.</string>
+    <string name="review_use_as">A szöveg helye</string>
+    <string name="nano_title">Eszközön futó MI (Gemini Nano)</string>
+    <string name="nano_ready">Elérhető: segít a kártyák olvasásában, a telefonon, offline</string>
+    <string name="nano_downloading">Letöltés erre a telefonra…</string>
+    <string name="nano_downloadable">Elérhető ezen a telefonon, letöltésre vár</string>
+    <string name="nano_checking">Ellenőrzés…</string>
+    <string name="nano_not_on_phone">Nincs ezen a telefonon: a kártyák a szokásos módon kerülnek beolvasásra</string>
+    <string name="scan_part_unreadable">A kártya egy része olyan írás, amelyet a telefon offline nem tud elolvasni. Ellenőrizze a mezőket, vagy töltse ki őket a fotón a szövegre koppintva.</string>
 </resources>

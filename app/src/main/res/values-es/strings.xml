@@ -628,4 +628,15 @@
     <string name="scan_glare">Reflejo en la tarjeta: inclínala un poco</string>
     <string name="update_available">Nueva versión disponible</string>
     <string name="update_download">Descargar</string>
+    <string name="settings_google_scanner">Escáner de documentos de Google</string>
+    <string name="settings_google_scanner_help">Encuentra los bordes de la tarjeta, la endereza y quita las sombras. Desactivado: la cámara de la app.</string>
+    <string name="review_tap_hint">¿Algo mal o falta algo? Toca su texto en la foto de la tarjeta y elige el campo.</string>
+    <string name="review_use_as">Poner este texto en</string>
+    <string name="nano_title">IA en el dispositivo (Gemini Nano)</string>
+    <string name="nano_ready">Disponible: ayuda a leer tarjetas, en el teléfono, sin conexión</string>
+    <string name="nano_downloading">Descargando en este teléfono…</string>
+    <string name="nano_downloadable">Disponible en este teléfono, esperando la descarga</string>
+    <string name="nano_checking">Comprobando…</string>
+    <string name="nano_not_on_phone">No está en este teléfono: las tarjetas se leen como siempre</string>
+    <string name="scan_part_unreadable">Parte de esta tarjeta está en una escritura que el teléfono no puede leer sin conexión. Revisa los campos o toca el texto en la foto para rellenarlos.</string>
 </resources>
