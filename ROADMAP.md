@@ -86,7 +86,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Pricing: free plan, Event Pass, Yearly, Lifetime](#pricing) | Built | n/a |
 | [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
-| [Best offline card reader](#best-reader) | Built 7 Dec (to test on the S20 / S24) | ~0.7–1.0M |
+| [Best offline card reader](#best-reader) | Merged 7 Dec, testing on the S20 / S24 | ~0.7–1.0M |
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec; several frames and straightening done 7 Dec (best-reader) | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
@@ -113,6 +113,9 @@ Google Play, where App Check works; the personal edition keeps its own-key AI as
   value must appear in what the phone read, so it can't invent anything. Status in Settings → Information.
 - **Accuracy test:** 24 made-up cards (tilt, glare, blur, dark, Chinese, Arabic, icons) read by the real reader in an
   emulator; Actions → Reader accuracy shows per-field results for one photo and three photos.
+  First run 88% of fields right; after the fixes it found (logo letter before the company, "AI" for "Al", "0" for
+  "o" in emails, accents in domains, "site. com" split at the dot, Italian titles, all-Chinese cards) 100%. The
+  cards are made up and the fixes were tuned on them, so real cards will score lower; the owner's cards are the test.
 - Arabic offline (Tesseract) stays out: it spoiled English cards on 5 Dec.
 
 <a id="scan-reliability"></a>
