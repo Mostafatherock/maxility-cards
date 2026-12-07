@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Χρήση αυτών</string>
     <string name="own_ai_no_key">Προσθέστε πρώτα το κλειδί: Ρυθμίσεις → Κλειδί AI.</string>
     <string name="own_ai_failed">Η ανάγνωση AI απέτυχε: %1$s</string>
+    <string name="own_ai_paste">Επικόλληση</string>
+    <string name="own_ai_help_claude">Επικολλήστε το κλειδί Claude που λάβατε. Οι φωτογραφίες καρτών πηγαίνουν απευθείας από αυτό το τηλέφωνο στο Claude (Anthropic) για ανάγνωση· τίποτα δεν περνά από τον διακομιστή μας.</string>
+    <string name="own_ai_auto_every">Ανάγνωση κάθε κάρτας με το Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Προσθήκη εικόνας</string>
     <string name="banner_change">Αλλαγή εικόνας</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Αντανάκλαση στην κάρτα: γείρετέ τη λίγο</string>
     <string name="update_available">Διατίθεται νέα έκδοση</string>
     <string name="update_download">Λήψη</string>
-    <string name="settings_google_scanner">Σαρωτής εγγράφων Google</string>
-    <string name="settings_google_scanner_help">Βρίσκει τις άκρες της κάρτας, την ισιώνει και αφαιρεί τις σκιές. Ανενεργό: η κάμερα της εφαρμογής.</string>
     <string name="review_tap_hint">Κάτι λάθος ή λείπει; Πατήστε το κείμενο στη φωτογραφία της κάρτας και επιλέξτε το πεδίο.</string>
     <string name="review_use_as">Βάλτε αυτό το κείμενο στο</string>
-    <string name="nano_title">AI στη συσκευή (Gemini Nano)</string>
-    <string name="nano_ready">Διαθέσιμο: βοηθά στην ανάγνωση καρτών, στο τηλέφωνο, εκτός σύνδεσης</string>
-    <string name="nano_downloading">Λήψη σε αυτό το τηλέφωνο…</string>
-    <string name="nano_downloadable">Διαθέσιμο σε αυτό το τηλέφωνο, αναμένει λήψη</string>
-    <string name="nano_checking">Έλεγχος…</string>
-    <string name="nano_not_on_phone">Δεν υπάρχει σε αυτό το τηλέφωνο: οι κάρτες διαβάζονται κανονικά</string>
     <string name="scan_part_unreadable">Μέρος της κάρτας είναι σε γραφή που το τηλέφωνο δεν μπορεί να διαβάσει εκτός σύνδεσης. Ελέγξτε τα πεδία ή πατήστε το κείμενο στη φωτογραφία για να τα συμπληρώσετε.</string>
 </resources>

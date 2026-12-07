@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Koristi ove</string>
     <string name="own_ai_no_key">Najprije dodajte ključ: Postavke → AI ključ.</string>
     <string name="own_ai_failed">AI čitanje nije uspjelo: %1$s</string>
+    <string name="own_ai_paste">Zalijepi</string>
+    <string name="own_ai_help_claude">Zalijepite Claude ključ koji ste dobili. Fotografije posjetnica idu s ovog telefona izravno u Claude (Anthropic) na čitanje; ništa ne ide preko našeg poslužitelja.</string>
+    <string name="own_ai_auto_every">Čitaj svaku posjetnicu s Claudeom</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Dodaj sliku</string>
     <string name="banner_change">Promijeni sliku</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Odsjaj na kartici: malo je nagnite</string>
     <string name="update_available">Dostupna je nova verzija</string>
     <string name="update_download">Preuzmi</string>
-    <string name="settings_google_scanner">Googleov skener dokumenata</string>
-    <string name="settings_google_scanner_help">Pronalazi rubove kartice, ispravlja je i uklanja sjene. Isključeno: kamera aplikacije.</string>
     <string name="review_tap_hint">Nešto nije u redu ili nedostaje? Dodirnite tekst na fotografiji kartice i odaberite polje.</string>
     <string name="review_use_as">Stavi ovaj tekst u</string>
-    <string name="nano_title">UI na uređaju (Gemini Nano)</string>
-    <string name="nano_ready">Dostupno: pomaže čitati kartice, na telefonu, izvanmrežno</string>
-    <string name="nano_downloading">Preuzima se na ovaj telefon…</string>
-    <string name="nano_downloadable">Dostupno na ovom telefonu, čeka preuzimanje</string>
-    <string name="nano_checking">Provjera…</string>
-    <string name="nano_not_on_phone">Nije na ovom telefonu: kartice se čitaju kao i obično</string>
     <string name="scan_part_unreadable">Dio kartice je u pismu koje telefon ne može pročitati izvanmrežno. Provjerite polja ili ih ispunite dodirom teksta na fotografiji.</string>
 </resources>

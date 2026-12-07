@@ -556,6 +556,9 @@
     <string name="own_ai_apply">Utiliser</string>
     <string name="own_ai_no_key">Ajoutez d’abord votre clé : Paramètres → Clé d’IA.</string>
     <string name="own_ai_failed">Échec de la lecture par l’IA : %1$s</string>
+    <string name="own_ai_paste">Coller</string>
+    <string name="own_ai_help_claude">Collez la clé Claude qu\'on vous a donnée. Les photos des cartes partent directement de ce téléphone vers Claude (Anthropic) pour être lues ; rien ne passe par notre serveur.</string>
+    <string name="own_ai_auto_every">Lire chaque carte avec Claude</string>
     <string name="banner_title">Bannière</string>
     <string name="banner_add">Ajouter une image</string>
     <string name="banner_change">Changer l’image</string>
@@ -628,15 +631,7 @@
     <string name="scan_glare">Reflet sur la carte : inclinez-la un peu</string>
     <string name="update_available">Nouvelle version disponible</string>
     <string name="update_download">Télécharger</string>
-    <string name="settings_google_scanner">Scanner de documents Google</string>
-    <string name="settings_google_scanner_help">Trouve les bords de la carte, la redresse et supprime les ombres. Désactivé : l\'appareil photo de l\'application.</string>
     <string name="review_tap_hint">Une erreur ou un oubli ? Touchez le texte sur la photo de la carte et choisissez le champ.</string>
     <string name="review_use_as">Mettre ce texte dans</string>
-    <string name="nano_title">IA sur l\'appareil (Gemini Nano)</string>
-    <string name="nano_ready">Disponible : aide à lire les cartes, sur le téléphone, hors ligne</string>
-    <string name="nano_downloading">Téléchargement sur ce téléphone…</string>
-    <string name="nano_downloadable">Disponible sur ce téléphone, en attente de téléchargement</string>
-    <string name="nano_checking">Vérification…</string>
-    <string name="nano_not_on_phone">Pas sur ce téléphone : les cartes sont lues comme d\'habitude</string>
     <string name="scan_part_unreadable">Une partie de cette carte est dans une écriture que le téléphone ne peut pas lire hors ligne. Vérifiez les champs ou touchez le texte sur la photo pour les remplir.</string>
 </resources>

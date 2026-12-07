@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Usar estes</string>
     <string name="own_ai_no_key">Adicione primeiro a chave: Configurações → Chave de IA.</string>
     <string name="own_ai_failed">A leitura com IA falhou: %1$s</string>
+    <string name="own_ai_paste">Colar</string>
+    <string name="own_ai_help_claude">Cole a chave do Claude que você recebeu. As fotos dos cartões vão direto deste celular para o Claude (Anthropic) para serem lidas; nada passa pelo nosso servidor.</string>
+    <string name="own_ai_auto_every">Ler cada cartão com o Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Adicionar imagem</string>
     <string name="banner_change">Trocar imagem</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Reflexo no cartão: incline um pouco</string>
     <string name="update_available">Nova versão disponível</string>
     <string name="update_download">Baixar</string>
-    <string name="settings_google_scanner">Scanner de documentos do Google</string>
-    <string name="settings_google_scanner_help">Encontra as bordas do cartão, endireita e remove sombras. Desligado: a câmera do app.</string>
     <string name="review_tap_hint">Algo errado ou faltando? Toque no texto na foto do cartão e escolha o campo.</string>
     <string name="review_use_as">Colocar este texto em</string>
-    <string name="nano_title">IA no aparelho (Gemini Nano)</string>
-    <string name="nano_ready">Disponível: ajuda a ler cartões, no celular, offline</string>
-    <string name="nano_downloading">Baixando neste celular…</string>
-    <string name="nano_downloadable">Disponível neste celular, aguardando download</string>
-    <string name="nano_checking">Verificando…</string>
-    <string name="nano_not_on_phone">Não disponível neste celular: os cartões são lidos normalmente</string>
     <string name="scan_part_unreadable">Parte deste cartão está em uma escrita que o celular não consegue ler offline. Confira os campos ou toque no texto na foto para preenchê-los.</string>
 </resources>

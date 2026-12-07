@@ -555,6 +555,9 @@
     <string name="own_ai_apply">使用这些</string>
     <string name="own_ai_no_key">请先添加密钥：设置 → AI 密钥</string>
     <string name="own_ai_failed">AI 读取失败：%1$s</string>
+    <string name="own_ai_paste">粘贴</string>
+    <string name="own_ai_help_claude">粘贴您收到的 Claude 密钥。名片照片会从本手机直接发送给 Claude（Anthropic）读取，不经过我们的服务器。</string>
+    <string name="own_ai_auto_every">用 Claude 读取每张名片</string>
     <string name="banner_title">横幅图片</string>
     <string name="banner_add">添加图片</string>
     <string name="banner_change">更换图片</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">名片有反光：请稍微倾斜</string>
     <string name="update_available">有新版本可用</string>
     <string name="update_download">下载</string>
-    <string name="settings_google_scanner">Google 文档扫描仪</string>
-    <string name="settings_google_scanner_help">找到名片边缘，将其摆正并去除阴影。关闭：使用应用自带的相机。</string>
     <string name="review_tap_hint">有错误或遗漏？点按名片照片上的文字并选择字段。</string>
     <string name="review_use_as">将此文字放入</string>
-    <string name="nano_title">设备端 AI（Gemini Nano）</string>
-    <string name="nano_ready">可用：在手机上离线帮助识别名片</string>
-    <string name="nano_downloading">正在下载到此手机…</string>
-    <string name="nano_downloadable">此手机可用，等待下载</string>
-    <string name="nano_checking">正在检查…</string>
-    <string name="nano_not_on_phone">此手机不支持：名片照常识别</string>
     <string name="scan_part_unreadable">此名片的部分文字手机无法离线识别。请检查各字段，或点按照片上的文字来填写。</string>
 </resources>

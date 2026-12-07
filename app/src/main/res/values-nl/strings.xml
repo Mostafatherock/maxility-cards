@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Overnemen</string>
     <string name="own_ai_no_key">Voeg eerst je sleutel toe: Instellingen → AI-sleutel.</string>
     <string name="own_ai_failed">Lezen met AI mislukt: %1$s</string>
+    <string name="own_ai_paste">Plakken</string>
+    <string name="own_ai_help_claude">Plak de Claude-sleutel die je hebt gekregen. Kaartfoto\'s gaan rechtstreeks van deze telefoon naar Claude (Anthropic) om te worden gelezen; niets gaat via onze server.</string>
+    <string name="own_ai_auto_every">Elke kaart met Claude lezen</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Afbeelding toevoegen</string>
     <string name="banner_change">Afbeelding wijzigen</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Weerspiegeling op de kaart: kantel hem iets</string>
     <string name="update_available">Nieuwe versie beschikbaar</string>
     <string name="update_download">Downloaden</string>
-    <string name="settings_google_scanner">Google-documentscanner</string>
-    <string name="settings_google_scanner_help">Vindt de randen van de kaart, zet hem recht en verwijdert schaduwen. Uit: de eigen camera van de app.</string>
     <string name="review_tap_hint">Iets fout of ontbreekt er iets? Tik op de tekst op de kaartfoto en kies het veld.</string>
     <string name="review_use_as">Deze tekst zetten in</string>
-    <string name="nano_title">AI op het toestel (Gemini Nano)</string>
-    <string name="nano_ready">Beschikbaar: helpt kaarten lezen, op de telefoon, offline</string>
-    <string name="nano_downloading">Wordt naar deze telefoon gedownload…</string>
-    <string name="nano_downloadable">Beschikbaar op deze telefoon, wacht op download</string>
-    <string name="nano_checking">Controleren…</string>
-    <string name="nano_not_on_phone">Niet op deze telefoon: kaarten worden zoals gewoonlijk gelezen</string>
     <string name="scan_part_unreadable">Een deel van deze kaart staat in een schrift dat de telefoon offline niet kan lezen. Controleer de velden of tik op de tekst op de foto om ze in te vullen.</string>
 </resources>

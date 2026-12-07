@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Brug disse</string>
     <string name="own_ai_no_key">Tilføj først din nøgle: Indstillinger → AI-nøgle.</string>
     <string name="own_ai_failed">AI-læsning mislykkedes: %1$s</string>
+    <string name="own_ai_paste">Indsæt</string>
+    <string name="own_ai_help_claude">Indsæt den Claude-nøgle, du har fået. Kortbilleder sendes direkte fra denne telefon til Claude (Anthropic) for at blive læst; intet går gennem vores server.</string>
+    <string name="own_ai_auto_every">Læs hvert kort med Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Tilføj billede</string>
     <string name="banner_change">Skift billede</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Genskin på kortet: vip det lidt</string>
     <string name="update_available">Ny version tilgængelig</string>
     <string name="update_download">Hent</string>
-    <string name="settings_google_scanner">Googles dokumentscanner</string>
-    <string name="settings_google_scanner_help">Finder kortets kanter, retter det op og fjerner skygger. Fra: appens eget kamera.</string>
     <string name="review_tap_hint">Noget forkert eller mangler? Tryk på teksten på kortbilledet, og vælg feltet.</string>
     <string name="review_use_as">Sæt denne tekst i</string>
-    <string name="nano_title">AI på enheden (Gemini Nano)</string>
-    <string name="nano_ready">Tilgængelig: hjælper med at læse kort, på telefonen, offline</string>
-    <string name="nano_downloading">Downloader til denne telefon…</string>
-    <string name="nano_downloadable">Tilgængelig på denne telefon, venter på download</string>
-    <string name="nano_checking">Kontrollerer…</string>
-    <string name="nano_not_on_phone">Ikke på denne telefon: kort læses som normalt</string>
     <string name="scan_part_unreadable">En del af kortet er i en skrift, som telefonen ikke kan læse offline. Tjek felterne, eller tryk på teksten på billedet for at udfylde dem.</string>
 </resources>

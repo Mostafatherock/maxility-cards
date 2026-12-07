@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Bunları kullan</string>
     <string name="own_ai_no_key">Önce anahtarınızı ekleyin: Ayarlar → Yapay zekâ anahtarı.</string>
     <string name="own_ai_failed">Yapay zekâ ile okuma başarısız: %1$s</string>
+    <string name="own_ai_paste">Yapıştır</string>
+    <string name="own_ai_help_claude">Size verilen Claude anahtarını yapıştırın. Kart fotoğrafları okunmak üzere bu telefondan doğrudan Claude\'a (Anthropic) gider; hiçbir şey sunucumuzdan geçmez.</string>
+    <string name="own_ai_auto_every">Her kartı Claude ile oku</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Görsel ekle</string>
     <string name="banner_change">Görseli değiştir</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Kartta parlama var: biraz eğin</string>
     <string name="update_available">Yeni sürüm mevcut</string>
     <string name="update_download">İndir</string>
-    <string name="settings_google_scanner">Google belge tarayıcı</string>
-    <string name="settings_google_scanner_help">Kartın kenarlarını bulur, düzeltir ve gölgeleri kaldırır. Kapalı: uygulamanın kendi kamerası.</string>
     <string name="review_tap_hint">Yanlış veya eksik bir şey mi var? Kart fotoğrafındaki metne dokunun ve alanı seçin.</string>
     <string name="review_use_as">Bu metni şuraya koy</string>
-    <string name="nano_title">Cihazda yapay zekâ (Gemini Nano)</string>
-    <string name="nano_ready">Kullanılabilir: kartları okumaya yardım eder, telefonda, çevrimdışı</string>
-    <string name="nano_downloading">Bu telefona indiriliyor…</string>
-    <string name="nano_downloadable">Bu telefonda kullanılabilir, indirilmeyi bekliyor</string>
-    <string name="nano_checking">Kontrol ediliyor…</string>
-    <string name="nano_not_on_phone">Bu telefonda yok: kartlar her zamanki gibi okunur</string>
     <string name="scan_part_unreadable">Bu kartın bir kısmı, telefonun çevrimdışı okuyamadığı bir yazıyla. Alanları kontrol edin veya doldurmak için fotoğraftaki metne dokunun.</string>
 </resources>

@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Применить</string>
     <string name="own_ai_no_key">Сначала добавьте ключ: Настройки → Ключ ИИ.</string>
     <string name="own_ai_failed">Ошибка чтения ИИ: %1$s</string>
+    <string name="own_ai_paste">Вставить</string>
+    <string name="own_ai_help_claude">Вставьте полученный ключ Claude. Фото визиток отправляются с этого телефона прямо в Claude (Anthropic) для чтения; ничего не проходит через наш сервер.</string>
+    <string name="own_ai_auto_every">Читать каждую визитку с помощью Claude</string>
     <string name="banner_title">Баннер</string>
     <string name="banner_add">Добавить изображение</string>
     <string name="banner_change">Сменить изображение</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Блик на визитке: слегка наклоните её</string>
     <string name="update_available">Доступна новая версия</string>
     <string name="update_download">Скачать</string>
-    <string name="settings_google_scanner">Сканер документов Google</string>
-    <string name="settings_google_scanner_help">Находит края визитки, выравнивает её и убирает тени. Выкл.: собственная камера приложения.</string>
     <string name="review_tap_hint">Что-то неверно или пропущено? Нажмите на текст на фото визитки и выберите поле.</string>
     <string name="review_use_as">Вставить этот текст в</string>
-    <string name="nano_title">ИИ на устройстве (Gemini Nano)</string>
-    <string name="nano_ready">Доступно: помогает читать визитки, на телефоне, офлайн</string>
-    <string name="nano_downloading">Загружается на этот телефон…</string>
-    <string name="nano_downloadable">Доступно на этом телефоне, ожидает загрузки</string>
-    <string name="nano_checking">Проверка…</string>
-    <string name="nano_not_on_phone">Нет на этом телефоне: визитки читаются как обычно</string>
     <string name="scan_part_unreadable">Часть визитки написана письмом, которое телефон не может прочитать офлайн. Проверьте поля или нажмите на текст на фото, чтобы заполнить их.</string>
 </resources>

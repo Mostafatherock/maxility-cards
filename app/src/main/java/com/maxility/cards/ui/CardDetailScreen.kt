@@ -359,7 +359,8 @@ fun CardDetailScreen(
                                     }
                                 },
                             )
-                            if (com.maxility.cards.ownkey.OwnAi.available && card.imagePath.isNotEmpty()) DropdownMenuItem(
+                            if (com.maxility.cards.ownkey.OwnAi.available && card.imagePath.isNotEmpty() &&
+                                (!com.maxility.cards.ownkey.OwnAi.claudeOnly || com.maxility.cards.ownkey.OwnAi.load(context) != null)) DropdownMenuItem(
                                 text = { Text(stringResource(R.string.own_ai_read)) }, leadingIcon = { Icon(Icons.Filled.AutoAwesome, null) },
                                 onClick = { menu = false; ownAiReading = true },
                             )

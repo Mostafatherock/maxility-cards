@@ -41,6 +41,9 @@ class CardAi(private val context: Context, private val remote: RemoteSettings) {
     suspend fun read(bitmap: Bitmap): ParsedCard? {
         val f = functions ?: return null
         if (!remote.aiScanEnabled) { queue("disabled", 0); return null }
+        // Installed from a file (not Google Play): App Check refuses it, so don't wait for the server at all
+        // (7 Dec: reading took ~3 s instead of ~1 s while the app waited for an answer that could never come).
+        if (!fromPlay) { queue("not_play", 0); return null }
         if (!online()) { queue("offline", 0); return null }
         val started = System.currentTimeMillis()
         val result = withTimeoutOrNull(TIMEOUT_MS) {
@@ -80,6 +83,14 @@ class CardAi(private val context: Context, private val remote: RemoteSettings) {
         val set = prefs.getStringSet(KEY, emptySet()).orEmpty().toMutableSet()
         if (set.size < 500) set += "$reason|$ms|${System.nanoTime()}"
         prefs.edit().putStringSet(KEY, set).apply()
+    }
+
+    private val fromPlay: Boolean by lazy {
+        runCatching {
+            val installer = if (android.os.Build.VERSION.SDK_INT >= 30) context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+            else @Suppress("DEPRECATION") context.packageManager.getInstallerPackageName(context.packageName)
+            installer == "com.android.vending"
+        }.getOrDefault(false)
     }
 
     private fun online(): Boolean = runCatching {

@@ -555,6 +555,9 @@
     <string name="own_ai_apply">これを使う</string>
     <string name="own_ai_no_key">先にキーを追加してください：設定 → AIキー</string>
     <string name="own_ai_failed">AIでの読み取りに失敗しました: %1$s</string>
+    <string name="own_ai_paste">貼り付け</string>
+    <string name="own_ai_help_claude">受け取った Claude のキーを貼り付けてください。名刺の写真はこのスマホから直接 Claude（Anthropic）に送られて読み取られます。当社のサーバーは通りません。</string>
+    <string name="own_ai_auto_every">すべての名刺を Claude で読み取る</string>
     <string name="banner_title">バナー</string>
     <string name="banner_add">画像を追加</string>
     <string name="banner_change">画像を変更</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">名刺が反射しています：少し傾けてください</string>
     <string name="update_available">新しいバージョンがあります</string>
     <string name="update_download">ダウンロード</string>
-    <string name="settings_google_scanner">Google ドキュメント スキャナ</string>
-    <string name="settings_google_scanner_help">名刺の端を見つけてまっすぐにし、影を取り除きます。オフ：アプリのカメラ。</string>
     <string name="review_tap_hint">間違いや抜けがありますか？名刺の写真の文字をタップして項目を選んでください。</string>
     <string name="review_use_as">このテキストの入れ先</string>
-    <string name="nano_title">端末上の AI（Gemini Nano）</string>
-    <string name="nano_ready">利用可能：スマートフォン上でオフラインで名刺の読み取りを補助</string>
-    <string name="nano_downloading">このスマートフォンにダウンロード中…</string>
-    <string name="nano_downloadable">このスマートフォンで利用可能、ダウンロード待ち</string>
-    <string name="nano_checking">確認中…</string>
-    <string name="nano_not_on_phone">このスマートフォンにはありません：名刺は通常どおり読み取られます</string>
     <string name="scan_part_unreadable">この名刺の一部は、スマートフォンがオフラインで読めない文字です。項目を確認するか、写真の文字をタップして入力してください。</string>
 </resources>

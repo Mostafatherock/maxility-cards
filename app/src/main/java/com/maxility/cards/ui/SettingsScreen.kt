@@ -172,16 +172,13 @@ fun SettingsScreen(
                 SettingsRow(Icons.Filled.Call, stringResource(R.string.settings_country_title),
                     countryLabel(settings.phoneRegion) + "\n" + stringResource(R.string.settings_country_hint),
                     divider = true, onClick = { dialog = "country" })
-                SettingsRow(Icons.Filled.DocumentScanner, stringResource(R.string.settings_google_scanner), stringResource(R.string.settings_google_scanner_help),
-                    divider = true, onClick = { settings.updateGoogleScanner(!settings.googleScanner) },
-                    trailing = { Switch(checked = settings.googleScanner, onCheckedChange = { settings.updateGoogleScanner(it) }) })
                 SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.settings_save_gallery), stringResource(R.string.settings_save_gallery_help),
                     divider = true, onClick = { settings.updateSaveToGallery(!settings.saveToGallery) },
                     trailing = { Switch(checked = settings.saveToGallery, onCheckedChange = { settings.updateSaveToGallery(it) }) })
                 if (com.maxility.cards.ownkey.OwnAi.available) {
                     val ownKey = remember(dialog) { com.maxility.cards.ownkey.OwnAi.load(context) }
                     SettingsRow(Icons.Filled.AutoAwesome, stringResource(R.string.own_ai_title),
-                        ownKey?.let { "${it.provider.label} · ${it.model}" } ?: stringResource(R.string.own_ai_not_set),
+                        ownKey?.let { if (com.maxility.cards.ownkey.OwnAi.claudeOnly) it.provider.label else "${it.provider.label} · ${it.model}" } ?: stringResource(R.string.own_ai_not_set),
                         divider = true, onClick = { dialog = "ownai" })
                 }
             }
@@ -315,15 +312,6 @@ fun SettingsScreen(
                     SettingsRow(page.icon, stringResource(page.title), divider = true, onClick = { onInfo(page) },
                         trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
-                // Whether this phone has Gemini Nano (the AI built into some newer phones), used for reading cards.
-                val nano by com.maxility.cards.MaxilityApp.instance.nano.status.collectAsState()
-                SettingsRow(Icons.Filled.Memory, stringResource(R.string.nano_title), stringResource(when (nano) {
-                    com.maxility.cards.scan.NanoReader.Status.Ready -> R.string.nano_ready
-                    com.maxility.cards.scan.NanoReader.Status.Downloading -> R.string.nano_downloading
-                    com.maxility.cards.scan.NanoReader.Status.Downloadable -> R.string.nano_downloadable
-                    com.maxility.cards.scan.NanoReader.Status.Checking -> R.string.nano_checking
-                    com.maxility.cards.scan.NanoReader.Status.NotOnPhone -> R.string.nano_not_on_phone
-                }), divider = true)
                 SettingsRow(Icons.Filled.Feedback, stringResource(R.string.feedback_title), stringResource(R.string.feedback_row_help),
                     divider = true, onClick = {
                         val u = com.maxility.cards.MaxilityApp.instance.remote.feedbackUrl

@@ -50,16 +50,20 @@ fun OwnAiKeyDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val saved = remember { OwnAi.load(context) }
-    var provider by remember { mutableStateOf(saved?.provider ?: OwnAiProvider.Gemini) }
+    val claudeOnly = OwnAi.claudeOnly
+    var provider by remember { mutableStateOf(saved?.provider ?: if (claudeOnly) OwnAiProvider.Claude else OwnAiProvider.Gemini) }
     var key by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf(saved?.model ?: provider.defaultModel) }
-    var auto by remember { mutableStateOf(saved?.auto ?: false) }
+    var model by remember { mutableStateOf(if (claudeOnly) OwnAi.GITEX_MODEL else saved?.model ?: provider.defaultModel) }
+    // Google Play edition: Claude reads every scan once a key is added (owner 7 Dec).
+    var auto by remember { mutableStateOf(saved?.auto ?: claudeOnly) }
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     var status by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
 
     fun current(): OwnAiConfig? {
         val k = key.trim().ifEmpty { saved?.takeIf { it.provider == provider }?.key.orEmpty() }
         if (k.isEmpty()) return null
+        if (claudeOnly) return OwnAiConfig(OwnAiProvider.Claude, k, OwnAi.GITEX_MODEL, auto)
         return OwnAiConfig(provider, k, model.trim().ifEmpty { provider.defaultModel }, auto)
     }
 
@@ -68,9 +72,9 @@ fun OwnAiKeyDialog(onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.own_ai_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.own_ai_help), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(if (claudeOnly) R.string.own_ai_help_claude else R.string.own_ai_help), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
-                OwnAiProvider.entries.forEach { p ->
+                if (!claudeOnly) OwnAiProvider.entries.forEach { p ->
                     Row(
                         Modifier.fillMaxWidth().selectable(selected = provider == p, onClick = {
                             if (provider != p) { provider = p; model = p.defaultModel; status = null }
@@ -90,14 +94,17 @@ fun OwnAiKeyDialog(onDismiss: () -> Unit) {
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
+                // Paste: testers get the key in a message.
+                TextButton(onClick = {
+                    clipboard.getText()?.text?.trim()?.takeIf { it.isNotEmpty() }?.let { key = it; status = null }
+                }) { Text(stringResource(R.string.own_ai_paste)) }
+                if (!claudeOnly) OutlinedTextField(
                     value = model, onValueChange = { model = it }, singleLine = true,
                     label = { Text(stringResource(R.string.own_ai_model)) }, modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.own_ai_auto), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(if (claudeOnly) R.string.own_ai_auto_every else R.string.own_ai_auto), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     Switch(checked = auto, onCheckedChange = { auto = it })
                 }
                 Text(stringResource(R.string.own_ai_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

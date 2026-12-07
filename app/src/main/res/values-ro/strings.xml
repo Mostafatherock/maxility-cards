@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Folosește</string>
     <string name="own_ai_no_key">Adăugați mai întâi cheia: Setări → Cheie AI.</string>
     <string name="own_ai_failed">Citirea AI a eșuat: %1$s</string>
+    <string name="own_ai_paste">Lipește</string>
+    <string name="own_ai_help_claude">Lipește cheia Claude primită. Fotografiile cărților de vizită merg direct de pe acest telefon la Claude (Anthropic) pentru citire; nimic nu trece prin serverul nostru.</string>
+    <string name="own_ai_auto_every">Citește fiecare carte de vizită cu Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Adaugă imagine</string>
     <string name="banner_change">Schimbă imaginea</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Reflexie pe card: înclinați-l puțin</string>
     <string name="update_available">Versiune nouă disponibilă</string>
     <string name="update_download">Descarcă</string>
-    <string name="settings_google_scanner">Scanerul de documente Google</string>
-    <string name="settings_google_scanner_help">Găsește marginile cărții de vizită, o îndreaptă și elimină umbrele. Dezactivat: camera aplicației.</string>
     <string name="review_tap_hint">Ceva greșit sau lipsă? Atingeți textul pe fotografia cărții și alegeți câmpul.</string>
     <string name="review_use_as">Pune acest text în</string>
-    <string name="nano_title">IA pe dispozitiv (Gemini Nano)</string>
-    <string name="nano_ready">Disponibil: ajută la citirea cărților de vizită, pe telefon, offline</string>
-    <string name="nano_downloading">Se descarcă pe acest telefon…</string>
-    <string name="nano_downloadable">Disponibil pe acest telefon, așteaptă descărcarea</string>
-    <string name="nano_checking">Se verifică…</string>
-    <string name="nano_not_on_phone">Nu este pe acest telefon: cărțile se citesc ca de obicei</string>
     <string name="scan_part_unreadable">O parte din această carte de vizită este într-o scriere pe care telefonul nu o poate citi offline. Verificați câmpurile sau atingeți textul pe fotografie pentru a le completa.</string>
 </resources>

@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Använd dessa</string>
     <string name="own_ai_no_key">Lägg först till nyckeln: Inställningar → AI-nyckel.</string>
     <string name="own_ai_failed">AI-läsningen misslyckades: %1$s</string>
+    <string name="own_ai_paste">Klistra in</string>
+    <string name="own_ai_help_claude">Klistra in Claude-nyckeln du har fått. Kortbilder skickas direkt från den här telefonen till Claude (Anthropic) för att läsas; inget går via vår server.</string>
+    <string name="own_ai_auto_every">Läs varje kort med Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Lägg till bild</string>
     <string name="banner_change">Byt bild</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Reflex på kortet: luta det lite</string>
     <string name="update_available">Ny version tillgänglig</string>
     <string name="update_download">Ladda ner</string>
-    <string name="settings_google_scanner">Googles dokumentskanner</string>
-    <string name="settings_google_scanner_help">Hittar kortets kanter, rätar upp det och tar bort skuggor. Av: appens egen kamera.</string>
     <string name="review_tap_hint">Något fel eller saknas? Tryck på texten på kortfotot och välj fältet.</string>
     <string name="review_use_as">Lägg den här texten i</string>
-    <string name="nano_title">AI på enheten (Gemini Nano)</string>
-    <string name="nano_ready">Tillgänglig: hjälper till att läsa kort, på telefonen, offline</string>
-    <string name="nano_downloading">Laddas ned till den här telefonen…</string>
-    <string name="nano_downloadable">Tillgänglig på den här telefonen, väntar på nedladdning</string>
-    <string name="nano_checking">Kontrollerar…</string>
-    <string name="nano_not_on_phone">Finns inte på den här telefonen: korten läses som vanligt</string>
     <string name="scan_part_unreadable">En del av kortet är i en skrift som telefonen inte kan läsa offline. Kontrollera fälten eller tryck på texten på fotot för att fylla i dem.</string>
 </resources>

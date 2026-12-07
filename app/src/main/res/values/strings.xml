@@ -563,16 +563,8 @@
     <string name="batch_discard">Discard</string>
     <string name="col_group">Group</string>
     <string name="scan_check_marked">⚠ Marked lines were corrected or look doubtful: please check them on the card.</string>
-    <string name="settings_google_scanner">Google\'s document scanner</string>
-    <string name="settings_google_scanner_help">Finds the card\'s edges, straightens it and removes shadows. Off: the app\'s own camera.</string>
     <string name="review_tap_hint">Something wrong or missing? Tap its text on the card photo and choose the field.</string>
     <string name="review_use_as">Put this text in</string>
-    <string name="nano_title">On-device AI (Gemini Nano)</string>
-    <string name="nano_ready">Available: helps read cards, on the phone, offline</string>
-    <string name="nano_downloading">Downloading to this phone…</string>
-    <string name="nano_downloadable">Available on this phone, waiting to download</string>
-    <string name="nano_checking">Checking…</string>
-    <string name="nano_not_on_phone">Not on this phone: cards are read as usual</string>
     <string name="scan_part_unreadable">Part of this card is in writing the phone can\'t read offline. Check the fields, or tap the text on the photo to fill them.</string>
     <string name="scan_little_read">Not much could be read from this card. Retake it with the card flat, well lit and filling the frame?</string>
     <string name="own_ai_title">AI key</string>
@@ -593,6 +585,9 @@
     <string name="own_ai_apply">Use these</string>
     <string name="own_ai_no_key">Add your AI key first: Settings → AI key.</string>
     <string name="own_ai_failed">AI reading failed: %1$s</string>
+    <string name="own_ai_paste">Paste</string>
+    <string name="own_ai_help_claude">Paste the Claude key you were given. Card photos go straight from this phone to Claude (Anthropic) to be read; nothing goes through our server.</string>
+    <string name="own_ai_auto_every">Read every card with Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Add image</string>
     <string name="banner_change">Change image</string>

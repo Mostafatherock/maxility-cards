@@ -48,6 +48,8 @@ data class ScanResult(
     val littleRead: Boolean = false,
     /** The front side's lines with their place on the photo, so the review step can zoom to a field. */
     val frontLines: List<OcrLine> = emptyList(),
+    /** Who read the fields: "ai" (Claude key or server), "nano" (Gemini Nano) or "phone" (for Analytics). */
+    val reader: String = "phone",
 )
 
 /**
@@ -161,8 +163,10 @@ class CardScanner(
         }
         val unsure = lines.count { it.unsure && it.text.count(Char::isLetter) >= 2 }
         val languages = buildSet { if (chinese) add("zh") }
-        // Gemini Nano (phones that have it) sorts what was read into fields; at most 6 s.
-        val sorted = nano?.let { n ->
+        // Order (owner 7 Dec): AI that read the photo (Claude key or server) → Gemini Nano → the phone's own reading.
+        // Nano only runs when the AI gave nothing; at most 6 s.
+        val aiFields = aiJob?.await()
+        val sorted = if (aiFields != null) null else nano?.let { n ->
             val upright = if (rotationDegrees == 0) bitmap else rotate(bitmap, rotationDegrees)
             runCatching { n.read(upright, lines, timeoutMs = 6_000) }.getOrNull()
         }
@@ -171,7 +175,7 @@ class CardScanner(
             // Part of the card is writing the phone can't read offline (e.g. Arabic): at least 3 such lines and
             // a quarter of the card, so a logo or a script-font slogan alone doesn't count.
             unreadable = unsure >= 3 && unsure * 4 >= lines.size,
-            ai = aiJob?.await(),
+            ai = aiFields,
             nano = sorted,
         )
     }
@@ -263,6 +267,7 @@ class CardScanner(
             littleRead = sides.isNotEmpty() && sides.none { it.ai != null } && sides.any { it.lines.isNotEmpty() || it.barcodes.isEmpty() } &&
                 sides.sumOf { s -> s.lines.count { it.text.count(Char::isLetterOrDigit) >= 3 } } < 3 && sides.all { it.barcodes.isEmpty() },
             frontLines = sides.firstOrNull()?.lines.orEmpty(),
+            reader = when { sides.firstOrNull()?.ai != null -> "ai"; sides.any { it.nano != null } -> "nano"; else -> "phone" },
         )
     }
 

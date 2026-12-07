@@ -199,7 +199,17 @@ fun ScanScreen(
     LaunchedEffect(Unit) { if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA) }
 
     // Latin letters on every card; the Chinese reader only joins when a card has Chinese writing (owner 7 Dec).
-    val scanner = remember { CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }, ai = { MaxilityApp.instance.cardAi.read(it) }, nano = MaxilityApp.instance.nano) }
+    /** The Claude key in the Google Play edition (Gitex test), when added and set to read every card. */
+    fun ownClaude() = if (com.maxility.cards.ownkey.OwnAi.claudeOnly) com.maxility.cards.ownkey.OwnAi.load(context)?.takeIf { it.auto } else null
+    // Google Play edition with a Claude key (Gitex test, owner 7 Dec): Claude reads each side from the phone;
+    // without a key (or if Claude fails) the server path is tried, which gives up at once outside Google Play.
+    val scanner = remember {
+        CardScanner(icons = IconDetector.load(context), region = { settings.phoneRegion }, ai = { bmp ->
+            ownClaude()?.let { c ->
+                withTimeoutOrNull(25_000) { runCatching { com.maxility.cards.ownkey.OwnAi.readPhoto(c, bmp) }.getOrNull() }
+            } ?: MaxilityApp.instance.cardAi.read(bmp)
+        }, nano = MaxilityApp.instance.nano)
+    }
     LaunchedEffect(Unit) { scanner.warmUp() }
 
     var state by remember { mutableStateOf<ScanState>(ScanState.Ready) }
@@ -274,6 +284,9 @@ fun ScanScreen(
         )
         // Saved right away, so nothing is lost even if the memo is skipped.
         val id = repo.insert(card)
+        // Who read it (no card contents): shows how often AI is used in the Gitex test (owner-ai-key-07).
+        com.maxility.cards.util.Analytics.event("scan_saved", mapOf("reader" to result.reader,
+            "key" to if (com.maxility.cards.ownkey.OwnAi.claudeOnly && ownClaude() != null) "claude" else "none"))
         if (settings.saveToGallery) GallerySaver.save(context, frontPath, backPath)
         (context.applicationContext as com.maxility.cards.MaxilityApp).cloudSync.syncNow()
         val saved = card.copy(id = id)
@@ -489,7 +502,7 @@ fun ScanScreen(
         }
     }
 
-    // Google's document scanner (Settings → Scanning): it finds the card's edges, straightens it and takes the
+    // Google's document scanner (always used for a single card since 7 Dec, no setting): it finds the card's edges, straightens it and takes the
     // photo itself. Page 1 is the front, page 2 (optional) the back. If it can't start (no Google Play services,
     // module not downloaded yet), the app's own camera is used.
     val googleScan = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -501,6 +514,8 @@ fun ScanScreen(
             try {
                 val bitmaps = pages.take(2).mapNotNull { withContext(Dispatchers.IO) { decodePhoto(context, it.imageUri) } }
                 if (bitmaps.isEmpty()) error(context.getString(R.string.read_failed))
+                // The sweep line runs over the photo while it is read.
+                readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmaps[0]).asImageBitmap() }
                 readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmaps[0]).asImageBitmap() }
                 val frontPath = CardScanner.saveImage(cardsDir, bitmaps[0], 0)
                 val backPath = bitmaps.getOrNull(1)?.let { CardScanner.saveImage(cardsDir, it, 0, suffix = "_back") }.orEmpty()
@@ -530,7 +545,7 @@ fun ScanScreen(
 
     fun capture() {
         val current = state
-        if (current is ScanState.Ready && settings.googleScanner && !googleUnavailable) {
+        if (current is ScanState.Ready && !googleUnavailable) {
             if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
             startGoogleScanner { googleUnavailable = true; capture() }
             return
@@ -714,9 +729,12 @@ fun ScanScreen(
                 tagOptions = tagOptions,
                 notice = littleReadNotice(s.result.littleRead, s.result.unreadable),
                 doubtful = s.result.card.doubtful,
-                extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty()) ({
+                // Google Play edition: the button only once a Claude key is added, and no automatic second reading
+                // (Claude already read the card while it was scanned).
+                extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty() &&
+                    (!com.maxility.cards.ownkey.OwnAi.claudeOnly || com.maxility.cards.ownkey.OwnAi.load(context) != null)) ({
                     var reading by remember(s.cardId) {
-                        mutableStateOf(com.maxility.cards.ownkey.OwnAi.load(context)?.auto == true &&
+                        mutableStateOf(!com.maxility.cards.ownkey.OwnAi.claudeOnly && com.maxility.cards.ownkey.OwnAi.load(context)?.auto == true &&
                             com.maxility.cards.ownkey.OwnAi.looksPoor(s.card, s.result.card.doubtful))
                     }
                     OutlinedButton(onClick = { reading = true }) {

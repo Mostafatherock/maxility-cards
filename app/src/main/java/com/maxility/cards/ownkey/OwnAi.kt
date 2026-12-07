@@ -24,8 +24,13 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * The owner's own AI key (personal edition only): the phone sends the card photos straight to the chosen
- * provider with that key. Nothing goes through the Maxility server, and the store edition never shows it.
+ * An AI key pasted on the phone: the phone sends the card photos straight to the AI with that key. Nothing goes
+ * through the Maxility server.
+ * - Personal edition (the owner's own build): Gemini, ChatGPT or Claude, any model; "Read with AI" on a card and,
+ *   if turned on, automatically when a scan looks poor (30 Nov).
+ * - Google Play edition (Gitex test build, owner 7 Dec, roadmap owner-ai-key-07): Claude only, model fixed to
+ *   Claude Haiku; once a key is added, Claude reads every scan (then Gemini Nano, then the phone's own reader if
+ *   Claude can't answer). The owner gives testers the key; the server AI can't work on an APK from outside Play.
  */
 enum class OwnAiProvider(val label: String, val defaultModel: String) {
     Gemini("Google Gemini", "gemini-2.5-flash"),
@@ -43,8 +48,12 @@ data class AiCardFields(
 )
 
 object OwnAi {
-    /** Only the owner's own build has it. */
-    val available: Boolean get() = !BuildConfig.STORE_EDITION
+    /** Both editions (the Google Play edition only with Claude, see [claudeOnly]). */
+    val available: Boolean get() = true
+
+    /** Google Play edition: Claude only, model fixed, no model field. */
+    val claudeOnly: Boolean get() = BuildConfig.STORE_EDITION
+    const val GITEX_MODEL = "claude-haiku-5-5"
 
     /** The default country for local phone numbers (Settings → Country). */
     fun region(context: Context): String =
@@ -86,6 +95,7 @@ object OwnAi {
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(128, Base64.decode(json.getString("iv"), Base64.NO_WRAP)))
             val key = String(cipher.doFinal(Base64.decode(json.getString("data"), Base64.NO_WRAP)))
+            if (claudeOnly) return@runCatching OwnAiConfig(OwnAiProvider.Claude, key, GITEX_MODEL, json.optBoolean("auto", true))
             val provider = OwnAiProvider.valueOf(json.getString("provider"))
             OwnAiConfig(provider, key, json.optString("model").ifBlank { provider.defaultModel }, json.optBoolean("auto", false))
         }.getOrNull()
@@ -175,6 +185,7 @@ object OwnAi {
             content.put(JSONObject().put("type", "text").put("text", text))
             val body = JSONObject().put("model", config.model).put("max_tokens", maxTokens)
                 .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+            if (config.model.startsWith("claude-haiku-5")) body.put("thinking", JSONObject().put("type", "disabled"))
             if (config.model.startsWith("claude-opus-5") || config.model.startsWith("claude-sonnet-5") || config.model.startsWith("claude-haiku-5")) {
                 // Reading a card is simple: low effort keeps it quick and cheap.
                 body.put("output_config", JSONObject().put("effort", "low"))
@@ -200,6 +211,38 @@ object OwnAi {
         parse(ask(config, prompt(region), images, 4000))
     }
 
+    /**
+     * The Gitex build's automatic reading: one photo (the side being scanned), the same instructions as the
+     * server's readCard (server/functions/src/cardread.ts CARD_PROMPT), fields in the scanner's format.
+     */
+    suspend fun readPhoto(config: OwnAiConfig, bitmap: Bitmap): com.maxility.cards.scan.ParsedCard = withContext(Dispatchers.IO) {
+        val scale = minOf(1f, 1568f / maxOf(bitmap.width, bitmap.height))
+        val b = if (scale < 1f) Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt(), (bitmap.height * scale).toInt(), true) else bitmap
+        val out = ByteArrayOutputStream()
+        b.compress(Bitmap.CompressFormat.JPEG, 85, out)
+        val answer = ask(config, CARD_PROMPT + JSON_SHAPE, listOf(Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)), 2048)
+        val f = parse(answer)
+        com.maxility.cards.scan.ParsedCard(
+            name = f.name, title = f.title, company = f.company, phones = f.phones, emails = f.emails, websites = f.websites,
+            address = f.address, social = f.social, otherInfo = f.other, group = f.group,
+        )
+    }
+
+    /** Copy of the server's CARD_PROMPT (cardread.ts): keep the two the same. */
+    private const val CARD_PROMPT = """This is a photo of a business card. Read it and fill in the fields exactly as printed.
+- name: the person's full name (not the company, not a slogan). title: their job title.
+- company: the company name; if it only appears in a logo, use the spelling from the email domain or website.
+- phones: every phone number with its country code if printed; label from its printed label or icon (Mobile, WhatsApp, Office, Direct, Fax, Home, Toll-free; Phone when unknown).
+- emails, websites: every one, without "mailto:" or labels. social: profile links or @handles, with the platform if known (e.g. "instagram.com/name").
+- address: the full postal address on one line. services: what the company does, if listed.
+- otherInfo: any remaining text that doesn't fit a field (not the fields above repeated).
+Use an empty string or empty list when a field isn't on the card. Don't guess or invent anything."""
+
+    /** The server gets this shape from structured output; here it is asked for in words. */
+    private const val JSON_SHAPE = """
+Answer with ONLY this JSON object, no other text:
+{"name":"","title":"","company":"","phones":[{"label":"","number":""}],"emails":[],"websites":[],"address":"","social":[],"services":"","otherInfo":""}"""
+
     internal fun parse(answer: String): AiCardFields {
         val start = answer.indexOf('{'); val end = answer.lastIndexOf('}')
         if (start < 0 || end <= start) throw OwnAiException(0, "The AI answer could not be read.")
@@ -215,7 +258,8 @@ object OwnAi {
                 }
             }
         }.orEmpty()
-        return AiCardFields(s("name"), s("title"), s("company"), s("group"), phones, list("emails"), list("websites"), s("address"), list("social"), s("other"))
+        return AiCardFields(s("name"), s("title"), s("company"), s("group"), phones, list("emails"), list("websites"), s("address"), list("social"),
+            s("other").ifEmpty { s("otherInfo") })
     }
 
     /** The card with the AI's fields; anything the AI left empty keeps what the card had. */

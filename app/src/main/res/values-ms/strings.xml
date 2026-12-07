@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Guna ini</string>
     <string name="own_ai_no_key">Tambah kunci anda dahulu: Tetapan → Kunci AI.</string>
     <string name="own_ai_failed">Bacaan AI gagal: %1$s</string>
+    <string name="own_ai_paste">Tampal</string>
+    <string name="own_ai_help_claude">Tampal kunci Claude yang anda terima. Foto kad dihantar terus dari telefon ini kepada Claude (Anthropic) untuk dibaca; tiada apa yang melalui pelayan kami.</string>
+    <string name="own_ai_auto_every">Baca setiap kad dengan Claude</string>
     <string name="banner_title">Sepanduk</string>
     <string name="banner_add">Tambah imej</string>
     <string name="banner_change">Tukar imej</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Silau pada kad: condongkan sedikit</string>
     <string name="update_available">Versi baharu tersedia</string>
     <string name="update_download">Muat turun</string>
-    <string name="settings_google_scanner">Pengimbas dokumen Google</string>
-    <string name="settings_google_scanner_help">Mencari tepi kad, meluruskannya dan membuang bayang. Mati: kamera aplikasi sendiri.</string>
     <string name="review_tap_hint">Ada yang salah atau tiada? Ketik teksnya pada foto kad dan pilih medan.</string>
     <string name="review_use_as">Letakkan teks ini dalam</string>
-    <string name="nano_title">AI pada peranti (Gemini Nano)</string>
-    <string name="nano_ready">Tersedia: membantu membaca kad, pada telefon, luar talian</string>
-    <string name="nano_downloading">Sedang dimuat turun ke telefon ini…</string>
-    <string name="nano_downloadable">Tersedia pada telefon ini, menunggu muat turun</string>
-    <string name="nano_checking">Menyemak…</string>
-    <string name="nano_not_on_phone">Tiada pada telefon ini: kad dibaca seperti biasa</string>
     <string name="scan_part_unreadable">Sebahagian kad ini dalam tulisan yang tidak dapat dibaca oleh telefon di luar talian. Semak medan, atau ketik teks pada foto untuk mengisinya.</string>
 </resources>

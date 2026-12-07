@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Käytä näitä</string>
     <string name="own_ai_no_key">Lisää ensin avain: Asetukset → AI-avain.</string>
     <string name="own_ai_failed">Tekoälyluku epäonnistui: %1$s</string>
+    <string name="own_ai_paste">Liitä</string>
+    <string name="own_ai_help_claude">Liitä saamasi Claude-avain. Korttien kuvat lähetetään tästä puhelimesta suoraan Claudelle (Anthropic) luettaviksi; mitään ei kulje palvelimemme kautta.</string>
+    <string name="own_ai_auto_every">Lue jokainen kortti Claudella</string>
     <string name="banner_title">Banneri</string>
     <string name="banner_add">Lisää kuva</string>
     <string name="banner_change">Vaihda kuva</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Kortissa heijastus: kallista sitä hieman</string>
     <string name="update_available">Uusi versio saatavilla</string>
     <string name="update_download">Lataa</string>
-    <string name="settings_google_scanner">Googlen asiakirjaskanneri</string>
-    <string name="settings_google_scanner_help">Löytää kortin reunat, oikaisee sen ja poistaa varjot. Pois: sovelluksen oma kamera.</string>
     <string name="review_tap_hint">Jotain väärin tai puuttuu? Napauta tekstiä kortin kuvassa ja valitse kenttä.</string>
     <string name="review_use_as">Laita tämä teksti kenttään</string>
-    <string name="nano_title">Laitteen tekoäly (Gemini Nano)</string>
-    <string name="nano_ready">Käytettävissä: auttaa korttien lukemisessa, puhelimessa, offline-tilassa</string>
-    <string name="nano_downloading">Ladataan tähän puhelimeen…</string>
-    <string name="nano_downloadable">Käytettävissä tässä puhelimessa, odottaa latausta</string>
-    <string name="nano_checking">Tarkistetaan…</string>
-    <string name="nano_not_on_phone">Ei tässä puhelimessa: kortit luetaan tavalliseen tapaan</string>
     <string name="scan_part_unreadable">Osa kortista on kirjoitusta, jota puhelin ei voi lukea offline-tilassa. Tarkista kentät tai täytä ne napauttamalla tekstiä kuvassa.</string>
 </resources>

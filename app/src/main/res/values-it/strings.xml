@@ -556,6 +556,9 @@
     <string name="own_ai_apply">Usa questi</string>
     <string name="own_ai_no_key">Aggiungi prima la chiave: Impostazioni → Chiave IA.</string>
     <string name="own_ai_failed">Lettura IA non riuscita: %1$s</string>
+    <string name="own_ai_paste">Incolla</string>
+    <string name="own_ai_help_claude">Incolla la chiave Claude che hai ricevuto. Le foto dei biglietti vanno direttamente da questo telefono a Claude (Anthropic) per essere lette; nulla passa dal nostro server.</string>
+    <string name="own_ai_auto_every">Leggi ogni biglietto con Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Aggiungi immagine</string>
     <string name="banner_change">Cambia immagine</string>
@@ -628,15 +631,7 @@
     <string name="scan_glare">Riflesso sul biglietto: inclinalo un po\'</string>
     <string name="update_available">Nuova versione disponibile</string>
     <string name="update_download">Scarica</string>
-    <string name="settings_google_scanner">Scanner di documenti Google</string>
-    <string name="settings_google_scanner_help">Trova i bordi del biglietto, lo raddrizza e rimuove le ombre. Disattivato: la fotocamera dell\'app.</string>
     <string name="review_tap_hint">Qualcosa di sbagliato o mancante? Tocca il testo sulla foto del biglietto e scegli il campo.</string>
     <string name="review_use_as">Inserisci questo testo in</string>
-    <string name="nano_title">IA sul dispositivo (Gemini Nano)</string>
-    <string name="nano_ready">Disponibile: aiuta a leggere i biglietti, sul telefono, offline</string>
-    <string name="nano_downloading">Download su questo telefono…</string>
-    <string name="nano_downloadable">Disponibile su questo telefono, in attesa del download</string>
-    <string name="nano_checking">Verifica…</string>
-    <string name="nano_not_on_phone">Non presente su questo telefono: i biglietti vengono letti come sempre</string>
     <string name="scan_part_unreadable">Parte di questo biglietto è in una scrittura che il telefono non può leggere offline. Controlla i campi o tocca il testo sulla foto per compilarli.</string>
 </resources>

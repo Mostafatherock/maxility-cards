@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Použiť</string>
     <string name="own_ai_no_key">Najprv pridajte kľúč: Nastavenia → Kľúč AI.</string>
     <string name="own_ai_failed">Čítanie AI zlyhalo: %1$s</string>
+    <string name="own_ai_paste">Vložiť</string>
+    <string name="own_ai_help_claude">Vložte kľúč Claude, ktorý ste dostali. Fotky vizitiek idú z tohto telefónu priamo do Claude (Anthropic) na čítanie; nič nejde cez náš server.</string>
+    <string name="own_ai_auto_every">Čítať každú vizitku pomocou Claude</string>
     <string name="banner_title">Banner</string>
     <string name="banner_add">Pridať obrázok</string>
     <string name="banner_change">Zmeniť obrázok</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Na karte je odlesk: trochu ju nakloňte</string>
     <string name="update_available">K dispozícii je nová verzia</string>
     <string name="update_download">Stiahnuť</string>
-    <string name="settings_google_scanner">Skener dokumentov Google</string>
-    <string name="settings_google_scanner_help">Nájde okraje vizitky, narovná ju a odstráni tiene. Vypnuté: vlastný fotoaparát aplikácie.</string>
     <string name="review_tap_hint">Niečo zle alebo chýba? Ťuknite na text na fotke vizitky a vyberte pole.</string>
     <string name="review_use_as">Vložiť tento text do</string>
-    <string name="nano_title">AI v zariadení (Gemini Nano)</string>
-    <string name="nano_ready">K dispozícii: pomáha čítať vizitky, v telefóne, offline</string>
-    <string name="nano_downloading">Sťahuje sa do tohto telefónu…</string>
-    <string name="nano_downloadable">K dispozícii v tomto telefóne, čaká na stiahnutie</string>
-    <string name="nano_checking">Kontroluje sa…</string>
-    <string name="nano_not_on_phone">V tomto telefóne nie je: vizitky sa čítajú ako zvyčajne</string>
     <string name="scan_part_unreadable">Časť vizitky je v písme, ktoré telefón offline neprečíta. Skontrolujte polia alebo ich vyplňte ťuknutím na text na fotke.</string>
 </resources>

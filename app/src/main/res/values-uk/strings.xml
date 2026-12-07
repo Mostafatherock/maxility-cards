@@ -555,6 +555,9 @@
     <string name="own_ai_apply">Застосувати</string>
     <string name="own_ai_no_key">Спершу додайте ключ: Налаштування → Ключ ШІ.</string>
     <string name="own_ai_failed">Помилка читання ШІ: %1$s</string>
+    <string name="own_ai_paste">Вставити</string>
+    <string name="own_ai_help_claude">Вставте отриманий ключ Claude. Фото візиток надсилаються з цього телефона прямо до Claude (Anthropic) для читання; нічого не проходить через наш сервер.</string>
+    <string name="own_ai_auto_every">Читати кожну візитку за допомогою Claude</string>
     <string name="banner_title">Банер</string>
     <string name="banner_add">Додати зображення</string>
     <string name="banner_change">Змінити зображення</string>
@@ -627,15 +630,7 @@
     <string name="scan_glare">Відблиск на візитці: трохи нахиліть її</string>
     <string name="update_available">Доступна нова версія</string>
     <string name="update_download">Завантажити</string>
-    <string name="settings_google_scanner">Сканер документів Google</string>
-    <string name="settings_google_scanner_help">Знаходить краї візитки, вирівнює її та прибирає тіні. Вимк.: власна камера застосунку.</string>
     <string name="review_tap_hint">Щось неправильно чи бракує? Торкніться тексту на фото візитки й виберіть поле.</string>
     <string name="review_use_as">Вставити цей текст у</string>
-    <string name="nano_title">ШІ на пристрої (Gemini Nano)</string>
-    <string name="nano_ready">Доступно: допомагає читати візитки, на телефоні, офлайн</string>
-    <string name="nano_downloading">Завантажується на цей телефон…</string>
-    <string name="nano_downloadable">Доступно на цьому телефоні, очікує завантаження</string>
-    <string name="nano_checking">Перевірка…</string>
-    <string name="nano_not_on_phone">Немає на цьому телефоні: візитки читаються як зазвичай</string>
     <string name="scan_part_unreadable">Частина візитки написана письмом, яке телефон не може прочитати офлайн. Перевірте поля або торкніться тексту на фото, щоб заповнити їх.</string>
 </resources>
