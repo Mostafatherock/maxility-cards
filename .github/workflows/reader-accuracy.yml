@@ -48,6 +48,7 @@ jobs:
       - name: Report
         run: |
           if [ ! -s reader-report.md ]; then echo "::error::No report: the test did not run (see the emulator step)"; exit 1; fi
+          cat reader-report.md
           cat reader-report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
