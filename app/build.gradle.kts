@@ -139,9 +139,6 @@ dependencies {
     implementation("com.google.mlkit:text-recognition:16.0.1")
     // Chinese cards: used only when a card has Chinese writing on it (CardScanner.chineseLines).
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-    // Google's document scanner (Settings → Scanning): edges, straightening, shadow removal. Runs in Google Play
-    // services, so it adds almost nothing to the app and works on any phone with Play services.
-    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
     // Gemini Nano on phones that have it (Android AICore); phones without it skip it (scan/NanoReader.kt).
     implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")

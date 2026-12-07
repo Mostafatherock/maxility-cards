@@ -302,8 +302,6 @@ fun ScanScreen(
     }
 
     var mode by remember { mutableStateOf(CaptureMode.Card) }
-    /** Google's document scanner couldn't start on this phone: use the app's camera for this visit. */
-    var googleUnavailable by remember { mutableStateOf(false) }
     // Batch mode: cards shot one after another, read in the background, reviewed together.
     val batch = remember { mutableStateListOf<BatchItem>() }
     var reviewing by remember { mutableStateOf(false) }
@@ -502,54 +500,8 @@ fun ScanScreen(
         }
     }
 
-    // Google's document scanner (always used for a single card since 7 Dec, no setting): it finds the card's edges, straightens it and takes the
-    // photo itself. Page 1 is the front, page 2 (optional) the back. If it can't start (no Google Play services,
-    // module not downloaded yet), the app's own camera is used.
-    val googleScan = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        val pages = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(res.data)?.pages.orEmpty()
-        if (res.resultCode != Activity.RESULT_OK || pages.isEmpty()) return@rememberLauncherForActivityResult
-        readingPhoto = null
-        state = ScanState.Reading
-        scope.launch {
-            try {
-                val bitmaps = pages.take(2).mapNotNull { withContext(Dispatchers.IO) { decodePhoto(context, it.imageUri) } }
-                if (bitmaps.isEmpty()) error(context.getString(R.string.read_failed))
-                // The sweep line runs over the photo while it is read.
-                readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmaps[0]).asImageBitmap() }
-                readingPhoto = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmaps[0]).asImageBitmap() }
-                val frontPath = CardScanner.saveImage(cardsDir, bitmaps[0], 0)
-                val backPath = bitmaps.getOrNull(1)?.let { CardScanner.saveImage(cardsDir, it, 0, suffix = "_back") }.orEmpty()
-                val sides = bitmaps.map { scanner.read(it, 0) }
-                saveScan(scanner.combine(sides, customFields.map { it.name }), frontPath, backPath)
-            } catch (e: Exception) {
-                state = ScanState.Failed(e.message ?: context.getString(R.string.read_failed))
-            }
-        }
-    }
-
-    /** Opens Google's document scanner; false when it can't start (then the app's camera is used). */
-    fun startGoogleScanner(onUnavailable: () -> Unit) {
-        val activity = context as? Activity ?: return onUnavailable()
-        val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
-            .setGalleryImportAllowed(false)
-            .setPageLimit(2)
-            .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
-            .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER)
-            .build()
-        runCatching {
-            com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options).getStartScanIntent(activity)
-                .addOnSuccessListener { sender -> googleScan.launch(androidx.activity.result.IntentSenderRequest.Builder(sender).build()) }
-                .addOnFailureListener { onUnavailable() }
-        }.onFailure { onUnavailable() }
-    }
-
     fun capture() {
         val current = state
-        if (current is ScanState.Ready && !googleUnavailable) {
-            if (!monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
-            startGoogleScanner { googleUnavailable = true; capture() }
-            return
-        }
         if (current !is ScanState.Ready && current !is ScanState.AwaitingBack) return
         // Free plan used up (after one grace card): offer the Event Pass instead of scanning.
         if (current is ScanState.Ready && !monetization.canStartScan()) { paywall = PaywallReason.Limit; return }

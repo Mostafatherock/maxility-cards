@@ -86,7 +86,7 @@ Open the folder in Android Studio to run on a device.
 
 ## Notes / limits
 
-- OCR: ML Kit (Latin letters; Chinese only when present), up to three photos per side compared (FrameVote), tilt straightened; optional Google document scanner; Gemini Nano sorts fields on phones that have it (scan/NanoReader.kt). Accuracy on made-up cards: Actions → Reader accuracy.
+- OCR: ML Kit (Latin letters; Chinese only when present), up to three photos per side compared (FrameVote), tilt straightened; Gemini Nano sorts fields on phones that have it (scan/NanoReader.kt). Accuracy on made-up cards: Actions → Reader accuracy.
 - Speech-to-text uses the phone's speech service; for offline use, download the language in
   *Settings → Google → Voice → Offline speech recognition*.
 - The release APK is signed with a debug key, so it is fine for personal use. Use your own key before publishing.

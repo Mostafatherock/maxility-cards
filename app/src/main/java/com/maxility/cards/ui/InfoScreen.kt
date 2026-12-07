@@ -110,7 +110,7 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "Version ${BuildConfig.VERSION_NAME}",
         "## Credits",
         "Icon recognition trained with Font Awesome Free icons by Fonticons, Inc. (CC BY 4.0, fontawesome.com). " +
-            "Brand logos are trademarks of their owners. Card reading by Google ML Kit (text, Chinese, document scanner). Font: IBM Plex Sans (SIL Open Font License).",
+            "Brand logos are trademarks of their owners. Card reading by Google ML Kit (text, Chinese). Font: IBM Plex Sans (SIL Open Font License).",
     )
     InfoPage.Legal -> listOf(
         "## Provider",
@@ -163,7 +163,6 @@ fun infoText(page: InfoPage): List<String> = when (page) {
         "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
         "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit). " +
         "On phones that have it, Gemini Nano, the AI built into the phone, helps sort the text into fields; it runs on the phone and nothing is sent. " +
-        "Google's document scanner also runs on the phone (in Google Play services). " +
         "If you add an AI key in Settings → Scanning, card photos are sent from your phone straight to that AI company " +
         "(for a Claude key: Anthropic) to be read, under that key's terms; not through our server.",
         "## Usage statistics and crash reports",
@@ -238,7 +237,6 @@ private fun launchPrivacy(): List<String> = listOf(
         "under which the photo is not used to train AI models. We don't keep the photo on our server; we only log that a scan was made " +
         "(time, anonymous ID, whether AI or the phone read it, and its cost). When you are offline, or AI isn't available, the card is read on the phone (Google ML Kit). " +
         "On phones that have it, Gemini Nano, the AI built into the phone, helps sort the text into fields; it runs on the phone and nothing is sent. " +
-        "Google's document scanner also runs on the phone (in Google Play services). " +
         "If you add an AI key in Settings → Scanning, card photos are sent from your phone straight to that AI company " +
         "(for a Claude key: Anthropic) to be read, under that key's terms; not through our server.",
     "## Usage statistics and crash reports",
