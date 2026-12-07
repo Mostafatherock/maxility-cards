@@ -117,6 +117,10 @@ Google Play, where App Check works; the personal edition keeps its own-key AI as
   "o" in emails, accents in domains, "site. com" split at the dot, Italian titles, all-Chinese cards) 100%. The
   cards are made up and the fixes were tuned on them, so real cards will score lower; the owner's cards are the test.
 - Arabic offline (Tesseract) stays out: it spoiled English cards on 5 Dec.
+- **To do (owner 7 Dec, waiting for Go):** hide Gemini Nano in the app. If the phone has on-device AI, use it; if
+  not, use our reader. It is never shown as an option or a status: remove the "On-device AI" line in Settings →
+  Information, the Gemini Nano mention in the Information credits, and the `nano_*` strings. It stays only in the
+  privacy policy and terms of use.
 
 <a id="scan-reliability"></a>
 
