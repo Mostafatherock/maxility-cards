@@ -31,6 +31,7 @@ class ReaderAccuracyTest {
         val report = StringBuilder()
         val totals = mutableMapOf<String, IntArray>() // "1:name" -> [right, total]
         val rows = mutableListOf<String>()
+        val raw = StringBuilder()
         for (i in 0 until specs.length()) {
             val spec = specs.getJSONObject(i)
             val id = spec.getString("id")
@@ -39,7 +40,8 @@ class ReaderAccuracyTest {
             val photos = "abc".map { v -> assets.open("cards/${id}_$v.jpg").use { BitmapFactory.decodeStream(it) } }
             val one = scanner.combine(listOf(scanner.read(photos[0], 0))).card
             val started = System.currentTimeMillis()
-            val three = scanner.combine(listOf(scanner.read(photos[0], 0, photos.drop(1)))).card
+            val side = scanner.read(photos[0], 0, photos.drop(1))
+            val three = scanner.combine(listOf(side)).card
             val ms = System.currentTimeMillis() - started
             val marks = mutableListOf<String>()
             for ((tag, card) in listOf("1" to one, "3" to three)) {
@@ -48,6 +50,10 @@ class ReaderAccuracyTest {
                     totals.getOrPut("$tag:$f") { IntArray(2) }.let { it[0] += if (ok) 1 else 0; it[1] += 1 }
                     if (tag == "3") marks += if (ok) "✅" else "❌ ${shown(f, card)}"
                 }
+            }
+            if (marks.any { it.startsWith("❌") }) {
+                raw.appendLine("**$id** read lines: " + side.lines.joinToString(" ¦ ") { "${it.text} (${"%.2f".format(it.conf)})" }.replace("|", "/"))
+                raw.appendLine()
             }
             rows += "| $id | ${spec.getJSONArray("notes").join(", ").replace("\"", "")} | " + marks.joinToString(" | ") + " | ${ms} ms |"
         }
@@ -68,11 +74,13 @@ class ReaderAccuracyTest {
         report.appendLine("| Card | Conditions | " + fields.joinToString(" | ") + " | Time |")
         report.appendLine("|---|---|" + fields.joinToString("|") { "---" } + "|---|")
         rows.forEach { report.appendLine(it) }
+        if (raw.isNotEmpty()) { report.appendLine(); report.appendLine("What the reader saw on the cards with a ❌ (sure-ness in brackets):"); report.appendLine(); report.append(raw) }
         File(target.filesDir, "reader-report.md").writeText(report.toString())
         report.lines().forEach { Log.i("ReaderReport", it) }
     }
 
-    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
+    /** Accents are ignored ("A.Ş." = "A.S."): the Latin reader drops them, and the card is still found by its text. */
+    private fun norm(s: String) = CardParser.plain(s).filter { it.isLetterOrDigit() }
     private fun list(o: JSONObject, k: String) = o.getJSONArray(k).let { a -> (0 until a.length()).map { a.getString(it) } }
     private fun site(s: String) = s.lowercase().removePrefix("https://").removePrefix("http://").removePrefix("www.").trimEnd('/')
 

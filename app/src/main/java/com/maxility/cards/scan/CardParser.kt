@@ -100,7 +100,7 @@ object CardParser {
         "coordenadora", "assessor", "assessora", "advogado", "advogada", "executivo",
         // Italian
         "direttore", "direttrice", "amministratore", "amministratrice", "ingegnere", "consulente", "fondatore",
-        "fondatrice", "titolare", "avvocato", "commerciale", "delegato",
+        "fondatrice", "titolare", "avvocato", "commerciale", "delegato", "responsabile", "acquisti", "vendite",
     )
 
     /** German job titles are often compounds ("Vertriebsleiter", "Marketingberaterin"). */
@@ -115,7 +115,8 @@ object CardParser {
         "establishment", "trading", "solutions", "technologies", "technology", "systems", "services",
         "consulting", "consultants", "partners", "enterprises", "industries", "international", "global",
         "studio", "studios", "agency", "labs", "bank", "university", "hospital", "clinic", "media", "realty",
-        "properties", "contracting", "logistics",
+        "properties", "contracting", "logistics", "steel", "structures", "events", "cosmetics", "cosmétiques",
+        "a.ş.", "a.s.", "tekstil", "textiles",
         // International company forms
         "kg", "ohg", "ug", "e.k.", "e.v.", "mbh", "gbr", "sarl", "s.a.r.l.", "sas", "s.a.s.", "srl", "s.r.l.",
         "spa", "s.p.a.", "s.l.", "s.l.u.", "lda", "ltda", "b.v.", "bv", "n.v.", "a/s", "oy", "s.c.",
@@ -280,7 +281,11 @@ object CardParser {
         val candidates = if (bilingual) latin else readable
 
         val titleIdx = candidates.firstOrNull { isTitle(clean[it].text) }
-        val companyByKeyword = candidates.firstOrNull { it != titleIdx && isCompany(clean[it].text) }
+        // Not an address line that happens to hold a company word ("Dubai Media City, Building 7").
+        val companyByKeyword = candidates.firstOrNull { i ->
+            val t = clean[i].text
+            i != titleIdx && isCompany(t) && !(isAddress(t) && t.any { it.isDigit() })
+        }
 
         val addressIdx = candidates.filter { it != titleIdx && it != companyByKeyword && isAddress(clean[it].text) }.toMutableList()
         // Lines with a number right next to an address line ("Dubai Investment Park 2, Community 597") belong to it.
@@ -325,11 +330,11 @@ object CardParser {
         return ParsedCard(
             doubtful = doubtful,
             group = group,
-            name = nameIdx?.let { toNiceCase(joinNameLines(clean, nameIdx, candidates.filter { it !in used && it != companyIdx })) } ?: "",
+            name = nameIdx?.let { arabicAl(toNiceCase(joinNameLines(clean, nameIdx, candidates.filter { it !in used && it != companyIdx }))) } ?: "",
             title = titleIdx?.let { clean[it].text } ?: "",
-            company = company,
+            company = withoutLogoLetter(company),
             phones = phones.ranked(),
-            emails = checkedEmails,
+            emails = checkedEmails.map { zeroAsO(it, nameIdx?.let { clean[it].text }.orEmpty()) },
             websites = dropFragments(websites.toList(), checkedEmails),
             address = address.ifEmpty { locations.firstOrNull()?.address.orEmpty() },
             services = services,
@@ -860,13 +865,13 @@ object CardParser {
         val domain = (emails.map { it.substringAfter('@') } + websites.map {
             it.removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore('/')
         }).firstOrNull { it.substringBefore('.') !in FREE_MAIL } ?: return "" to null
-        val stem = domain.substringBefore('.').lowercase()
+        val stem = plain(domain.substringBefore('.')).filter { it.isLetterOrDigit() }
         // Prefer a line on the card whose letters match the domain (e.g. "ACME Corp" for acme.com).
         candidates.firstOrNull { i ->
             val text = lines[i].text.trim().trimEnd('.')
             // Not a handle / link line ("maxility.mena", "/company/maxility", "maxility_mena").
-            if (text.contains('@') || text.contains('/') || text.contains('_') || Regex("""\.[a-z]""").containsMatchIn(text)) return@firstOrNull false
-            val squashed = text.lowercase().filter { it.isLetterOrDigit() }
+            if (text.contains('@') || text.contains('/') || text.contains('_') || Regex("""[a-z0-9-]{2,}\.[a-z]{2,}""").containsMatchIn(text)) return@firstOrNull false
+            val squashed = plain(text).filter { it.isLetterOrDigit() }
             // At least 3 letters: a logo letter ("M") is not the company "maxility" (owner 5 Dec).
             squashed.length >= 3 && (squashed.startsWith(stem) || stem.startsWith(squashed))
         }?.let { return lines[it].text.trim().trimEnd('.') to it }
@@ -962,6 +967,38 @@ object CardParser {
             }
             line.copy(text = fixed)
         }
+    }
+
+    /** Lowercase without accents: "Lumière Cosmétiques" -> "lumiere cosmetiques" (domains are written without them). */
+    internal fun plain(s: String): String =
+        java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("""\p{M}+"""), "").replace('ı', 'i')
+
+    /**
+     * A logo's big letter read in front of the company ("N Northwind Solutions Inc.", "S Swift Cargo") or a small
+     * icon read as a lowercase letter ("n Desert Rose"): the single letter goes.
+     */
+    internal fun withoutLogoLetter(company: String): String {
+        val m = Regex("""^(\p{L})\s+(\p{L})""").find(company) ?: return company
+        val (a, b) = m.groupValues[1] to m.groupValues[2]
+        val same = a.equals(b, ignoreCase = true)
+        val icon = a[0].isLowerCase() && b[0].isUpperCase()
+        return if (same || icon) company.substring(m.groups[2]!!.range.first) else company
+    }
+
+    /** "Sara AI Mansoori": the reader often takes the Arabic "Al" for "AI" (capital i). */
+    internal fun arabicAl(name: String): String =
+        name.replace(Regex("""(?<=^|\s)AI(?=[\s-]\p{Lu})"""), "Al")
+
+    /** "0.bennett@…" for Oliver Bennett: a zero in an email that has no other digits, read for the letter o. */
+    internal fun zeroAsO(email: String, name: String): String {
+        val local = email.substringBefore('@')
+        if ('0' !in local || local.any { it in '1'..'9' }) return email
+        val words = plain(name).split(Regex("""[^\p{L}]+""")).filter { it.isNotEmpty() }
+        if (words.isEmpty()) return email
+        val fixed = local.replace('0', 'o')
+        val fits = words.any { w -> w.length >= 3 && fixed.contains(w) } &&
+            (fixed.contains(words.first()) || fixed.startsWith(words.first().take(1)))
+        return if (fits) fixed + email.substring(local.length) else email
     }
 
     /** "JOHN SMITH" -> "John Smith"; leaves mixed case (e.g. "McDonald") alone. */
