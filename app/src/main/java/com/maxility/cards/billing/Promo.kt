@@ -48,6 +48,8 @@ sealed interface PromoResult {
     data object AlreadyUsed : PromoResult
     data object Offline : PromoResult
     data object Unavailable : PromoResult
+    /** The phone could not check its earlier use (the reason is shown so it can be reported). Nothing was recorded. */
+    data class CheckFailed(val reason: String) : PromoResult
 }
 
 /**
@@ -87,11 +89,16 @@ class PromoCodes(private val context: Context) {
             check(snap.getBoolean("active") != false, snap.getLong("uses") ?: 0, snap.getLong("maxUses") ?: 0, snap.getTimestamp("endsAt"))?.let { return it }
             // Used before on this phone (the phone ID survives updates and reinstalls): the pass keeps running
             // from the first use until its days are over (owner 7 Dec), so it is given back instead of refused.
-            val earlier = runCatching { redemptionRef.get().await() }.getOrNull()
-            if (earlier != null && earlier.exists()) {
-                val first = earlier.getTimestamp("at")?.toDate()?.time ?: return PromoResult.AlreadyUsed
+            // Owner 7 Dec: a code used before on this phone must never be refused as "already used" while its
+            // days still run. A failed read is reported as a check failure (nothing is recorded), never as used.
+            val earlier = try { redemptionRef.get().await() } catch (e: Exception) {
+                return PromoResult.CheckFailed("read ${(e as? FirebaseFirestoreException)?.code ?: e.javaClass.simpleName}")
+            }
+            if (earlier.exists()) {
+                // A just-written timestamp can still be pending on the phone: it counts as now.
+                val first = earlier.getTimestamp("at")?.toDate()?.time ?: System.currentTimeMillis()
                 val end = first + days * DAY
-                if (end <= System.currentTimeMillis()) return PromoResult.AlreadyUsed
+                if (end <= System.currentTimeMillis()) return PromoResult.Expired
                 if (end > until) { until = end; prefs.edit().putLong("until", end).apply() }
                 val left = ((end - System.currentTimeMillis() + DAY - 1) / DAY).toInt()
                 return PromoResult.Ok(left, end)
@@ -116,7 +123,7 @@ class PromoCodes(private val context: Context) {
             when (e.code) {
                 FirebaseFirestoreException.Code.UNAVAILABLE, FirebaseFirestoreException.Code.DEADLINE_EXCEEDED -> PromoResult.Offline
                 // The rules refuse a second use from this phone (the redemption already exists) or a used-up code.
-                FirebaseFirestoreException.Code.PERMISSION_DENIED -> PromoResult.AlreadyUsed
+                FirebaseFirestoreException.Code.PERMISSION_DENIED -> PromoResult.CheckFailed("denied")
                 else -> PromoResult.Offline
             }
         } catch (e: Exception) {

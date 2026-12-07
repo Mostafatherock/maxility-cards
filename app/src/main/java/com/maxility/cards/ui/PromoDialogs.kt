@@ -78,9 +78,9 @@ fun PromoCodeDialog(monetization: Monetization, onDismiss: () -> Unit) {
                                     PromoResult.AlreadyUsed -> R.string.promo_already
                                     PromoResult.Offline -> R.string.promo_offline
                                     PromoResult.Unavailable -> R.string.promo_unavailable
+                                    is PromoResult.CheckFailed -> R.string.promo_offline
                                     is PromoResult.Ok -> R.string.ok
-                                },
-                            ),
+                                } ) + ((r as? PromoResult.CheckFailed)?.let { " (${it.reason})" } ?: ""),
                             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium,
                         )
                     }
