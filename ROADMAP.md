@@ -88,10 +88,24 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
 | [Best offline card reader](#best-reader) | Merged 7 Dec, testing on the S20 / S24 | ~0.7–1.0M |
 | [Free limits that survive reinstall (with Google Play)](#reinstall-proof-limits) | Planned (App server chat), build when on Google Play | ~0.1–0.2M |
+| [Developer handbook: architecture document, notes in the code, roadmap export](#developer-handbook) | Planned, waiting for Go | ~1.0–1.4M |
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec; several frames and straightening done 7 Dec (best-reader) | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
 | [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
+
+<a id="developer-handbook"></a>
+## Developer handbook (planned, waiting for Go)
+
+Owner 7 Dec: so that any developer, AI or tool can understand and change the app from this repository alone, even
+if the owner's Claude account is lost.
+
+- `ARCHITECTURE.md`: every folder and file and its job; how a scan travels (camera → reader → parser → database →
+  screens); app ↔ server ↔ Firebase; the two editions; build, signing and CI; "where to change X" recipes; every
+  account, service and secret by name and where it lives (never the value).
+- A header note in every file, and notes inside the code explaining every screen, function and non-obvious decision
+  (comments only, no behaviour change).
+- The whole roadmap database exported to `docs/roadmap-export.json` and `docs/roadmap-full.md`.
 
 <a id="reinstall-proof-limits"></a>
 ## Free limits that survive reinstall (with Google Play)
