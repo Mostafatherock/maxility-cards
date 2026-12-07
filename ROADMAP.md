@@ -87,10 +87,27 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Custom fields (Other info being removed)](#custom-fields) | Built | n/a |
 | [Product features (for selling): built vs still to do](#product-features) | Overview | n/a |
 | [Best offline card reader](#best-reader) | Merged 7 Dec, testing on the S20 / S24 | ~0.7–1.0M |
+| [Free limits that survive reinstall (with Google Play)](#reinstall-proof-limits) | Planned (App server chat), build when on Google Play | ~0.1–0.2M |
 | [Scan reliability: same card, same result](#scan-reliability) | Built 5 Dec; several frames and straightening done 7 Dec (best-reader) | ~0.2–0.4M |
 | [Free plan: smaller card photo + "see it larger" upgrade](#free-photo-size) | Taken out again 5 Dec (owner): photo stays full size | ~0.05–0.1M |
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
 | [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
+
+<a id="reinstall-proof-limits"></a>
+## Free limits that survive reinstall (with Google Play)
+
+Owner 7 Dec: build this when the app goes on Google Play. Today the free count (25 cards in the first month, then 20
+per month) is kept only on the phone, so uninstalling, clearing the app's data or moving the phone's date forward
+resets it.
+
+- **Server keeps the count** per phone and month, using Android's app ID for the phone (it stays the same after a
+  reinstall and changes only on a factory reset). App Check makes sure the request comes from our real app; the
+  server's clock decides the month; the first-month bonus is given once per phone.
+- **App:** `ScanQuota` (billing/Monetization.kt) reads the count from the server; while offline it keeps counting on
+  the phone and sends the count when back online.
+- **To decide:** keep scanning working offline (proposed) or stop until online; add Google Play Integrity "device
+  recall" (survives even a factory reset, still a Google beta) now or only if abuse shows up (proposed: later).
+- Privacy policy and Data safety: a phone ID goes to our server only to count free cards.
 
 <a id="best-reader"></a>
 
