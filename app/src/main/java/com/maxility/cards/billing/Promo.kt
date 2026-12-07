@@ -53,7 +53,8 @@ sealed interface PromoResult {
 /**
  * Promo codes (Firestore `promoCodes/{CODE}`: `days`, `maxUses`, `uses`, `active`, optional `endsAt`).
  * A code gives the Event Pass features for its number of days; each code works once per phone
- * (`promoRedemptions/{CODE}_{phone}`). The security rules in server/firestore.rules check the same things.
+ * (`promoRedemptions/{CODE}_{phone}`). Entering it again on the same phone (after an update or a reinstall)
+ * gives back the rest of those days, counted from the first use. The security rules in server/firestore.rules check the same things.
  */
 class PromoCodes(private val context: Context) {
     private val prefs = context.getSharedPreferences("promo", Context.MODE_PRIVATE)
@@ -84,7 +85,17 @@ class PromoCodes(private val context: Context) {
             if (!snap.exists()) return PromoResult.NotFound
             val days = (snap.getLong("days") ?: 30L).toInt()
             check(snap.getBoolean("active") != false, snap.getLong("uses") ?: 0, snap.getLong("maxUses") ?: 0, snap.getTimestamp("endsAt"))?.let { return it }
-            if (runCatching { redemptionRef.get().await().exists() }.getOrDefault(false)) return PromoResult.AlreadyUsed
+            // Used before on this phone (the phone ID survives updates and reinstalls): the pass keeps running
+            // from the first use until its days are over (owner 7 Dec), so it is given back instead of refused.
+            val earlier = runCatching { redemptionRef.get().await() }.getOrNull()
+            if (earlier != null && earlier.exists()) {
+                val first = earlier.getTimestamp("at")?.toDate()?.time ?: return PromoResult.AlreadyUsed
+                val end = first + days * DAY
+                if (end <= System.currentTimeMillis()) return PromoResult.AlreadyUsed
+                if (end > until) { until = end; prefs.edit().putLong("until", end).apply() }
+                val left = ((end - System.currentTimeMillis() + DAY - 1) / DAY).toInt()
+                return PromoResult.Ok(left, end)
+            }
             val result = db.runTransaction { tx ->
                 val c = tx.get(codeRef)
                 val uses = c.getLong("uses") ?: 0
