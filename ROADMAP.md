@@ -105,8 +105,8 @@ resets it.
   server's clock decides the month; the first-month bonus is given once per phone.
 - **App:** `ScanQuota` (billing/Monetization.kt) reads the count from the server; while offline it keeps counting on
   the phone and sends the count when back online.
-- **To decide:** keep scanning working offline (proposed) or stop until online; add Google Play Integrity "device
-  recall" (survives even a factory reset, still a Google beta) now or only if abuse shows up (proposed: later).
+- **Decided (owner 7 Dec):** scanning keeps working offline, counted on the phone and sent when back online. No
+  Google Play Integrity "device recall": nobody factory-resets a phone for this (maybe 1 in 5000).
 - Privacy policy and Data safety: a phone ID goes to our server only to count free cards.
 
 <a id="best-reader"></a>
