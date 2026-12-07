@@ -104,7 +104,7 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 - **Personal edition:** unchanged (Gemini / ChatGPT / Claude, Read with AI, automatic when a scan looks poor).
 - **Faster reading outside Google Play:** the app no longer waits for the server AI when it wasn't installed from
   Google Play (App Check would refuse it anyway).
-- **Google's document scanner always on** for a single card (no switch); the app's camera if it can't start.
+- **Google's document scanner removed** (v1.0.78, owner): it opened a second camera after the capture button.
 - Analytics `scan_saved` with who read the card (ai / nano / phone), no card contents.
 
 <a id="developer-handbook"></a>
@@ -151,7 +151,7 @@ Google Play, where App Check works; the personal edition keeps its own-key AI as
 - **Chinese only when present:** the Chinese reader joins only when a card has Chinese writing (two or more
   characters per line, four in all), never on English cards. Two-language cards: English in the fields, Chinese in
   Other info; Chinese-only cards: Chinese fields.
-- **Google's document scanner** (Settings → Scanning, off by default): edges, straightening, shadow removal.
+- **Google's document scanner:** added, then removed 7 Dec: it opens its own camera after the capture button.
 - **Tap to fix:** in the review step, tap a line on the card photo and choose its field.
 - **Gemini Nano** (phones that have it, no question to the user; others skip it): sorts the text into fields; every
   value must appear in what the phone read, so it can't invent anything. Status in Settings → Information.
