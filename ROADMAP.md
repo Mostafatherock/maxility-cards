@@ -94,6 +94,19 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [AI card reading (like Covve): right the first time](#ai-card-reading) | Idea (App server chat): private test on the owner's cards first | ~0.1–0.2M |
 | [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
 
+<a id="gitex-build"></a>
+## Gitex test build, v1.0.76 (7 Dec)
+
+- **Google Play edition with a Claude key:** Settings → Scanning → AI key shows Claude only (Paste, Test key; model
+  fixed to Claude Haiku, no model field). Once a key is added, Claude reads every scan; if it can't answer, Gemini
+  Nano (phones that have it), then the phone's own reader. Promo codes work as before. Owner: disable the shared key
+  in the Claude Console on 12 Dec.
+- **Personal edition:** unchanged (Gemini / ChatGPT / Claude, Read with AI, automatic when a scan looks poor).
+- **Faster reading outside Google Play:** the app no longer waits for the server AI when it wasn't installed from
+  Google Play (App Check would refuse it anyway).
+- **Google's document scanner always on** for a single card (no switch); the app's camera if it can't start.
+- Analytics `scan_saved` with who read the card (ai / nano / phone), no card contents.
+
 <a id="developer-handbook"></a>
 ## Developer handbook (planned, waiting for Go)
 
@@ -148,7 +161,7 @@ Google Play, where App Check works; the personal edition keeps its own-key AI as
   "o" in emails, accents in domains, "site. com" split at the dot, Italian titles, all-Chinese cards) 100%. The
   cards are made up and the fixes were tuned on them, so real cards will score lower; the owner's cards are the test.
 - Arabic offline (Tesseract) stays out: it spoiled English cards on 5 Dec.
-- **To do (owner 7 Dec, waiting for Go):** hide Gemini Nano in the app. If the phone has on-device AI, use it; if
+- **Done 7 Dec (v1.0.76):** hide Gemini Nano in the app. If the phone has on-device AI, use it; if
   not, use our reader. It is never shown as an option or a status: remove the "On-device AI" line in Settings →
   Information, the Gemini Nano mention in the Information credits, and the `nano_*` strings. It stays only in the
   privacy policy and terms of use.
