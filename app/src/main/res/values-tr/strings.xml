@@ -683,4 +683,14 @@
     <string name="my_card_layout_standard">Standard layout</string>
     <string name="my_card_layout_photo">Photo</string>
     <string name="my_card_edit_layout">Edit layout on the card</string>
+    <string name="stats_pick_hint">Tap a point, bar or part to select it</string>
+    <string name="stats_day_title">Cards on %s</string>
+    <string name="stats_score_total">Total cards</string>
+    <string name="stats_score_week">Last 7 days</string>
+    <string name="stats_score_today">Today</string>
+    <string name="stats_score_memo">With memo</string>
+    <string name="stats_score_favourite">Favourites</string>
+    <string name="stats_score_staged">With a stage</string>
+    <string name="stats_show_cards">Show cards</string>
+    <string name="stats_no_cards_day">No cards that day</string>
 </resources>
