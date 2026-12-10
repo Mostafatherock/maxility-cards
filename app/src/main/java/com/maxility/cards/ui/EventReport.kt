@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.maxility.cards.MaxilityApp
 import com.maxility.cards.R
 import com.maxility.cards.data.CardEntity
 import com.maxility.cards.data.LeadStage
@@ -56,8 +57,8 @@ data class EventSummary(
     val ordered: List<CardEntity>,
 ) {
     companion object {
-        fun of(title: String, cards: List<CardEntity>, hotTag: String, stageName: (LeadStage) -> String): EventSummary {
-            val byStage = LeadStage.entries.map { s -> stageName(s) to cards.count { it.stage == s.name } }.filter { it.second > 0 } +
+        fun of(title: String, cards: List<CardEntity>, hotTag: String, stageName: (String) -> String): EventSummary {
+            val byStage = MaxilityApp.instance.labels.stages.map { s -> stageName(s.id) to cards.count { it.stage == s.id } }.filter { it.second > 0 } +
                 listOfNotNull(cards.count { it.stage.isBlank() }.takeIf { it > 0 }?.let { "—" to it })
             val byTag = cards.flatMap { it.tags }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key to it.value }
             fun rank(c: CardEntity) = when {
@@ -80,8 +81,9 @@ data class EventSummary(
 fun EventReportScreen(title: String, cards: List<CardEntity>, onClose: () -> Unit) {
     val context = LocalContext.current
     val hot = stringResource(R.string.tag_hot)
-    val stageNames = LeadStage.entries.associateWith { stringResource(stageLabel(it)) }
-    val s = remember(cards) { EventSummary.of(title, cards, hot) { stageNames.getValue(it) } }
+    val labels = MaxilityApp.instance.labels
+    val stageNames = labels.stages.associate { it.id to labels.stageName(it.id) }
+    val s = remember(cards, stageNames) { EventSummary.of(title, cards, hot) { stageNames[it] ?: it } }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Scaffold(
             topBar = {
@@ -121,7 +123,7 @@ fun EventReportScreen(title: String, cards: List<CardEntity>, onClose: () -> Uni
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
                             Text(c.name.ifBlank { c.company }, fontWeight = FontWeight.SemiBold)
                             Text(listOf(c.title, c.company).filter { it.isNotBlank() && it != c.name }.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-                            val tags = (listOfNotNull(LeadStage.of(c.stage)?.let { stageNames[it] }) + c.tags).joinToString(" · ")
+                            val tags = (listOfNotNull(stageNames[c.stage]) + c.tags).joinToString(" · ")
                             if (tags.isNotBlank()) Text(tags, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                             c.memoText.lines().firstOrNull()?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }

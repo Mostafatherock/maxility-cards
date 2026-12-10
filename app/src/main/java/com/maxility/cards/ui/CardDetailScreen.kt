@@ -107,6 +107,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import com.maxility.cards.MaxilityApp
 import com.maxility.cards.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.mutableIntStateOf
@@ -402,6 +403,7 @@ fun CardDetailScreen(
                     voiceExtra = voiceExtra,
                     onAddActivity = { a -> scope.launch { val u = card.copy(activities = card.activities + a); repo.update(u); original = u } },
                     onDeleteActivity = { a -> scope.launch { val u = card.copy(activities = card.activities - a); repo.update(u); original = u } },
+                    onChangeLabels = { st, tg -> scope.launch { val u = card.copy(stage = st, tags = tg); repo.update(u); original = u } },
                 )
                 return@Column
             }
@@ -469,12 +471,10 @@ fun CardDetailScreen(
             // Lead stage (tap again to clear) and tags.
             Text(stringResource(R.string.col_stage), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LeadStage.entries.forEach { st ->
-                    FilterChip(
-                        selected = stage == st.name,
-                        onClick = { stage = if (stage == st.name) "" else st.name },
-                        label = { Text(stringResource(stageLabel(st))) },
-                    )
+                MaxilityApp.instance.labels.stages.forEach { st ->
+                    LabelChip(MaxilityApp.instance.labels.stageName(st.id), st.colour, stage == st.id) {
+                        stage = if (stage == st.id) "" else st.id
+                    }
                 }
             }
             Text(stringResource(R.string.col_tags), style = MaterialTheme.typography.titleSmall)

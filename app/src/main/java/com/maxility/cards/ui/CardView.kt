@@ -93,6 +93,8 @@ fun CardViewContent(
     /** Activity history entries added / removed on the card page. */
     onAddActivity: (com.maxility.cards.data.Activity) -> Unit = {},
     onDeleteActivity: (com.maxility.cards.data.Activity) -> Unit = {},
+    /** Stage and labels changed on the card page ("+ Add" in the Labels section). */
+    onChangeLabels: (String, List<String>) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -121,15 +123,6 @@ fun CardViewContent(
                     leadingIcon = { Icon(Icons.Filled.Badge, null, Modifier.size(18.dp)) },
                     trailingIcon = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(18.dp)) },
                 )
-            }
-            // Stage and tags, small and quiet.
-            val stage = LeadStage.of(card.stage)
-            if (stage != null || card.tags.isNotEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-                    if (stage != null) StageBadge(stage)
-                    card.tags.forEach { SmallChip(it) }
-                }
             }
             val actions = quickActions(card, phoneRegion)
             if (actions.isNotEmpty()) {
@@ -210,6 +203,9 @@ fun CardViewContent(
             SectionTitle(stringResource(R.string.locations))
             sites.forEach { loc -> LocationBox(loc, phoneRegion) }
         }
+
+        // ---- Stage and labels, with + Add (like Activity history) ----
+        Column { LabelsSection(card, onChangeLabels) }
 
         // ---- Activity history ----
         Column { ActivityTimeline(card, onAddActivity, onDeleteActivity) }

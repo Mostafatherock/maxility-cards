@@ -35,6 +35,8 @@ class MaxilityApp : Application() {
     }
     val columns: ColumnPrefs by lazy { ColumnPrefs(this) }
     val settings: AppSettings by lazy { AppSettings(this) }
+    /** The user's labels (tags) and stages, with colours. */
+    val labels: com.maxility.cards.data.LabelStore by lazy { com.maxility.cards.data.LabelStore(this) }
     val monetization: Monetization by lazy { Monetization(this) }
     val myCard: MyCardStore by lazy { MyCardStore(this) }
     val ai: AiService by lazy { AiService(this, monetization.billing) { monetization.updateAdmin(it) } }

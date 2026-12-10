@@ -75,6 +75,7 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -652,7 +653,14 @@ fun ScanScreen(
         )
 
         when (val s = state) {
-            is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
+            is ScanState.AwaitingBack -> {
+                // The front is read while the card is flipped: show the sweep until it is done.
+                val frontDone by produceState(initialValue = s.front.isCompleted, s) {
+                    if (!value) { runCatching { s.front.await() }; value = true }
+                }
+                BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
+                if (!frontDone) ReadingStrip(Modifier.align(Alignment.TopCenter))
+            }
             ScanState.Reading -> ReadingOverlay(readingPhoto)
             is ScanState.Done -> if (s.duplicate != null) DuplicateDialog(
                 existing = s.duplicate,
@@ -674,7 +682,15 @@ fun ScanScreen(
                         onSaved(s.duplicate.id)
                     }
                 },
-            ) else MemoDialog(
+            ) else {
+                // Personal edition with "read every card with AI" on: the AI reads this scan straight away.
+                val alwaysAi = !com.maxility.cards.ownkey.OwnAi.claudeOnly && s.card.imagePath.isNotEmpty() &&
+                    com.maxility.cards.ownkey.OwnAi.load(context)?.always == true
+                var autoReading by remember(s.cardId) { mutableStateOf(alwaysAi) }
+                if (autoReading) com.maxility.cards.ownkey.ReadWithAiDialog(s.card, settings.phoneRegion, onApply = { updated ->
+                    scope.launch { repo.update(updated); state = s.copy(card = updated) }
+                }, onClose = { autoReading = false }, autoApply = true)
+                MemoDialog(
                 card = s.card,
                 readMillis = s.result.millis,
                 initialMemo = s.card.memoText,
@@ -683,7 +699,7 @@ fun ScanScreen(
                 doubtful = s.result.card.doubtful,
                 // Google Play edition: the button only once a Claude key is added, and no automatic second reading
                 // (Claude already read the card while it was scanned).
-                extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty() &&
+                extraAction = if (com.maxility.cards.ownkey.OwnAi.available && s.card.imagePath.isNotEmpty() && !alwaysAi &&
                     (!com.maxility.cards.ownkey.OwnAi.claudeOnly || com.maxility.cards.ownkey.OwnAi.load(context) != null)) ({
                     var reading by remember(s.cardId) {
                         mutableStateOf(!com.maxility.cards.ownkey.OwnAi.claudeOnly && com.maxility.cards.ownkey.OwnAi.load(context)?.auto == true &&
@@ -729,6 +745,7 @@ fun ScanScreen(
                         state = s.copy(card = updated, result = s.result.copy(card = s.result.card.copy(doubtful = emptySet())))
                     }
                 }
+            }
             }
             is ScanState.Failed -> {
                 LaunchedEffect(s) { kotlinx.coroutines.delay(2500); state = ScanState.Ready }
@@ -1008,6 +1025,31 @@ internal fun ReadingOverlay(photo: ImageBitmap? = null) {
                 Spacer(Modifier.size(8.dp))
                 Text(stringResource(R.string.photo_taken), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
+        }
+    }
+}
+
+/** A sweep line and a small note at the top, shown while the front of the card is still being read. */
+@Composable
+internal fun ReadingStrip(modifier: Modifier = Modifier) {
+    val still = reduceMotion()
+    val p = if (still) 0.5f else {
+        val t = rememberInfiniteTransition(label = "strip")
+        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "strip").value
+    }
+    val accent = MaterialTheme.colorScheme.primary
+    Column(
+        modifier.padding(top = 64.dp).padding(horizontal = 32.dp)
+            .clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 16.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(R.string.reading_front), color = Color.White, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(8.dp))
+        Canvas(Modifier.fillMaxWidth().height(4.dp)) {
+            val x = size.width * p
+            drawRoundRect(accent.copy(alpha = 0.3f), Offset.Zero, size, androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+            drawRoundRect(accent, Offset(x - 30.dp.toPx(), 0f), androidx.compose.ui.geometry.Size(60.dp.toPx(), size.height),
+                androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
         }
     }
 }

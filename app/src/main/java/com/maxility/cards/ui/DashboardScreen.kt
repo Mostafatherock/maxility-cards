@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.maxility.cards.util.ContactsSaver
 import com.maxility.cards.util.ExportFormats
+import com.maxility.cards.MaxilityApp
 import com.maxility.cards.R
 import androidx.compose.ui.res.stringResource
 import android.content.Context
@@ -739,10 +740,9 @@ private fun CardRow(
                 (card.emails.firstOrNull() ?: card.phones.firstOrNull { it.number.isNotBlank() }?.number)?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                val stage = LeadStage.of(card.stage)
-                if (stage != null || card.tags.isNotEmpty()) {
+                if (card.stage.isNotEmpty() || card.tags.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        if (stage != null) StageBadge(stage)
+                        if (card.stage.isNotEmpty()) StageBadge(card.stage)
                         card.tags.take(3).forEach { SmallChip(it) }
                         if (card.tags.size > 3) SmallChip("+${card.tags.size - 3}")
                     }
@@ -768,10 +768,13 @@ private fun CardRow(
 }
 
 @Composable
-fun StageBadge(stage: LeadStage) {
-    val color = stageColor(stage)
+fun StageBadge(id: String) {
+    val labels = MaxilityApp.instance.labels
+    val builtIn = LeadStage.of(id)
+    val color = labels.stageColour(id).takeIf { it != 0 }?.let { Color(it) }
+        ?: builtIn?.let { stageColor(it) } ?: MaterialTheme.colorScheme.primary
     Text(
-        stringResource(stageLabel(stage)),
+        labels.stageName(id),
         style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = color,
         modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(color.copy(alpha = 0.14f))
             .padding(horizontal = 8.dp, vertical = 2.dp),
@@ -829,7 +832,8 @@ private fun ActiveFilterBar(filter: ListFilter, onClear: () -> Unit) {
         Spacer(Modifier.width(6.dp))
         val parts = buildList {
             if (filter.favoritesOnly) add(stringResource(R.string.favorites_only))
-            filter.stages.mapNotNull { LeadStage.of(it) }.forEach { add(stringResource(stageLabel(it))) }
+            val labels = MaxilityApp.instance.labels
+            filter.stages.filter { id -> labels.stages.any { it.id == id } }.forEach { add(labels.stageName(it)) }
             addAll(filter.tags)
         }
         Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -857,13 +861,12 @@ private fun FilterSheet(filter: ListFilter, allTags: List<String>, onChange: (Li
             Spacer(Modifier.height(12.dp))
             Text(stringResource(R.string.col_stage), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LeadStage.entries.forEach { st ->
-                    val on = st.name in filter.stages
-                    FilterChip(
-                        selected = on,
-                        onClick = { onChange(filter.copy(stages = if (on) filter.stages - st.name else filter.stages + st.name)) },
-                        label = { Text(stringResource(stageLabel(st))) },
-                    )
+                val labels = MaxilityApp.instance.labels
+                labels.stages.forEach { st ->
+                    val on = st.id in filter.stages
+                    LabelChip(labels.stageName(st.id), st.colour, on) {
+                        onChange(filter.copy(stages = if (on) filter.stages - st.id else filter.stages + st.id))
+                    }
                 }
             }
             if (allTags.isNotEmpty()) {

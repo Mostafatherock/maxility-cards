@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.maxility.cards.MaxilityApp
 import com.maxility.cards.R
 import android.content.Context
 import android.widget.Toast
@@ -57,10 +58,11 @@ import androidx.compose.material.icons.filled.Textsms
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.LocalOffer
+import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.QrCode
@@ -133,6 +135,8 @@ fun SettingsScreen(
     if (dialog == "ownai") com.maxility.cards.ownkey.OwnAiKeyDialog(onDismiss = { dialog = null })
     if (dialog == "promo") PromoCodeDialog(monetization) { dialog = null }
     if (dialog == "feedback") FeedbackDialog { dialog = null }
+    if (dialog == "labels_tags") LabelsEditorDialog(stages = false) { dialog = null }
+    if (dialog == "labels_stages") LabelsEditorDialog(stages = true) { dialog = null }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -161,6 +165,15 @@ fun SettingsScreen(
                     onClick = { dialog = "picture" })
             }
 
+            // Labels: the user's tags and stages, each with its own colour
+            SettingsSectionTitle(stringResource(R.string.settings_section_labels), stringResource(R.string.help_labels))
+            SectionBox {
+                SettingsRow(Icons.Filled.LocalOffer, stringResource(R.string.settings_labels_tags),
+                    "${MaxilityApp.instance.labels.tags.size}", onClick = { dialog = "labels_tags" })
+                SettingsRow(Icons.Filled.Layers, stringResource(R.string.settings_labels_stages),
+                    "${MaxilityApp.instance.labels.stages.size}", divider = true, onClick = { dialog = "labels_stages" })
+            }
+
             // Scanning
             SettingsSectionTitle(stringResource(R.string.settings_section_scanning), stringResource(R.string.help_scanning) + "\n\n" + stringResource(R.string.help_country)) { ScanAnimation() }
             SectionBox {
@@ -180,6 +193,15 @@ fun SettingsScreen(
                     SettingsRow(Icons.Filled.AutoAwesome, stringResource(R.string.own_ai_title),
                         ownKey?.let { if (com.maxility.cards.ownkey.OwnAi.claudeOnly) it.provider.label else "${it.provider.label} · ${it.model}" } ?: stringResource(R.string.own_ai_not_set),
                         divider = true, onClick = { dialog = "ownai" })
+                    // Personal edition: read every scan with the AI (hides "Read with AI" in the scan window).
+                    val cfg = remember(dialog) { com.maxility.cards.ownkey.OwnAi.load(context) }
+                    if (cfg != null && !com.maxility.cards.ownkey.OwnAi.claudeOnly) {
+                        var always by remember(dialog) { mutableStateOf(cfg.always) }
+                        SettingsRow(Icons.Filled.AutoAwesome, stringResource(R.string.own_ai_always),
+                            stringResource(R.string.own_ai_always_help), divider = true,
+                            onClick = { always = !always; com.maxility.cards.ownkey.OwnAi.setAlways(context, always) },
+                            trailing = { Switch(checked = always, onCheckedChange = { always = it; com.maxility.cards.ownkey.OwnAi.setAlways(context, it) }) })
+                    }
                 }
             }
 

@@ -63,8 +63,9 @@ fun OwnAiKeyDialog(onDismiss: () -> Unit) {
     fun current(): OwnAiConfig? {
         val k = key.trim().ifEmpty { saved?.takeIf { it.provider == provider }?.key.orEmpty() }
         if (k.isEmpty()) return null
-        if (claudeOnly) return OwnAiConfig(OwnAiProvider.Claude, k, OwnAi.GITEX_MODEL, auto)
-        return OwnAiConfig(provider, k, model.trim().ifEmpty { provider.defaultModel }, auto)
+        val always = saved?.always ?: false
+        if (claudeOnly) return OwnAiConfig(OwnAiProvider.Claude, k, OwnAi.GITEX_MODEL, auto, always)
+        return OwnAiConfig(provider, k, model.trim().ifEmpty { provider.defaultModel }, auto, always)
     }
 
     AlertDialog(
@@ -143,7 +144,7 @@ fun OwnAiKeyDialog(onDismiss: () -> Unit) {
  * [onClose] is called when it ends either way.
  */
 @Composable
-fun ReadWithAiDialog(card: CardEntity, region: String, onApply: (CardEntity) -> Unit, onClose: () -> Unit) {
+fun ReadWithAiDialog(card: CardEntity, region: String, onApply: (CardEntity) -> Unit, onClose: () -> Unit, autoApply: Boolean = false) {
     val context = LocalContext.current
     var result by remember { mutableStateOf<CardEntity?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -156,6 +157,14 @@ fun ReadWithAiDialog(card: CardEntity, region: String, onApply: (CardEntity) -> 
     }
     val r = result
     val changes = r?.let { changesOf(card, it) }.orEmpty()
+    // "Read every card with AI": apply the reading straight away and close, no button to press.
+    LaunchedEffect(r) {
+        if (autoApply && r != null) {
+            if (changes.isNotEmpty()) onApply(r)
+            onClose()
+        }
+    }
+    if (autoApply && r != null) return
     AlertDialog(
         onDismissRequest = onClose,
         icon = { Icon(Icons.Filled.AutoAwesome, null) },

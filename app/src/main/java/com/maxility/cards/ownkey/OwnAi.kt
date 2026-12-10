@@ -38,7 +38,11 @@ enum class OwnAiProvider(val label: String, val defaultModel: String) {
     Claude("Claude (Anthropic)", "claude-opus-5-5"),
 }
 
-data class OwnAiConfig(val provider: OwnAiProvider, val key: String, val model: String, val auto: Boolean)
+/**
+ * [auto]: read a scan automatically when it looks poor. [always]: personal edition only, read every scan
+ * with the AI (the scan window then hides the "Read with AI" button). Both default to off.
+ */
+data class OwnAiConfig(val provider: OwnAiProvider, val key: String, val model: String, val auto: Boolean, val always: Boolean = false)
 
 /** Fields read by the AI; empty = not on the card. */
 data class AiCardFields(
@@ -82,7 +86,7 @@ object OwnAi {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, secretKey()) }
         val sealed = cipher.doFinal(config.key.toByteArray())
         val json = JSONObject()
-            .put("provider", config.provider.name).put("model", config.model).put("auto", config.auto)
+            .put("provider", config.provider.name).put("model", config.model).put("auto", config.auto).put("always", config.always)
             .put("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
             .put("data", Base64.encodeToString(sealed, Base64.NO_WRAP))
         file(context).writeText(json.toString())
@@ -97,8 +101,15 @@ object OwnAi {
             val key = String(cipher.doFinal(Base64.decode(json.getString("data"), Base64.NO_WRAP)))
             if (claudeOnly) return@runCatching OwnAiConfig(OwnAiProvider.Claude, key, GITEX_MODEL, json.optBoolean("auto", true))
             val provider = OwnAiProvider.valueOf(json.getString("provider"))
-            OwnAiConfig(provider, key, json.optString("model").ifBlank { provider.defaultModel }, json.optBoolean("auto", false))
+            OwnAiConfig(provider, key, json.optString("model").ifBlank { provider.defaultModel }, json.optBoolean("auto", false), json.optBoolean("always", false))
         }.getOrNull()
+    }
+
+    /** Turns "read every card with AI" on or off, keeping the saved key. Personal edition only. */
+    fun setAlways(context: Context, on: Boolean) {
+        if (claudeOnly) return
+        val config = load(context) ?: return
+        save(context, config.copy(always = on))
     }
 
     fun remove(context: Context) {

@@ -146,6 +146,7 @@ class MainActivity : AppCompatActivity() {
                                 onSettings = { nav.navigate("settings") },
                                 onPlans = { nav.navigate("plans") },
                                 onMyCard = { nav.navigate("mycard") },
+                                onDashboard = { nav.navigate("stats") },
                                 contentPadding = pad,
                             )
                         }
@@ -175,6 +176,9 @@ class MainActivity : AppCompatActivity() {
                                 bottomPadding = pad,
                             )
                         }
+                    }
+                    composable("stats") {
+                        StatsScreen(repo = repo, onBack = { nav.popBackStack() }, onOpen = { id -> nav.navigate("card/$id") })
                     }
                     composable("mycard") {
                         MyCardScreen(store = app.myCard, onBack = { if (!nav.popBackStack()) goTab("home") })

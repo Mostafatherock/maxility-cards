@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -70,6 +71,7 @@ fun HomeScreen(
     onSettings: () -> Unit,
     onPlans: () -> Unit = {},
     onMyCard: () -> Unit,
+    onDashboard: () -> Unit = {},
     contentPadding: PaddingValues,
 ) {
     val scope = rememberCoroutineScope()
@@ -108,6 +110,10 @@ fun HomeScreen(
                 StatTile(cards.size.toString(), stringResource(R.string.stat_total), Modifier.weight(1f)) { onOpenCards(false) }
                 StatTile(cards.count { it.createdAt >= monthStart }.toString(), stringResource(R.string.stat_month), Modifier.weight(1f)) { onOpenCards(false) }
                 StatTile(cards.count { it.favorite }.toString(), stringResource(R.string.stat_favorites), Modifier.weight(1f)) { onOpenCards(true) }
+            }
+            TextButton(onClick = onDashboard, modifier = Modifier.offset(y = (-36).dp).padding(start = 8.dp)) {
+                Icon(Icons.Filled.Dashboard, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.stats_show))
             }
         }
         item {

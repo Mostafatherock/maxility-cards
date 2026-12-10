@@ -95,6 +95,18 @@ Tap a feature to jump to it. Estimates are rough token costs to build; * = rough
 | [Usage tracking and conversions (Analytics + Crashlytics)](#usage-analytics) | 7 Dec: screen views, anonymous sign-in, Crashlytics built; conversion events to do. Remote Config (kill switch, banner, new version) built too | ~0.05–0.1M |
 
 <a id="gitex-build"></a>
+## Owner requests 10 Dec (built, in test)
+
+Built on `claude/app-build` (version 1.0.83+), roadmap topic `app-requests-10dec`:
+- **Labels section in Settings** (after "List"): the user keeps their own labels (tags) and stages, each with a colour from a palette. Stored on the phone (`data/Labels.kt`, `ui/LabelsScreens.kt`).
+- **Card page:** a "Stage and labels" section with "+ Add", like Activity history. Changes save straight away.
+- **Scan pop-up:** two drop-down lists side by side, "Labels" and "Stage", each ending with "+ New label" / "+ New stage".
+- **Personal edition:** Settings → Scanning → "Read every card with AI". When on, each scan is read by the AI and applied automatically; the "Read with AI" button is hidden in the scan window.
+- **Sweep line:** it now also runs while the front of a card is read during the "scan the back" prompt (before, it only ran after the back). Same code in both editions.
+- **Dashboard:** "Show dashboard" under the Home tiles. Charts: cards per day (30 days), per hour, by label, by stage, memos and voice notes. Tap a bar or row to see those cards; tap a card to open it.
+- No reinstall needed. The personal API key is kept through updates (same signing key, protected file).
+- Translations: new strings are in English in the 27 non-English files until translated.
+
 ## Gitex test build, v1.0.76 (7 Dec)
 
 - **Google Play edition with a Claude key:** Settings → Scanning → AI key shows Claude only (Paste, Test key; model

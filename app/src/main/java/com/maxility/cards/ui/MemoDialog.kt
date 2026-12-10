@@ -274,83 +274,18 @@ internal fun TagPicker(
     stage: String,
     onStage: (String) -> Unit,
 ) {
-    // Tags already on the card but not among the options are shown first.
-    val all = remember(options) { mutableStateListOf<String>().apply { addAll(selected.filter { it !in options }); addAll(options) } }
-    var showStageMenu by remember { mutableStateOf(false) }
-    var showMore by remember { mutableStateOf(false) }
-    var adding by remember { mutableStateOf(false) }
-    var newTag by remember { mutableStateOf("") }
-
-    fun toggle(t: String) { if (t in selected) selected.remove(t) else selected.add(t) }
-    fun addNew() {
-        val t = newTag.trim()
-        if (t.isNotEmpty()) {
-            if (all.none { it.equals(t, ignoreCase = true) }) all.add(0, t)
-            val existing = all.first { it.equals(t, ignoreCase = true) }
-            if (existing !in selected) selected.add(existing)
+    // Two drop-down lists side by side: Labels (tags) and Stage. Each ends with "+ New ...".
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.labels_tags_title), style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(4.dp))
+            LabelsDropdown(selected = selected, options = options)
         }
-        newTag = ""; adding = false
-    }
-
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.col_tags), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-        Box {
-            OutlinedButton(onClick = { showStageMenu = true }) {
-                Text(LeadStage.of(stage)?.let { stringResource(stageLabel(it)) } ?: stringResource(R.string.col_stage))
-                Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp))
-            }
-            DropdownMenu(expanded = showStageMenu, onDismissRequest = { showStageMenu = false }) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.stage_none)) }, onClick = { onStage(""); showStageMenu = false })
-                LeadStage.entries.forEach { st ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(stageLabel(st))) },
-                        trailingIcon = { if (stage == st.name) Icon(Icons.Filled.Check, null) },
-                        onClick = { onStage(st.name); showStageMenu = false },
-                    )
-                }
-            }
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.labels_stages_title), style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(4.dp))
+            StageDropdown(stage = stage, onStage = onStage)
         }
-    }
-    Spacer(Modifier.height(4.dp))
-    val quick = all.take(QUICK_TAGS)
-    val rest = all.drop(QUICK_TAGS)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        quick.forEach { t ->
-            FilterChip(selected = t in selected, onClick = { toggle(t) }, label = { Text(t) })
-        }
-        if (rest.isNotEmpty()) Box {
-            AssistChip(
-                onClick = { showMore = true },
-                label = { Text(stringResource(R.string.tag_more)) },
-                trailingIcon = { Icon(Icons.Filled.ArrowDropDown, null, Modifier.size(18.dp)) },
-            )
-            DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
-                rest.forEach { t ->
-                    DropdownMenuItem(
-                        text = { Text(t) },
-                        leadingIcon = { Checkbox(checked = t in selected, onCheckedChange = null) },
-                        onClick = { toggle(t) },
-                    )
-                }
-            }
-        }
-        if (!adding) AssistChip(
-            onClick = { adding = true },
-            label = { Text(stringResource(R.string.tag_new)) },
-            leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)) },
-        )
-    }
-    if (adding) {
-        OutlinedTextField(
-            value = newTag,
-            onValueChange = { newTag = it },
-            singleLine = true,
-            placeholder = { Text(stringResource(R.string.add_tag_hint)) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { addNew() }),
-            trailingIcon = { TextButton(onClick = ::addNew) { Text(stringResource(R.string.ok)) } },
-            modifier = Modifier.fillMaxWidth(),
-        )
     }
 }
 
