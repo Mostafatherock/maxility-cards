@@ -674,4 +674,14 @@
     <string name="stats_tap_hint">Tap a bar or a row to see those cards.</string>
     <string name="stats_count_cards">%1$d cards</string>
     <string name="reading_front">Reading the front…</string>
+    <string name="settings_section_tags">Tags</string>
+    <string name="help_tags">Stages and tags: add your own, rename them and give each one a colour. Tags start as Cold, Warm and Hot. They show on the card, in the pop-up after a scan and on the dashboard.</string>
+    <string name="settings_tags_stages">Stages</string>
+    <string name="settings_tags_tags">Tags</string>
+    <string name="my_card_layout_title">Edit layout</string>
+    <string name="my_card_layout_hint">Drag an item to move it. Tap an item, then use the slider to change its size.</string>
+    <string name="my_card_layout_size">Size</string>
+    <string name="my_card_layout_standard">Standard layout</string>
+    <string name="my_card_layout_photo">Photo</string>
+    <string name="my_card_edit_layout">Edit layout on the card</string>
 </resources>

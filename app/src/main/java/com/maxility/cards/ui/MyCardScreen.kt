@@ -128,6 +128,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
     var fullScreenQr by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
     var signature by remember { mutableStateOf(false) }
+    var layouting by remember { mutableStateOf(false) }
     val card = store.card
 
     Scaffold(
@@ -155,7 +156,10 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 MyCardView(card)
-                Spacer(Modifier.height(20.dp))
+                TextButton(onClick = { layouting = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.my_card_edit_layout))
+                }
+                Spacer(Modifier.height(12.dp))
                 if (card.qrVisible) {
                     Image(
                         qr, stringResource(R.string.my_card_qr),
@@ -185,6 +189,9 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
             if (sharing) ShareMyCardScreen(card) { sharing = false }
             if (signature) EmailSignatureScreen(card) { signature = false }
             if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
+            if (layouting) MyCardLayoutEditor(card, onSave = { places ->
+                store.save(card.copy(layout = places)); layouting = false
+            }, onClose = { layouting = false })
         }
     }
 }
@@ -214,7 +221,8 @@ internal fun MyCardView(card: MyCard) {
                     radius = size.height * 0.9f, center = androidx.compose.ui.geometry.Offset(size.width * 1.02f, size.height * 1.1f),
                 )
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (card.layout.isNotEmpty()) FreeHeader(card, onMain, card.layout, Modifier.padding(horizontal = 20.dp, vertical = 16.dp))
+            else Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(card.name, color = onMain, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
                     if (card.title.isNotBlank()) Text(card.title, color = onMain.copy(alpha = 0.92f))
@@ -296,7 +304,7 @@ private fun keyboardFor(type: MyFieldType) = when (type) {
 }
 
 @Composable
-private fun MyPhoto(card: MyCard, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+internal fun MyPhoto(card: MyCard, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
     val color = card.mainColor()
     Box(modifier.size(size).clip(CircleShape).background(color.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
         if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {

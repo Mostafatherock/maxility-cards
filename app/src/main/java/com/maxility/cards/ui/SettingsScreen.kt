@@ -165,13 +165,13 @@ fun SettingsScreen(
                     onClick = { dialog = "picture" })
             }
 
-            // Labels: the user's tags and stages, each with its own colour
-            SettingsSectionTitle(stringResource(R.string.settings_section_labels), stringResource(R.string.help_labels))
+            // Tags: the user's stages and tags (cold / warm / hot to start), each with its own colour
+            SettingsSectionTitle(stringResource(R.string.settings_section_tags), stringResource(R.string.help_tags))
             SectionBox {
-                SettingsRow(Icons.Filled.LocalOffer, stringResource(R.string.settings_labels_tags),
-                    "${MaxilityApp.instance.labels.tags.size}", onClick = { dialog = "labels_tags" })
-                SettingsRow(Icons.Filled.Layers, stringResource(R.string.settings_labels_stages),
-                    "${MaxilityApp.instance.labels.stages.size}", divider = true, onClick = { dialog = "labels_stages" })
+                SettingsRow(Icons.Filled.Layers, stringResource(R.string.settings_tags_stages),
+                    "${MaxilityApp.instance.labels.stages.size}", onClick = { dialog = "labels_stages" })
+                SettingsRow(Icons.Filled.LocalOffer, stringResource(R.string.settings_tags_tags),
+                    "${MaxilityApp.instance.labels.tags.size}", divider = true, onClick = { dialog = "labels_tags" })
             }
 
             // Scanning

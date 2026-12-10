@@ -75,7 +75,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -234,6 +233,8 @@ fun ScanScreen(
     /** Shutter pressed, waiting (briefly) for the phone to be still and the picture sharp. */
     var holding by remember { mutableStateOf(false) }
     var shooting by remember { mutableStateOf(false) }
+    // The blue sweep over the whole picture: from the shutter until the card is read (see ShutterSweep).
+    var sweeping by remember { mutableStateOf(false) }
     /** The photo being read, shown under the sweep line. */
     var readingPhoto by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(torch, camera) { camera?.cameraControl?.enableTorch(torch) }
@@ -329,6 +330,8 @@ fun ScanScreen(
     fun captureBatch() {
         if (shooting) return
         shooting = true
+        sweeping = true
+        var frontRunning = false
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
@@ -344,6 +347,8 @@ fun ScanScreen(
                     val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
                     val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     batchFront = ScanState.AwaitingBack(front, frontPath, preview)
+                    frontRunning = true
+                    scope.launch { runCatching { front.await() }; sweeping = false }
                 } else {
                     batchFront = null
                     val back = async { runCatching { scanner.read(bitmap, 0, extras) }.getOrNull() }
@@ -354,6 +359,7 @@ fun ScanScreen(
                 state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
             } finally {
                 holding = false; shooting = false
+                if (!frontRunning) sweeping = false
             }
         }
     }
@@ -508,6 +514,8 @@ fun ScanScreen(
         if (current is ScanState.Ready && !monetization.canStartScan()) { paywall = PaywallReason.Limit; return }
         if (shooting) return
         shooting = true
+        sweeping = true
+        var frontRunning = false
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         scope.launch {
             try {
@@ -531,11 +539,15 @@ fun ScanScreen(
                     val frontPath = async { runCatching { CardScanner.saveImage(cardsDir, bitmap, 0) } }
                     val preview = withContext(Dispatchers.Default) { CardScanner.thumbnail(bitmap).asImageBitmap() }
                     state = ScanState.AwaitingBack(front, frontPath, preview)
+                    // The sweep keeps going while the front is read, even during the "scan the back" prompt.
+                    frontRunning = true
+                    scope.launch { runCatching { front.await() }; sweeping = false }
                 }
             } catch (e: Exception) {
                 state = ScanState.Failed(e.message ?: context.getString(R.string.capture_failed))
             } finally {
                 holding = false; shooting = false
+                if (!frontRunning) sweeping = false
             }
         }
     }
@@ -652,15 +664,10 @@ fun ScanScreen(
             dismissButton = { TextButton(onClick = { batchUpsell = false }) { Text(stringResource(R.string.cancel)) } },
         )
 
+        if (sweeping) ShutterSweep()
+
         when (val s = state) {
-            is ScanState.AwaitingBack -> {
-                // The front is read while the card is flipped: show the sweep until it is done.
-                val frontDone by produceState(initialValue = s.front.isCompleted, s) {
-                    if (!value) { runCatching { s.front.await() }; value = true }
-                }
-                BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
-                if (!frontDone) ReadingStrip(Modifier.align(Alignment.TopCenter))
-            }
+            is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
             ScanState.Reading -> ReadingOverlay(readingPhoto)
             is ScanState.Done -> if (s.duplicate != null) DuplicateDialog(
                 existing = s.duplicate,
@@ -1029,28 +1036,24 @@ internal fun ReadingOverlay(photo: ImageBitmap? = null) {
     }
 }
 
-/** A sweep line and a small note at the top, shown while the front of the card is still being read. */
+/** The blue line that sweeps down the whole picture from the shutter press until the card is read. */
 @Composable
-internal fun ReadingStrip(modifier: Modifier = Modifier) {
+internal fun ShutterSweep() {
     val still = reduceMotion()
     val p = if (still) 0.5f else {
-        val t = rememberInfiniteTransition(label = "strip")
-        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "strip").value
+        val t = rememberInfiniteTransition(label = "shutter-sweep")
+        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "shutter-sweep").value
     }
     val accent = MaterialTheme.colorScheme.primary
-    Column(
-        modifier.padding(top = 64.dp).padding(horizontal = 32.dp)
-            .clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 16.dp, vertical = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(R.string.reading_front), color = Color.White, style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(8.dp))
-        Canvas(Modifier.fillMaxWidth().height(4.dp)) {
-            val x = size.width * p
-            drawRoundRect(accent.copy(alpha = 0.3f), Offset.Zero, size, androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
-            drawRoundRect(accent, Offset(x - 30.dp.toPx(), 0f), androidx.compose.ui.geometry.Size(60.dp.toPx(), size.height),
-                androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
-        }
+    Canvas(Modifier.fillMaxSize()) {
+        val y = size.height * p
+        val band = 80.dp.toPx()
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent, accent.copy(alpha = 0.35f)), startY = y - band, endY = y),
+            topLeft = Offset(0f, (y - band).coerceAtLeast(0f)),
+            size = androidx.compose.ui.geometry.Size(size.width, minOf(band, y)),
+        )
+        drawLine(accent, Offset(0f, y), Offset(size.width, y), strokeWidth = 3.dp.toPx())
     }
 }
 

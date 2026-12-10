@@ -29,6 +29,13 @@ enum class MyFieldType(val base: String = "", val brand: Long = 0, val vcardType
 
 data class MyField(val type: MyFieldType, val value: String)
 
+/**
+ * Where one item sits on the card's header when the user has moved things (My card → Edit layout).
+ * [key] is "name", "title", "company" or "photo"; [x] and [y] are the top-left corner as a fraction of the
+ * header (0–1); [size] is a text / photo scale (0.6–1.6).
+ */
+data class MyPlace(val key: String, val x: Float, val y: Float, val size: Float = 1f)
+
 /** The user's own digital business card. */
 data class MyCard(
     val name: String = "",
@@ -61,6 +68,8 @@ data class MyCard(
     val bannerPath: String = "",
     /** How strongly the banner image shows over the card colour, 0–100 %. */
     val bannerOpacity: Int = 100,
+    /** Custom positions for the header items; empty = the standard layout. */
+    val layout: List<MyPlace> = emptyList(),
 ) {
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
 
@@ -133,6 +142,9 @@ class MyCardStore(context: Context) {
             .put("color", c.color).put("accent", c.accent).put("recentColors", JSONArray(c.recentColors))
             .put("brandIcons", c.brandIcons)
             .put("bannerPath", c.bannerPath).put("bannerOpacity", c.bannerOpacity)
+            .put("layout", JSONArray(c.layout.map {
+                JSONObject().put("key", it.key).put("x", it.x.toDouble()).put("y", it.y.toDouble()).put("size", it.size.toDouble())
+            }))
 
         /** Reads both the current format and the first one (fixed social fields, services kept in "address"). */
         fun fromJson(o: JSONObject): MyCard {
@@ -164,6 +176,11 @@ class MyCardStore(context: Context) {
                 recentColors = o.optJSONArray("recentColors")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
                 brandIcons = o.optBoolean("brandIcons", false),
                 bannerPath = o.optString("bannerPath"), bannerOpacity = o.optInt("bannerOpacity", 100),
+                layout = o.optJSONArray("layout")?.let { a ->
+                    (0 until a.length()).mapNotNull { i ->
+                        a.optJSONObject(i)?.let { p -> MyPlace(p.optString("key"), p.optDouble("x", 0.0).toFloat(), p.optDouble("y", 0.0).toFloat(), p.optDouble("size", 1.0).toFloat()) }
+                    }
+                }.orEmpty(),
             )
         }
     }

@@ -48,10 +48,18 @@ class LabelStore(private val context: Context) {
     var stages by mutableStateOf(readStages())
         private set
 
+    /** Cold, warm and hot: what the owner starts with (renamed, recoloured or removed like any tag). */
+    private fun defaultTags(): List<LabelTag> = listOf(
+        LabelTag("Cold", 0xFF1E88E5.toInt()),
+        LabelTag("Warm", 0xFFFB8C00.toInt()),
+        LabelTag("Hot", 0xFFE53935.toInt()),
+    )
+
     private fun readTags(): List<LabelTag> = runCatching {
-        val arr = JSONArray(prefs.getString("tags", "[]"))
+        val raw = prefs.getString("tags", null) ?: return@runCatching defaultTags()
+        val arr = JSONArray(raw)
         (0 until arr.length()).map { i -> arr.getJSONObject(i).let { LabelTag(it.getString("n"), it.optInt("c", 0)) } }
-    }.getOrDefault(emptyList())
+    }.getOrDefault(defaultTags())
 
     private fun readStages(): List<LabelStage> = runCatching {
         val raw = prefs.getString("stages", null) ?: return@runCatching defaultStages()

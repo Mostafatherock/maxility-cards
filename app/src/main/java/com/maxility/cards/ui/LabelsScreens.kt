@@ -112,7 +112,7 @@ fun LabelsEditorDialog(stages: Boolean, onDismiss: () -> Unit) {
     var editing by remember { mutableStateOf<String?>(null) }
     var newName by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
-    val title = stringResource(if (stages) R.string.labels_stages_title else R.string.labels_tags_title)
+    val title = stringResource(if (stages) R.string.settings_tags_stages else R.string.settings_tags_tags)
     val existsText = stringResource(R.string.labels_exists)
 
     AlertDialog(
