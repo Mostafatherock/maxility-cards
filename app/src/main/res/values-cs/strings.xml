@@ -693,4 +693,11 @@
     <string name="stats_score_staged">With a stage</string>
     <string name="stats_show_cards">Show cards</string>
     <string name="stats_no_cards_day">No cards that day</string>
+    <string name="my_card_edit_info">Edit info</string>
+    <string name="my_card_edit_layout_short">Edit layout</string>
+    <string name="show_card_full_screen">Show card full screen</string>
+    <string name="my_card_rotate">Rotate</string>
+    <string name="my_card_edit_value">Edit</string>
+    <string name="my_card_not_set">Not set</string>
+    <string name="photo_size_needs_photo">Add a photo to resize it</string>
 </resources>

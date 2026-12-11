@@ -41,6 +41,18 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Slider
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.OpenWith
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material3.Switch
 import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Check
@@ -129,6 +141,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
     var sharing by remember { mutableStateOf(false) }
     var signature by remember { mutableStateOf(false) }
     var layouting by remember { mutableStateOf(false) }
+    var fullScreenCard by remember { mutableStateOf(false) }
     val card = store.card
 
     Scaffold(
@@ -137,7 +150,18 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.my_card)) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
                 actions = {
-                    if (!editing) IconButton(onClick = { editing = true }) { Icon(Icons.Filled.Edit, stringResource(R.string.edit_my_card)) }
+                    if (!editing) {
+                        FilledTonalButton(onClick = { editing = true }, contentPadding = PaddingValues(horizontal = 10.dp), modifier = Modifier.height(36.dp)) {
+                            Icon(Icons.Filled.Badge, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp))
+                            Text(stringResource(R.string.my_card_edit_info), style = MaterialTheme.typography.labelMedium)
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        FilledTonalButton(onClick = { layouting = true }, contentPadding = PaddingValues(horizontal = 10.dp), modifier = Modifier.height(36.dp)) {
+                            Icon(Icons.Filled.OpenWith, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp))
+                            Text(stringResource(R.string.my_card_edit_layout_short), style = MaterialTheme.typography.labelMedium)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                    }
                 },
             )
         },
@@ -156,8 +180,24 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 MyCardView(card)
-                TextButton(onClick = { layouting = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.my_card_edit_layout))
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Button(
+                        onClick = { fullScreenCard = true },
+                        modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp),
+                    ) {
+                        Icon(Icons.Filled.Fullscreen, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.show_card_full_screen), style = MaterialTheme.typography.labelLarge, maxLines = 2, textAlign = TextAlign.Center)
+                    }
+                    if (card.qrVisible) Button(
+                        onClick = { fullScreenQr = true },
+                        modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp),
+                    ) {
+                        Icon(Icons.Filled.QrCode2, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.show_qr_full_screen), style = MaterialTheme.typography.labelLarge, maxLines = 2, textAlign = TextAlign.Center)
+                    }
                 }
                 Spacer(Modifier.height(12.dp))
                 if (card.qrVisible) {
@@ -170,15 +210,6 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
                     Text(stringResource(R.string.scan_to_save), color = MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(12.dp))
-                if (card.qrVisible) Button(
-                    onClick = { fullScreenQr = true },
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                    shape = RoundedCornerShape(28.dp),
-                ) {
-                    Icon(Icons.Filled.QrCode2, null); Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.show_qr_full_screen), style = MaterialTheme.typography.titleMedium)
-                }
-                Spacer(Modifier.height(10.dp))
                 OutlinedButton(onClick = { sharing = true }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp)) {
                     Icon(Icons.Filled.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share_my_card))
                 }
@@ -189,6 +220,7 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
             if (sharing) ShareMyCardScreen(card) { sharing = false }
             if (signature) EmailSignatureScreen(card) { signature = false }
             if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
+            if (fullScreenCard) FullScreenCard(card) { fullScreenCard = false }
             if (layouting) MyCardLayoutEditor(card, onSave = { places ->
                 store.save(card.copy(layout = places)); layouting = false
             }, onClose = { layouting = false })
@@ -350,36 +382,6 @@ private fun FullScreenQr(card: MyCard, onClose: () -> Unit) {
     }
 }
 
-/** Show/hide the QR and make it smaller or bigger (25–100% of the screen width). Remembered. */
-@Composable
-fun QrSizeControl(card: MyCard, onChange: (MyCard) -> Unit, onWhite: Boolean = false) {
-    val textColor = if (onWhite) Color.Black else MaterialTheme.colorScheme.onSurface
-    var size by remember(card.qrSize) { mutableStateOf(card.qrSize.coerceIn(25, 100).toFloat()) }
-    Column(Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.show_qr), color = textColor, modifier = Modifier.weight(1f))
-            Switch(checked = card.qrVisible, onCheckedChange = { onChange(card.copy(qrVisible = it)) })
-        }
-        if (card.qrVisible) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.qr_size), color = textColor)
-                Spacer(Modifier.width(8.dp))
-                IconButton(onClick = { size = (size - 10f).coerceAtLeast(25f); onChange(card.copy(qrSize = size.toInt())) }) {
-                    Icon(Icons.Filled.Remove, stringResource(R.string.smaller), tint = textColor)
-                }
-                Slider(
-                    value = size, onValueChange = { size = it }, valueRange = 25f..100f,
-                    onValueChangeFinished = { onChange(card.copy(qrSize = size.toInt())) },
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(onClick = { size = (size + 10f).coerceAtMost(100f); onChange(card.copy(qrSize = size.toInt())) }) {
-                    Icon(Icons.Filled.Add, stringResource(R.string.bigger), tint = textColor)
-                }
-            }
-        }
-    }
-}
-
 @Composable
 private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -> Unit, onCancel: (() -> Unit)?) {
     val context = LocalContext.current
@@ -441,7 +443,28 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         }
         BannerEditor(c) { c = it }
         // QR code and icon style (moved here from Settings, 4 Dec).
-        QrSizeControl(c, onChange = { c = it })
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.myfield_photo_size), style = MaterialTheme.typography.labelLarge)
+                Slider(
+                    value = c.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { c = c.copy(photoSize = it.toInt()) },
+                    valueRange = 60f..160f, enabled = c.photoPath.isNotEmpty(),
+                )
+                if (c.photoPath.isEmpty()) Text(stringResource(R.string.photo_size_needs_photo), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.show_qr), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    Switch(checked = c.qrVisible, onCheckedChange = { c = c.copy(qrVisible = it) })
+                }
+                Text(stringResource(R.string.qr_size), style = MaterialTheme.typography.labelLarge)
+                Slider(
+                    value = c.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { c = c.copy(qrSize = it.toInt()) },
+                    valueRange = 25f..100f, enabled = c.qrVisible,
+                )
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.settings_my_card_icons), style = MaterialTheme.typography.bodyLarge)
@@ -460,21 +483,20 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         var changing by remember { mutableStateOf<Int?>(null) }
         var adding by remember { mutableStateOf(false) }
         c.extra.forEachIndexed { i, f ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { changing = i }) {
-                    Icon(fieldIcon(f.type), stringResource(R.string.myfield_change_type), Modifier.size(22.dp),
-                        tint = if (c.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()).let { if (f.type == MyFieldType.SNAPCHAT) Color(0xFF14161C) else it } else MaterialTheme.colorScheme.primary)
-                }
-                OutlinedTextField(
-                    value = f.value, onValueChange = { v -> c = c.copy(extra = c.extra.toMutableList().also { it[i] = f.copy(value = v) }) },
-                    label = { Text(fieldLabel(f.type)) }, singleLine = f.type != MyFieldType.ADDRESS,
-                    minLines = if (f.type == MyFieldType.ADDRESS) 2 else 1,
-                    keyboardOptions = KeyboardOptions(keyboardType = keyboardFor(f.type)), modifier = Modifier.weight(1f),
-                )
-                IconButton(onClick = { c = c.copy(extra = c.extra.toMutableList().also { it.removeAt(i) }) }) {
-                    Icon(Icons.Filled.Close, stringResource(R.string.myfield_remove))
-                }
-            }
+            InfoRow(
+                label = fieldLabel(f.type), value = f.value, keyboard = keyboardFor(f.type),
+                singleLine = f.type != MyFieldType.ADDRESS,
+                trailing = {
+                    IconButton(onClick = { changing = i }) {
+                        Icon(fieldIcon(f.type), stringResource(R.string.myfield_change_type), Modifier.size(22.dp),
+                            tint = if (c.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()).let { if (f.type == MyFieldType.SNAPCHAT) Color(0xFF14161C) else it } else MaterialTheme.colorScheme.primary)
+                    }
+                    IconButton(onClick = { c = c.copy(extra = c.extra.toMutableList().also { it.removeAt(i) }) }) {
+                        Icon(Icons.Filled.Close, stringResource(R.string.myfield_remove))
+                    }
+                },
+                onChange = { v -> c = c.copy(extra = c.extra.toMutableList().also { it[i] = f.copy(value = v) }) },
+            )
         }
         OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_field))
@@ -485,16 +507,8 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
                 c = c.copy(extra = c.extra.toMutableList().also { it[i] = it[i].copy(type = t) }); changing = null
             }
         }
-        OutlinedTextField(
-            value = c.services, onValueChange = { c = c.copy(services = it) },
-            label = { Text(stringResource(R.string.col_services)) },
-            supportingText = { Text(stringResource(R.string.myfield_services_hint)) },
-            minLines = 3, modifier = Modifier.fillMaxWidth(),
-        )
-        if (c.photoPath.isNotEmpty()) {
-            Text(stringResource(R.string.myfield_photo_size), style = MaterialTheme.typography.labelLarge)
-            Slider(value = c.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { c = c.copy(photoSize = it.toInt()) }, valueRange = 60f..160f)
-        }
+        InfoRow(label = stringResource(R.string.col_services), value = c.services, singleLine = false) { c = c.copy(services = it) }
+        Text(stringResource(R.string.myfield_services_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         Button(
             onClick = { onSave(c.copy(name = c.name.trim())) },
@@ -542,10 +556,90 @@ private fun ColourButton(label: String, color: Color?, modifier: Modifier = Modi
 
 @Composable
 private fun F(label: String, value: String, keyboard: KeyboardType = KeyboardType.Text, onChange: (String) -> Unit) {
-    OutlinedTextField(
-        value = value, onValueChange = onChange, label = { Text(label) }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard), modifier = Modifier.fillMaxWidth(),
-    )
+    InfoRow(label, value, keyboard, singleLine = true, onChange = onChange)
+}
+
+/**
+ * One line of the card's information, like a phone settings list: the name small above the value,
+ * a pencil on the right that opens the edit box, and an optional extra button (trailing).
+ */
+@Composable
+private fun InfoRow(
+    label: String,
+    value: String,
+    keyboard: KeyboardType = KeyboardType.Text,
+    singleLine: Boolean = true,
+    trailing: (@Composable () -> Unit)? = null,
+    onChange: (String) -> Unit,
+) {
+    var editingValue by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    value.ifBlank { stringResource(R.string.my_card_not_set) },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = if (value.isBlank()) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                    maxLines = if (singleLine) 1 else 3, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            IconButton(onClick = { editingValue = true }) { Icon(Icons.Filled.Edit, stringResource(R.string.my_card_edit_value)) }
+            trailing?.invoke()
+        }
+        HorizontalDivider()
+    }
+    if (editingValue) {
+        var draft by remember { mutableStateOf(value) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { editingValue = false },
+            title = { Text(label) },
+            text = {
+                OutlinedTextField(
+                    value = draft, onValueChange = { draft = it }, singleLine = singleLine,
+                    minLines = if (singleLine) 1 else 3, keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = { TextButton(onClick = { onChange(draft); editingValue = false }) { Text(stringResource(R.string.done)) } },
+            dismissButton = { TextButton(onClick = { editingValue = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+/** The card full screen at full brightness; the rotate icon turns it sideways. */
+@Composable
+private fun FullScreenCard(card: MyCard, onClose: () -> Unit) {
+    var landscape by remember { mutableStateOf(false) }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        DisposableEffect(window) {
+            val attrs = window?.attributes
+            val old = attrs?.screenBrightness
+            attrs?.let { it.screenBrightness = 1f; window.attributes = it }
+            onDispose { attrs?.let { it.screenBrightness = old ?: -1f; window.attributes = it } }
+        }
+        val density = LocalDensity.current
+        var natural by remember { mutableStateOf(IntSize.Zero) }
+        Box(Modifier.fillMaxSize().background(Color.White)) {
+            BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
+                val cardWidth = if (landscape) maxHeight else maxWidth
+                val boxW = with(density) { maxWidth.toPx() }
+                val boxH = with(density) { maxHeight.toPx() }
+                // Sideways, the card is scaled down if it would not fit the screen.
+                val scale = if (!landscape || natural.width == 0 || natural.height == 0) 1f
+                    else minOf(boxW / natural.height, boxH / natural.width)
+                Box(
+                    Modifier.width(cardWidth).onSizeChanged { natural = it }
+                        .graphicsLayer { rotationZ = if (landscape) 90f else 0f; scaleX = scale; scaleY = scale },
+                ) { MyCardView(card) }
+            }
+            IconButton(onClick = { landscape = !landscape }, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
+                Icon(Icons.Filled.ScreenRotation, stringResource(R.string.my_card_rotate))
+            }
+            TextButton(onClick = onClose, modifier = Modifier.align(Alignment.BottomCenter).padding(8.dp)) { Text(stringResource(R.string.close)) }
+        }
+    }
 }
 
 // --- Sharing --------------------------------------------------------------------------
