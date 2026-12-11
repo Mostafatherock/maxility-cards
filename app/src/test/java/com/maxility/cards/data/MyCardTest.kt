@@ -43,7 +43,10 @@ class MyCardTest {
 
     @Test
     fun savedCardReadsBack() {
-        assertEquals(me, MyCardStore.fromJson(MyCardStore.toJson(me)))
+        val back = MyCardStore.fromJson(MyCardStore.toJson(me))
+        assertEquals(me.extra, back.extra)
+        assertEquals(me.fullOrder(), back.order)
+        assertEquals(me.copy(order = back.order), back)
     }
 
     /** Cards saved by the first version: fixed social fields, and Services kept in "address". */
@@ -55,8 +58,8 @@ class MyCardTest {
         val c = MyCardStore.fromJson(old)
         assertEquals("Design, print", c.services)
         assertEquals(
-            listOf(MyField(MyFieldType.PHONE, "+1 666"), MyField(MyFieldType.LINKEDIN, "ana"), MyField(MyFieldType.YOUTUBE, "anachannel")),
-            c.extra,
+            listOf(MyFieldType.PHONE to "+1 666", MyFieldType.LINKEDIN to "ana", MyFieldType.YOUTUBE to "anachannel"),
+            c.extra.map { it.type to it.value },
         )
     }
 
@@ -72,5 +75,17 @@ class MyCardTest {
         val px = IntArray(size * size) { i -> if (m[i % size, i / size]) 0xFF000000.toInt() else 0xFFFFFFFF.toInt() }
         val decoded = QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(size, size, px)))).text
         assertEquals(text, decoded)
+    }
+
+    /** An extra phone number takes part in the order: it moves up past "mobile" and the order survives a save. */
+    @Test
+    fun extraFieldsMoveWithMainFields() {
+        val phone2 = MyField(MyFieldType.PHONE, "+1 666")
+        val c = me.copy(extra = me.extra + phone2)
+        // Enough presses of the up arrow to take it to the top; it must then be above mobile.
+        val moved = (1..30).fold(c) { card, _ -> card.moved(phone2.id, -1) }
+        val order = moved.fullOrder()
+        assertTrue("phone should sit above mobile: $order", order.indexOf(phone2.id) < order.indexOf("mobile"))
+        assertEquals(order, MyCardStore.fromJson(MyCardStore.toJson(moved)).fullOrder())
     }
 }

@@ -158,7 +158,7 @@ internal fun FreeCard(
             if (selected == key) m = m.background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
             val room = (maxWidth * (1f - p.x)).coerceAtLeast(120.dp)
             when (key) {
-                "photo" -> MyPhoto(card, 76.dp * (card.photoSize.coerceIn(60, 160) / 100f), m)
+                "photo" -> MyPhoto(card, 76.dp * (card.photoSize.coerceIn(60, 100) / 100f), m)
                 "name" -> Text(
                     card.name.ifEmpty { "—" }, color = ink,
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp * p.size),
@@ -210,7 +210,7 @@ internal data class LayoutStep(val places: List<MyPlace>, val photo: Int)
 @Composable
 internal fun MyCardLayoutEditor(card: MyCard, onSave: (List<MyPlace>, Int) -> Unit, onClose: () -> Unit) {
     var places by remember { mutableStateOf(card.layout.ifEmpty { standardPlaces(card) }) }
-    var photo by remember { mutableStateOf(card.photoSize.coerceIn(60, 160)) }
+    var photo by remember { mutableStateOf(card.photoSize.coerceIn(60, 100)) }
     val history = remember { mutableStateListOf<LayoutStep>() }
     var selected by remember { mutableStateOf("name") }
     var confirm by remember { mutableStateOf<String?>(null) }
@@ -260,7 +260,7 @@ internal fun MyCardLayoutEditor(card: MyCard, onSave: (List<MyPlace>, Int) -> Un
                         photo = v.toInt()
                     },
                     onValueChangeFinished = { sliding = false },
-                    valueRange = 60f..160f,
+                    valueRange = 60f..100f,
                 )
             } else {
                 val current = placeOf(places, selected)

@@ -271,23 +271,24 @@ internal fun MyCardView(card: MyCard) {
                 }
                 if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
                     Spacer(Modifier.width(16.dp))
-                    MyPhoto(card, 76.dp * (card.photoSize.coerceIn(60, 160) / 100f), Modifier.border(3.dp, onMain.copy(alpha = 0.9f), CircleShape))
+                    MyPhoto(card, 76.dp * (card.photoSize.coerceIn(60, 100) / 100f), Modifier.border(3.dp, onMain.copy(alpha = 0.9f), CircleShape))
                 }
             }
         }
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            card.orderedCore().filter { it in CONTACT_KEYS }.forEach { key ->
+            // Every item in the user's order: main fields and extra fields (phones, emails, social, …) together.
+            card.fullOrder().forEach { key ->
                 when (key) {
-                    "mobile" -> { InfoLine(rememberVector(Icons.Filled.PhoneAndroid), card.mobile, accent); card.fields(MyFieldType.PHONE).forEach { InfoLine(rememberVector(Icons.Filled.Phone), it.value, accent) } }
-                    "email" -> { InfoLine(rememberVector(Icons.Filled.Email), card.email, accent); card.fields(MyFieldType.EMAIL).forEach { InfoLine(rememberVector(Icons.Filled.Email), it.value, accent) } }
-                    "website" -> { InfoLine(rememberVector(Icons.Filled.Language), card.website, accent); card.fields(MyFieldType.WEBSITE).forEach { InfoLine(rememberVector(Icons.Filled.Language), it.value, accent) } }
+                    "mobile" -> InfoLine(rememberVector(Icons.Filled.PhoneAndroid), card.mobile, accent)
+                    "email" -> InfoLine(rememberVector(Icons.Filled.Email), card.email, accent)
+                    "website" -> InfoLine(rememberVector(Icons.Filled.Language), card.website, accent)
                     "services" -> InfoLine(rememberVector(Icons.Filled.Work), card.services, accent)
+                    "name", "title", "company" -> Unit
+                    else -> card.extraById(key)?.takeIf { it.value.isNotBlank() }?.let { f ->
+                        val tint = if (card.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()) else accent
+                        InfoLine(fieldIcon(f.type), f.value, tint)
+                    }
                 }
-            }
-            card.fields(MyFieldType.ADDRESS).forEach { InfoLine(rememberVector(Icons.Filled.LocationOn), it.value, accent) }
-            card.extra.filter { it.value.isNotBlank() && (it.type.isSocial || it.type == MyFieldType.LINK) }.forEach {
-                val tint = if (card.brandIcons && it.type.isSocial) Color(it.type.brand.toInt()) else accent
-                InfoLine(fieldIcon(it.type), it.value, tint)
             }
         }
         }
@@ -457,7 +458,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         // QR code and icon style (moved here from Settings, 4 Dec).
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SizeTile(
-                title = stringResource(R.string.myfield_photo_size), value = "${c.photoSize.coerceIn(60, 160)}%",
+                title = stringResource(R.string.myfield_photo_size), value = "${c.photoSize.coerceIn(60, 100)}%",
                 enabled = c.photoPath.isNotEmpty(), modifier = Modifier.weight(1f),
             ) { sizing = "photo" }
             SizeTile(
@@ -475,34 +476,22 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
             androidx.compose.material3.Switch(checked = c.brandIcons, onCheckedChange = { c = c.copy(brandIcons = it) })
         }
         Text(stringResource(R.string.my_card_order_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val core = c.orderedCore()
-        core.forEachIndexed { index, key -> CoreRow(c, key, index, core.size) { c = it } }
-        // Fields added with "+ Add field": each shows its icon; the icon button changes the type, ✕ removes it.
-        var changing by remember { mutableStateOf<Int?>(null) }
+        // Every item in the user's order: main fields and extra fields share one list, so the arrows move anything.
+        var changing by remember { mutableStateOf<String?>(null) }
         var adding by remember { mutableStateOf(false) }
-        c.extra.forEachIndexed { i, f ->
-            InfoRow(
-                label = fieldLabel(f.type), value = f.value, keyboard = keyboardFor(f.type),
-                singleLine = f.type != MyFieldType.ADDRESS,
-                trailing = {
-                    IconButton(onClick = { changing = i }) {
-                        Icon(fieldIcon(f.type), stringResource(R.string.myfield_change_type), Modifier.size(22.dp),
-                            tint = if (c.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()).let { if (f.type == MyFieldType.SNAPCHAT) Color(0xFF14161C) else it } else MaterialTheme.colorScheme.primary)
-                    }
-                    IconButton(onClick = { c = c.copy(extra = c.extra.toMutableList().also { it.removeAt(i) }) }) {
-                        Icon(Icons.Filled.Close, stringResource(R.string.myfield_remove))
-                    }
-                },
-                onChange = { v -> c = c.copy(extra = c.extra.toMutableList().also { it[i] = f.copy(value = v) }) },
-            )
+        val all = c.fullOrder()
+        all.forEachIndexed { index, key ->
+            val f = c.extraById(key)
+            if (f == null) CoreRow(c, key, index, all.size) { c = it }
+            else ExtraRow(c, f, index, all.size, onChange = { c = it }, onChangeType = { changing = f.id })
         }
         OutlinedButton(onClick = { adding = true }, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_field))
         }
         if (adding) FieldTypeDialog(onDismiss = { adding = false }) { t -> c = c.copy(extra = c.extra + MyField(t, "")); adding = false }
-        changing?.let { i ->
+        changing?.let { id ->
             FieldTypeDialog(onDismiss = { changing = null }) { t ->
-                c = c.copy(extra = c.extra.toMutableList().also { it[i] = it[i].copy(type = t) }); changing = null
+                c = c.copy(extra = c.extra.map { if (it.id == id) it.copy(type = t) else it }); changing = null
             }
         }
         Spacer(Modifier.height(4.dp))
@@ -563,14 +552,14 @@ private fun SizeDialog(start: MyCard, kind: String, onDismiss: () -> Unit, onDon
                         .clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp),
                 )
             }
-            val value = if (isQr) draft.qrSize.coerceIn(25, 100) else draft.photoSize.coerceIn(60, 160)
+            val value = if (isQr) draft.qrSize.coerceIn(25, 100) else draft.photoSize.coerceIn(60, 100)
             Text("$value%", style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             if (isQr) Slider(
                 value = draft.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { draft = draft.copy(qrSize = it.toInt()) },
                 valueRange = 25f..100f, enabled = draft.qrVisible,
             ) else Slider(
-                value = draft.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { draft = draft.copy(photoSize = it.toInt()) },
-                valueRange = 60f..160f,
+                value = draft.photoSize.coerceIn(60, 100).toFloat(), onValueChange = { draft = draft.copy(photoSize = it.toInt()) },
+                valueRange = 60f..100f,
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
@@ -581,6 +570,31 @@ private fun SizeDialog(start: MyCard, kind: String, onDismiss: () -> Unit, onDon
 }
 
 /** One main field on Edit info: a settings-style row with arrows to move it up or down. */
+/** One extra field on Edit info: arrows to move it among all the items, its type, and ✕ to remove it. */
+@Composable
+private fun ExtraRow(c: MyCard, f: MyField, index: Int, count: Int, onChange: (MyCard) -> Unit, onChangeType: () -> Unit) {
+    InfoRow(
+        label = fieldLabel(f.type), value = f.value, keyboard = keyboardFor(f.type),
+        singleLine = f.type != MyFieldType.ADDRESS,
+        trailing = {
+            IconButton(onClick = { onChange(c.moved(f.id, -1)) }, enabled = index > 0) {
+                Icon(Icons.Filled.ArrowUpward, stringResource(R.string.my_card_move_up))
+            }
+            IconButton(onClick = { onChange(c.moved(f.id, 1)) }, enabled = index < count - 1) {
+                Icon(Icons.Filled.ArrowDownward, stringResource(R.string.my_card_move_down))
+            }
+            IconButton(onClick = onChangeType) {
+                Icon(fieldIcon(f.type), stringResource(R.string.myfield_change_type), Modifier.size(22.dp),
+                    tint = if (c.brandIcons && f.type.isSocial) Color(f.type.brand.toInt()).let { if (f.type == MyFieldType.SNAPCHAT) Color(0xFF14161C) else it } else MaterialTheme.colorScheme.primary)
+            }
+            IconButton(onClick = { onChange(c.copy(extra = c.extra.filter { it.id != f.id })) }) {
+                Icon(Icons.Filled.Close, stringResource(R.string.myfield_remove))
+            }
+        },
+        onChange = { v -> onChange(c.copy(extra = c.extra.map { if (it.id == f.id) it.copy(value = v) else it })) },
+    )
+}
+
 @Composable
 private fun CoreRow(c: MyCard, key: String, index: Int, count: Int, onChange: (MyCard) -> Unit) {
     val label = stringResource(

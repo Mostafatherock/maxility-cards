@@ -27,7 +27,10 @@ enum class MyFieldType(val base: String = "", val brand: Long = 0, val vcardType
     val isSocial get() = base.isNotEmpty()
 }
 
-data class MyField(val type: MyFieldType, val value: String)
+/** A stable id, so the order of My card can refer to an extra field even after others are removed. */
+fun newFieldId(): String = java.util.UUID.randomUUID().toString()
+
+data class MyField(val type: MyFieldType, val value: String, val id: String = newFieldId())
 
 /**
  * Where one item sits on the card's header when the user has moved things (My card → Edit layout).
@@ -53,7 +56,7 @@ data class MyCard(
     /** Fields added with "+ Add field": more phones / emails, address, social profiles, other links. */
     val extra: List<MyField> = emptyList(),
     val photoPath: String = "",
-    /** Photo size on the card, % of the normal size (60–160). */
+    /** Photo size on the card, % of the normal size (60–100; the photo is never larger than the standard size). */
     val photoSize: Int = 100,
     /** QR size as % of the screen width (25–100), and whether it's shown at all. */
     val qrSize: Int = 70,
@@ -79,7 +82,19 @@ data class MyCard(
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
 
     /** The main fields in the user's order; any missing key is added at the end. */
-    fun orderedCore(): List<String> = order.filter { it in CORE_ORDER }.distinct() + CORE_ORDER.filter { it !in order }
+    fun orderedCore(): List<String> = fullOrder().filter { it in CORE_ORDER }
+
+    /**
+     * Every item on My card in the user's order: main fields by key ("name", "mobile", …) and extra fields by
+     * [MyField.id]. Items that are not in the saved order yet (new ones) go at the end.
+     */
+    fun fullOrder(): List<String> {
+        val ids = extra.map { it.id }
+        val kept = order.filter { it in CORE_ORDER || it in ids }.distinct()
+        return kept + CORE_ORDER.filter { it !in kept } + ids.filter { it !in kept }
+    }
+
+    fun extraById(id: String): MyField? = extra.firstOrNull { it.id == id }
 
     fun coreValue(key: String): String = when (key) {
         "name" -> name; "title" -> title; "company" -> company; "mobile" -> mobile
@@ -93,7 +108,7 @@ data class MyCard(
 
     /** Moves one main field up (-1) or down (+1) in the order. */
     fun moved(key: String, delta: Int): MyCard {
-        val o = orderedCore().toMutableList(); val i = o.indexOf(key); val j = i + delta
+        val o = fullOrder().toMutableList(); val i = o.indexOf(key); val j = i + delta
         if (i >= 0 && j in o.indices) { o.removeAt(i); o.add(j, key) }
         return copy(order = o)
     }
@@ -161,13 +176,13 @@ class MyCardStore(context: Context) {
             .put("v", 2)
             .put("name", c.name).put("title", c.title).put("company", c.company)
             .put("mobile", c.mobile).put("email", c.email).put("website", c.website).put("services", c.services)
-            .put("extra", JSONArray(c.extra.map { JSONObject().put("type", it.type.name).put("value", it.value) }))
+            .put("extra", JSONArray(c.extra.map { JSONObject().put("type", it.type.name).put("value", it.value).put("id", it.id) }))
             .put("photoPath", c.photoPath).put("photoSize", c.photoSize)
             .put("qrSize", c.qrSize).put("qrVisible", c.qrVisible).put("theme", c.theme)
             .put("color", c.color).put("accent", c.accent).put("recentColors", JSONArray(c.recentColors))
             .put("brandIcons", c.brandIcons)
             .put("bannerPath", c.bannerPath).put("bannerOpacity", c.bannerOpacity)
-            .put("order", JSONArray(c.orderedCore()))
+            .put("order", JSONArray(c.fullOrder()))
             .put("layout", JSONArray(c.layout.map {
                 JSONObject().put("key", it.key).put("x", it.x.toDouble()).put("y", it.y.toDouble()).put("size", it.size.toDouble())
             }))
@@ -181,7 +196,7 @@ class MyCardStore(context: Context) {
                 if (a != null) for (i in 0 until a.length()) {
                     val f = a.optJSONObject(i) ?: continue
                     val type = MyFieldType.entries.firstOrNull { it.name == f.optString("type") } ?: continue
-                    extra += MyField(type, f.optString("value"))
+                    extra += MyField(type, f.optString("value"), f.optString("id").ifEmpty { "x$i" })
                 }
                 services = o.optString("services")
             } else {
@@ -196,7 +211,7 @@ class MyCardStore(context: Context) {
                 name = o.optString("name"), title = o.optString("title"), company = o.optString("company"),
                 mobile = o.optString("mobile"), email = o.optString("email"), website = o.optString("website"),
                 services = services, extra = extra,
-                photoPath = o.optString("photoPath"), photoSize = o.optInt("photoSize", 100),
+                photoPath = o.optString("photoPath"), photoSize = o.optInt("photoSize", 100).coerceIn(60, 100),
                 qrSize = o.optInt("qrSize", 70), qrVisible = o.optBoolean("qrVisible", true), theme = o.optInt("theme"),
                 color = o.optLong("color"), accent = o.optLong("accent"),
                 recentColors = o.optJSONArray("recentColors")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
