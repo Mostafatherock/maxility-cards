@@ -168,10 +168,10 @@ fun SettingsScreen(
             // Tags: the user's stages and tags (cold / warm / hot to start), each with its own colour
             SettingsSectionTitle(stringResource(R.string.settings_section_tags), stringResource(R.string.help_tags))
             SectionBox {
-                SettingsRow(Icons.Filled.Layers, stringResource(R.string.settings_tags_stages),
-                    "${MaxilityApp.instance.labels.stages.size}", onClick = { dialog = "labels_stages" })
-                SettingsRow(Icons.Filled.LocalOffer, stringResource(R.string.settings_tags_tags),
-                    "${MaxilityApp.instance.labels.tags.size}", divider = true, onClick = { dialog = "labels_tags" })
+                SettingsRow(Icons.Filled.Layers, stringResource(R.string.settings_tags_stages), onClick = { dialog = "labels_stages" },
+                    trailing = { CountBadge(MaxilityApp.instance.labels.stages.size) })
+                SettingsRow(Icons.Filled.LocalOffer, stringResource(R.string.settings_tags_tags), divider = true, onClick = { dialog = "labels_tags" },
+                    trailing = { CountBadge(MaxilityApp.instance.labels.tags.size) })
             }
 
             // Scanning
@@ -530,4 +530,10 @@ private fun CountryPicker(current: String, onDismiss: () -> Unit, onPick: (Strin
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** The number of items in a settings row, shown on the right of the row. */
+@Composable
+private fun CountBadge(count: Int) {
+    Text("$count", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

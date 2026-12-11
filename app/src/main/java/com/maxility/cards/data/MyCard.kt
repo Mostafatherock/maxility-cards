@@ -36,6 +36,9 @@ data class MyField(val type: MyFieldType, val value: String)
  */
 data class MyPlace(val key: String, val x: Float, val y: Float, val size: Float = 1f)
 
+/** The main information the user can put in order (Edit info list and the card). */
+val CORE_ORDER = listOf("name", "title", "company", "mobile", "email", "website", "services")
+
 /** The user's own digital business card. */
 data class MyCard(
     val name: String = "",
@@ -70,8 +73,30 @@ data class MyCard(
     val bannerOpacity: Int = 100,
     /** Custom positions for the header items; empty = the standard layout. */
     val layout: List<MyPlace> = emptyList(),
+    /** Order of the main information (see [CORE_ORDER]). */
+    val order: List<String> = CORE_ORDER,
 ) {
     val isEmpty get() = name.isBlank() && company.isBlank() && mobile.isBlank() && email.isBlank()
+
+    /** The main fields in the user's order; any missing key is added at the end. */
+    fun orderedCore(): List<String> = order.filter { it in CORE_ORDER }.distinct() + CORE_ORDER.filter { it !in order }
+
+    fun coreValue(key: String): String = when (key) {
+        "name" -> name; "title" -> title; "company" -> company; "mobile" -> mobile
+        "email" -> email; "website" -> website; "services" -> services; else -> ""
+    }
+
+    fun withCore(key: String, v: String): MyCard = when (key) {
+        "name" -> copy(name = v); "title" -> copy(title = v); "company" -> copy(company = v); "mobile" -> copy(mobile = v)
+        "email" -> copy(email = v); "website" -> copy(website = v); "services" -> copy(services = v); else -> this
+    }
+
+    /** Moves one main field up (-1) or down (+1) in the order. */
+    fun moved(key: String, delta: Int): MyCard {
+        val o = orderedCore().toMutableList(); val i = o.indexOf(key); val j = i + delta
+        if (i >= 0 && j in o.indices) { o.removeAt(i); o.add(j, key) }
+        return copy(order = o)
+    }
 
     fun fields(type: MyFieldType) = extra.filter { it.type == type && it.value.isNotBlank() }
 
@@ -142,6 +167,7 @@ class MyCardStore(context: Context) {
             .put("color", c.color).put("accent", c.accent).put("recentColors", JSONArray(c.recentColors))
             .put("brandIcons", c.brandIcons)
             .put("bannerPath", c.bannerPath).put("bannerOpacity", c.bannerOpacity)
+            .put("order", JSONArray(c.orderedCore()))
             .put("layout", JSONArray(c.layout.map {
                 JSONObject().put("key", it.key).put("x", it.x.toDouble()).put("y", it.y.toDouble()).put("size", it.size.toDouble())
             }))
@@ -176,6 +202,7 @@ class MyCardStore(context: Context) {
                 recentColors = o.optJSONArray("recentColors")?.let { a -> (0 until a.length()).map { a.optLong(it) } }.orEmpty(),
                 brandIcons = o.optBoolean("brandIcons", false),
                 bannerPath = o.optString("bannerPath"), bannerOpacity = o.optInt("bannerOpacity", 100),
+                order = o.optJSONArray("order")?.let { a -> (0 until a.length()).map { a.optString(it) } }?.takeIf { it.isNotEmpty() } ?: CORE_ORDER,
                 layout = o.optJSONArray("layout")?.let { a ->
                     (0 until a.length()).mapNotNull { i ->
                         a.optJSONObject(i)?.let { p -> MyPlace(p.optString("key"), p.optDouble("x", 0.0).toFloat(), p.optDouble("y", 0.0).toFloat(), p.optDouble("size", 1.0).toFloat()) }

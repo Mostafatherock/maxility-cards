@@ -700,4 +700,15 @@
     <string name="my_card_edit_value">Edit</string>
     <string name="my_card_not_set">Not set</string>
     <string name="photo_size_needs_photo">Add a photo to resize it</string>
+    <string name="my_card_undo">Undo</string>
+    <string name="my_card_reset">Reset</string>
+    <string name="my_card_confirm_save">Are you sure you want to save?</string>
+    <string name="my_card_confirm_reset">Are you sure you want to reset the layout to the standard one?</string>
+    <string name="my_card_yes">Yes</string>
+    <string name="my_card_no">No</string>
+    <string name="my_card_move_up">Move up</string>
+    <string name="my_card_move_down">Move down</string>
+    <string name="my_card_order_hint">Use the arrows to change the order. The card follows the same order.</string>
+    <string name="my_card_photo_size_title">Photo size</string>
+    <string name="my_card_qr_size_title">QR code size</string>
 </resources>

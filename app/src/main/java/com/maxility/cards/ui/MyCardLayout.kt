@@ -28,6 +28,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.Button
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -137,32 +141,45 @@ internal fun FreeHeader(
 }
 
 /**
- * Edit layout: drag each item on the card, pick one to change its size, then save. "Standard layout"
- * puts everything back the way the app draws it by default.
+ * Edit layout: drag each item on the card and pick one to change its size. Undo goes back one step
+ * (one move or resize at a time); Reset puts the standard layout back. Save and Reset ask Yes / No first.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MyCardLayoutEditor(card: MyCard, onSave: (List<MyPlace>) -> Unit, onClose: () -> Unit) {
     var places by remember { mutableStateOf(card.layout.ifEmpty { standardPlaces(card) }) }
+    val history = remember { mutableStateListOf<List<MyPlace>>() }
     var selected by remember { mutableStateOf("name") }
+    var confirm by remember { mutableStateOf<String?>(null) }
+    var sliding by remember { mutableStateOf(false) }
     val main = card.mainColor()
     val onMain = card.headerText()
+
+    // Keep the layout as it was before a change, so Undo can return to it (no repeats).
+    fun keepStep() { if (history.lastOrNull() != places) history.add(places) }
+    fun undo() {
+        while (history.isNotEmpty() && history.last() == places) history.removeAt(history.lastIndex)
+        if (history.isNotEmpty()) places = history.removeAt(history.lastIndex)
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.my_card_layout_title)) },
                 navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cancel)) } },
-                actions = { TextButton(onClick = { onSave(places) }) { Text(stringResource(R.string.save)) } },
             )
         },
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+        ) {
             Text(stringResource(R.string.my_card_layout_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             androidx.compose.material3.Card(shape = RoundedCornerShape(16.dp)) {
                 Box(Modifier.fillMaxWidth().background(main)) {
                     FreeHeader(
                         card, onMain, places, Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                        selected = selected, onSelect = { selected = it },
+                        selected = selected, onSelect = { key -> keepStep(); selected = key },
                         onDrag = { key, x, y ->
                             places = places.map { if (it.key == key) it.copy(x = x.coerceIn(0f, 0.9f), y = y.coerceIn(0f, 0.85f)) else it }
                         },
@@ -174,13 +191,40 @@ internal fun MyCardLayoutEditor(card: MyCard, onSave: (List<MyPlace>) -> Unit, o
                 Text(stringResource(itemLabel(selected)) + " · " + stringResource(R.string.my_card_layout_size), style = MaterialTheme.typography.titleSmall)
                 Slider(
                     value = current.size,
-                    onValueChange = { v -> places = places.map { if (it.key == selected) it.copy(size = v) else it } },
+                    onValueChange = { v ->
+                        if (!sliding) { keepStep(); sliding = true }
+                        places = places.map { if (it.key == selected) it.copy(size = v) else it }
+                    },
+                    onValueChangeFinished = { sliding = false },
                     valueRange = 0.6f..1.6f,
                 )
             }
-            Spacer(Modifier.height(4.dp))
-            OutlinedButton(onClick = { places = standardPlaces(card) }) { Text(stringResource(R.string.my_card_layout_standard)) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = { undo() }, enabled = history.isNotEmpty(), modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.my_card_undo))
+                }
+                OutlinedButton(onClick = { confirm = "reset" }, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.my_card_reset))
+                }
+            }
+            Button(onClick = { confirm = "save" }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Text(stringResource(R.string.save))
+            }
         }
+    }
+
+    confirm?.let { what ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(stringResource(if (what == "save") R.string.my_card_confirm_save else R.string.my_card_confirm_reset)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (what == "save") onSave(places) else { keepStep(); places = standardPlaces(card) }
+                    confirm = null
+                }) { Text(stringResource(R.string.my_card_yes)) }
+            },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.my_card_no)) } },
+        )
     }
 }
 

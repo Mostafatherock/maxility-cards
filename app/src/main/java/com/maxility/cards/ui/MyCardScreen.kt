@@ -50,6 +50,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.OpenWith
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.ScreenRotation
@@ -125,6 +127,9 @@ import com.maxility.cards.util.Photos
 import com.maxility.cards.util.Qr
 import kotlinx.coroutines.launch
 import java.io.File
+
+/** Contact lines that follow the user's order on the card. */
+private val CONTACT_KEYS = listOf("mobile", "email", "website", "services")
 
 /** Card colour themes. The first one is the Maxility brand colour (update with maxility.com's exact colour). */
 val MyCardThemes = listOf(
@@ -256,9 +261,13 @@ internal fun MyCardView(card: MyCard) {
             if (card.layout.isNotEmpty()) FreeHeader(card, onMain, card.layout, Modifier.padding(horizontal = 20.dp, vertical = 16.dp))
             else Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(card.name, color = onMain, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
-                    if (card.title.isNotBlank()) Text(card.title, color = onMain.copy(alpha = 0.92f))
-                    if (card.company.isNotBlank()) Text(card.company, color = onMain.copy(alpha = 0.92f), fontWeight = FontWeight.SemiBold)
+                    card.orderedCore().filter { it == "name" || it == "title" || it == "company" }.forEach { key ->
+                        when (key) {
+                            "name" -> Text(card.name, color = onMain, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+                            "title" -> if (card.title.isNotBlank()) Text(card.title, color = onMain.copy(alpha = 0.92f))
+                            else -> if (card.company.isNotBlank()) Text(card.company, color = onMain.copy(alpha = 0.92f), fontWeight = FontWeight.SemiBold)
+                        }
+                    }
                 }
                 if (card.photoPath.isNotEmpty() && File(card.photoPath).exists()) {
                     Spacer(Modifier.width(16.dp))
@@ -267,18 +276,19 @@ internal fun MyCardView(card: MyCard) {
             }
         }
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            InfoLine(rememberVector(Icons.Filled.PhoneAndroid), card.mobile, accent)
-            card.fields(MyFieldType.PHONE).forEach { InfoLine(rememberVector(Icons.Filled.Phone), it.value, accent) }
-            InfoLine(rememberVector(Icons.Filled.Email), card.email, accent)
-            card.fields(MyFieldType.EMAIL).forEach { InfoLine(rememberVector(Icons.Filled.Email), it.value, accent) }
-            InfoLine(rememberVector(Icons.Filled.Language), card.website, accent)
-            card.fields(MyFieldType.WEBSITE).forEach { InfoLine(rememberVector(Icons.Filled.Language), it.value, accent) }
+            card.orderedCore().filter { it in CONTACT_KEYS }.forEach { key ->
+                when (key) {
+                    "mobile" -> { InfoLine(rememberVector(Icons.Filled.PhoneAndroid), card.mobile, accent); card.fields(MyFieldType.PHONE).forEach { InfoLine(rememberVector(Icons.Filled.Phone), it.value, accent) } }
+                    "email" -> { InfoLine(rememberVector(Icons.Filled.Email), card.email, accent); card.fields(MyFieldType.EMAIL).forEach { InfoLine(rememberVector(Icons.Filled.Email), it.value, accent) } }
+                    "website" -> { InfoLine(rememberVector(Icons.Filled.Language), card.website, accent); card.fields(MyFieldType.WEBSITE).forEach { InfoLine(rememberVector(Icons.Filled.Language), it.value, accent) } }
+                    "services" -> InfoLine(rememberVector(Icons.Filled.Work), card.services, accent)
+                }
+            }
             card.fields(MyFieldType.ADDRESS).forEach { InfoLine(rememberVector(Icons.Filled.LocationOn), it.value, accent) }
             card.extra.filter { it.value.isNotBlank() && (it.type.isSocial || it.type == MyFieldType.LINK) }.forEach {
                 val tint = if (card.brandIcons && it.type.isSocial) Color(it.type.brand.toInt()) else accent
                 InfoLine(fieldIcon(it.type), it.value, tint)
             }
-            InfoLine(rememberVector(Icons.Filled.Work), card.services, accent)
         }
     }
 }
@@ -395,6 +405,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         }
     }
     fun pick() = pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    var sizing by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -403,6 +414,13 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         if (initial.isEmpty) {
             Text(stringResource(R.string.my_card_intro), style = MaterialTheme.typography.bodyMedium)
         }
+        // Save: wide, always visible. It saves everything on this page (information, order, photo and QR sizes).
+        Button(
+            onClick = { onSave(c.copy(name = c.name.trim())) },
+            enabled = c.name.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) { Text(stringResource(R.string.save)) }
+        onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         // Photo
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.clickable { pick() }) {
@@ -444,26 +462,15 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         BannerEditor(c) { c = it }
         // QR code and icon style (moved here from Settings, 4 Dec).
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.myfield_photo_size), style = MaterialTheme.typography.labelLarge)
-                Slider(
-                    value = c.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { c = c.copy(photoSize = it.toInt()) },
-                    valueRange = 60f..160f, enabled = c.photoPath.isNotEmpty(),
-                )
-                if (c.photoPath.isEmpty()) Text(stringResource(R.string.photo_size_needs_photo), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.show_qr), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                    Switch(checked = c.qrVisible, onCheckedChange = { c = c.copy(qrVisible = it) })
-                }
-                Text(stringResource(R.string.qr_size), style = MaterialTheme.typography.labelLarge)
-                Slider(
-                    value = c.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { c = c.copy(qrSize = it.toInt()) },
-                    valueRange = 25f..100f, enabled = c.qrVisible,
-                )
-            }
+            SizeTile(
+                title = stringResource(R.string.myfield_photo_size), value = "${c.photoSize.coerceIn(60, 160)}%",
+                enabled = c.photoPath.isNotEmpty(), modifier = Modifier.weight(1f),
+            ) { sizing = "photo" }
+            SizeTile(
+                title = stringResource(R.string.show_qr), value = "${c.qrSize.coerceIn(25, 100)}%",
+                enabled = c.qrVisible, modifier = Modifier.weight(1f),
+                toggle = { Switch(checked = c.qrVisible, onCheckedChange = { c = c.copy(qrVisible = it) }) },
+            ) { sizing = "qr" }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -473,12 +480,9 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
             }
             androidx.compose.material3.Switch(checked = c.brandIcons, onCheckedChange = { c = c.copy(brandIcons = it) })
         }
-        F(stringResource(R.string.col_name), c.name) { c = c.copy(name = it) }
-        F(stringResource(R.string.col_title), c.title) { c = c.copy(title = it) }
-        F(stringResource(R.string.col_company), c.company) { c = c.copy(company = it) }
-        F(stringResource(R.string.myfield_phone), c.mobile, KeyboardType.Phone) { c = c.copy(mobile = it) }
-        F(stringResource(R.string.col_email1), c.email, KeyboardType.Email) { c = c.copy(email = it) }
-        F(stringResource(R.string.website), c.website, KeyboardType.Uri) { c = c.copy(website = it) }
+        Text(stringResource(R.string.my_card_order_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val core = c.orderedCore()
+        core.forEachIndexed { index, key -> CoreRow(c, key, index, core.size) { c = it } }
         // Fields added with "+ Add field": each shows its icon; the icon button changes the type, ✕ removes it.
         var changing by remember { mutableStateOf<Int?>(null) }
         var adding by remember { mutableStateOf(false) }
@@ -507,17 +511,93 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
                 c = c.copy(extra = c.extra.toMutableList().also { it[i] = it[i].copy(type = t) }); changing = null
             }
         }
-        InfoRow(label = stringResource(R.string.col_services), value = c.services, singleLine = false) { c = c.copy(services = it) }
-        Text(stringResource(R.string.myfield_services_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
-        Button(
-            onClick = { onSave(c.copy(name = c.name.trim())) },
-            enabled = c.name.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) { Text(stringResource(R.string.save_my_card)) }
-        onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
+        sizing?.let { kind ->
+            SizeDialog(c, kind, onDismiss = { sizing = null }) { c = it; sizing = null }
+        }
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/** A tile on Edit info: a size with its own edit button (and an optional switch). */
+@Composable
+private fun SizeTile(title: String, value: String, enabled: Boolean, modifier: Modifier, toggle: (@Composable () -> Unit)? = null, onEdit: () -> Unit) {
+    Card(modifier, shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                toggle?.invoke()
+            }
+            Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = onEdit, enabled = enabled) {
+                Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.my_card_edit_value))
+            }
+        }
+    }
+}
+
+/**
+ * The pop-up for the photo or the QR code size: the card is shown and the size bar below it
+ * changes only that item in the preview. Done keeps the size, Cancel drops it.
+ */
+@Composable
+private fun SizeDialog(start: MyCard, kind: String, onDismiss: () -> Unit, onDone: (MyCard) -> Unit) {
+    var draft by remember { mutableStateOf(start) }
+    val isQr = kind == "qr"
+    val vcard = draft.toVCard()
+    val qr = remember(vcard) { Qr.bitmap(vcard).asImageBitmap() }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(if (isQr) R.string.my_card_qr_size_title else R.string.my_card_photo_size_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                MyCardView(draft)
+                if (isQr && draft.qrVisible) Image(
+                    qr, stringResource(R.string.my_card_qr),
+                    Modifier.fillMaxWidth(draft.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f),
+                )
+                if (isQr) Slider(
+                    value = draft.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { draft = draft.copy(qrSize = it.toInt()) },
+                    valueRange = 25f..100f, enabled = draft.qrVisible,
+                ) else Slider(
+                    value = draft.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { draft = draft.copy(photoSize = it.toInt()) },
+                    valueRange = 60f..160f,
+                )
+                Text("${if (isQr) draft.qrSize.coerceIn(25, 100) else draft.photoSize.coerceIn(60, 160)}%",
+                    style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
+        },
+        confirmButton = { TextButton(onClick = { onDone(draft) }) { Text(stringResource(R.string.done)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** One main field on Edit info: a settings-style row with arrows to move it up or down. */
+@Composable
+private fun CoreRow(c: MyCard, key: String, index: Int, count: Int, onChange: (MyCard) -> Unit) {
+    val label = stringResource(
+        when (key) {
+            "name" -> R.string.col_name; "title" -> R.string.col_title; "company" -> R.string.col_company
+            "mobile" -> R.string.myfield_phone; "email" -> R.string.col_email1; "website" -> R.string.website
+            else -> R.string.col_services
+        },
+    )
+    val keyboard = when (key) {
+        "mobile" -> KeyboardType.Phone; "email" -> KeyboardType.Email; "website" -> KeyboardType.Uri; else -> KeyboardType.Text
+    }
+    InfoRow(
+        label = label, value = c.coreValue(key), keyboard = keyboard, singleLine = key != "services",
+        trailing = {
+            IconButton(onClick = { onChange(c.moved(key, -1)) }, enabled = index > 0) {
+                Icon(Icons.Filled.ArrowUpward, stringResource(R.string.my_card_move_up))
+            }
+            IconButton(onClick = { onChange(c.moved(key, 1)) }, enabled = index < count - 1) {
+                Icon(Icons.Filled.ArrowDownward, stringResource(R.string.my_card_move_down))
+            }
+        },
+        onChange = { v -> onChange(c.withCore(key, v)) },
+    )
 }
 
 /** Picks the kind of field to add (or to change a field to). */
