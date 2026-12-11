@@ -226,8 +226,8 @@ fun MyCardScreen(store: MyCardStore, onBack: () -> Unit) {
             if (signature) EmailSignatureScreen(card) { signature = false }
             if (fullScreenQr) FullScreenQr(card) { fullScreenQr = false }
             if (fullScreenCard) FullScreenCard(card) { fullScreenCard = false }
-            if (layouting) MyCardLayoutEditor(card, onSave = { places ->
-                store.save(card.copy(layout = places)); layouting = false
+            if (layouting) MyCardLayoutEditor(card, onSave = { places, photo ->
+                store.save(card.copy(layout = places, photoSize = photo)); layouting = false
             }, onClose = { layouting = false })
         }
     }
@@ -249,6 +249,7 @@ internal fun MyCardView(card: MyCard) {
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
+        if (card.layout.isNotEmpty()) FreeCard(card, card.layout) else Column {
         Box(Modifier.fillMaxWidth().background(main)) {
             BannerImage(card)
             // One soft shape in the second colour, kept behind the text.
@@ -258,8 +259,7 @@ internal fun MyCardView(card: MyCard) {
                     radius = size.height * 0.9f, center = androidx.compose.ui.geometry.Offset(size.width * 1.02f, size.height * 1.1f),
                 )
             }
-            if (card.layout.isNotEmpty()) FreeHeader(card, onMain, card.layout, Modifier.padding(horizontal = 20.dp, vertical = 16.dp))
-            else Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     card.orderedCore().filter { it == "name" || it == "title" || it == "company" }.forEach { key ->
                         when (key) {
@@ -289,6 +289,7 @@ internal fun MyCardView(card: MyCard) {
                 val tint = if (card.brandIcons && it.type.isSocial) Color(it.type.brand.toInt()) else accent
                 InfoLine(fieldIcon(it.type), it.value, tint)
             }
+        }
         }
     }
 }
@@ -414,13 +415,6 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         if (initial.isEmpty) {
             Text(stringResource(R.string.my_card_intro), style = MaterialTheme.typography.bodyMedium)
         }
-        // Save: wide, always visible. It saves everything on this page (information, order, photo and QR sizes).
-        Button(
-            onClick = { onSave(c.copy(name = c.name.trim())) },
-            enabled = c.name.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) { Text(stringResource(R.string.save)) }
-        onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         // Photo
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.clickable { pick() }) {
@@ -515,6 +509,13 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
         sizing?.let { kind ->
             SizeDialog(c, kind, onDismiss = { sizing = null }) { c = it; sizing = null }
         }
+        // Save and Cancel at the bottom. Save keeps everything on this page (information, order, photo and QR sizes).
+        Button(
+            onClick = { onSave(c.copy(name = c.name.trim())) },
+            enabled = c.name.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) { Text(stringResource(R.string.save)) }
+        onCancel?.let { TextButton(onClick = it, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.cancel)) } }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -524,7 +525,7 @@ private fun MyCardEditor(initial: MyCard, modifier: Modifier, onSave: (MyCard) -
 private fun SizeTile(title: String, value: String, enabled: Boolean, modifier: Modifier, toggle: (@Composable () -> Unit)? = null, onEdit: () -> Unit) {
     Card(modifier, shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 toggle?.invoke()
             }
@@ -538,8 +539,8 @@ private fun SizeTile(title: String, value: String, enabled: Boolean, modifier: M
 }
 
 /**
- * The pop-up for the photo or the QR code size: the card is shown and the size bar below it
- * changes only that item in the preview. Done keeps the size, Cancel drops it.
+ * The size editor for the photo or the QR code: a full-screen page showing the card at the same width as
+ * My card, with the size bar below it. Done keeps the size, Cancel drops it.
  */
 @Composable
 private fun SizeDialog(start: MyCard, kind: String, onDismiss: () -> Unit, onDone: (MyCard) -> Unit) {
@@ -547,30 +548,36 @@ private fun SizeDialog(start: MyCard, kind: String, onDismiss: () -> Unit, onDon
     val isQr = kind == "qr"
     val vcard = draft.toVCard()
     val qr = remember(vcard) { Qr.bitmap(vcard).asImageBitmap() }
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (isQr) R.string.my_card_qr_size_title else R.string.my_card_photo_size_title)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(if (isQr) R.string.my_card_qr_size_title else R.string.my_card_photo_size_title),
+                style = MaterialTheme.typography.titleLarge)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 MyCardView(draft)
                 if (isQr && draft.qrVisible) Image(
                     qr, stringResource(R.string.my_card_qr),
-                    Modifier.fillMaxWidth(draft.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f),
+                    Modifier.fillMaxWidth(draft.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f)
+                        .clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp),
                 )
-                if (isQr) Slider(
-                    value = draft.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { draft = draft.copy(qrSize = it.toInt()) },
-                    valueRange = 25f..100f, enabled = draft.qrVisible,
-                ) else Slider(
-                    value = draft.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { draft = draft.copy(photoSize = it.toInt()) },
-                    valueRange = 60f..160f,
-                )
-                Text("${if (isQr) draft.qrSize.coerceIn(25, 100) else draft.photoSize.coerceIn(60, 160)}%",
-                    style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
-        },
-        confirmButton = { TextButton(onClick = { onDone(draft) }) { Text(stringResource(R.string.done)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
+            val value = if (isQr) draft.qrSize.coerceIn(25, 100) else draft.photoSize.coerceIn(60, 160)
+            Text("$value%", style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            if (isQr) Slider(
+                value = draft.qrSize.coerceIn(25, 100).toFloat(), onValueChange = { draft = draft.copy(qrSize = it.toInt()) },
+                valueRange = 25f..100f, enabled = draft.qrVisible,
+            ) else Slider(
+                value = draft.photoSize.coerceIn(60, 160).toFloat(), onValueChange = { draft = draft.copy(photoSize = it.toInt()) },
+                valueRange = 60f..160f,
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+                Button(onClick = { onDone(draft) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.done)) }
+            }
+        }
+    }
 }
 
 /** One main field on Edit info: a settings-style row with arrows to move it up or down. */
@@ -701,6 +708,7 @@ private fun FullScreenCard(card: MyCard, onClose: () -> Unit) {
         }
         val density = LocalDensity.current
         var natural by remember { mutableStateOf(IntSize.Zero) }
+        val qr = remember(card) { Qr.bitmap(card.toVCard(), 1000).asImageBitmap() }
         Box(Modifier.fillMaxSize().background(Color.White)) {
             BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
                 val cardWidth = if (landscape) maxHeight else maxWidth
@@ -709,10 +717,16 @@ private fun FullScreenCard(card: MyCard, onClose: () -> Unit) {
                 // Sideways, the card is scaled down if it would not fit the screen.
                 val scale = if (!landscape || natural.width == 0 || natural.height == 0) 1f
                     else minOf(boxW / natural.height, boxH / natural.width)
-                Box(
-                    Modifier.width(cardWidth).onSizeChanged { natural = it }
-                        .graphicsLayer { rotationZ = if (landscape) 90f else 0f; scaleX = scale; scaleY = scale },
-                ) { MyCardView(card) }
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Box(
+                        Modifier.width(cardWidth).onSizeChanged { natural = it }
+                            .graphicsLayer { rotationZ = if (landscape) 90f else 0f; scaleX = scale; scaleY = scale },
+                    ) { MyCardView(card) }
+                    if (!landscape && card.qrVisible) {
+                        Spacer(Modifier.height(16.dp))
+                        Image(qr, stringResource(R.string.my_card_qr), Modifier.fillMaxWidth(card.qrSize.coerceIn(25, 100) / 100f).aspectRatio(1f))
+                    }
+                }
             }
             IconButton(onClick = { landscape = !landscape }, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
                 Icon(Icons.Filled.ScreenRotation, stringResource(R.string.my_card_rotate))
