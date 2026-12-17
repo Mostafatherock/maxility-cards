@@ -235,6 +235,7 @@ fun ScanScreen(
     var shooting by remember { mutableStateOf(false) }
     // The blue sweep over the whole picture: from the shutter until the card is read (see ShutterSweep).
     var sweeping by remember { mutableStateOf(false) }
+    val sweepAt = rememberScanSweep(sweeping)
     /** The photo being read, shown under the sweep line. */
     var readingPhoto by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(torch, camera) { camera?.cameraControl?.enableTorch(torch) }
@@ -664,11 +665,14 @@ fun ScanScreen(
             dismissButton = { TextButton(onClick = { batchUpsell = false }) { Text(stringResource(R.string.cancel)) } },
         )
 
-        if (sweeping) ShutterSweep()
+        // The line goes down the card frame once, while the card is read (see rememberScanSweep).
+        if (sweepAt != null && state !is ScanState.Reading) Box(
+            Modifier.align(Alignment.Center).fillMaxWidth(0.88f).aspectRatio(1.75f).clip(RoundedCornerShape(10.dp)),
+        ) { CardSweepLine(sweepAt) }
 
         when (val s = state) {
             is ScanState.AwaitingBack -> BackSidePrompt(s.preview, settings.skipSide, onSkip = ::skipBack)
-            ScanState.Reading -> ReadingOverlay(readingPhoto)
+            ScanState.Reading -> ReadingOverlay(readingPhoto, sweepAt)
             is ScanState.Done -> if (s.duplicate != null) DuplicateDialog(
                 existing = s.duplicate,
                 projectName = projects.firstOrNull { it.project.id == s.duplicate.projectId }?.project?.name,
@@ -996,16 +1000,10 @@ private fun darkButton() = IconButtonDefaults.filledIconButtonColors(
 )
 
 /**
- * While the card is read: the photo in the frame with a line sweeping over it (only while reading really
- * happens). With the phone's "Remove animations" on, the line stays still.
+ * While the card is read: the photo in the frame with the scan line going down it once (see rememberScanSweep).
  */
 @Composable
-internal fun ReadingOverlay(photo: ImageBitmap? = null) {
-    val still = reduceMotion()
-    val sweep = if (still) 0.5f else {
-        val t = rememberInfiniteTransition(label = "sweep")
-        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "sweep").value
-    }
+internal fun ReadingOverlay(photo: ImageBitmap? = null, sweepAt: Float? = null) {
     val accent = MaterialTheme.colorScheme.primary
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1014,17 +1012,7 @@ internal fun ReadingOverlay(photo: ImageBitmap? = null) {
                     .border(3.dp, accent, RoundedCornerShape(10.dp)),
             ) {
                 if (photo != null) Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                Canvas(Modifier.fillMaxSize()) {
-                    val y = size.height * sweep
-                    drawRect(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(Color.Transparent, accent.copy(alpha = 0.35f)), startY = y - 60.dp.toPx(), endY = y,
-                        ),
-                        topLeft = Offset(0f, (y - 60.dp.toPx()).coerceAtLeast(0f)),
-                        size = androidx.compose.ui.geometry.Size(size.width, minOf(60.dp.toPx(), y)),
-                    )
-                    drawLine(accent, Offset(0f, y), Offset(size.width, y), strokeWidth = 3.dp.toPx())
-                }
+                if (sweepAt != null) CardSweepLine(sweepAt)
             }
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1033,27 +1021,6 @@ internal fun ReadingOverlay(photo: ImageBitmap? = null) {
                 Text(stringResource(R.string.photo_taken), color = Color.White, fontWeight = FontWeight.SemiBold)
             }
         }
-    }
-}
-
-/** The blue line that sweeps down the whole picture from the shutter press until the card is read. */
-@Composable
-internal fun ShutterSweep() {
-    val still = reduceMotion()
-    val p = if (still) 0.5f else {
-        val t = rememberInfiniteTransition(label = "shutter-sweep")
-        t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "shutter-sweep").value
-    }
-    val accent = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.fillMaxSize()) {
-        val y = size.height * p
-        val band = 80.dp.toPx()
-        drawRect(
-            androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent, accent.copy(alpha = 0.35f)), startY = y - band, endY = y),
-            topLeft = Offset(0f, (y - band).coerceAtLeast(0f)),
-            size = androidx.compose.ui.geometry.Size(size.width, minOf(band, y)),
-        )
-        drawLine(accent, Offset(0f, y), Offset(size.width, y), strokeWidth = 3.dp.toPx())
     }
 }
 
